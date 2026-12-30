@@ -2,7 +2,7 @@
 
 Acuan Capaian Pembelajaran: **Kep. Kepala BSKAP No. 046/H/KR/2025**  
 Portal Live: **https://belajar.wandrone.web.id/**  
-Total Katalog: **39 media** (**1 Tersedia**, **38 Segera Hadir**).
+Total Katalog: **39 media** (**2 Tersedia**, **37 Segera Hadir**).
 
 > **Catatan Pengembang:** Setiap media baru WAJIB mengikuti [AGENTS.md](../AGENTS.md) dan [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md), termasuk tombol **`← Portal`** (`href="../"`) di sisi kiri header, garis aksen gradasi 4px atas, dan `favicon.svg` bersama (`../favicon.svg`).
 
@@ -10,7 +10,7 @@ Total Katalog: **39 media** (**1 Tersedia**, **38 Segera Hadir**).
 
 | Mata Pelajaran | Total | Tersedia | Segera Hadir | Gel. 1 | Gel. 2 | Gel. 3 |
 |---|---:|---:|---:|---:|---:|---:|
-| IPAS | 12 | 1 | 11 | 3 | 1 | 7 |
+| IPAS | 12 | 2 | 10 | 2 | 1 | 7 |
 | Matematika | 12 | 0 | 12 | 1 | 0 | 11 |
 | Bahasa Indonesia | 3 | 0 | 3 | 0 | 0 | 3 |
 | Pendidikan Pancasila | 3 | 0 | 3 | 0 | 0 | 3 |
@@ -37,11 +37,12 @@ Total Katalog: **39 media** (**1 Tersedia**, **38 Segera Hadir**).
 
 ### #01 — Lab Pemanas & Pendingin Wujud Zat
 
-- **Status:** Segera Hadir (Gelombang 1)
+- **Status:** Tersedia (Live)
 - **Fase:** Fase B
 - **Elemen CP:** Pemahaman IPAS
 - **Kode CP:** `CP-B-IPAS-01`
 - **Bunyi CP:** Menyimpulkan proses perubahan wujud zat.
+- **Folder / URL:** `Perubahan%20Wujud%20Zat/`
 
 **Deskripsi:** Simulator ruang eksperimen zat (air, lilin, cokelat, mentega, kamper, es kering). Murid meletakkan zat ke wadah di atas kompor/freezer/ruang terbuka, menggeser slider suhu (-20°C s.d. 120°C), dan melihat partikel molekul bergerak rapat/renggang/bebas 60 FPS lengkap dengan termometer digital, label proses (mencair, membeku, menguap, mengembun, menyublim, mengkristal), dan grafik suhu real-time. Dilengkapi Mode Lab Bebas dan Tantangan Misi (6 level).
 
