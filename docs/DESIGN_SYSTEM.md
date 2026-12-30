@@ -36,9 +36,10 @@ Panduan visual dan tata letak resmi agar halaman portal utama maupun seluruh mod
 4. **Panel Filter Terpadu:** baris chip **Mata Pelajaran** (9 mapel, scroll halus tanpa scrollbar terlihat di HP) + 1 baris kontrol ringkas (**Fase**, dropdown gabungan **Status & Gelombang**, **Urutkan** di `sm+`, jumlah media ringkas, tombol **Reset**, dan switcher **Kartu / Daftar Tabel**).
 5. **Grid Kartu / Tabel Katalog (Seragam & Setara):**
    - Desktop `xl`: `grid-cols-4`; `lg`: `grid-cols-3`; tablet `sm`: `grid-cols-2`; HP: `grid-cols-1`.
-   - **Semua kartu modul tampil identik** (border netral `border-slate-200/90`, latar putih, garis atas & kotak ikon sesuai warna mata pelajaran, 1 baris metadata `Fase` · `Gelombang 1/2/3` tanpa kode CP teknis, deskripsi 2 baris `line-clamp-2`, dan **1 tombol seragam** per kartu).
-   - Perbedaan ketersediaan hanya ditunjukkan melalui badge **`Tersedia`** (emerald) + tombol **`Buka Simulasi`** vs badge **`Segera Hadir`** (abu) + tombol **`Detail`**, tanpa mengistimewakan satu modul dengan ring/gradien khusus maupun pintasan header/footer.
-6. **Modal Detail & Bantuan:** menampilkan deskripsi lengkap, acuan **Elemen CP**, dan **Bunyi CP resmi** (tanpa menampilkan kode CP teknis maupun prompt developer di UI publik).
+   - **Semua kartu modul tampil identik** (border netral `border-slate-200/90`, latar putih, garis atas & kotak ikon sesuai warna mata pelajaran, 1 baris metadata `Fase` · `Gelombang 1/2/3` tanpa kode CP teknis, deskripsi 2 baris `line-clamp-2`).
+   - **Setiap modul wajib punya tombol `Detail`** (dan area judul/deskripsi dapat diklik) untuk membuka modal detail berisi deskripsi lengkap, sasaran kelas, perangkat, mode belajar, akses, **Elemen CP**, dan **Bunyi CP resmi**. Modul **`Tersedia`** menampilkan **`Buka Simulasi`** + **`Detail`** sejajar.
+   - **Dilarang** mengistimewakan satu modul dengan ring/gradien khusus maupun pintasan header/footer.
+6. **Modal Detail & Bantuan:** menampilkan deskripsi lengkap, ringkasan sasaran/perangkat/mode/akses, acuan **Elemen CP**, dan **Bunyi CP resmi** (tanpa menampilkan kode CP teknis maupun prompt developer di UI publik).
 
 ## 4. Kontrak Wajib Setiap Modul Media Ajar (`FolderModul/`)
 Setiap aplikasi simulasi yang ditambahkan ke repositori ini **WAJIB** mengikuti aturan berikut:
