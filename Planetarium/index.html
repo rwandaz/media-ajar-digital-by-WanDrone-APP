@@ -464,27 +464,106 @@
       // Axis line
       ectx.strokeStyle = "rgba(250,204,21,0.7)"; ectx.lineWidth = 2; ectx.setLineDash([5, 4]);
       ectx.beginPath(); ectx.moveTo(0, -r * 1.38); ectx.lineTo(0, r * 1.38); ectx.stroke(); ectx.setLineDash([]);
-      // Earth globe
+      // Earth globe clipped so rotating Asia-Indonesia-Australia map stays inside the sphere
       const eg = ectx.createRadialGradient(-r * 0.3, -r * 0.25, r * 0.1, 0, 0, r);
-      eg.addColorStop(0, "#38BDF8"); eg.addColorStop(1, "#0C4A6E");
+      eg.addColorStop(0, "#38BDF8"); eg.addColorStop(0.55, "#0284C7"); eg.addColorStop(1, "#0C4A6E");
       ectx.fillStyle = eg; ectx.beginPath(); ectx.arc(0, 0, r, 0, Math.PI * 2); ectx.fill();
-      // Stylized green land patches
-      ectx.fillStyle = "#22C55E"; ectx.globalAlpha = 0.72;
-      ectx.beginPath(); ectx.ellipse(-r * 0.18, -r * 0.12, r * 0.24, r * 0.15, 0.4, 0, Math.PI * 2); ectx.fill();
-      ectx.beginPath(); ectx.ellipse(r * 0.22, r * 0.18, r * 0.2, r * 0.12, -0.3, 0, Math.PI * 2); ectx.fill();
-      ectx.globalAlpha = 1;
+
+      // Rotasi bujur (0 = Indonesia tepat di tengah depan saat pukul 12.00 menghadap kiri/Matahari)
+      const mapShift = Math.sin(((earthHour - 12) / 24) * Math.PI * 2) * (-r * 0.88);
+      const facingFront = Math.cos(((earthHour - 12) / 24) * Math.PI * 2);
+      const drawPoly = (pts, fill, stroke) => {
+        ectx.beginPath();
+        pts.forEach(([x, y], i) => {
+          const px = x * r, py = y * r;
+          if (i === 0) ectx.moveTo(px, py); else ectx.lineTo(px, py);
+        });
+        ectx.closePath();
+        ectx.fillStyle = fill;
+        ectx.fill();
+        if (stroke) { ectx.strokeStyle = stroke; ectx.lineWidth = 0.8; ectx.stroke(); }
+      };
+
+      ectx.save();
+      ectx.beginPath(); ectx.arc(0, 0, r, 0, Math.PI * 2); ectx.clip();
+
+      // Garis lintang & Garis Khatulistiwa (0°)
+      ectx.strokeStyle = "rgba(186,230,253,0.22)"; ectx.lineWidth = 1;
+      [-0.45, 0.45].forEach(lat => {
+        ectx.beginPath(); ectx.moveTo(-r, lat * r); ectx.lineTo(r, lat * r); ectx.stroke();
+      });
+      ectx.strokeStyle = "rgba(253,224,71,0.55)"; ectx.lineWidth = 1.2; ectx.setLineDash([4, 3]);
+      ectx.beginPath(); ectx.moveTo(-r, 0); ectx.lineTo(r, 0); ectx.stroke(); ectx.setLineDash([]);
+
+      // Translasi peta Asia–Indonesia–Australia sesuai putaran rotasi Bumi
+      if (facingFront > -0.35) {
+        ectx.save();
+        ectx.translate(mapShift, 0);
+        ectx.scale(Math.max(0.35, 0.5 + 0.5 * Math.max(0, facingFront)), 1);
+
+        // Asia Tenggara daratan (Semenanjung Malaya, Indochina, Thailand)
+        drawPoly([[-0.66, -0.78], [-0.26, -0.82], [-0.14, -0.62], [-0.26, -0.44], [-0.36, -0.28], [-0.46, -0.16], [-0.54, -0.22], [-0.52, -0.42], [-0.66, -0.58]], "#15803D");
+        // Filipina (ringkas di timur laut Kalimantan)
+        drawPoly([[0.04, -0.52], [0.14, -0.54], [0.17, -0.36], [0.09, -0.32], [0.03, -0.42]], "#16A34A");
+        // Sumatra (memanjang miring barat laut -> tenggara, tepat di garis Khatulistiwa)
+        drawPoly([[-0.64, -0.16], [-0.56, -0.18], [-0.42, -0.02], [-0.34, 0.12], [-0.40, 0.15], [-0.52, 0.01]], "#22C55E", "#86EFAC");
+        // Jawa (memanjang horizontal di selatan Sumatra/Kalimantan)
+        drawPoly([[-0.35, 0.17], [-0.08, 0.18], [-0.02, 0.22], [-0.32, 0.22]], "#22C55E", "#86EFAC");
+        // Bali & Nusa Tenggara (deretan pulau ke timur Jawa)
+        drawPoly([[0.01, 0.20], [0.08, 0.19], [0.08, 0.23], [0.01, 0.23]], "#4ADE80");
+        drawPoly([[0.11, 0.20], [0.20, 0.19], [0.20, 0.23], [0.11, 0.23]], "#4ADE80");
+        drawPoly([[0.23, 0.19], [0.31, 0.18], [0.30, 0.22], [0.23, 0.22]], "#4ADE80");
+        // Kalimantan / Borneo (besar di tengah, dilewati Khatulistiwa)
+        drawPoly([[-0.31, -0.24], [-0.14, -0.30], [-0.04, -0.18], [-0.06, -0.01], [-0.16, 0.08], [-0.30, 0.03], [-0.34, -0.10]], "#22C55E", "#86EFAC");
+        // Sulawesi (bentuk huruf K khas!)
+        drawPoly([[0.01, -0.14], [0.13, -0.16], [0.11, -0.10], [0.04, -0.08], [0.10, -0.01], [0.04, 0.02], [0.09, 0.12], [0.04, 0.14], [0.00, 0.04], [-0.02, 0.12], [-0.06, 0.09], [-0.02, -0.02], [-0.01, -0.10]], "#4ADE80", "#86EFAC");
+        // Maluku
+        drawPoly([[0.16, -0.07], [0.22, -0.09], [0.23, -0.02], [0.17, 0.00]], "#4ADE80");
+        drawPoly([[0.19, 0.03], [0.27, 0.02], [0.27, 0.07], [0.19, 0.07]], "#4ADE80");
+        // Papua (kepala burung khas di barat, memanjang ke timur)
+        drawPoly([[0.27, -0.03], [0.36, -0.06], [0.43, -0.01], [0.64, 0.02], [0.70, 0.12], [0.58, 0.14], [0.44, 0.10], [0.35, 0.06], [0.28, 0.04]], "#22C55E", "#86EFAC");
+        // Australia di selatan Indonesia (konteks geografis)
+        drawPoly([[-0.08, 0.34], [0.22, 0.30], [0.46, 0.36], [0.56, 0.62], [0.34, 0.80], [0.04, 0.72], [-0.14, 0.56]], "#D97706");
+
+        // Garis batas zona waktu WIB | WITA | WIT melintasi kepulauan Indonesia
+        ectx.strokeStyle = "rgba(255,255,255,0.48)"; ectx.lineWidth = 0.9; ectx.setLineDash([2, 2]);
+        [-0.02, 0.22].forEach(lon => {
+          ectx.beginPath(); ectx.moveTo(lon * r, -0.28 * r); ectx.lineTo(lon * r, 0.28 * r); ectx.stroke();
+        });
+        ectx.setLineDash([]);
+        if (r >= 62) {
+          ectx.fillStyle = "rgba(254,249,195,0.92)"; ectx.font = `bold ${Math.max(8, Math.round(r * 0.095))}px "JetBrains Mono", monospace`; ectx.textAlign = "center";
+          ectx.fillText("WIB", -0.24 * r, 0.31 * r);
+          ectx.fillText("WITA", 0.10 * r, 0.31 * r);
+          ectx.fillText("WIT", 0.44 * r, 0.23 * r);
+        }
+
+        // Penanda kecil pulau Indonesia (di atas Kalimantan/Jawa)
+        ectx.fillStyle = "#F59E0B"; ectx.strokeStyle = "#FFFFFF"; ectx.lineWidth = 1.6;
+        ectx.beginPath(); ectx.arc(-0.08 * r, 0.03 * r, 5, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
+        ectx.restore();
+      } else {
+        // Sisi belahan Bumi sebaliknya (benua lain sekadar tekstur halus)
+        drawPoly([[-0.45, -0.45], [-0.15, -0.50], [-0.08, -0.10], [-0.25, 0.30], [-0.42, 0.12]], "#16A34A");
+        drawPoly([[0.18, -0.32], [0.50, -0.28], [0.52, 0.15], [0.30, 0.45], [0.16, 0.18]], "#15803D");
+      }
+
+      // Garis tepi bening atmosfer Bumi
+      ectx.restore();
+      ectx.strokeStyle = "rgba(125,211,252,0.55)"; ectx.lineWidth = 1.8;
+      ectx.beginPath(); ectx.arc(0, 0, r, 0, Math.PI * 2); ectx.stroke();
       ectx.restore();
 
       // Night shadow half (right side always away from Sun on left)
       ectx.save(); ectx.beginPath(); ectx.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2); ectx.fillStyle = "rgba(2, 6, 23, 0.62)"; ectx.fill(); ectx.restore();
 
-      // Pin Indonesia moving around equator by earthHour (12 = left facing Sun, 0/24 = right night)
+      // Label Indonesia mengikuti posisi rotasi kepulauan di bola Bumi
       const hAng = Math.PI + ((earthHour - 12) / 24) * Math.PI * 2;
-      const pinX = cx + Math.cos(hAng) * (r * 0.92), pinY = cy + Math.sin(hAng) * (r * 0.18);
-      ectx.fillStyle = "#F59E0B"; ectx.strokeStyle = "#FFFFFF"; ectx.lineWidth = 2;
-      ectx.beginPath(); ectx.arc(pinX, pinY, 7, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
+      const pinX = cx + Math.cos(hAng) * (r * 0.62), pinY = cy - r * 0.34;
       ectx.fillStyle = "#FEF08A"; ectx.font = 'bold 11px "Plus Jakarta Sans", sans-serif'; ectx.textAlign = "center";
-      ectx.fillText("Indonesia", pinX, pinY - 12);
+      ectx.fillText(facingFront > -0.15 ? "Indonesia" : "Indonesia (sisi malam)", pinX, pinY);
+      ectx.fillStyle = "rgba(253,224,71,0.85)"; ectx.font = 'bold 9.5px "Inter", sans-serif';
+      ectx.fillText("Khatulistiwa 0°", cx, cy + r + 14);
 
       const isDay = earthHour >= 6 && earthHour <= 18;
       const hrStr = `${String(Math.floor(earthHour)).padStart(2, "0")}.${earthHour % 1 ? "30" : "00"} WIB`;
@@ -730,6 +809,6 @@
       else { window.addEventListener("load", () => setTimeout(done, delay), { once: true }); setTimeout(done, 1500); }
     })();
   </script>
-  <script src="../materi-modal.js?v=20261231e" data-modul="planet"></script>
+  <script src="../materi-modal.js?v=20261231g" data-modul="planet"></script>
 </body>
 </html>

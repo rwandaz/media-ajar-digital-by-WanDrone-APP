@@ -111,6 +111,10 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - **Audit Ganda (Developer + Guru SD):** sebelum dirilis, setiap modul wajib diperiksa secara teknis (bebas bug/error, tanpa ID duplikat, kanvas hemat baterai & `dpr`-safe) dan pedagogis (benar-benar mewakili **CP & TP sasaran** dengan pendekatan **Pembelajaran Mendalam**: *berkesadaran, bermakna, menggembirakan*).
     - **Semua Tombol Wajib Berfungsi & Halus:** setiap `<button>` wajib terikat handler yang valid, memberi umpan balik tekan halus (`transition` + `active: scale(0.96)`), dan semua modal wajib bisa ditutup lewat tombol tutup `×`, klik area luar (*backdrop*), maupun tombol keyboard **`Escape`**.
     - **Cache-Busting Aset Bersama:** setiap kali memperbarui file JS/CSS bersama (seperti `../materi-modal.js`, `style.css`, `script.js`), **WAJIB menaikkan query versi (`?v=YYYYMMDDx`)** pada tag `<script>`/`<link>` di seluruh HTML terkait agar browser dan CDN Cloudflare Pages langsung menyajikan versi terbaru.
+23. **Akurasi Geografis, Bentuk Nyata & Konteks Lokal Indonesia (Anti-Bentuk Asal/Abstrak):**
+    - **Dilarang** melabeli bentuk abstrak/acak sebagai objek nyata yang spesifik (mis. menempel label `"Indonesia"` di atas dua oval hijau acak pada globe Bumi, atau menggambar peta/bangun/alat ukur/hewan/tumbuhan yang tidak menyerupai bentuk aslinya).
+    - Setiap ilustrasi **peta atau globe Bumi yang menyebut Indonesia** **WAJIB** menampilkan siluet kepulauan Indonesia yang langsung dikenali siswa (**Sumatra, Jawa, Kalimantan, Sulawesi, Bali–Nusa Tenggara, Maluku, dan Papua** — beserta konteks Asia daratan di utara, Australia di selatan, **Garis Khatulistiwa**, serta penanda **WIB / WITA / WIT** bila membahas waktu).
+    - Prinsip yang sama berlaku untuk seluruh modul lain: setiap simbol, peta, mata uang, rambu, alat musik tradisional, pola lantai, maupun benda keseharian **WAJIB akurat secara bentuk dan relevan dengan konteks lokal Indonesia**.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -136,4 +140,5 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan setiap modul tampil pas dan lega ke layar (`min-h-dvh`) di desktop & HP serta memiliki tombol **Fullscreen** di header.
 - [ ] Pastikan seluruh tombol berfungsi & halus (0 ID duplikat, 0 unbound button, modal tutup lewat `×`/backdrop/`Escape`) dan sudah diaudit kesesuaian CP/TP-nya.
 - [ ] Pastikan query *cache-buster* (`?v=...`) dinaikkan saat mengubah file JS/CSS bersama (`materi-modal.js`, `style.css`, `script.js`).
+- [ ] Pastikan setiap ilustrasi objek spesifik & konteks lokal (terutama peta/globe **Indonesia**: Sumatra, Jawa, Kalimantan, Sulawesi, Bali–Nusa Tenggara, Maluku, Papua, serta benda nyata lain) akurat secara bentuk — bukan bentuk abstrak/asal.
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.

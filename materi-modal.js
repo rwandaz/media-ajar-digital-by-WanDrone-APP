@@ -495,9 +495,28 @@
         <g transform="translate(408,105)">
           <g transform="rotate(23.5)">
             <line x1="0" y1="-58" x2="0" y2="58" stroke="#FDE047" stroke-width="2" stroke-dasharray="4 4"/>
+            <defs><clipPath id="wmIndoClip"><circle cx="0" cy="0" r="38"/></clipPath></defs>
             <circle cx="0" cy="0" r="38" fill="url(#wmEarthG)" stroke="#7DD3FC" stroke-width="1.5"/>
-            <path d="M-18,-10 Q-8,-22 4,-12 Q10,-4 -4,4 Q-16,10 -18,-10 Z" fill="#22C55E" opacity="0.82"/>
-            <path d="M8,10 Q20,8 22,20 Q12,28 4,20 Z" fill="#16A34A" opacity="0.78"/>
+            <g clip-path="url(#wmIndoClip)">
+              <!-- Garis Khatulistiwa -->
+              <line x1="-38" y1="0" x2="38" y2="0" stroke="#FDE047" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.7"/>
+              <!-- Semenanjung Malaya / Asia Tenggara -->
+              <path d="M-28,-32 L-14,-34 L-10,-22 L-19,-10 L-24,-12 L-22,-22 Z" fill="#15803D"/>
+              <!-- Sumatra -->
+              <path d="M-29,-6 L-24,-7 L-17,2 L-13,8 L-16,10 L-23,2 Z" fill="#22C55E"/>
+              <!-- Jawa -->
+              <path d="M-14,10 L-2,10 L0,13 L-13,13 Z" fill="#22C55E"/>
+              <!-- Bali & Nusa Tenggara -->
+              <path d="M2,11 L12,10 L12,13 L2,13 Z" fill="#4ADE80"/>
+              <!-- Kalimantan -->
+              <path d="M-13,-11 L-5,-14 L0,-8 L-1,0 L-6,4 L-13,1 L-15,-5 Z" fill="#22C55E"/>
+              <!-- Sulawesi (huruf K) -->
+              <path d="M2,-6 L8,-7 L7,-4 L4,-3 L7,1 L4,2 L6,6 L3,7 L1,3 L0,6 L-2,5 L0,0 Z" fill="#4ADE80"/>
+              <!-- Papua -->
+              <path d="M12,-1 L18,-2 L26,0 L29,5 L23,6 L14,3 Z" fill="#22C55E"/>
+              <!-- Australia (utara) -->
+              <path d="M-2,18 L12,15 L22,19 L25,30 L12,35 L-3,30 Z" fill="#D97706"/>
+            </g>
           </g>
           <path d="M0,-38 A38,38 0 0,1 0,38 Z" fill="rgba(2,6,23,0.62)"/>
           <circle cx="-18" cy="4" r="4.5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5"/>
