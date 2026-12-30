@@ -3114,4 +3114,16 @@ html, body {
 .quiz-review-key { color: #065f46; }
 .quiz-review-exp { color: #475569; margin-top: 2px; }
 
+/* Aksesibilitas & Pengurangan Gerak (Rule 13 & 15) */
+button, .btn-icon, .tab-btn, .flow-btn, .meter-btn, .btn-sm, .tray-item {
+  touch-action: manipulation;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 
