@@ -32,7 +32,7 @@ Panduan visual dan tata letak resmi agar halaman portal utama maupun seluruh mod
 ## 3. Arsitektur Shell Portal (Tanpa Sidebar)
 1. **Top Accent Bar:** garis tipis `4px` penuh dengan gradasi `linear-gradient(90deg, #0F4593, #1D4ED8, #F59E0B)`.
 2. **Header Atas Putih Sticky:** `bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm`, berisi logo **`favicon.svg`**, judul **`Media Ajar Digital`** + sublabel **`by WanDrone APP`**, tautan cepat ke modul aktif, dan tombol bantuan lingkaran kuning **`?`**.
-3. **Animasi Guru & Search Bar Utama:** wadah biru gelap (`#0F4593 → #0E3F82 → #0A2F66`) menampilkan **animasi SVG guru ramah** (melambai halus, tanpa mengulang teks judul header) tepat di atas **Search Bar** tunggal (`type="text" inputmode="search"`, hanya 1 tombol hapus `×`, tanpa tag duplikat kata kunci di baris filter aktif).
+3. **Panorama Kelas & Search Bar Utama:** wadah biru gelap (`#0F4593 → #0E3F82 → #0A2F66`) menampilkan **panorama animasi SVG kelas ramai selebar penuh** (Pak Guru + 4 siswa SD belajar lintas mapel, papan pintar, robot mini, not musik, palet, dan planet — tanpa ruang kosong maupun teks ganda) tepat di atas **Search Bar** tunggal (`type="text" inputmode="search"`, hanya 1 tombol hapus `×`, tanpa tag duplikat kata kunci di baris filter aktif).
 4. **Panel Filter Terpadu:** baris chip **Mata Pelajaran** (9 mapel, scroll halus tanpa scrollbar terlihat di HP) + 1 baris kontrol ringkas (**Fase**, dropdown gabungan **Status & Gelombang**, **Urutkan** di `sm+`, jumlah media ringkas, tombol **Reset**, dan switcher **Kartu / Daftar Tabel**).
 5. **Grid Kartu / Tabel Katalog (Seragam & Setara):**
    - Desktop `xl`: `grid-cols-4`; `lg`: `grid-cols-3`; tablet `sm`: `grid-cols-2`; HP: `grid-cols-1`.

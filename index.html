@@ -239,7 +239,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .wan-boot-splash, .wan-boot-logo, .wan-boot-bar-fill, .wan-card-in, .wan-reveal, .animate-modal-in,
-      .guru-bob, .guru-wave, .guru-spark, .guru-spark-delay {
+      .guru-bob, .guru-wave, .guru-spark, .guru-spark-delay,
+      .stu-bob-a, .stu-bob-b, .bot-hover, .item-float, .bulb-glow, .note-float, .plane-glide {
         animation: none !important;
         transition: none !important;
       }
@@ -254,7 +255,7 @@
       -webkit-appearance: none;
     }
 
-    /* Animasi maskot guru di atas search bar */
+    /* Animasi adegan kelas ramai (guru & siswa belajar) di atas search bar */
     @keyframes guruBob {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-3px); }
@@ -266,13 +267,46 @@
       75% { transform: rotate(-12deg); }
     }
     @keyframes guruSpark {
-      0%, 100% { opacity: 0.45; transform: scale(0.85); }
-      50% { opacity: 1; transform: scale(1.15); }
+      0%, 100% { opacity: 0.45; transform: scale(0.82); }
+      50% { opacity: 1; transform: scale(1.18); }
     }
-    .guru-bob { animation: guruBob 3.2s ease-in-out infinite; transform-origin: center bottom; }
-    .guru-wave { animation: guruWave 2.4s ease-in-out infinite; transform-origin: 48px 48px; }
+    @keyframes stuBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes botHover {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    @keyframes itemFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes bulbGlow {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes noteFloat {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); opacity: 0.75; }
+      50% { transform: translateY(-5px) rotate(6deg); opacity: 1; }
+    }
+    @keyframes planeGlide {
+      0% { transform: translate(-24px, 4px) rotate(-6deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translate(84px, -10px) rotate(2deg); opacity: 0; }
+    }
+    .guru-bob { animation: guruBob 3.1s ease-in-out infinite; transform-origin: center bottom; }
+    .guru-wave { animation: guruWave 2.3s ease-in-out infinite; transform-origin: 392px 76px; }
     .guru-spark { animation: guruSpark 2.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .guru-spark-delay { animation: guruSpark 2.1s ease-in-out 0.9s infinite; transform-box: fill-box; transform-origin: center; }
+    .guru-spark-delay { animation: guruSpark 2.2s ease-in-out 0.85s infinite; transform-box: fill-box; transform-origin: center; }
+    .stu-bob-a { animation: stuBob 2.9s ease-in-out 0.2s infinite; }
+    .stu-bob-b { animation: stuBob 3.3s ease-in-out 0.7s infinite; }
+    .bot-hover { animation: botHover 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .item-float { animation: itemFloat 3.4s ease-in-out infinite; }
+    .bulb-glow { animation: bulbGlow 1.9s ease-in-out infinite; }
+    .note-float { animation: noteFloat 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .plane-glide { animation: planeGlide 6.5s ease-in-out infinite; }
 
     .wan-select {
       padding: 0.45rem 0.75rem;
@@ -346,61 +380,266 @@
   <!-- Main Content -->
   <main id="top" class="flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-5 space-y-3.5 sm:space-y-4">
 
-    <!-- HERO SEARCH HUB (Animasi Guru + Search Bar tunggal tanpa duplikasi) -->
-    <section class="wan-reveal hero-surface rounded-2xl border border-blue-900/50 shadow-sm px-4 pt-3 pb-4 sm:px-6 sm:pt-3.5 sm:pb-5 text-white">
-      <div class="max-w-4xl mx-auto flex flex-col items-center">
-        <!-- Animasi SVG Guru (tanpa teks ganda) -->
-        <div class="mb-1.5 select-none" aria-hidden="true">
-          <svg class="w-[152px] h-[68px] sm:w-[168px] sm:h-[74px] overflow-visible" viewBox="0 0 180 78" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Bintang / percikan kecil -->
-            <path class="guru-spark" d="M26 20L28 14L30 20L36 22L30 24L28 30L26 24L20 22L26 20Z" fill="#FBBF24"/>
-            <path class="guru-spark-delay" d="M150 18L151.6 13.5L153.2 18L157.8 19.6L153.2 21.2L151.6 25.8L150 21.2L145.4 19.6L150 18Z" fill="#93C5FD"/>
-            <circle class="guru-spark-delay" cx="38" cy="48" r="2.6" fill="#FDE68A" opacity="0.85"/>
-            <circle class="guru-spark" cx="144" cy="50" r="2.4" fill="#6EE7B7" opacity="0.9"/>
+    <!-- HERO SEARCH HUB (Panorama Kelas Ramai: Guru & Siswa Belajar + Search Bar) -->
+    <section class="wan-reveal hero-surface rounded-2xl border border-blue-900/50 shadow-sm overflow-hidden text-white">
+      <!-- Ilustrasi Animasi Kelas Penuh (mengisi penuh area atas search bar) -->
+      <div class="w-full relative pt-2 select-none" aria-hidden="true">
+        <svg class="block w-full h-[96px] sm:h-[118px] lg:h-[126px]" viewBox="0 0 980 120" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bendera segitiga (bunting) ceria di bagian atas -->
+          <path d="M0 6Q160 28 320 10T660 12T980 8" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+          <polygon points="38,11 50,13 43,24" fill="#FBBF24" opacity="0.8"/>
+          <polygon points="94,18 106,19 99,30" fill="#34D399" opacity="0.75"/>
+          <polygon points="154,20 166,19 160,31" fill="#F472B6" opacity="0.75"/>
+          <polygon points="218,17 230,15 225,27" fill="#38BDF8" opacity="0.75"/>
+          <polygon points="750,14 762,15 755,26" fill="#FBBF24" opacity="0.8"/>
+          <polygon points="814,17 826,17 820,28" fill="#34D399" opacity="0.75"/>
+          <polygon points="878,15 890,13 885,25" fill="#F472B6" opacity="0.75"/>
+          <polygon points="934,10 946,9 941,20" fill="#38BDF8" opacity="0.75"/>
 
-            <!-- Papan tulis mini di belakang kanan -->
-            <rect x="92" y="16" width="44" height="32" rx="5" fill="#0B336B" stroke="#93C5FD" stroke-width="2" stroke-opacity="0.7"/>
-            <rect x="97" y="21" width="34" height="22" rx="2.5" fill="#0E3F82"/>
-            <path d="M102 28H120M102 33H114M102 38H124" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
-            <path d="M119 32L123 36L128 28" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Latar bukit / awan halus memenuhi lebar penuh -->
+          <ellipse cx="140" cy="118" rx="185" ry="26" fill="#1D4ED8" opacity="0.32"/>
+          <ellipse cx="490" cy="122" rx="260" ry="30" fill="#1E40AF" opacity="0.38"/>
+          <ellipse cx="850" cy="118" rx="190" ry="26" fill="#1D4ED8" opacity="0.32"/>
 
-            <!-- Figur Guru ramah (melambai halus) -->
-            <g class="guru-bob">
-              <!-- Lengan kanan (melambai) -->
-              <g class="guru-wave">
-                <path d="M48 48L36 33" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-                <circle cx="34" cy="31" r="4.8" fill="#FBD3A8"/>
-              </g>
-              <!-- Bahu & jas guru -->
-              <path d="M44 74C44 59 53 50 66 50C79 50 88 59 88 74H44Z" fill="#FFFFFF"/>
-              <path d="M58 51L66 64L74 51" fill="#1D4ED8"/>
-              <path d="M64 56L66 72L68 56L66 53L64 56Z" fill="#F59E0B"/>
-              <!-- Lengan kiri memegang buku -->
-              <path d="M84 56L95 52" stroke="#E2E8F0" stroke-width="6.5" stroke-linecap="round"/>
-              <rect x="91" y="44" width="14" height="17" rx="2" transform="rotate(-12 91 44)" fill="#F59E0B"/>
-              <rect x="94" y="46" width="8" height="13" rx="1" transform="rotate(-12 94 46)" fill="#FEF3C7"/>
-              <!-- Leher & Kepala -->
-              <rect x="61.5" y="43" width="9" height="9" rx="4" fill="#F4C293"/>
-              <circle cx="66" cy="31" r="14" fill="#FBD3A8"/>
-              <!-- Rambut rapi -->
-              <path d="M52 29C52 19.5 58 14.5 66 14.5C74 14.5 80 19.5 80 29C78 23.5 72.5 21 66 21C59.5 21 54 23.5 52 29Z" fill="#1E293B"/>
-              <!-- Kacamata & senyum ramah -->
-              <circle cx="61" cy="31" r="3.4" stroke="#0E3F82" stroke-width="1.6"/>
-              <circle cx="71" cy="31" r="3.4" stroke="#0E3F82" stroke-width="1.6"/>
-              <line x1="64.4" y1="31" x2="67.6" y2="31" stroke="#0E3F82" stroke-width="1.6"/>
-              <circle cx="61" cy="31" r="1.2" fill="#0F172A"/>
-              <circle cx="71" cy="31" r="1.2" fill="#0F172A"/>
-              <path d="M62 37.5C63.8 39.8 68.2 39.8 70 37.5" stroke="#9A3412" stroke-width="1.7" stroke-linecap="round"/>
-              <circle cx="56.5" cy="35" r="2" fill="#FCA5A5" opacity="0.55"/>
-              <circle cx="75.5" cy="35" r="2" fill="#FCA5A5" opacity="0.55"/>
+          <!-- Planet Saturnus (IPAS / Tata Surya) -->
+          <g class="item-float">
+            <ellipse cx="290" cy="24" rx="20" ry="5.5" transform="rotate(-14 290 24)" stroke="#FDE68A" stroke-width="2" opacity="0.75"/>
+            <circle cx="290" cy="24" r="9.5" fill="#F59E0B"/>
+            <path d="M273 28C280 26 297 22 308 19" stroke="#FEF3C7" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+          </g>
+
+          <!-- Bohlam ide menyala (Listrik) -->
+          <g class="bulb-glow">
+            <circle cx="152" cy="40" r="14" fill="#FBBF24" opacity="0.22"/>
+            <path d="M152 29C146.5 29 143 33 143 38C143 41.5 145 43.8 147 45.5V48.5H157V45.5C159 43.8 161 41.5 161 38C161 33 157.5 29 152 29Z" fill="#FDE047"/>
+            <rect x="148" y="48.5" width="8" height="4" rx="1.5" fill="#94A3B8"/>
+            <path d="M152 21V24M138 38H141M163 38H166M142 28L144.2 30.2M162 28L159.8 30.2" stroke="#FDE68A" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+
+          <!-- Pesawat kertas melayang -->
+          <g class="plane-glide">
+            <polygon points="330,30 356,22 338,38 336,31" fill="#E0F2FE"/>
+            <polygon points="338,38 356,22 342,39" fill="#93C5FD"/>
+          </g>
+
+          <!-- Simbol Matematika mengambang -->
+          <g class="item-float" fill="#BFDBFE" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" opacity="0.82">
+            <text x="206" y="42" font-size="16" fill="#FDE68A">+</text>
+            <text x="242" y="34" font-size="13" fill="#6EE7B7">×</text>
+            <text x="318" y="56" font-size="14" fill="#93C5FD">½</text>
+          </g>
+
+          <!-- Not balok (Seni Musik) -->
+          <g class="note-float">
+            <path d="M684 36V20L698 16V32" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="680.5" cy="36" r="4" fill="#FDE68A"/>
+            <circle cx="694.5" cy="32" r="4" fill="#FDE68A"/>
+          </g>
+          <g class="guru-spark-delay">
+            <path d="M738 40V28L746 26" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="734.8" cy="40" r="3.4" fill="#6EE7B7"/>
+          </g>
+
+          <!-- Palet lukis mini (Seni Rupa) -->
+          <g class="item-float">
+            <ellipse cx="816" cy="36" rx="14" ry="10.5" fill="#FEF3C7"/>
+            <circle cx="809" cy="34" r="2.2" fill="#EF4444"/>
+            <circle cx="815" cy="30" r="2.2" fill="#3B82F6"/>
+            <circle cx="822" cy="33" r="2.2" fill="#10B981"/>
+            <circle cx="820" cy="41" r="2.4" fill="#0E3F82"/>
+          </g>
+
+          <!-- Bintang & percikan tersebar penuh -->
+          <path class="guru-spark" d="M24 44L26 38L28 44L34 46L28 48L26 54L24 48L18 46L24 44Z" fill="#FBBF24"/>
+          <path class="guru-spark-delay" d="M126 60L127.6 55L129.2 60L134 61.6L129.2 63.2L127.6 68L126 63.2L121 61.6L126 60Z" fill="#93C5FD"/>
+          <path class="guru-spark" d="M356 26L357.8 20L359.6 26L365.5 27.8L359.6 29.6L357.8 35.5L356 29.6L350 27.8L356 26Z" fill="#FDE68A"/>
+          <path class="guru-spark-delay" d="M626 24L628 18L630 24L636 26L630 28L628 34L626 28L620 26L626 24Z" fill="#FBBF24"/>
+          <path class="guru-spark" d="M944 38L946 31L948 38L955 40L948 42L946 49L944 42L937 40L944 38Z" fill="#6EE7B7"/>
+          <circle class="guru-spark-delay" cx="182" cy="70" r="2.5" fill="#FDE68A"/>
+          <circle class="guru-spark" cx="766" cy="54" r="2.5" fill="#F472B6"/>
+          <circle class="guru-spark-delay" cx="870" cy="24" r="2.5" fill="#93C5FD"/>
+
+          <!-- ========== SISWA 1 (Kiri Jauh): Eksperimen IPA / Labu Sains ========== -->
+          <g class="stu-bob-a">
+            <!-- Meja belajar kiri -->
+            <rect x="28" y="96" width="102" height="24" rx="4" fill="#1E3A8A" opacity="0.55"/>
+            <rect x="24" y="94" width="110" height="6" rx="3" fill="#93C5FD" opacity="0.7"/>
+            <!-- Badan seragam SD putih-merah -->
+            <path d="M52 104C52 87 62 79 76 79C90 79 100 87 100 104H52Z" fill="#FFFFFF"/>
+            <path d="M66 80L76 92L86 80" fill="#EF4444"/>
+            <path d="M74 84L76 99L78 84L76 81L74 84Z" fill="#DC2626"/>
+            <!-- Tangan kiri angkat labu reaksi -->
+            <path d="M56 88L45 78" stroke="#FBD3A8" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M40 65H46V71L52 82C53 84 51.5 86 49.5 86H36.5C34.5 86 33 84 34 82L40 71V65Z" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.5"/>
+            <path d="M36 80H50L48 84H38L36 80Z" fill="#10B981"/>
+            <circle class="guru-spark" cx="43" cy="60" r="2.2" fill="#6EE7B7"/>
+            <circle class="guru-spark-delay" cx="47" cy="54" r="1.7" fill="#BAE6FD"/>
+            <!-- Tangan kanan pegang kaca pembesar -->
+            <path d="M96 88L108 82" stroke="#FBD3A8" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="108" y1="82" x2="115" y2="75" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="119" cy="70" r="7.5" fill="#DBEAFE" fill-opacity="0.7" stroke="#FBBF24" stroke-width="2.6"/>
+            <!-- Kepala siswa -->
+            <rect x="72" y="72" width="8" height="8" rx="4" fill="#F4C293"/>
+            <circle cx="76" cy="60" r="13.5" fill="#FBD3A8"/>
+            <path d="M62.5 58C62.5 49 68 44 76 44C84 44 89.5 49 89.5 58C87.5 53 82 50 76 50C70 50 64.5 53 62.5 58Z" fill="#1E293B"/>
+            <circle cx="71" cy="60" r="1.5" fill="#0F172A"/>
+            <circle cx="81" cy="60" r="1.5" fill="#0F172A"/>
+            <path d="M72.5 66C74.2 68 77.8 68 79.5 66" stroke="#9A3412" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="67" cy="64" r="2" fill="#FCA5A5" opacity="0.5"/>
+            <circle cx="85" cy="64" r="2" fill="#FCA5A5" opacity="0.5"/>
+          </g>
+
+          <!-- ========== SISWA 2 (Kiri Tengah): Siswi Berhijab Belajar Pecahan & Geometri ========== -->
+          <g class="stu-bob-b">
+            <!-- Meja belajar -->
+            <rect x="196" y="96" width="110" height="24" rx="4" fill="#1E3A8A" opacity="0.55"/>
+            <rect x="192" y="94" width="118" height="6" rx="3" fill="#93C5FD" opacity="0.7"/>
+            <!-- Penggaris segitiga di meja -->
+            <polygon points="274,94 298,94 298,74" fill="#FBBF24" fill-opacity="0.88"/>
+            <polygon points="283,90 294,90 294,81" fill="#0E3F82" opacity="0.8"/>
+            <!-- Hijab & bahu putih-merah -->
+            <path d="M222 104C222 87 232 79 246 79C260 79 270 87 270 104H222Z" fill="#FFFFFF"/>
+            <path d="M227 80C227 60 234 48 246 48C258 48 265 60 265 80C265 86 258 92 246 92C234 92 227 86 227 80Z" fill="#E11D48"/>
+            <path d="M234 62C234 54.5 239.2 50 246 50C252.8 50 258 54.5 258 62C258 70 252.8 75 246 75C239.2 75 234 70 234 62Z" fill="#FBD3A8"/>
+            <circle cx="241.5" cy="62" r="1.4" fill="#0F172A"/>
+            <circle cx="250.5" cy="62" r="1.4" fill="#0F172A"/>
+            <path d="M242.5 67.5C244.2 69.5 247.8 69.5 249.5 67.5" stroke="#9A3412" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="238" cy="65.5" r="1.8" fill="#FCA5A5" opacity="0.5"/>
+            <circle cx="254" cy="65.5" r="1.8" fill="#FCA5A5" opacity="0.5"/>
+            <!-- Lingkaran kue pecahan di tangan kiri -->
+            <path d="M226 88L212 81" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="208" cy="77" r="11" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+            <path d="M208 77L208 66A11 11 0 0 1 219 77Z" fill="#34D399"/>
+            <line x1="208" y1="66" x2="208" y2="88" stroke="#D97706" stroke-width="1.2"/>
+            <line x1="197" y1="77" x2="219" y2="77" stroke="#D97706" stroke-width="1.2"/>
+          </g>
+
+          <!-- ========== PAPAN PINTAR KELAS (Tengah) ========== -->
+          <g>
+            <rect x="462" y="24" width="152" height="72" rx="9" fill="#0B336B" stroke="#93C5FD" stroke-width="2.5" stroke-opacity="0.78"/>
+            <rect x="470" y="32" width="136" height="56" rx="5" fill="#0F4593"/>
+            <!-- Diagram batang mini -->
+            <rect x="480" y="64" width="9" height="16" rx="2" fill="#38BDF8"/>
+            <rect x="493" y="54" width="9" height="26" rx="2" fill="#34D399"/>
+            <rect x="506" y="45" width="9" height="35" rx="2" fill="#FBBF24"/>
+            <!-- Gelombang / petir listrik mini -->
+            <path d="M528 70L536 54L542 62L551 44" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Orbit mini & centang hijau -->
+            <ellipse cx="578" cy="54" rx="16" ry="7" transform="rotate(-18 578 54)" stroke="#93C5FD" stroke-width="1.6"/>
+            <circle cx="578" cy="54" r="4.5" fill="#F59E0B"/>
+            <path d="M565 76L571 82L584 69" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Rak spidol papan tulis -->
+            <rect x="482" y="96" width="112" height="5" rx="2.5" fill="#CBD5E1" opacity="0.7"/>
+            <rect x="504" y="93" width="14" height="3.5" rx="1.5" fill="#FBBF24"/>
+            <rect x="524" y="93" width="14" height="3.5" rx="1.5" fill="#34D399"/>
+          </g>
+
+          <!-- ========== PAK GURU (Tengah-Kiri, Melambai Ramah) ========== -->
+          <g class="guru-bob">
+            <!-- Lengan kanan (melambai) -->
+            <g class="guru-wave">
+              <path d="M392 76L374 56" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="371" cy="53" r="5.6" fill="#FBD3A8"/>
             </g>
+            <!-- Badan & jas guru -->
+            <path d="M385 118C385 90 397 76 416 76C435 76 447 90 447 118H385Z" fill="#FFFFFF"/>
+            <path d="M404 77L416 97L428 77" fill="#1D4ED8"/>
+            <path d="M413 84L416 112L419 84L416 80L413 84Z" fill="#F59E0B"/>
+            <!-- Lengan kiri memegang penunjuk ke papan tulis -->
+            <path d="M441 86L460 76" stroke="#E2E8F0" stroke-width="7.5" stroke-linecap="round"/>
+            <line x1="460" y1="76" x2="478" y2="62" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="460" cy="76" r="4.8" fill="#FBD3A8"/>
+            <!-- Leher & Kepala -->
+            <rect x="410.5" y="66" width="11" height="12" rx="5" fill="#F4C293"/>
+            <circle cx="416" cy="52" r="16.5" fill="#FBD3A8"/>
+            <!-- Rambut rapi -->
+            <path d="M399.5 49.5C399.5 38 406.5 32.5 416 32.5C425.5 32.5 432.5 38 432.5 49.5C430 43 423.5 40 416 40C408.5 40 402 43 399.5 49.5Z" fill="#1E293B"/>
+            <!-- Kacamata & senyum -->
+            <circle cx="410" cy="52" r="4" stroke="#0E3F82" stroke-width="1.8"/>
+            <circle cx="422" cy="52" r="4" stroke="#0E3F82" stroke-width="1.8"/>
+            <line x1="414" y1="52" x2="418" y2="52" stroke="#0E3F82" stroke-width="1.8"/>
+            <circle cx="410" cy="52" r="1.4" fill="#0F172A"/>
+            <circle cx="422" cy="52" r="1.4" fill="#0F172A"/>
+            <path d="M411.5 60C413.8 62.6 418.2 62.6 420.5 60" stroke="#9A3412" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="404.5" cy="57" r="2.2" fill="#FCA5A5" opacity="0.55"/>
+            <circle cx="427.5" cy="57" r="2.2" fill="#FCA5A5" opacity="0.55"/>
+          </g>
 
-            <!-- Garis tanah halus -->
-            <line x1="28" y1="74" x2="152" y2="74" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
+          <!-- ========== SISWA 3 (Kanan Tengah): Membaca Buku Cerita ========== -->
+          <g class="stu-bob-a">
+            <!-- Meja belajar -->
+            <rect x="650" y="96" width="114" height="24" rx="4" fill="#1E3A8A" opacity="0.55"/>
+            <rect x="646" y="94" width="122" height="6" rx="3" fill="#93C5FD" opacity="0.7"/>
+            <!-- Badan seragam putih-merah -->
+            <path d="M682 104C682 87 692 79 706 79C720 79 730 87 730 104H682Z" fill="#FFFFFF"/>
+            <path d="M696 80L706 92L716 80" fill="#EF4444"/>
+            <!-- Buku terbuka berwarna -->
+            <path d="M674 84L706 88L706 105L674 101Z" fill="#FBBF24"/>
+            <path d="M738 84L706 88L706 105L738 101Z" fill="#38BDF8"/>
+            <path d="M677 86.5L704 90L704 102L677 98.5Z" fill="#FEF3C7"/>
+            <path d="M735 86.5L708 90L708 102L735 98.5Z" fill="#E0F2FE"/>
+            <line x1="682" y1="92" x2="698" y2="94" stroke="#D97706" stroke-width="1.3" stroke-linecap="round"/>
+            <line x1="714" y1="94" x2="730" y2="92" stroke="#0284C7" stroke-width="1.3" stroke-linecap="round"/>
+            <!-- Kepala siswa -->
+            <rect x="702" y="72" width="8" height="8" rx="4" fill="#F4C293"/>
+            <circle cx="706" cy="60" r="13.5" fill="#FBD3A8"/>
+            <path d="M692.5 58C692.5 49 698 44 706 44C714 44 719.5 49 719.5 58C717 52.5 712 49.5 706 49.5C700 49.5 695 52.5 692.5 58Z" fill="#334155"/>
+            <circle cx="701" cy="60" r="1.4" fill="#0F172A"/>
+            <circle cx="711" cy="60" r="1.4" fill="#0F172A"/>
+            <path d="M702.5 66C704.2 68 707.8 68 709.5 66" stroke="#9A3412" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="697" cy="64" r="2" fill="#FCA5A5" opacity="0.5"/>
+            <circle cx="715" cy="64" r="2" fill="#FCA5A5" opacity="0.5"/>
+            <!-- Tumpukan buku kecil di samping -->
+            <rect x="742" y="88" width="20" height="6" rx="1.5" fill="#34D399"/>
+            <rect x="744" y="82" width="18" height="6" rx="1.5" fill="#F472B6"/>
+          </g>
 
-        <div class="relative flex items-center w-full">
+          <!-- ========== SISWA 4 (Kanan Jauh): Belajar Koding & Robot Pintar ========== -->
+          <g class="stu-bob-b">
+            <!-- Meja belajar kanan -->
+            <rect x="826" y="96" width="124" height="24" rx="4" fill="#1E3A8A" opacity="0.55"/>
+            <rect x="822" y="94" width="132" height="6" rx="3" fill="#93C5FD" opacity="0.7"/>
+            <!-- Kuncir rambut kiri-kanan siswi -->
+            <circle cx="852" cy="56" r="7" fill="#1E293B"/>
+            <circle cx="888" cy="56" r="7" fill="#1E293B"/>
+            <circle cx="857" cy="52" r="2.6" fill="#FBBF24"/>
+            <circle cx="883" cy="52" r="2.6" fill="#FBBF24"/>
+            <!-- Badan & laptop/tablet -->
+            <path d="M846 104C846 87 856 79 870 79C884 79 894 87 894 104H846Z" fill="#FFFFFF"/>
+            <path d="M860 80L870 92L880 80" fill="#EF4444"/>
+            <rect x="849" y="87" width="38" height="17" rx="3" fill="#334155"/>
+            <rect x="852" y="90" width="32" height="11" rx="1.5" fill="#0EA5E9"/>
+            <path d="M858 95.5L861 93.5M858 95.5L861 97.5M878 95.5L875 93.5M878 95.5L875 97.5M866 98L870 93" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Kepala siswi -->
+            <rect x="866" y="72" width="8" height="8" rx="4" fill="#F4C293"/>
+            <circle cx="870" cy="60" r="13.5" fill="#FBD3A8"/>
+            <path d="M856.5 58C856.5 49 862 44 870 44C878 44 883.5 49 883.5 58C881 53 876 50 870 50C864 50 859 53 856.5 58Z" fill="#1E293B"/>
+            <circle cx="865" cy="60" r="1.4" fill="#0F172A"/>
+            <circle cx="875" cy="60" r="1.4" fill="#0F172A"/>
+            <path d="M866.5 66C868.2 68 871.8 68 873.5 66" stroke="#9A3412" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="861" cy="64" r="2" fill="#FCA5A5" opacity="0.5"/>
+            <circle cx="879" cy="64" r="2" fill="#FCA5A5" opacity="0.5"/>
+          </g>
+
+          <!-- Robot mini melayang (Koding & KA) -->
+          <g class="bot-hover">
+            <line x1="922" y1="44" x2="922" y2="52" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="922" cy="42" r="3" fill="#FBBF24"/>
+            <rect x="906" y="52" width="32" height="24" rx="8" fill="#E0F2FE" stroke="#38BDF8" stroke-width="2"/>
+            <rect x="911" y="58" width="22" height="11" rx="4" fill="#0E3F82"/>
+            <circle cx="917" cy="63.5" r="2.2" fill="#34D399"/>
+            <circle cx="927" cy="63.5" r="2.2" fill="#34D399"/>
+            <path d="M918 79L926 79" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Garis lantai tipis -->
+          <line x1="0" y1="119" x2="980" y2="119" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <!-- Search Bar bersih di bawah adegan kelas -->
+      <div class="px-3.5 pb-3.5 pt-2 sm:px-6 sm:pb-4 sm:pt-2.5">
+        <div class="max-w-4xl mx-auto relative flex items-center">
           <label for="search-input" class="sr-only">Cari media ajar digital</label>
           <svg class="w-5 h-5 text-[#0E3F82] absolute left-3.5 sm:left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
