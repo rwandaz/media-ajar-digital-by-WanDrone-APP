@@ -82,6 +82,10 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - Setiap media ajar digital **WAJIB kompatibel penuh di desktop maupun ponsel (`360px`–`1920px+`)**, tanpa overflow horizontal, tanpa teks/tombol terpotong, dan tetap rapi di mode potret maupun lanskap.
     - Semua interaksi kanvas, drag-and-drop, putar objek, slider, dan tombol **WAJIB bekerja mulus dengan mouse maupun layar sentuh** menggunakan **Pointer Events** terpadu (`pointerdown`, `pointermove`, `pointerup`, `pointercancel` + `setPointerCapture`), `touch-action: manipulation` pada kontrol, serta `touch-action: none` pada area kanvas interaktif.
     - **Dilarang** menyembunyikan fungsi utama di balik *hover* mouse saja; sediakan area sentuh nyaman (`min 36–44px` di HP) dan tata letak adaptif mengikuti standar kenyamanan **`Rangkaian Listrik/`**.
+16. **Konsistensi Ikon, Alat & Objek Visual Khas WanDrone APP (Tanpa Emoji OS):**
+    - **SEMUA** ikon mata pelajaran, tombol, tab, kartu, alat ukur, benda eksperimen, dan ilustrasi objek di **portal maupun di dalam setiap modul media ajar** **WAJIB** menggunakan gaya **inline SVG dual-tone geometris khas WanDrone APP** (soft fill `fill-opacity: 0.14–0.28`, stroke tegas & membulat `stroke-width: 1.7–2.1`, `round` cap/join, serta aksen emas **`#F59E0B`**).
+    - **Dilarang** mencampur **emoji bawaan OS** (`⚡`, `🔋`, `💡`, `🛠️`, `🏆`, `🎉`, dll.), ikon dari library berbeda yang tidak serasi, atau gambar objek bergaya kartun acak pada antarmuka utama dan komponen simulasi.
+    - Pastikan seluruh objek visual mengikuti palet ekosistem Kemendikdasmen SiMenulis (`#0E3F82`, `#0F4593`, `#1D4ED8`, `#0D9488`, `#059669`, `#F59E0B`, `#64748B`) agar tampil tajam dan seragam di Windows, macOS, Android, maupun iOS.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -99,4 +103,5 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan media ajar menampilkan simulasi animatif dan interaktif yang bereaksi real-time terhadap input siswa (bukan hanya gambar statis).
 - [ ] Pastikan setiap modul aktif memiliki SFX interaktif lengkap (Web Audio API) beserta tombol toggle suara di header.
 - [ ] Pastikan seluruh interaksi (tombol, slider, drag/geser kanvas) bekerja penuh di desktop (mouse) maupun HP (layar sentuh) tanpa overflow atau elemen terpotong.
+- [ ] Pastikan seluruh ikon, alat, dan objek visual memakai inline SVG dual-tone konsisten khas WanDrone APP (tanpa emoji OS).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.

@@ -8,7 +8,7 @@
  */
 
 (function () {
-  'use strict';
+'use strict';
 
   // ==========================================================================
   // 1. Web Audio API Synthesizer
@@ -24,7 +24,7 @@
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) this.ctx = new AudioCtx();
       }
-      if (this.ctx && this.ctx.state === 'suspended') {
+      if (this.ctx && this.ctx.state ==='suspended') {
         this.ctx.resume();
       }
     }
@@ -40,7 +40,7 @@
       if (!this.ctx) return;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
-      osc.type = 'triangle';
+      osc.type ='triangle';
       osc.frequency.setValueAtTime(360, this.ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(120, this.ctx.currentTime + 0.05);
       gain.gain.setValueAtTime(0.25, this.ctx.currentTime);
@@ -58,7 +58,7 @@
       if (!this.ctx) return;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
-      osc.type = 'sine';
+      osc.type ='sine';
       osc.frequency.setValueAtTime(520, this.ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(880, this.ctx.currentTime + 0.07);
       gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
@@ -76,7 +76,7 @@
       [523.25, 659.25, 783.99].forEach((freq, idx) => {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
-        osc.type = 'sine';
+        osc.type ='sine';
         osc.frequency.setValueAtTime(freq, this.ctx.currentTime + idx * 0.06);
         gain.gain.setValueAtTime(0.2, this.ctx.currentTime + idx * 0.06);
         gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + idx * 0.06 + 0.35);
@@ -93,7 +93,7 @@
       if (!this.ctx) return;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
-      osc.type = 'sawtooth';
+      osc.type ='sawtooth';
       osc.frequency.setValueAtTime(110, this.ctx.currentTime);
       gain.gain.setValueAtTime(0.25, this.ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.3);
@@ -109,7 +109,7 @@
       if (!this.ctx) return;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
-      osc.type = 'square';
+      osc.type ='square';
       osc.frequency.setValueAtTime(260, this.ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(70, this.ctx.currentTime + 0.06);
       gain.gain.setValueAtTime(0.25, this.ctx.currentTime);
@@ -127,7 +127,7 @@
       [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
-        osc.type = 'triangle';
+        osc.type ='triangle';
         const start = this.ctx.currentTime + idx * 0.12;
         const dur = idx === 3 ? 0.5 : 0.15;
         osc.frequency.setValueAtTime(freq, start);
@@ -147,7 +147,7 @@
       [587.33, 880].forEach((freq, idx) => {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
-        osc.type = idx === 0 ? 'sine' : 'triangle';
+        osc.type = idx === 0 ?'sine' :'triangle';
         const start = this.ctx.currentTime + idx * 0.065;
         osc.frequency.setValueAtTime(freq, start);
         gain.gain.setValueAtTime(0.14, start);
@@ -166,7 +166,7 @@
       [659.25, 987.77].forEach((freq, idx) => {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
-        osc.type = 'triangle';
+        osc.type ='triangle';
         const start = this.ctx.currentTime + idx * 0.07;
         osc.frequency.setValueAtTime(freq, start);
         gain.gain.setValueAtTime(0.16, start);
@@ -185,7 +185,7 @@
       [290, 220].forEach((freq, idx) => {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
-        osc.type = 'sine';
+        osc.type ='sine';
         const start = this.ctx.currentTime + idx * 0.09;
         osc.frequency.setValueAtTime(freq, start);
         gain.gain.setValueAtTime(0.16, start);
@@ -204,150 +204,150 @@
   const SNAP_DISTANCE = 32; // Distance in pixels to trigger magnetic snap
 
   const COMPONENT_DEFAULTS = {
-    wire: { title: 'Kabel', defaultLen: 110, isFlexible: true, isConductor: true },
-    battery: { title: 'Baterai 1.5V', defaultLen: 120, isFlexible: false, isSource: true },
-    bulb: { title: 'Lampu Bohlam', defaultLen: 100, isFlexible: false, isLoad: true },
-    resistor: { title: 'Resistor 10Ω', defaultLen: 110, isFlexible: false, isConductor: true, isLoad: true, icon: '⚡' },
-    switch: { title: 'Saklar', defaultLen: 110, isFlexible: false },
-    nail: { title: 'Paku Besi', defaultLen: 100, isFlexible: false, isConductor: true, icon: '🔩' },
-    coin: { title: 'Koin Emas', defaultLen: 80, isFlexible: false, isConductor: true, icon: '🪙' },
-    eraser: { title: 'Penghapus', defaultLen: 95, isFlexible: false, isConductor: false, icon: '🧹' },
-    ruler: { title: 'Penggaris', defaultLen: 110, isFlexible: false, isConductor: false, icon: '📏' },
-    dinamo: { title: 'Dinamo Motor', defaultLen: 110, isFlexible: false, isConductor: true, isLoad: true, icon: '⚙️' },
-    solar: { title: 'Panel Surya', defaultLen: 125, isFlexible: false, isSource: true, icon: '☀️' },
-    ammeter: { title: 'Amperemeter', defaultLen: 100, isFlexible: false, isConductor: true, icon: '🎛️' },
-    voltmeter: { title: 'Voltmeter', defaultLen: 100, isFlexible: false, isConductor: true, icon: '📟' }
+    wire: { title:'Kabel', defaultLen: 110, isFlexible: true, isConductor: true },
+    battery: { title:'Baterai 1.5V', defaultLen: 120, isFlexible: false, isSource: true },
+    bulb: { title:'Lampu Bohlam', defaultLen: 100, isFlexible: false, isLoad: true },
+    resistor: { title:'Resistor 10Ω', defaultLen: 110, isFlexible: false, isConductor: true, isLoad: true, icon:'' },
+    switch: { title:'Saklar', defaultLen: 110, isFlexible: false },
+    nail: { title:'Paku Besi', defaultLen: 100, isFlexible: false, isConductor: true, icon:'' },
+    coin: { title:'Koin Emas', defaultLen: 80, isFlexible: false, isConductor: true, icon:'' },
+    eraser: { title:'Penghapus', defaultLen: 95, isFlexible: false, isConductor: false, icon:'' },
+    ruler: { title:'Penggaris', defaultLen: 110, isFlexible: false, isConductor: false, icon:'' },
+    dinamo: { title:'Dinamo Motor', defaultLen: 110, isFlexible: false, isConductor: true, isLoad: true, icon:'' },
+    solar: { title:'Panel Surya', defaultLen: 125, isFlexible: false, isSource: true, icon:'' },
+    ammeter: { title:'Amperemeter', defaultLen: 100, isFlexible: false, isConductor: true, icon:'' },
+    voltmeter: { title:'Voltmeter', defaultLen: 100, isFlexible: false, isConductor: true, icon:'' }
   };
 
   const MISSIONS = [
     {
       id: 1,
-      badge: 'Misi 1/8',
-      level: 'Dasar',
-      title: 'Lampu Kamar yang Padam',
-      instruction: 'Rancang jalur listrik lengkap agar setidaknya 1 bohlam bisa menyala!',
+      badge:'Misi 1/8',
+      level:'Dasar',
+      title:'Lampu Kamar yang Padam',
+      instruction:'Rancang jalur listrik lengkap agar setidaknya 1 bohlam bisa menyala!',
       hints: [
-        'Pastikan ada sumber energi listrik dan bohlam di papan kerja.',
-        'Hubungkan kabel membentuk lingkaran tertutup dari satu kutub baterai ke bohlam lalu kembali ke kutub lainnya.'
+'Pastikan ada sumber energi listrik dan bohlam di papan kerja.',
+'Hubungkan kabel membentuk lingkaran tertutup dari satu kutub baterai ke bohlam lalu kembali ke kutub lainnya.'
       ],
-      explain: 'Arus listrik hanya mengalir pada rangkaian tertutup (loop lengkap). Jika ada satu celah atau hanya satu kutub terhubung, bohlam tetap padam.',
+      explain:'Arus listrik hanya mengalir pada rangkaian tertutup (loop lengkap). Jika ada satu celah atau hanya satu kutub terhubung, bohlam tetap padam.',
       check: (app) => {
-        const bulbs = app.components.filter(c => c.type === 'bulb' && (c.litState === 'lit' || c.litState === 'bright'));
+        const bulbs = app.components.filter(c => c.type ==='bulb' && (c.litState ==='lit' || c.litState ==='bright'));
         return bulbs.length >= 1;
       }
     },
     {
       id: 2,
-      badge: 'Misi 2/8',
-      level: 'Dasar',
-      title: 'Saklar Pintar Hemat Energi',
-      instruction: 'Buat rangkaian lampu yang bisa dinyalakan dan dimatikan dengan aman tanpa melepas kabel baterai, lalu nyalakan!',
+      badge:'Misi 2/8',
+      level:'Dasar',
+      title:'Saklar Pintar Hemat Energi',
+      instruction:'Buat rangkaian lampu yang bisa dinyalakan dan dimatikan dengan aman tanpa melepas kabel baterai, lalu nyalakan!',
       hints: [
-        'Cari komponen di kotak alat yang berfungsi memutus dan menyambungkan arus.',
-        'Pasang Saklar di dalam jalur lampu, lalu ketuk tuasnya ke posisi ON.'
+'Cari komponen di kotak alat yang berfungsi memutus dan menyambungkan arus.',
+'Pasang Saklar di dalam jalur lampu, lalu ketuk tuasnya ke posisi ON.'
       ],
-      explain: 'Saklar berperan sebagai pintu kendali arus: saat terbuka (OFF) rangkaian terputus aman, saat tertutup (ON) listrik kembali mengalir menyalakan lampu.',
+      explain:'Saklar berperan sebagai pintu kendali arus: saat terbuka (OFF) rangkaian terputus aman, saat tertutup (ON) listrik kembali mengalir menyalakan lampu.',
       check: (app) => {
-        const switchActive = app.components.some(c => c.type === 'switch' && c.isConducting && c.state === 'closed');
-        const bulbLit = app.components.some(c => c.type === 'bulb' && c.litState !== 'off');
+        const switchActive = app.components.some(c => c.type ==='switch' && c.isConducting && c.state ==='closed');
+        const bulbLit = app.components.some(c => c.type ==='bulb' && c.litState !=='off');
         return switchActive && bulbLit;
       }
     },
     {
       id: 3,
-      badge: 'Misi 3/8',
-      level: 'Menengah',
-      title: 'Dua Lampu Berbagi Tenaga',
-      instruction: 'Susun 2 bohlam dalam 1 jalur tunggal tanpa cabang. Amati mengapa keduanya menyala redup!',
+      badge:'Misi 3/8',
+      level:'Menengah',
+      title:'Dua Lampu Berbagi Tenaga',
+      instruction:'Susun 2 bohlam dalam 1 jalur tunggal tanpa cabang. Amati mengapa keduanya menyala redup!',
       hints: [
-        'Pasang dua bohlam berurutan (seri) dalam satu lingkaran bersama baterai 1.5V.',
-        'Jika kedua lampu masih terlalu terang, pastikan keduanya tidak bercabang paralel.'
+'Pasang dua bohlam berurutan (seri) dalam satu lingkaran bersama baterai 1.5V.',
+'Jika kedua lampu masih terlalu terang, pastikan keduanya tidak bercabang paralel.'
       ],
-      explain: 'Pada rangkaian seri, tegangan baterai dibagi ke kedua bohlam sehingga masing-masing menerima tegangan lebih kecil dan menyala lebih redup.',
+      explain:'Pada rangkaian seri, tegangan baterai dibagi ke kedua bohlam sehingga masing-masing menerima tegangan lebih kecil dan menyala lebih redup.',
       check: (app) => {
-        const dimBulbs = app.components.filter(c => c.type === 'bulb' && c.litState === 'dim');
+        const dimBulbs = app.components.filter(c => c.type ==='bulb' && c.litState ==='dim');
         return dimBulbs.length >= 2;
       }
     },
     {
       id: 4,
-      badge: 'Misi 4/8',
-      level: 'Menengah',
-      title: 'Detektif Konduktor vs Isolator',
-      instruction: 'Uji benda sehari-hari di kotak alat dengan menyisipkannya ke rangkaian. Buktikan benda mana yang bisa menyalakan lampu!',
+      badge:'Misi 4/8',
+      level:'Menengah',
+      title:'Detektif Konduktor vs Isolator',
+      instruction:'Uji benda sehari-hari di kotak alat dengan menyisipkannya ke rangkaian. Buktikan benda mana yang bisa menyalakan lampu!',
       hints: [
-        'Coba bandingkan Penghapus Karet, Penggaris, Paku Besi, dan Koin Logam di tengah jalur kabel.',
-        'Benda logam (konduktor) dapat menghantarkan listrik; karet dan plastik (isolator) menghambat arus.'
+'Coba bandingkan Penghapus Karet, Penggaris, Paku Besi, dan Koin Logam di tengah jalur kabel.',
+'Benda logam (konduktor) dapat menghantarkan listrik; karet dan plastik (isolator) menghambat arus.'
       ],
-      explain: 'Hanya benda konduktor (seperti paku besi atau koin logam) yang memiliki muatan bebas untuk mengalirkan listrik hingga bohlam menyala. Karet dan plastik adalah isolator.',
+      explain:'Hanya benda konduktor (seperti paku besi atau koin logam) yang memiliki muatan bebas untuk mengalirkan listrik hingga bohlam menyala. Karet dan plastik adalah isolator.',
       check: (app) => {
-        const condActive = app.components.some(c => (c.type === 'nail' || c.type === 'coin') && c.isConducting);
-        const bulbLit = app.components.some(c => c.type === 'bulb' && c.litState !== 'off');
+        const condActive = app.components.some(c => (c.type ==='nail' || c.type ==='coin') && c.isConducting);
+        const bulbLit = app.components.some(c => c.type ==='bulb' && c.litState !=='off');
         return condActive && bulbLit;
       }
     },
     {
       id: 5,
-      badge: 'Misi 5/8',
-      level: 'Menengah',
-      title: 'Kipas Mini dari Listrik',
-      instruction: 'Buktikan bahwa energi listrik bisa diubah menjadi energi gerak berputar di papan kerjamu!',
+      badge:'Misi 5/8',
+      level:'Menengah',
+      title:'Kipas Mini dari Listrik',
+      instruction:'Buktikan bahwa energi listrik bisa diubah menjadi energi gerak berputar di papan kerjamu!',
       hints: [
-        'Cari komponen bermotor dengan baling-baling di kotak alat.',
-        'Hubungkan Dinamo Motor ke sumber listrik dalam rangkaian tertutup hingga berputar.'
+'Cari komponen bermotor dengan baling-baling di kotak alat.',
+'Hubungkan Dinamo Motor ke sumber listrik dalam rangkaian tertutup hingga berputar.'
       ],
-      explain: 'Dinamo motor DC mengubah energi listrik dari sumber tegangan menjadi energi gerak putaran pada poros dan baling-balingnya.',
+      explain:'Dinamo motor DC mengubah energi listrik dari sumber tegangan menjadi energi gerak putaran pada poros dan baling-balingnya.',
       check: (app) => {
-        return app.components.some(c => c.type === 'dinamo' && c.isConducting);
+        return app.components.some(c => c.type ==='dinamo' && c.isConducting);
       }
     },
     {
       id: 6,
-      badge: 'Misi 6/8',
-      level: 'Mahir',
-      title: 'Dua Lampu Tetap Terang',
-      instruction: 'Rancang rangkaian agar 2 bohlam sekaligus menyala normal/terang (tidak redup)! Bandingkan susunannya dengan Misi 3.',
+      badge:'Misi 6/8',
+      level:'Mahir',
+      title:'Dua Lampu Tetap Terang',
+      instruction:'Rancang rangkaian agar 2 bohlam sekaligus menyala normal/terang (tidak redup)! Bandingkan susunannya dengan Misi 3.',
       hints: [
-        'Kalau disusun seri dalam 1 jalur, kedua lampu akan berbagi tegangan dan redup.',
-        'Buat jalur bercabang (paralel) sehingga tiap bohlam terhubung langsung ke dua kutub baterai.'
+'Kalau disusun seri dalam 1 jalur, kedua lampu akan berbagi tegangan dan redup.',
+'Buat jalur bercabang (paralel) sehingga tiap bohlam terhubung langsung ke dua kutub baterai.'
       ],
-      explain: 'Pada rangkaian paralel, setiap bohlam memiliki cabangnya sendiri sehingga masing-masing mendapat tegangan penuh dan tetap menyala terang.',
+      explain:'Pada rangkaian paralel, setiap bohlam memiliki cabangnya sendiri sehingga masing-masing mendapat tegangan penuh dan tetap menyala terang.',
       check: (app) => {
-        const litBulbs = app.components.filter(c => c.type === 'bulb' && (c.litState === 'lit' || c.litState === 'bright'));
+        const litBulbs = app.components.filter(c => c.type ==='bulb' && (c.litState ==='lit' || c.litState ==='bright'));
         return litBulbs.length >= 2;
       }
     },
     {
       id: 7,
-      badge: 'Misi 7/8',
-      level: 'Mahir',
-      title: 'Pengendali Arus Aman',
-      instruction: 'Agar arus listrik tidak terlalu besar, sisipkan komponen penghambat arus ke dalam rangkaian bohlam yang sedang menyala!',
+      badge:'Misi 7/8',
+      level:'Mahir',
+      title:'Pengendali Arus Aman',
+      instruction:'Agar arus listrik tidak terlalu besar, sisipkan komponen penghambat arus ke dalam rangkaian bohlam yang sedang menyala!',
       hints: [
-        'Cari komponen bergaris warna-warni yang berfungsi menghambat arus (Resistor).',
-        'Hubungkan Resistor secara seri dalam jalur bohlam agar keduanya dialiri arus.'
+'Cari komponen bergaris warna-warni yang berfungsi menghambat arus (Resistor).',
+'Hubungkan Resistor secara seri dalam jalur bohlam agar keduanya dialiri arus.'
       ],
-      explain: 'Resistor membatasi besar arus listrik yang mengalir agar komponen sensitif tidak cepat rusak atau panas akibat arus berlebih.',
+      explain:'Resistor membatasi besar arus listrik yang mengalir agar komponen sensitif tidak cepat rusak atau panas akibat arus berlebih.',
       check: (app) => {
-        const resActive = app.components.some(c => c.type === 'resistor' && c.isConducting);
-        const bulbLit = app.components.some(c => c.type === 'bulb' && c.litState !== 'off');
+        const resActive = app.components.some(c => c.type ==='resistor' && c.isConducting);
+        const bulbLit = app.components.some(c => c.type ==='bulb' && c.litState !=='off');
         return resActive && bulbLit;
       }
     },
     {
       id: 8,
-      badge: 'Misi 8/8',
-      level: 'Mahir',
-      title: 'Energi Bersih Tanpa Asap',
-      instruction: 'Nyalakan lampu atau putar dinamo menggunakan sumber listrik terbarukan dari energi cahaya!',
+      badge:'Misi 8/8',
+      level:'Mahir',
+      title:'Energi Bersih Tanpa Asap',
+      instruction:'Nyalakan lampu atau putar dinamo menggunakan sumber listrik terbarukan dari energi cahaya!',
       hints: [
-        'Ganti sumber listrik baterai dengan komponen penangkap cahaya di kotak alat.',
-        'Hubungkan Panel Surya dalam rangkaian tertutup bersama Bohlam atau Dinamo.'
+'Ganti sumber listrik baterai dengan komponen penangkap cahaya di kotak alat.',
+'Hubungkan Panel Surya dalam rangkaian tertutup bersama Bohlam atau Dinamo.'
       ],
-      explain: 'Panel surya mengubah energi cahaya menjadi energi listrik bersih yang dapat diperbarui, ramah lingkungan tanpa asap pembakaran.',
+      explain:'Panel surya mengubah energi cahaya menjadi energi listrik bersih yang dapat diperbarui, ramah lingkungan tanpa asap pembakaran.',
       check: (app) => {
-        const solarActive = app.components.some(c => c.type === 'solar' && c.isConducting);
-        const loadActive = app.components.some(c => (c.type === 'bulb' && c.litState !== 'off') || (c.type === 'dinamo' && c.isConducting));
+        const solarActive = app.components.some(c => c.type ==='solar' && c.isConducting);
+        const loadActive = app.components.some(c => (c.type ==='bulb' && c.litState !=='off') || (c.type ==='dinamo' && c.isConducting));
         return solarActive && loadActive;
       }
     }
@@ -363,9 +363,9 @@
       this.components = []; // Array of component segment objects
       this.selectedComponentId = null;
       this.activeJunctionVertexId = null; // Vertex showing scissors tool
-      this.flowMode = 'electrons'; // 'electrons' | 'current' | 'none'
+      this.flowMode ='electrons'; //'electrons' |'current' |'none'
       this.circuitVoltage = 1.5;
-      this.currentMode = 'sandbox';
+      this.currentMode ='sandbox';
       this.currentMissionIdx = 0;
       this.missionHintStep = 0;
       this.missionCompleted = {};
@@ -470,10 +470,10 @@
 
     applyViewportTransform() {
       if (this.viewportGroup) {
-        this.viewportGroup.setAttribute('transform', `translate(${this.panX}, ${this.panY}) scale(${this.zoomScale})`);
+        this.viewportGroup.setAttribute('transform',`translate(${this.panX}, ${this.panY}) scale(${this.zoomScale})`);
       }
       if (this.zoomLevelDisplay) {
-        this.zoomLevelDisplay.textContent = `${Math.round(this.zoomScale * 100)}%`;
+        this.zoomLevelDisplay.textContent =`${Math.round(this.zoomScale * 100)}%`;
       }
       if (this.activeJunctionVertexId) {
         this.showScissors(this.activeJunctionVertexId);
@@ -519,7 +519,7 @@
       this.panX = 0;
       this.panY = 0;
       this.applyViewportTransform();
-      this.showToast('Tampilan kembali ke 100% 🔍', 'normal');
+      this.showToast('Tampilan kembali ke 100%','normal');
     }
 
     // ==========================================================================
@@ -533,7 +533,7 @@
       document.querySelectorAll('.tray-item').forEach(item => {
         const type = item.getAttribute('data-type');
         item.addEventListener('pointerdown', (e) => {
-          if (e.pointerType !== 'touch') {
+          if (e.pointerType !=='touch') {
             e.preventDefault();
           }
           trayDragState = {
@@ -558,7 +558,7 @@
 
       // Canvas Background Pan by Dragging
       this.workbench.addEventListener('pointerdown', (e) => {
-        if (e.target === this.svg || e.target === this.workbench || e.target.id === 'viewport-group' || e.target.id === 'circuit-svg') {
+        if (e.target === this.svg || e.target === this.workbench || e.target.id ==='viewport-group' || e.target.id ==='circuit-svg') {
           this.isPanning = true;
           this.panStartX = e.clientX - this.panX;
           this.panStartY = e.clientY - this.panY;
@@ -582,7 +582,7 @@
 
         // Pada perangkat layar sentuh: bila pengguna menggeser ke samping dalam tray,
         // prioritaskan scroll mulus toolbox tanpa memunculkan bayangan drag
-        if (trayDragState.pointerType === 'touch' && !trayDragState.hasMoved) {
+        if (trayDragState.pointerType ==='touch' && !trayDragState.hasMoved) {
           if (Math.abs(dx) > 18 && Math.abs(dy) < 22) {
             trayDragState = null;
             return;
@@ -776,12 +776,12 @@
           e.stopPropagation();
           e.preventDefault();
           if (this.components.length === 0) {
-            this.showToast('Papan kerja sudah bersih!', 'normal');
+            this.showToast('Papan kerja sudah bersih!','normal');
             return;
           }
           this.clearAll();
           this.sound.playCut();
-          this.showToast('Papan kerja telah dibersihkan! 🧹', 'normal');
+          this.showToast('Papan kerja telah dibersihkan!','normal');
         });
       }
 
@@ -812,7 +812,7 @@
           const comp = this.components.find(c => c.id === this.selectedComponentId);
           if (comp) {
             this.rotateComponent90(comp);
-            this.showToast('Komponen diputar 90° 🔄', 'normal');
+            this.showToast('Komponen diputar 90°','normal');
           }
         }
       };
@@ -827,7 +827,7 @@
         btnCompSpec.addEventListener('click', (e) => {
           e.stopPropagation();
           const comp = this.components.find(c => c.id === this.selectedComponentId);
-          if (comp && (comp.type === 'battery' || comp.type === 'solar' || comp.type === 'resistor')) {
+          if (comp && (comp.type ==='battery' || comp.type ==='solar' || comp.type ==='resistor')) {
             if (this.batterySpecPopup.classList.contains('hidden')) {
               this.showComponentSpec(comp);
             } else {
@@ -861,13 +861,13 @@
           e.stopPropagation();
           const comp = this.components.find(c => c.id === this.selectedComponentId);
           if (!comp) return;
-          if (comp.type === 'resistor') {
+          if (comp.type ==='resistor') {
             const currentR = comp.resistance !== undefined ? comp.resistance : 10;
             const step = currentR > 10 ? 5 : 1;
             this.setComponentSpecValue(Math.max(1, currentR - step), true);
-          } else if (comp.type === 'battery' || comp.type === 'solar') {
+          } else if (comp.type ==='battery' || comp.type ==='solar') {
             const step = 0.5;
-            const currentV = comp.voltage !== undefined ? comp.voltage : (comp.type === 'solar' ? 3.0 : 1.5);
+            const currentV = comp.voltage !== undefined ? comp.voltage : (comp.type ==='solar' ? 3.0 : 1.5);
             this.setComponentSpecValue(Math.max(0, currentV - step), true);
           }
         });
@@ -879,13 +879,13 @@
           e.stopPropagation();
           const comp = this.components.find(c => c.id === this.selectedComponentId);
           if (!comp) return;
-          if (comp.type === 'resistor') {
+          if (comp.type ==='resistor') {
             const currentR = comp.resistance !== undefined ? comp.resistance : 10;
             const step = currentR >= 10 ? 5 : 1;
             this.setComponentSpecValue(Math.min(100, currentR + step), true);
-          } else if (comp.type === 'battery' || comp.type === 'solar') {
+          } else if (comp.type ==='battery' || comp.type ==='solar') {
             const step = 0.5;
-            const currentV = comp.voltage !== undefined ? comp.voltage : (comp.type === 'solar' ? 3.0 : 1.5);
+            const currentV = comp.voltage !== undefined ? comp.voltage : (comp.type ==='solar' ? 3.0 : 1.5);
             this.setComponentSpecValue(Math.min(24, currentV + step), true);
           }
         });
@@ -900,7 +900,7 @@
           this.updateSelectionToolbar();
           this.updateComponentActionsPosition();
           this.sound.playCut();
-          this.showToast('Komponen dihapus! 🗑️', 'normal');
+          this.showToast('Komponen dihapus!','normal');
         }
       };
       const btnDeleteSelected = document.getElementById('btn-delete-selected');
@@ -926,28 +926,28 @@
 
       this.setFlowMode = (mode) => {
         this.flowMode = mode;
-        if (btnFlowElec) btnFlowElec.classList.toggle('active', mode === 'electrons');
-        if (btnFlowCurr) btnFlowCurr.classList.toggle('active', mode === 'current');
-        if (btnFlowOff) btnFlowOff.classList.toggle('active', mode === 'none');
+        if (btnFlowElec) btnFlowElec.classList.toggle('active', mode ==='electrons');
+        if (btnFlowCurr) btnFlowCurr.classList.toggle('active', mode ==='current');
+        if (btnFlowOff) btnFlowOff.classList.toggle('active', mode ==='none');
 
-        if (mode === 'electrons') {
-          this.showToast('Menampilkan Aliran Elektron (− ke +) ⊖', 'normal');
-        } else if (mode === 'current') {
-          this.showToast('Menampilkan Arus Konvensional (+ ke −) ➔', 'normal');
+        if (mode ==='electrons') {
+          this.showToast('Menampilkan Aliran Elektron (− ke +) ⊖','normal');
+        } else if (mode ==='current') {
+          this.showToast('Menampilkan Arus Konvensional (+ ke −)','normal');
         } else {
-          if (this.electronsGroup) this.electronsGroup.innerHTML = '';
-          this.showToast('Aliran partikel dinonaktifkan (Mati) 🚫', 'normal');
+          if (this.electronsGroup) this.electronsGroup.innerHTML ='';
+          this.showToast('Aliran partikel dinonaktifkan (Mati)','normal');
         }
       };
 
       if (btnFlowElec) {
         btnFlowElec.addEventListener('click', () => {
-          this.setFlowMode(this.flowMode === 'electrons' ? 'none' : 'electrons');
+          this.setFlowMode(this.flowMode ==='electrons' ?'none' :'electrons');
         });
       }
       if (btnFlowCurr) {
         btnFlowCurr.addEventListener('click', () => {
-          this.setFlowMode(this.flowMode === 'current' ? 'none' : 'current');
+          this.setFlowMode(this.flowMode ==='current' ?'none' :'current');
         });
       }
       if (btnFlowOff) {
@@ -1018,7 +1018,7 @@
       const btnSound = document.getElementById('btn-sound');
       btnSound.addEventListener('click', () => {
         const on = this.sound.toggle();
-        btnSound.textContent = on ? '🔊' : '🔇';
+        btnSound.innerHTML = on ?'<svg class="wd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.15em;height:1.15em;display:inline-block;vertical-align:-0.2em;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.16"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>' :'<svg class="wd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.15em;height:1.15em;display:inline-block;vertical-align:-0.2em;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.16"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>';
       });
 
       const btnHelp = document.getElementById('btn-help');
@@ -1084,20 +1084,20 @@
       const missionBar = document.getElementById('mission-bar');
 
       tabSandbox.addEventListener('click', () => {
-        this.currentMode = 'sandbox';
+        this.currentMode ='sandbox';
         tabSandbox.classList.add('active');
         tabMissions.classList.remove('active');
         missionBar.classList.add('hidden');
-        this.showToast('Mode Lab Bebas aktif! 🛠️', 'normal');
+        this.showToast('Mode Lab Bebas aktif!','normal');
       });
 
       tabMissions.addEventListener('click', () => {
-        this.currentMode = 'missions';
+        this.currentMode ='missions';
         tabMissions.classList.add('active');
         tabSandbox.classList.remove('active');
         missionBar.classList.remove('hidden');
         this.updateMissionUI();
-        this.showToast('Mode Misi Edukasi aktif! 🏆', 'normal');
+        this.showToast('Mode Misi Edukasi aktif!','normal');
       });
 
       document.getElementById('btn-prev-mission').addEventListener('click', () => {
@@ -1105,7 +1105,7 @@
           this.currentMissionIdx--;
           this.missionHintStep = 0;
           this.updateMissionUI();
-          this.showToast(`Memulai ${MISSIONS[this.currentMissionIdx].badge}! 🚀`, 'normal');
+          this.showToast(`Memulai ${MISSIONS[this.currentMissionIdx].badge}!`,'normal');
         }
       });
       document.getElementById('btn-next-mission').addEventListener('click', () => {
@@ -1130,22 +1130,22 @@
 
       // Keyboard Shortcuts (Ctrl+Z: Batal, Delete/Backspace: Hapus, R: Rotasi 90°, Esc: Tutup/Batal Pilih)
       window.addEventListener('keydown', (e) => {
-        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
-          if (e.key === 'Escape') {
+        if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) {
+          if (e.key ==='Escape') {
             document.activeElement.blur();
           }
           return;
         }
 
         // Ctrl+Z / Cmd+Z -> Undo / Batal
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() ==='z') {
           e.preventDefault();
           this.undo();
           return;
         }
 
         // Delete / Backspace -> Hapus Komponen Terpilih
-        if (e.key === 'Delete' || e.key === 'Backspace') {
+        if (e.key ==='Delete' || e.key ==='Backspace') {
           if (this.selectedComponentId) {
             e.preventDefault();
             this.removeComponent(this.selectedComponentId);
@@ -1153,26 +1153,26 @@
             this.updateSelectionToolbar();
             this.updateComponentActionsPosition();
             this.sound.playCut();
-            this.showToast('Komponen dihapus! 🗑️', 'normal');
+            this.showToast('Komponen dihapus!','normal');
           }
           return;
         }
 
         // R / r -> Rotasi 90 Derajat
-        if (e.key === 'r' || e.key === 'R') {
+        if (e.key ==='r' || e.key ==='R') {
           if (this.selectedComponentId) {
             e.preventDefault();
             const comp = this.components.find(c => c.id === this.selectedComponentId);
             if (comp) {
               this.rotateComponent90(comp);
-              this.showToast('Komponen diputar 90° 🔄', 'normal');
+              this.showToast('Komponen diputar 90°','normal');
             }
           }
           return;
         }
 
         // Escape -> Batalkan seleksi / tutup popup
-        if (e.key === 'Escape') {
+        if (e.key ==='Escape') {
           this.hideScissors();
           this.hideBatterySpec();
           const modalHelp = document.getElementById('modal-help');
@@ -1239,7 +1239,7 @@
     // 5. Component & Vertex Management
     // ==========================================================================
     createVertex(x, y) {
-      const id = 'v_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const id ='v_' + Date.now() +'_' + Math.floor(Math.random() * 10000);
       const v = { id, x: Math.round(x), y: Math.round(y) };
       this.vertices.set(id, v);
       return v;
@@ -1249,7 +1249,7 @@
       const v1 = this.createVertex(x1, y1);
       const v2 = this.createVertex(x2, y2);
 
-      const id = 'comp_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const id ='comp_' + Date.now() +'_' + Math.floor(Math.random() * 10000);
       const def = COMPONENT_DEFAULTS[type] || COMPONENT_DEFAULTS.wire;
 
       const comp = {
@@ -1258,10 +1258,10 @@
         v1Id: v1.id,
         v2Id: v2.id,
         def,
-        voltage: type === 'battery' ? 1.5 : (type === 'solar' ? 3.0 : 0),
-        resistance: type === 'resistor' ? 10.0 : 0,
-        state: type === 'switch' ? 'closed' : 'default',
-        litState: 'off',
+        voltage: type ==='battery' ? 1.5 : (type ==='solar' ? 3.0 : 0),
+        resistance: type ==='resistor' ? 10.0 : 0,
+        state: type ==='switch' ?'closed' :'default',
+        litState:'off',
         isConducting: false,
         spinAngle: 0,
         measuredCurrent: 0,
@@ -1346,7 +1346,7 @@
         this.mergeVertices(comp.v2Id, targetV2.id);
         this.selectedComponentId = comp.id;
         this.sound.playSnap();
-        this.showToast('Komponen langsung menyambungkan kedua titik! 🧲', 'normal');
+        this.showToast('Komponen langsung menyambungkan kedua titik!','normal');
         this.updateSelectionToolbar();
         this.updateComponentActionsPosition();
         this.render();
@@ -1364,7 +1364,7 @@
         this.mergeVertices(comp.v1Id, targetV1.id);
         this.selectedComponentId = comp.id;
         this.sound.playSnap();
-        this.showToast('Komponen langsung tersambung ke titik! 🧲', 'normal');
+        this.showToast('Komponen langsung tersambung ke titik!','normal');
         this.updateSelectionToolbar();
         this.updateComponentActionsPosition();
         this.render();
@@ -1382,7 +1382,7 @@
         this.mergeVertices(comp.v2Id, targetV2.id);
         this.selectedComponentId = comp.id;
         this.sound.playSnap();
-        this.showToast('Komponen langsung tersambung ke titik! 🧲', 'normal');
+        this.showToast('Komponen langsung tersambung ke titik!','normal');
         this.updateSelectionToolbar();
         this.updateComponentActionsPosition();
         this.render();
@@ -1393,7 +1393,7 @@
       // Kasus D: Peletakan bebas standar
       const comp = this.spawnComponent(type, x1, y1, x2, y2);
       this.selectedComponentId = comp.id;
-      this.showToast('Komponen diletakkan di papan kerja! 🎯', 'normal');
+      this.showToast('Komponen diletakkan di papan kerja!','normal');
       this.updateSelectionToolbar();
       this.updateComponentActionsPosition();
       this.render();
@@ -1414,16 +1414,16 @@
 
     showDragGhost(type, clientX, clientY) {
       const def = COMPONENT_DEFAULTS[type] || COMPONENT_DEFAULTS.wire;
-      const icon = def.icon || (type === 'battery' ? '🔋' : type === 'bulb' ? '💡' : type === 'switch' ? '⏻' : type === 'dinamo' ? '⚙️' : type === 'solar' ? '☀️' : type === 'ammeter' ? '🎛️' : type === 'voltmeter' ? '📟' : '🔌');
-      this.dragGhost.innerHTML = `<span>${icon}</span> <span>${def.title}</span>`;
-      this.dragGhost.style.left = `${clientX}px`;
-      this.dragGhost.style.top = `${clientY}px`;
+      const icon = def.icon || (type ==='battery' ?'' : type ==='bulb' ?'' : type ==='switch' ?'⏻' : type ==='dinamo' ?'' : type ==='solar' ?'' : type ==='ammeter' ?'' : type ==='voltmeter' ?'' :'');
+      this.dragGhost.innerHTML =`<span>${icon}</span> <span>${def.title}</span>`;
+      this.dragGhost.style.left =`${clientX}px`;
+      this.dragGhost.style.top =`${clientY}px`;
       this.dragGhost.classList.remove('hidden');
     }
 
     updateDragGhost(clientX, clientY) {
-      this.dragGhost.style.left = `${clientX}px`;
-      this.dragGhost.style.top = `${clientY}px`;
+      this.dragGhost.style.left =`${clientX}px`;
+      this.dragGhost.style.top =`${clientY}px`;
     }
 
     hideDragGhost() {
@@ -1480,17 +1480,17 @@
       const fill = document.getElementById('loading-progress-fill');
       const text = document.getElementById('loading-status-text');
 
-      if (fill) fill.style.width = '45%';
-      if (text) text.textContent = 'Menyiapkan Meja Kerja Fisika...';
+      if (fill) fill.style.width ='45%';
+      if (text) text.textContent ='Menyiapkan Meja Kerja Fisika...';
 
       setTimeout(() => {
-        if (fill) fill.style.width = '85%';
-        if (text) text.textContent = 'Memuat Komponen & Mesin Listrik...';
+        if (fill) fill.style.width ='85%';
+        if (text) text.textContent ='Memuat Komponen & Mesin Listrik...';
       }, 250);
 
       setTimeout(() => {
-        if (fill) fill.style.width = '100%';
-        if (text) text.textContent = 'Laboratorium Siap! 🚀';
+        if (fill) fill.style.width ='100%';
+        if (text) text.textContent ='Laboratorium Siap!';
       }, 550);
 
       setTimeout(() => {
@@ -1525,19 +1525,19 @@
       // Jarak tinggi petak sorotan (selection-halo) di koordinat dunia
       let haloTop = 26;
       let haloBottom = 26;
-      if (comp.type === 'dinamo') {
+      if (comp.type ==='dinamo') {
         haloTop = 64; // Baling-baling menghadap ke atas bebas hambatan
         haloBottom = 26;
-      } else if (comp.type === 'bulb') {
+      } else if (comp.type ==='bulb') {
         haloTop = 56; // Kubah lampu kaca dan sinar radiasi
         haloBottom = 26;
-      } else if (comp.type === 'battery' || comp.type === 'solar') {
+      } else if (comp.type ==='battery' || comp.type ==='solar') {
         haloTop = 40;
         haloBottom = 40;
-      } else if (comp.type === 'resistor' || comp.type === 'switch' || comp.type === 'iron_nail' || comp.type === 'gold_coin' || comp.type === 'eraser' || comp.type === 'ruler') {
+      } else if (comp.type ==='resistor' || comp.type ==='switch' || comp.type ==='iron_nail' || comp.type ==='gold_coin' || comp.type ==='eraser' || comp.type ==='ruler') {
         haloTop = 32;
         haloBottom = 32;
-      } else if (comp.type === 'voltmeter' || comp.type === 'ammeter') {
+      } else if (comp.type ==='voltmeter' || comp.type ==='ammeter') {
         haloTop = 34;
         haloBottom = 34;
       }
@@ -1570,7 +1570,7 @@
       let targetScreenY = minScreenY - margin; // Melayang di atas petak sorotan
 
       // Jika di atas terlalu dekat dengan header atau banner misi, tempatkan di bawah petak sorotan
-      const topSafeMargin = this.currentMode === 'missions' ? (window.innerWidth <= 768 ? 160 : 120) : (window.innerWidth <= 768 ? 95 : 75);
+      const topSafeMargin = this.currentMode ==='missions' ? (window.innerWidth <= 768 ? 160 : 120) : (window.innerWidth <= 768 ? 95 : 75);
       if (targetScreenY < topSafeMargin) {
         targetScreenY = maxScreenY + margin; // Melayang di bawah petak sorotan
       }
@@ -1584,57 +1584,57 @@
       // Pastikan posisi horizontal berada di area layar yang terlihat
       const screenX = Math.max(90, Math.min(window.innerWidth - 90, centerScreenX));
 
-      this.compActionsContainer.style.left = `${screenX}px`;
-      this.compActionsContainer.style.top = `${targetScreenY}px`;
+      this.compActionsContainer.style.left =`${screenX}px`;
+      this.compActionsContainer.style.top =`${targetScreenY}px`;
       this.compActionsContainer.classList.remove('hidden');
 
       // Tampilkan tombol spek jika komponen adalah sumber daya listrik atau resistor
       const btnSpec = document.getElementById('btn-comp-spec');
       if (btnSpec) {
-        const hasSpec = (comp.type === 'battery' || comp.type === 'solar' || comp.type === 'resistor');
-        btnSpec.style.display = hasSpec ? 'inline-flex' : 'none';
+        const hasSpec = (comp.type ==='battery' || comp.type ==='solar' || comp.type ==='resistor');
+        btnSpec.style.display = hasSpec ?'inline-flex' :'none';
         btnSpec.classList.toggle('hidden', !hasSpec);
       }
 
       if (!this.batterySpecPopup.classList.contains('hidden')) {
         let popupY = targetScreenY < minScreenY ? targetScreenY - 65 : targetScreenY + 65;
         if (popupY < 80) popupY = maxScreenY + 65;
-        this.batterySpecPopup.style.left = `${screenX}px`;
-        this.batterySpecPopup.style.top = `${popupY}px`;
+        this.batterySpecPopup.style.left =`${screenX}px`;
+        this.batterySpecPopup.style.top =`${popupY}px`;
       }
     }
 
     showComponentSpec(comp) {
-      if (!comp || (comp.type !== 'battery' && comp.type !== 'solar' && comp.type !== 'resistor')) return;
+      if (!comp || (comp.type !=='battery' && comp.type !=='solar' && comp.type !=='resistor')) return;
       const titleElem = document.getElementById('spec-popup-title');
       const displayElem = document.getElementById('spec-volt-display');
       const sliderElem = document.getElementById('slider-voltage');
       const hints = this.batterySpecPopup ? this.batterySpecPopup.querySelector('.spec-slider-hints') : null;
 
-      if (comp.type === 'resistor') {
-        if (titleElem) titleElem.textContent = '⚡ Hambatan Resistor';
+      if (comp.type ==='resistor') {
+        if (titleElem) titleElem.textContent =' Hambatan Resistor';
         const res = comp.resistance !== undefined ? comp.resistance : 10;
-        if (displayElem) displayElem.textContent = `${Math.round(res)} Ω`;
+        if (displayElem) displayElem.textContent =`${Math.round(res)} Ω`;
         if (sliderElem) {
-          sliderElem.min = '1';
-          sliderElem.max = '100';
-          sliderElem.step = '1';
+          sliderElem.min ='1';
+          sliderElem.max ='100';
+          sliderElem.step ='1';
           sliderElem.value = res;
         }
-        if (hints) hints.innerHTML = '<span>1Ω</span><span>50Ω</span><span>100Ω</span>';
+        if (hints) hints.innerHTML ='<span>1Ω</span><span>50Ω</span><span>100Ω</span>';
       } else {
         if (titleElem) {
-          titleElem.textContent = comp.type === 'solar' ? '☀️ Panel Surya' : '⚡ Atur Baterai';
+          titleElem.textContent = comp.type ==='solar' ?' Panel Surya' :' Atur Baterai';
         }
-        const volt = comp.voltage !== undefined ? comp.voltage : (comp.type === 'solar' ? 3.0 : 1.5);
-        if (displayElem) displayElem.textContent = `${volt.toFixed(1)} V`;
+        const volt = comp.voltage !== undefined ? comp.voltage : (comp.type ==='solar' ? 3.0 : 1.5);
+        if (displayElem) displayElem.textContent =`${volt.toFixed(1)} V`;
         if (sliderElem) {
-          sliderElem.min = '0';
-          sliderElem.max = '24';
-          sliderElem.step = '0.5';
+          sliderElem.min ='0';
+          sliderElem.max ='24';
+          sliderElem.step ='0.5';
           sliderElem.value = volt;
         }
-        if (hints) hints.innerHTML = '<span>0V</span><span>12V</span><span>24V</span>';
+        if (hints) hints.innerHTML ='<span>0V</span><span>12V</span><span>24V</span>';
       }
 
       this.batterySpecPopup.classList.remove('hidden');
@@ -1661,14 +1661,14 @@
       const displayElem = document.getElementById('spec-volt-display');
       const sliderElem = document.getElementById('slider-voltage');
 
-      if (comp.type === 'resistor') {
+      if (comp.type ==='resistor') {
         comp.resistance = Math.max(1, Math.min(100, Math.round(val)));
-        comp.def.title = `Resistor ${comp.resistance}Ω`;
-        if (displayElem) displayElem.textContent = `${comp.resistance} Ω`;
+        comp.def.title =`Resistor ${comp.resistance}Ω`;
+        if (displayElem) displayElem.textContent =`${comp.resistance} Ω`;
         if (sliderElem) sliderElem.value = comp.resistance;
-      } else if (comp.type === 'battery' || comp.type === 'solar') {
+      } else if (comp.type ==='battery' || comp.type ==='solar') {
         comp.voltage = Math.max(0, Math.min(24, Math.round(val * 10) / 10));
-        if (displayElem) displayElem.textContent = `${comp.voltage.toFixed(1)} V`;
+        if (displayElem) displayElem.textContent =`${comp.voltage.toFixed(1)} V`;
         if (sliderElem) sliderElem.value = comp.voltage;
       }
 
@@ -1692,7 +1692,7 @@
       if (this.selectionToolbar) this.selectionToolbar.classList.add('hidden');
       this.render();
       this.updateSimulation();
-      this.showToast('Kanvas siap! Tarik komponen dari panel samping untuk mulai merakit ⚡', 'normal');
+      this.showToast('Kanvas siap! Tarik komponen dari panel samping untuk mulai merakit','normal');
     }
 
     removeComponent(id) {
@@ -1791,13 +1791,13 @@
 
     undo() {
       if (!this.undoStack || this.undoStack.length === 0) {
-        this.showToast('Tidak ada tindakan untuk dibatalkan', 'normal');
+        this.showToast('Tidak ada tindakan untuk dibatalkan','normal');
         return;
       }
       const prevState = this.undoStack.pop();
       this.restoreState(prevState);
       this.sound.playClick();
-      this.showToast('Tindakan dibatalkan ↩️', 'normal');
+      this.showToast('Tindakan dibatalkan ↩','normal');
       this.updateUndoUI();
     }
 
@@ -1858,7 +1858,7 @@
       }
       const badge = document.getElementById('selected-comp-info');
       if (badge) {
-        badge.textContent = `${comp.def.icon || '⚡'} ${comp.def.title}`;
+        badge.textContent =`${comp.def.icon ||''} ${comp.def.title}`;
       }
       this.selectionToolbar.classList.remove('hidden');
     }
@@ -1911,7 +1911,7 @@
       }
 
       this.sound.playCut();
-      this.showToast('Sambungan titik berhasil dilepas! ✂️', 'normal');
+      this.showToast('Sambungan titik berhasil dilepas!','normal');
       this.hideScissors();
       this.render();
       this.updateSimulation();
@@ -1934,19 +1934,19 @@
       const sPos = this.worldToScreen(v.x, v.y);
 
       // 3. Posisikan tombol putuskan kabel secara dinamis & bebas tabrakan batas layar
-      const topSafeMargin = this.currentMode === 'missions' ? (window.innerWidth <= 768 ? 160 : 120) : (window.innerWidth <= 768 ? 95 : 75);
+      const topSafeMargin = this.currentMode ==='missions' ? (window.innerWidth <= 768 ? 160 : 120) : (window.innerWidth <= 768 ? 95 : 75);
       const isNearTop = sPos.y < topSafeMargin;
       if (isNearTop) {
-        this.scissorsContainer.style.transform = 'translate(-50%, 0)';
-        this.scissorsContainer.style.marginTop = '24px'; // Tampil di bawah titik sambungan jika dekat bilah atas
+        this.scissorsContainer.style.transform ='translate(-50%, 0)';
+        this.scissorsContainer.style.marginTop ='24px'; // Tampil di bawah titik sambungan jika dekat bilah atas
       } else {
-        this.scissorsContainer.style.transform = 'translate(-50%, -100%)';
-        this.scissorsContainer.style.marginTop = '-24px'; // Tampil di atas titik sambungan
+        this.scissorsContainer.style.transform ='translate(-50%, -100%)';
+        this.scissorsContainer.style.marginTop ='-24px'; // Tampil di atas titik sambungan
       }
 
       const clampedX = Math.max(35, Math.min(window.innerWidth - 35, sPos.x));
-      this.scissorsContainer.style.left = `${clampedX}px`;
-      this.scissorsContainer.style.top = `${sPos.y}px`;
+      this.scissorsContainer.style.left =`${clampedX}px`;
+      this.scissorsContainer.style.top =`${sPos.y}px`;
       this.scissorsContainer.classList.remove('hidden');
       this.render();
     }
@@ -1971,7 +1971,7 @@
       this.hideBatterySpec();
       this.updateSelectionToolbar();
       this.dragState = {
-        mode: 'vertex',
+        mode:'vertex',
         vertexId,
         startClientX: e.clientX,
         startClientY: e.clientY,
@@ -1991,7 +1991,7 @@
       this.updateSelectionToolbar();
 
       // If user tapped switch lever, toggle switch ON/OFF
-      if (comp.type === 'switch' && e.target.closest('.switch-clickable')) {
+      if (comp.type ==='switch' && e.target.closest('.switch-clickable')) {
         this.toggleSwitch(comp);
         this.render();
         return;
@@ -2008,7 +2008,7 @@
       if (!v1 || !v2) return;
 
       this.dragState = {
-        mode: 'body',
+        mode:'body',
         compId,
         startClientX: e.clientX,
         startClientY: e.clientY,
@@ -2022,12 +2022,12 @@
       if (!this.dragState) return;
       e.preventDefault();
 
-      if (this.dragState.mode === 'drag_meter_widget') {
+      if (this.dragState.mode ==='drag_meter_widget') {
         const dx = e.clientX - this.dragState.startClientX;
         const dy = e.clientY - this.dragState.startClientY;
         const wbW = this.workbench ? this.workbench.clientWidth : window.innerWidth;
         const wbH = this.workbench ? this.workbench.clientHeight : window.innerHeight;
-        const isVm = (this.dragState.meterType === 'voltmeter');
+        const isVm = (this.dragState.meterType ==='voltmeter');
         const widgetElem = isVm ? this.floatingVoltmeter : this.floatingAmmeter;
         const widgetW = (widgetElem && widgetElem.offsetWidth) ? widgetElem.offsetWidth : (wbW < 600 ? 140 : 180);
         const widgetH = (widgetElem && widgetElem.offsetHeight) ? widgetElem.offsetHeight : (wbW < 600 ? 100 : 120);
@@ -2046,7 +2046,7 @@
         return;
       }
 
-      if (this.dragState.mode === 'drag_probe') {
+      if (this.dragState.mode ==='drag_probe') {
         const dx = e.clientX - this.dragState.startClientX;
         const dy = e.clientY - this.dragState.startClientY;
         const wbW = this.workbench ? this.workbench.clientWidth : window.innerWidth;
@@ -2054,13 +2054,13 @@
 
         const newX = Math.max(12, Math.min(wbW - 12, this.dragState.initX + dx));
         const newY = Math.max(12, Math.min(wbH - 25, this.dragState.initY + dy));
-        if (this.dragState.probeType === 'vm_red') {
+        if (this.dragState.probeType ==='vm_red') {
           this.vmProbeRedPos.x = newX;
           this.vmProbeRedPos.y = newY;
-        } else if (this.dragState.probeType === 'vm_black') {
+        } else if (this.dragState.probeType ==='vm_black') {
           this.vmProbeBlackPos.x = newX;
           this.vmProbeBlackPos.y = newY;
-        } else if (this.dragState.probeType === 'am_sensor') {
+        } else if (this.dragState.probeType ==='am_sensor') {
           this.amProbeSensorPos.x = newX;
           this.amProbeSensorPos.y = newY;
         }
@@ -2074,7 +2074,7 @@
       const dy = e.clientY - this.dragState.startClientY;
       const dist = Math.hypot(dx, dy);
 
-      if (this.dragState.mode === 'vertex') {
+      if (this.dragState.mode ==='vertex') {
         if (dist > 4) {
           if (!this.dragState.hasMoved) {
             this.backupCircuitState();
@@ -2129,7 +2129,7 @@
 
         this.updateComponentActionsPosition();
         this.render();
-      } else if (this.dragState.mode === 'body') {
+      } else if (this.dragState.mode ==='body') {
         if (dist > 4 && !this.dragState.hasMoved) {
           this.backupCircuitState();
           this.dragState.hasMoved = true;
@@ -2190,13 +2190,13 @@
     onPointerUp(e) {
       if (!this.dragState) return;
 
-      if (this.dragState.mode === 'drag_meter_widget' || this.dragState.mode === 'drag_probe') {
+      if (this.dragState.mode ==='drag_meter_widget' || this.dragState.mode ==='drag_probe') {
         this.updateMeterReadouts();
         this.dragState = null;
         return;
       }
 
-      if (this.dragState.mode === 'body') {
+      if (this.dragState.mode ==='body') {
         this.snapHalo.classList.add('hidden');
         const comp = this.components.find(c => c.id === this.dragState.compId);
         if (comp) {
@@ -2211,19 +2211,19 @@
           }
           if (mergedCount === 2) {
             this.sound.playSnap();
-            this.showToast('Komponen langsung menyambungkan kedua titik! 🧲', 'normal');
+            this.showToast('Komponen langsung menyambungkan kedua titik!','normal');
           } else if (mergedCount === 1) {
             this.sound.playSnap();
-            this.showToast('Komponen langsung tersambung ke titik! 🧲', 'normal');
+            this.showToast('Komponen langsung tersambung ke titik!','normal');
           }
         }
       }
 
-      if (this.dragState.mode === 'vertex') {
+      if (this.dragState.mode ==='vertex') {
         this.snapHalo.classList.add('hidden');
         if (this.dragState.snapCandidateId) {
           this.mergeVertices(this.dragState.vertexId, this.dragState.snapCandidateId);
-          this.showToast('Komponen tersambung! 🧲', 'normal');
+          this.showToast('Komponen tersambung!','normal');
         } else if (!this.dragState.hasMoved) {
           // Tapped / clicked on vertex!
           const vertexId = this.dragState.vertexId;
@@ -2238,7 +2238,7 @@
             }
           } else {
             this.hideScissors();
-            this.showToast('Ujung ini belum tersambung ke komponen lain 🧲', 'normal');
+            this.showToast('Ujung ini belum tersambung ke komponen lain','normal');
           }
         }
       }
@@ -2255,12 +2255,12 @@
       e.stopPropagation();
       this.hideScissors();
       this.dragState = {
-        mode: 'drag_meter_widget',
+        mode:'drag_meter_widget',
         meterType,
         startClientX: e.clientX,
         startClientY: e.clientY,
-        initX: meterType === 'voltmeter' ? this.voltmeterPos.x : this.ammeterPos.x,
-        initY: meterType === 'voltmeter' ? this.voltmeterPos.y : this.ammeterPos.y
+        initX: meterType ==='voltmeter' ? this.voltmeterPos.x : this.ammeterPos.x,
+        initY: meterType ==='voltmeter' ? this.voltmeterPos.y : this.ammeterPos.y
       };
     }
 
@@ -2268,13 +2268,13 @@
       e.stopPropagation();
       this.hideScissors();
       let initPos;
-      if (probeType === 'vm_red') initPos = this.vmProbeRedPos;
-      else if (probeType === 'vm_black') initPos = this.vmProbeBlackPos;
-      else if (probeType === 'am_sensor') initPos = this.amProbeSensorPos;
+      if (probeType ==='vm_red') initPos = this.vmProbeRedPos;
+      else if (probeType ==='vm_black') initPos = this.vmProbeBlackPos;
+      else if (probeType ==='am_sensor') initPos = this.amProbeSensorPos;
       if (!initPos) return;
 
       this.dragState = {
-        mode: 'drag_probe',
+        mode:'drag_probe',
         probeType,
         startClientX: e.clientX,
         startClientY: e.clientY,
@@ -2290,7 +2290,7 @@
       const widgetW = isMobile ? 140 : 180;
       const widgetH = isMobile ? 100 : 120;
 
-      if (meterType === 'voltmeter') {
+      if (meterType ==='voltmeter') {
         const maxX = Math.max(10, wbW - widgetW - 10);
         const maxY = Math.max(10, wbH - widgetH - 10);
         if (this.voltmeterPos.x > maxX || this.voltmeterPos.x < 10) {
@@ -2304,7 +2304,7 @@
         this.vmProbeRedPos.y = Math.max(20, Math.min(wbH - 75, this.voltmeterPos.y + (isMobile ? 115 : 130)));
         this.vmProbeBlackPos.x = Math.max(15, Math.min(wbW - 25, this.voltmeterPos.x + (isMobile ? 25 : 45)));
         this.vmProbeBlackPos.y = Math.max(20, Math.min(wbH - 75, this.voltmeterPos.y + (isMobile ? 115 : 130)));
-      } else if (meterType === 'ammeter') {
+      } else if (meterType ==='ammeter') {
         const maxX = Math.max(10, wbW - widgetW - 10);
         const maxY = Math.max(10, wbH - widgetH - 10);
         if (this.ammeterPos.x > maxX || this.ammeterPos.x < 10) {
@@ -2332,7 +2332,7 @@
         this.updateMeterDOMPositions();
         this.renderMeterWires();
         this.updateMeterReadouts();
-        this.showToast('Voltmeter aktif! Pasang probe merah (+) & hitam (−) ke sambungan titik 📟', 'normal');
+        this.showToast('Voltmeter aktif! Pasang probe merah (+) & hitam (−) ke sambungan titik','normal');
       } else {
         this.renderMeterWires();
       }
@@ -2350,7 +2350,7 @@
         this.updateMeterDOMPositions();
         this.renderMeterWires();
         this.updateMeterReadouts();
-        this.showToast('Amperemeter aktif! Arahkan target sensor bundar ke kabel/komponen 🎛️', 'normal');
+        this.showToast('Amperemeter aktif! Arahkan target sensor bundar ke kabel/komponen','normal');
       } else {
         this.renderMeterWires();
       }
@@ -2367,24 +2367,24 @@
 
     updateMeterDOMPositions() {
       if (this.floatingVoltmeter) {
-        this.floatingVoltmeter.style.left = `${this.voltmeterPos.x}px`;
-        this.floatingVoltmeter.style.top = `${this.voltmeterPos.y}px`;
+        this.floatingVoltmeter.style.left =`${this.voltmeterPos.x}px`;
+        this.floatingVoltmeter.style.top =`${this.voltmeterPos.y}px`;
       }
       if (this.vmProbeRed) {
-        this.vmProbeRed.style.left = `${this.vmProbeRedPos.x}px`;
-        this.vmProbeRed.style.top = `${this.vmProbeRedPos.y}px`;
+        this.vmProbeRed.style.left =`${this.vmProbeRedPos.x}px`;
+        this.vmProbeRed.style.top =`${this.vmProbeRedPos.y}px`;
       }
       if (this.vmProbeBlack) {
-        this.vmProbeBlack.style.left = `${this.vmProbeBlackPos.x}px`;
-        this.vmProbeBlack.style.top = `${this.vmProbeBlackPos.y}px`;
+        this.vmProbeBlack.style.left =`${this.vmProbeBlackPos.x}px`;
+        this.vmProbeBlack.style.top =`${this.vmProbeBlackPos.y}px`;
       }
       if (this.floatingAmmeter) {
-        this.floatingAmmeter.style.left = `${this.ammeterPos.x}px`;
-        this.floatingAmmeter.style.top = `${this.ammeterPos.y}px`;
+        this.floatingAmmeter.style.left =`${this.ammeterPos.x}px`;
+        this.floatingAmmeter.style.top =`${this.ammeterPos.y}px`;
       }
       if (this.amProbeSensor) {
-        this.amProbeSensor.style.left = `${this.amProbeSensorPos.x}px`;
-        this.amProbeSensor.style.top = `${this.amProbeSensorPos.y}px`;
+        this.amProbeSensor.style.left =`${this.amProbeSensorPos.x}px`;
+        this.amProbeSensor.style.top =`${this.amProbeSensorPos.y}px`;
       }
     }
 
@@ -2398,9 +2398,9 @@
       if (this.btnToggleTray) {
         const icon = this.btnToggleTray.querySelector('.tray-toggle-icon');
         if (icon) {
-          icon.textContent = isCollapsed ? '▶' : '◀';
+          icon.textContent = isCollapsed ?'▶' :'◀';
         }
-        this.btnToggleTray.title = isCollapsed ? 'Perluas Kotak Alat' : 'Ciutkan Kotak Alat';
+        this.btnToggleTray.title = isCollapsed ?'Perluas Kotak Alat' :'Ciutkan Kotak Alat';
       }
 
       // Ensure meters & probes remain in-bounds after layout dimension change
@@ -2412,7 +2412,7 @@
 
     renderMeterWires() {
       if (!this.meterWiresGroup) return;
-      this.meterWiresGroup.innerHTML = '';
+      this.meterWiresGroup.innerHTML ='';
 
       if (this.isVoltmeterActive) {
         const vmW = (this.floatingVoltmeter && this.floatingVoltmeter.offsetWidth) ? this.floatingVoltmeter.offsetWidth : 180;
@@ -2420,29 +2420,29 @@
         // Red Probe Wire (right jack to bottom of red probe handle)
         const mRed = this.containerToWorld(this.voltmeterPos.x + vmW * 0.75, this.voltmeterPos.y + vmH - 5);
         const pRed = this.containerToWorld(this.vmProbeRedPos.x, this.vmProbeRedPos.y + 70);
-        const pathRed = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        const pathRed = document.createElementNS('http://www.w3.org/2000/svg','path');
         const c1RedY = mRed.y + 55 / this.zoomScale;
         const c2RedY = pRed.y + 55 / this.zoomScale;
-        pathRed.setAttribute('d', `M ${mRed.x} ${mRed.y} C ${mRed.x} ${c1RedY}, ${pRed.x} ${c2RedY}, ${pRed.x} ${pRed.y}`);
-        pathRed.setAttribute('fill', 'none');
-        pathRed.setAttribute('stroke', '#ef4444');
-        pathRed.setAttribute('stroke-width', `${3.5 / this.zoomScale}`);
-        pathRed.setAttribute('stroke-linecap', 'round');
-        pathRed.setAttribute('opacity', '0.9');
+        pathRed.setAttribute('d',`M ${mRed.x} ${mRed.y} C ${mRed.x} ${c1RedY}, ${pRed.x} ${c2RedY}, ${pRed.x} ${pRed.y}`);
+        pathRed.setAttribute('fill','none');
+        pathRed.setAttribute('stroke','#ef4444');
+        pathRed.setAttribute('stroke-width',`${3.5 / this.zoomScale}`);
+        pathRed.setAttribute('stroke-linecap','round');
+        pathRed.setAttribute('opacity','0.9');
         this.meterWiresGroup.appendChild(pathRed);
 
         // Black Probe Wire (left jack to bottom of black probe handle)
         const mBlk = this.containerToWorld(this.voltmeterPos.x + vmW * 0.25, this.voltmeterPos.y + vmH - 5);
         const pBlk = this.containerToWorld(this.vmProbeBlackPos.x, this.vmProbeBlackPos.y + 70);
-        const pathBlk = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        const pathBlk = document.createElementNS('http://www.w3.org/2000/svg','path');
         const c1BlkY = mBlk.y + 55 / this.zoomScale;
         const c2BlkY = pBlk.y + 55 / this.zoomScale;
-        pathBlk.setAttribute('d', `M ${mBlk.x} ${mBlk.y} C ${mBlk.x} ${c1BlkY}, ${pBlk.x} ${c2BlkY}, ${pBlk.x} ${pBlk.y}`);
-        pathBlk.setAttribute('fill', 'none');
-        pathBlk.setAttribute('stroke', '#334155');
-        pathBlk.setAttribute('stroke-width', `${3.5 / this.zoomScale}`);
-        pathBlk.setAttribute('stroke-linecap', 'round');
-        pathBlk.setAttribute('opacity', '0.9');
+        pathBlk.setAttribute('d',`M ${mBlk.x} ${mBlk.y} C ${mBlk.x} ${c1BlkY}, ${pBlk.x} ${c2BlkY}, ${pBlk.x} ${pBlk.y}`);
+        pathBlk.setAttribute('fill','none');
+        pathBlk.setAttribute('stroke','#334155');
+        pathBlk.setAttribute('stroke-width',`${3.5 / this.zoomScale}`);
+        pathBlk.setAttribute('stroke-linecap','round');
+        pathBlk.setAttribute('opacity','0.9');
         this.meterWiresGroup.appendChild(pathBlk);
       }
 
@@ -2452,15 +2452,15 @@
         // Sensor Wand Wire (center jack to bottom of wand handle)
         const mAm = this.containerToWorld(this.ammeterPos.x + amW * 0.5, this.ammeterPos.y + amH - 5);
         const pAm = this.containerToWorld(this.amProbeSensorPos.x, this.amProbeSensorPos.y + 70);
-        const pathAm = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        const pathAm = document.createElementNS('http://www.w3.org/2000/svg','path');
         const c1AmY = mAm.y + 55 / this.zoomScale;
         const c2AmY = pAm.y + 55 / this.zoomScale;
-        pathAm.setAttribute('d', `M ${mAm.x} ${mAm.y} C ${mAm.x} ${c1AmY}, ${pAm.x} ${c2AmY}, ${pAm.x} ${pAm.y}`);
-        pathAm.setAttribute('fill', 'none');
-        pathAm.setAttribute('stroke', '#0284c7');
-        pathAm.setAttribute('stroke-width', `${3.5 / this.zoomScale}`);
-        pathAm.setAttribute('stroke-linecap', 'round');
-        pathAm.setAttribute('opacity', '0.9');
+        pathAm.setAttribute('d',`M ${mAm.x} ${mAm.y} C ${mAm.x} ${c1AmY}, ${pAm.x} ${c2AmY}, ${pAm.x} ${pAm.y}`);
+        pathAm.setAttribute('fill','none');
+        pathAm.setAttribute('stroke','#0284c7');
+        pathAm.setAttribute('stroke-width',`${3.5 / this.zoomScale}`);
+        pathAm.setAttribute('stroke-linecap','round');
+        pathAm.setAttribute('opacity','0.9');
         this.meterWiresGroup.appendChild(pathAm);
       }
     }
@@ -2522,7 +2522,7 @@
           vDiff = potRed - potBlack;
         }
         const el = document.getElementById('vm-lcd-val');
-        if (el) el.textContent = Math.abs(vDiff) < 0.005 ? '0.00' : vDiff.toFixed(2);
+        if (el) el.textContent = Math.abs(vDiff) < 0.005 ?'0.00' : vDiff.toFixed(2);
       }
 
       if (this.isAmmeterActive) {
@@ -2537,15 +2537,15 @@
         }
         const el = document.getElementById('am-lcd-val');
         if (el) {
-          el.textContent = currentVal > 50 ? '> 10.0' : currentVal.toFixed(2);
+          el.textContent = currentVal > 50 ?'> 10.0' : currentVal.toFixed(2);
         }
       }
     }
 
     toggleSwitch(comp) {
-      comp.state = comp.state === 'closed' ? 'open' : 'closed';
+      comp.state = comp.state ==='closed' ?'open' :'closed';
       this.sound.playClick();
-      this.showToast(comp.state === 'closed' ? 'Saklar ON (Tertutup) 🟢' : 'Saklar OFF (Terbuka) 🔴', 'normal');
+      this.showToast(comp.state ==='closed' ?'Saklar ON (Tertutup)' :'Saklar OFF (Terbuka)','normal');
       this.updateSimulation();
     }
 
@@ -2556,7 +2556,7 @@
       // Reset component states
       this.vertexPotentials.clear();
       this.components.forEach(c => {
-        if (c.type === 'bulb') c.litState = 'off';
+        if (c.type ==='bulb') c.litState ='off';
         c.isConducting = false;
         c.isShorted = false;
         c.currentFromVId = null;
@@ -2565,7 +2565,7 @@
         c.measuredVoltage = 0;
       });
 
-      const powerSources = this.components.filter(c => c.type === 'battery' || c.type === 'solar');
+      const powerSources = this.components.filter(c => c.type ==='battery' || c.type ==='solar');
       if (powerSources.length === 0) {
         this.circuitVoltage = 0;
         this.renderBulbVisuals();
@@ -2579,7 +2579,7 @@
       let totalConductedVoltage = 0;
 
       powerSources.forEach(src => {
-        const srcV = src.voltage !== undefined ? src.voltage : (src.type === 'solar' ? 3.0 : 1.5);
+        const srcV = src.voltage !== undefined ? src.voltage : (src.type ==='solar' ? 3.0 : 1.5);
         const result = this.solveBatteryCircuit(src);
 
         if (result.isShortCircuit) {
@@ -2601,7 +2601,7 @@
       if (circuitHasShort) {
         if (!this.wasCircuitShort) {
           this.sound.playBuzz();
-          this.showToast('⚠️ AWAS KORSLETING! Sumber listrik terhubung langsung tanpa beban!', 'alert');
+          this.showToast(' AWAS KORSLETING! Sumber listrik terhubung langsung tanpa beban!','alert');
         }
       }
       this.wasCircuitShort = circuitHasShort;
@@ -2610,15 +2610,15 @@
       let anyBulbLit = false;
       this.components.forEach(c => {
         if (activeComponents.has(c.id)) c.isConducting = true;
-        if (c.type === 'bulb') {
+        if (c.type ==='bulb') {
           // If short-circuited across power source or 0V, bulbs shut off
           if (circuitHasShort || this.circuitVoltage <= 0 || !c.isConducting || (c.measuredVoltage || 0) <= 0.05) {
-            c.litState = 'off';
+            c.litState ='off';
           } else {
             const v = c.measuredVoltage || 0;
-            if (v < 1.1) c.litState = 'dim';
-            else if (v <= 3.0) c.litState = 'lit';
-            else c.litState = 'bright';
+            if (v < 1.1) c.litState ='dim';
+            else if (v <= 3.0) c.litState ='lit';
+            else c.litState ='bright';
             anyBulbLit = true;
           }
         }
@@ -2636,7 +2636,7 @@
     }
 
     solveBatteryCircuit(battery) {
-      const srcV = battery.voltage !== undefined ? battery.voltage : (battery.type === 'solar' ? 3.0 : 1.5);
+      const srcV = battery.voltage !== undefined ? battery.voltage : (battery.type ==='solar' ? 3.0 : 1.5);
       if (srcV <= 0) {
         this.vertexPotentials.set(battery.v1Id, 0);
         this.vertexPotentials.set(battery.v2Id, 0);
@@ -2721,28 +2721,28 @@
         let pathEMF = srcV;
 
         path.forEach(step => {
-          if (step.comp.type === 'bulb') {
+          if (step.comp.type ==='bulb') {
             pathR += 10.0;
             hasLoad = true;
-          } else if (step.comp.type === 'resistor') {
+          } else if (step.comp.type ==='resistor') {
             pathR += (step.comp.resistance || 10.0);
             hasLoad = true;
-          } else if (step.comp.type === 'dinamo') {
+          } else if (step.comp.type ==='dinamo') {
             pathR += 10.0;
             hasLoad = true;
-          } else if (step.comp.type === 'voltmeter') {
+          } else if (step.comp.type ==='voltmeter') {
             pathR += 10000.0;
-          } else if (step.comp.type === 'battery' || step.comp.type === 'solar') {
-            const otherV = step.comp.voltage !== undefined ? step.comp.voltage : (step.comp.type === 'solar' ? 3.0 : 1.5);
+          } else if (step.comp.type ==='battery' || step.comp.type ==='solar') {
+            const otherV = step.comp.voltage !== undefined ? step.comp.voltage : (step.comp.type ==='solar' ? 3.0 : 1.5);
             if (step.fromVId === step.comp.v1Id && step.toVId === step.comp.v2Id) {
               pathEMF += otherV; // series aiding (+ to -)
             } else {
               pathEMF -= otherV; // series opposing (+ to +)
             }
             pathR += 0.05;
-          } else if (step.comp.type === 'nail') {
+          } else if (step.comp.type ==='nail') {
             pathR += 0.08;
-          } else if (step.comp.type === 'coin') {
+          } else if (step.comp.type ==='coin') {
             pathR += 0.02;
           } else {
             pathR += 0.05; // wire, switch, ammeter
@@ -2781,14 +2781,14 @@
             step.comp.measuredCurrent = (step.comp.measuredCurrent || 0) + I_path;
 
             let compR = 0.05;
-            if (step.comp.type === 'bulb' || step.comp.type === 'dinamo') compR = 10.0;
-            else if (step.comp.type === 'resistor') compR = (step.comp.resistance || 10.0);
-            else if (step.comp.type === 'voltmeter') compR = 10000.0;
-            else if (step.comp.type === 'nail') compR = 0.08;
-            else if (step.comp.type === 'coin') compR = 0.02;
+            if (step.comp.type ==='bulb' || step.comp.type ==='dinamo') compR = 10.0;
+            else if (step.comp.type ==='resistor') compR = (step.comp.resistance || 10.0);
+            else if (step.comp.type ==='voltmeter') compR = 10000.0;
+            else if (step.comp.type ==='nail') compR = 0.08;
+            else if (step.comp.type ==='coin') compR = 0.02;
 
-            if (step.comp.type === 'battery' || step.comp.type === 'solar') {
-              const otherV = step.comp.voltage !== undefined ? step.comp.voltage : (step.comp.type === 'solar' ? 3.0 : 1.5);
+            if (step.comp.type ==='battery' || step.comp.type ==='solar') {
+              const otherV = step.comp.voltage !== undefined ? step.comp.voltage : (step.comp.type ==='solar' ? 3.0 : 1.5);
               const sign = (step.fromVId === step.comp.v1Id && step.toVId === step.comp.v2Id) ? 1 : -1;
               const nextPotential = Math.max(0, currPotential + sign * otherV - I_path * compR);
               this.vertexPotentials.set(step.toVId, nextPotential);
@@ -2824,14 +2824,14 @@
     }
 
     canComponentConduct(comp) {
-      if (comp.type === 'wire') return true;
-      if (comp.type === 'battery' || comp.type === 'solar') return true;
-      if (comp.type === 'bulb') return true;
-      if (comp.type === 'resistor') return true;
-      if (comp.type === 'dinamo') return true;
-      if (comp.type === 'ammeter') return true;
-      if (comp.type === 'voltmeter') return true;
-      if (comp.type === 'switch') return comp.state === 'closed';
+      if (comp.type ==='wire') return true;
+      if (comp.type ==='battery' || comp.type ==='solar') return true;
+      if (comp.type ==='bulb') return true;
+      if (comp.type ==='resistor') return true;
+      if (comp.type ==='dinamo') return true;
+      if (comp.type ==='ammeter') return true;
+      if (comp.type ==='voltmeter') return true;
+      if (comp.type ==='switch') return comp.state ==='closed';
       if (comp.def && comp.def.isConductor) return true;
       return false; // Insulators do not conduct
     }
@@ -2842,11 +2842,11 @@
       if (!v1 || !v2) return;
 
       const smoke = document.createElement('div');
-      smoke.className = 'smoke-cloud';
-      smoke.innerHTML = '🔥💨';
+      smoke.className ='smoke-cloud';
+      smoke.innerHTML ='';
       const sPos = this.worldToScreen((v1.x + v2.x) / 2 - 25, (v1.y + v2.y) / 2 - 50);
-      smoke.style.left = `${sPos.x}px`;
-      smoke.style.top = `${sPos.y}px`;
+      smoke.style.left =`${sPos.x}px`;
+      smoke.style.top =`${sPos.y}px`;
       this.fxOverlay.appendChild(smoke);
       setTimeout(() => smoke.remove(), 1200);
     }
@@ -2855,8 +2855,8 @@
     // 9. SVG Rendering Engine (Visual Render)
     // ==========================================================================
     render() {
-      this.componentsGroup.innerHTML = '';
-      this.verticesGroup.innerHTML = '';
+      this.componentsGroup.innerHTML ='';
+      this.verticesGroup.innerHTML ='';
 
       // 1. Render all components (drawn between v1 and v2)
       this.components.forEach(comp => {
@@ -2864,8 +2864,8 @@
         const v2 = this.vertices.get(comp.v2Id);
         if (!v1 || !v2) return;
 
-        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        g.setAttribute('class', `circuit-component comp-${comp.type} ${this.selectedComponentId === comp.id ? 'selected' : ''}`);
+        const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+        g.setAttribute('class',`circuit-component comp-${comp.type} ${this.selectedComponentId === comp.id ?'selected' :''}`);
         g.setAttribute('id', comp.id);
 
         const dx = v2.x - v1.x;
@@ -2876,7 +2876,7 @@
         }
         const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
 
-        g.setAttribute('transform', `translate(${v1.x}, ${v1.y}) rotate(${angle})`);
+        g.setAttribute('transform',`translate(${v1.x}, ${v1.y}) rotate(${angle})`);
 
         // Render specific component visual template
         g.innerHTML = this.renderComponentGraphic(comp, len);
@@ -2894,20 +2894,20 @@
 
         const isMerged = connected.length >= 2;
         const isJunctionActive = (this.activeJunctionVertexId === v.id);
-        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        g.setAttribute('class', `circuit-vertex ${isJunctionActive ? 'active-junction' : ''}`);
-        g.setAttribute('transform', `translate(${v.x}, ${v.y})`);
+        const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+        g.setAttribute('class',`circuit-vertex ${isJunctionActive ?'active-junction' :''}`);
+        g.setAttribute('transform',`translate(${v.x}, ${v.y})`);
 
         // Visible circle
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('class', `circuit-vertex-circle ${isMerged ? 'merged' : 'open'} ${isJunctionActive ? 'active' : ''}`);
-        circle.setAttribute('r', isMerged ? '11' : '12');
+        const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+        circle.setAttribute('class',`circuit-vertex-circle ${isMerged ?'merged' :'open'} ${isJunctionActive ?'active' :''}`);
+        circle.setAttribute('r', isMerged ?'11' :'12');
         g.appendChild(circle);
 
         // Invisible large hitbox for easy touch targeting
-        const hitbox = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        hitbox.setAttribute('class', 'circuit-vertex-hitbox');
-        hitbox.setAttribute('r', '24');
+        const hitbox = document.createElementNS('http://www.w3.org/2000/svg','circle');
+        hitbox.setAttribute('class','circuit-vertex-hitbox');
+        hitbox.setAttribute('r','24');
         g.appendChild(hitbox);
 
         // Touch event: Drag vertex or tap to show scissors
@@ -2925,25 +2925,25 @@
     renderComponentGraphic(comp, len) {
       const isSelected = this.selectedComponentId === comp.id;
 
-      if (comp.type === 'wire') {
-        const shortCls = comp.isShorted ? 'circuit-wire-shorted' : '';
-        return `
-          ${isSelected ? `
+      if (comp.type ==='wire') {
+        const shortCls = comp.isShorted ?'circuit-wire-shorted' :'';
+        return`
+          ${isSelected ?`
             <g class="selection-highlight">
               <line x1="0" y1="0" x2="${len}" y2="0" class="selection-glow" />
               <line x1="0" y1="0" x2="${len}" y2="0" class="selection-dash" />
             </g>
-          ` : ''}
+` :''}
           <!-- Outline selection hitbox -->
           <line x1="0" y1="0" x2="${len}" y2="0" class="component-body-outline" stroke="transparent" stroke-width="26" stroke-linecap="round" />
           <!-- Outer insulated jacket -->
           <line x1="0" y1="0" x2="${len}" y2="0" class="circuit-wire-line ${shortCls}" />
           <!-- Inner core -->
           <line x1="0" y1="0" x2="${len}" y2="0" class="circuit-wire-inner" />
-        `;
-      } else if (comp.type === 'battery') {
-        return `
-          ${isSelected ? `
+`;
+      } else if (comp.type ==='battery') {
+        return`
+          ${isSelected ?`
             <g class="selection-highlight">
               <rect x="-6" y="-24" width="${len + 12}" height="48" rx="10" class="selection-halo" />
               <circle cx="-6" cy="-24" r="3.5" class="selection-corner" />
@@ -2951,7 +2951,7 @@
               <circle cx="-6" cy="24" r="3.5" class="selection-corner" />
               <circle cx="${len + 6}" cy="24" r="3.5" class="selection-corner" />
             </g>
-          ` : ''}
+` :''}
           <line x1="0" y1="0" x2="${len}" y2="0" class="component-body-outline" stroke="transparent" stroke-width="40" />
           <!-- Battery Flat Base (-) -->
           <rect x="0" y="-14" width="12" height="28" fill="#94a3b8" rx="2" />
@@ -2965,8 +2965,8 @@
           <!-- Battery Copper Nipple (+) -->
           <rect x="${len - 16}" y="-8" width="16" height="16" fill="#eab308" stroke="#ca8a04" stroke-width="1.5" rx="3" />
           <text x="${len - 24}" y="0" font-size="16" font-weight="900" fill="#ef4444" text-anchor="middle" dominant-baseline="central">+</text>
-        `;
-      } else if (comp.type === 'bulb') {
+`;
+      } else if (comp.type ==='bulb') {
         const cx = len * 0.5;
         const cy = -24;
         const v = (comp.isConducting && !comp.isShorted && comp.measuredVoltage !== undefined) ? comp.measuredVoltage : 0;
@@ -2974,37 +2974,37 @@
         const vi = isLit ? Math.min(3.2, Math.pow(v / 1.5, 0.72)) : 0; // Curve visual intensity
 
         // Color & styles that scale smoothly with voltage
-        let globeFill = 'rgba(248, 250, 252, 0.85)';
-        let globeStroke = '#94a3b8';
-        let filamentStroke = '#64748b';
+        let globeFill ='rgba(248, 250, 252, 0.85)';
+        let globeStroke ='#94a3b8';
+        let filamentStroke ='#64748b';
         let filamentWidth = 2.0;
 
         if (isLit) {
           if (v < 1.1) {
-            globeFill = '#fef3c7'; // dim warm amber
-            globeStroke = '#d97706';
-            filamentStroke = '#ea580c';
+            globeFill ='#fef3c7'; // dim warm amber
+            globeStroke ='#d97706';
+            filamentStroke ='#ea580c';
             filamentWidth = 2.5;
           } else if (v <= 3.0) {
-            globeFill = '#fef08a'; // bright warm yellow
-            globeStroke = '#ca8a04';
-            filamentStroke = '#facc15';
+            globeFill ='#fef08a'; // bright warm yellow
+            globeStroke ='#ca8a04';
+            filamentStroke ='#facc15';
             filamentWidth = 3.0;
           } else if (v <= 9.0) {
-            globeFill = '#fffbeb'; // brilliant incandescent white-yellow
-            globeStroke = '#eab308';
-            filamentStroke = '#ffffff';
+            globeFill ='#fffbeb'; // brilliant incandescent white-yellow
+            globeStroke ='#eab308';
+            filamentStroke ='#ffffff';
             filamentWidth = 3.5;
           } else {
-            globeFill = '#ffffff'; // blazing white-hot core
-            globeStroke = '#facc15';
-            filamentStroke = '#ffffff';
+            globeFill ='#ffffff'; // blazing white-hot core
+            globeStroke ='#facc15';
+            filamentStroke ='#ffffff';
             filamentWidth = 4.0;
           }
         }
 
         // Radiating light rays calculated from voltage
-        let raysSvg = '';
+        let raysSvg ='';
         if (isLit) {
           let rayCount = 5;
           let rayLength = 22;
@@ -3039,7 +3039,7 @@
           const rayWidth = Math.min(4.5, (2.0 + vi * 0.7).toFixed(1));
           const rayOpacity = Math.min(0.95, (0.45 + vi * 0.15).toFixed(2));
 
-          let raysLines = '';
+          let raysLines ='';
           for (let i = 0; i < rayCount; i++) {
             const angDeg = startAngle + i * angleStep;
             const angRad = (angDeg * Math.PI) / 180;
@@ -3047,10 +3047,10 @@
             const y1 = (cy + rInner * Math.sin(angRad)).toFixed(1);
             const x2 = (cx + rOuter * Math.cos(angRad)).toFixed(1);
             const y2 = (cy + rOuter * Math.sin(angRad)).toFixed(1);
-            raysLines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`;
+            raysLines +=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`;
           }
 
-          let sparkleLines = '';
+          let sparkleLines ='';
           if (v > 6.0) {
             const extraCount = rayCount - 1;
             for (let i = 0; i < extraCount; i++) {
@@ -3060,36 +3060,36 @@
               const y1 = (cy + (rInner + 4) * Math.sin(angRad)).toFixed(1);
               const x2 = (cx + (rOuter * 0.75) * Math.cos(angRad)).toFixed(1);
               const y2 = (cy + (rOuter * 0.75) * Math.sin(angRad)).toFixed(1);
-              sparkleLines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`;
+              sparkleLines +=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`;
             }
           }
 
-          raysSvg = `
+          raysSvg =`
             <g stroke="#facc15" stroke-width="${rayWidth}" stroke-linecap="round" opacity="${rayOpacity}">
               ${raysLines}
             </g>
-            ${sparkleLines ? `
+            ${sparkleLines ?`
               <g stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="${Math.min(0.9, rayOpacity)}">
                 ${sparkleLines}
               </g>
-            ` : ''}
-          `;
+` :''}
+`;
         }
 
         // Luminous Ambient Halo Aura
-        let haloSvg = '';
+        let haloSvg ='';
         if (isLit) {
           const haloR = Math.min(85, Math.round(20 + vi * 20));
           const haloOpacity = Math.min(0.85, (0.24 + vi * 0.18).toFixed(2));
-          haloSvg = `
+          haloSvg =`
             <circle cx="${cx}" cy="${cy}" r="${haloR}" fill="url(#bulb-radial-halo)" opacity="${haloOpacity}" pointer-events="none" />
             <circle cx="${cx}" cy="${cy}" r="${Math.round(haloR * 0.55)}" fill="#fef08a" opacity="${Math.min(0.65, (haloOpacity * 0.8).toFixed(2))}" filter="url(#glow-bulb)" pointer-events="none" />
-            ${v > 3.0 ? `<circle cx="${cx}" cy="${cy}" r="15" fill="#ffffff" opacity="${Math.min(0.95, (0.35 + vi * 0.18).toFixed(2))}" pointer-events="none" />` : ''}
-          `;
+            ${v > 3.0 ?`<circle cx="${cx}" cy="${cy}" r="15" fill="#ffffff" opacity="${Math.min(0.95, (0.35 + vi * 0.18).toFixed(2))}" pointer-events="none" />` :''}
+`;
         }
 
-        return `
-          ${isSelected ? `
+        return`
+          ${isSelected ?`
             <g class="selection-highlight">
               <rect x="-6" y="-58" width="${len + 12}" height="72" rx="12" class="selection-halo" />
               <circle cx="-6" cy="-58" r="3.5" class="selection-corner" />
@@ -3097,7 +3097,7 @@
               <circle cx="-6" cy="14" r="3.5" class="selection-corner" />
               <circle cx="${len + 6}" cy="14" r="3.5" class="selection-corner" />
             </g>
-          ` : ''}
+` :''}
           <line x1="0" y1="0" x2="${len}" y2="0" class="component-body-outline" stroke="transparent" stroke-width="40" />
           
           <!-- Radiance Halo Aura -->
@@ -3115,9 +3115,9 @@
           <circle cx="${cx}" cy="${cy}" r="22" fill="${globeFill}" stroke="${globeStroke}" stroke-width="2" />
           
           <!-- Unlit Glass Reflection Sheen -->
-          ${!isLit ? `
+          ${!isLit ?`
             <path d="M ${cx - 14} -32 A 16 16 0 0 1 ${cx} -38" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.6" stroke-linecap="round" />
-          ` : ''}
+` :''}
 
           <!-- Filament inside globe -->
           <path d="M ${len * 0.44} -10 L ${len * 0.47} -26 L ${len * 0.53} -26 L ${len * 0.56} -10" fill="none" stroke="${filamentStroke}" stroke-width="${filamentWidth}" />
@@ -3125,16 +3125,16 @@
           <!-- Connective terminal legs to v1 and v2 -->
           <line x1="0" y1="0" x2="${len * 0.3}" y2="0" stroke="#64748b" stroke-width="6" />
           <line x1="${len * 0.7}" y1="0" x2="${len}" y2="0" stroke="#64748b" stroke-width="6" />
-        `;
-      } else if (comp.type === 'resistor') {
+`;
+      } else if (comp.type ==='resistor') {
         // Resistor Keramik Gelang Warna (10 Ohm / Nilai Hambatan)
         const cx = len / 2;
         const rw = Math.max(48, len * 0.44);
         const rx1 = cx - rw / 2;
         const rx2 = cx + rw / 2;
         const resVal = comp.resistance || 10;
-        return `
-          ${isSelected ? `
+        return`
+          ${isSelected ?`
             <g class="selection-highlight">
               <rect x="-6" y="-22" width="${len + 12}" height="44" rx="8" class="selection-halo" />
               <circle cx="-6" cy="-22" r="3.5" class="selection-corner" />
@@ -3142,7 +3142,7 @@
               <circle cx="-6" cy="22" r="3.5" class="selection-corner" />
               <circle cx="${len + 6}" cy="22" r="3.5" class="selection-corner" />
             </g>
-          ` : ''}
+` :''}
           <line x1="0" y1="0" x2="${len}" y2="0" class="component-body-outline" stroke="transparent" stroke-width="36" />
           <!-- Leads -->
           <line x1="0" y1="0" x2="${rx1}" y2="0" stroke="#64748b" stroke-width="4.5" />
@@ -3159,11 +3159,11 @@
           <!-- Resistance Value Badge -->
           <rect x="${cx - 16}" y="14" width="32" height="13" rx="4" fill="rgba(15, 23, 42, 0.85)" stroke="#94a3b8" stroke-width="0.8" />
           <text x="${cx}" y="20.5" font-family="'Fredoka', sans-serif" font-size="8" font-weight="700" fill="#f8fafc" text-anchor="middle" dominant-baseline="central">${resVal} Ω</text>
-        `;
-      } else if (comp.type === 'switch') {
-        const isClosed = comp.state === 'closed';
-        return `
-          ${isSelected ? `
+`;
+      } else if (comp.type ==='switch') {
+        const isClosed = comp.state ==='closed';
+        return`
+          ${isSelected ?`
             <g class="selection-highlight">
               <rect x="-6" y="-36" width="${len + 12}" height="48" rx="10" class="selection-halo" />
               <circle cx="-6" cy="-36" r="3.5" class="selection-corner" />
@@ -3171,7 +3171,7 @@
               <circle cx="-6" cy="12" r="3.5" class="selection-corner" />
               <circle cx="${len + 6}" cy="12" r="3.5" class="selection-corner" />
             </g>
-          ` : ''}
+` :''}
           <line x1="0" y1="0" x2="${len}" y2="0" class="component-body-outline" stroke="transparent" stroke-width="40" />
           <!-- Base Plate -->
           <rect x="15" y="-8" width="${len - 30}" height="16" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" rx="4" />
@@ -3185,17 +3185,17 @@
             <line x1="15" y1="0" x2="${isClosed ? len - 20 : len * 0.7}" y2="${isClosed ? 0 : -28}" stroke="transparent" stroke-width="32" stroke-linecap="round" />
             <circle cx="${isClosed ? len - 20 : len * 0.7}" cy="${isClosed ? 0 : -28}" r="22" fill="transparent" />
             <!-- Visual pisau saklar -->
-            <line x1="20" y1="0" x2="${isClosed ? len - 20 : len * 0.7}" y2="${isClosed ? 0 : -28}" stroke="${isClosed ? '#22c55e' : '#ef4444'}" stroke-width="7" stroke-linecap="round" />
+            <line x1="20" y1="0" x2="${isClosed ? len - 20 : len * 0.7}" y2="${isClosed ? 0 : -28}" stroke="${isClosed ?'#22c55e' :'#ef4444'}" stroke-width="7" stroke-linecap="round" />
             <circle cx="${isClosed ? len - 20 : len * 0.7}" cy="${isClosed ? 0 : -28}" r="8" fill="#ffffff" stroke="#334155" stroke-width="2" />
           </g>
           <!-- Leads to ends -->
           <line x1="0" y1="0" x2="20" y2="0" stroke="#64748b" stroke-width="5" />
           <line x1="${len - 20}" y1="0" x2="${len}" y2="0" stroke="#64748b" stroke-width="5" />
-        `;
-      } else if (comp.type === 'nail') {
+`;
+      } else if (comp.type ==='nail') {
         // Paku Besi (Realistis Logam Steel Nail)
-        return `
-          ${isSelected ? `
+        return`
+          ${isSelected ?`
             <g class="selection-highlight">
               <rect x="-6" y="-18" width="${len + 12}" height="36" rx="8" class="selection-halo" />
               <circle cx="-6" cy="-18" r="3.5" class="selection-corner" />
@@ -3203,7 +3203,7 @@
               <circle cx="-6" cy="18" r="3.5" class="selection-corner" />
               <circle cx="${len + 6}" cy="18" r="3.5" class="selection-corner" />
             </g>
-          ` : ''}
+` :''}
           <line x1="0" y1="0" x2="${len}" y2="0" class="component-body-outline" stroke="transparent" stroke-width="36" />
           <!-- Leads -->
           <line x1="0" y1="0" x2="12" y2="0" stroke="#64748b" stroke-width="5" />
@@ -3223,12 +3223,12 @@
           <!-- Pointed Cone Tip -->
           <polygon points="${len - 26},-6 ${len - 12},0 ${len - 26},6" fill="#64748b" stroke="#334155" stroke-width="1.5" />
           <polygon points="${len - 26},-5 ${len - 13},0 ${len - 26},-1" fill="#cbd5e1" />
-        `;
-      } else if (comp.type === 'coin') {
+`;
+      } else if (comp.type ==='coin') {
         // Koin Emas (Realistis Koin Logam Berigi & Bintang Relief)
         const cx = len * 0.5;
-        return `
-          ${isSelected ? `
+        return`
+          ${isSelected ?`
             <g class="selection-highlight">
               <rect x="-6" y="-28" width="${len + 12}" height="56" rx="10" class="selection-halo" />
               <circle cx="-6" cy="-28" r="3.5" class="selection-corner" />
@@ -3236,7 +3236,7 @@
               <circle cx="-6" cy="28" r="3.5" class="selection-corner" />
               <circle cx="${len + 6}" cy="28" r="3.5" class="selection-corner" />
             </g>
-          ` : ''}
+` :''}
           <line x1="0" y1="0" x2="${len}" y2="0" class="component-body-outline" stroke="transparent" stroke-width="40" />
           <!-- Connecting terminal leads -->
           <line x1="0" y1="0" x2="${cx - 24}" y2="0" stroke="#64748b" stroke-width="5" />
@@ -3250,8 +3250,8 @@
           <polygon points="${cx},-9 ${cx + 3},-3 ${cx + 9},-3 ${cx + 4},1.5 ${cx + 6},8 ${cx},3.5 ${cx - 6},8 ${cx - 4},1.5 ${cx - 9},-3 ${cx - 3},-3" fill="#fef08a" stroke="#b45309" stroke-width="1" />
           <!-- Reflection Sheen Arc -->
           <path d="M ${cx - 15} -13 A 20 20 0 0 1 ${cx + 15} -13" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.7" stroke-linecap="round" />
-        `;
-      } else if (comp.type === 'eraser') {
+`;
+      } else if (comp.type ==='eraser') {
         // Penghapus Karet (Realistis Dual-Tone Eraser Pink & Biru dengan Sleeve Karton)
         const h = 26;
         const bX1 = 12;
@@ -3259,8 +3259,8 @@
         const sleeveW = Math.max(26, len * 0.28);
         const sX1 = (len - sleeveW) / 2;
         const sX2 = sX1 + sleeveW;
-        return `
-          ${isSelected ? `
+        return`
+          ${isSelected ?`
             <g class="selection-highlight">
               <rect x="-6" y="-20" width="${len + 12}" height="40" rx="8" class="selection-halo" />
               <circle cx="-6" cy="-20" r="3.5" class="selection-corner" />
@@ -3268,7 +3268,7 @@
               <circle cx="-6" cy="20" r="3.5" class="selection-corner" />
               <circle cx="${len + 6}" cy="20" r="3.5" class="selection-corner" />
             </g>
-          ` : ''}
+` :''}
           <line x1="0" y1="0" x2="${len}" y2="0" class="component-body-outline" stroke="transparent" stroke-width="36" />
           <!-- Connecting leads -->
           <line x1="0" y1="0" x2="${bX1}" y2="0" stroke="#64748b" stroke-width="4" />
@@ -3283,26 +3283,26 @@
           <rect x="${sX1}" y="-${h/2 + 2}" width="${sleeveW}" height="${h + 4}" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
           <rect x="${sX1 + 2}" y="-${h/2}" width="${sleeveW - 4}" height="4" fill="#0284c7" />
           <text x="${len * 0.5}" y="3" font-family="'Fredoka', sans-serif" font-size="8" font-weight="800" fill="#334155" text-anchor="middle">ERASER</text>
-        `;
-      } else if (comp.type === 'ruler') {
+`;
+      } else if (comp.type ==='ruler') {
         // Mistar / Penggaris Plastik & Kayu dengan Garis Ukuran Skala (Ticks) & Angka Centimeter Nyata
         const rw = len - 24;
-        let ticksSvg = '';
+        let ticksSvg ='';
         const tickStep = 6;
         let cmNum = 0;
         for (let tx = 18; tx <= len - 18; tx += tickStep) {
           const idx = Math.round((tx - 18) / tickStep);
           if (idx % 5 === 0) {
-            ticksSvg += `<line x1="${tx}" y1="-14" x2="${tx}" y2="-4" stroke="#854d0e" stroke-width="1.5" />`;
-            ticksSvg += `<text x="${tx}" y="1" font-family="'Fredoka', sans-serif" font-size="7" font-weight="800" fill="#78350f" text-anchor="middle">${cmNum}</text>`;
+            ticksSvg +=`<line x1="${tx}" y1="-14" x2="${tx}" y2="-4" stroke="#854d0e" stroke-width="1.5" />`;
+            ticksSvg +=`<text x="${tx}" y="1" font-family="'Fredoka', sans-serif" font-size="7" font-weight="800" fill="#78350f" text-anchor="middle">${cmNum}</text>`;
             cmNum++;
           } else {
-            ticksSvg += `<line x1="${tx}" y1="-14" x2="${tx}" y2="-9" stroke="#b45309" stroke-width="1" />`;
+            ticksSvg +=`<line x1="${tx}" y1="-14" x2="${tx}" y2="-9" stroke="#b45309" stroke-width="1" />`;
           }
         }
 
-        return `
-          ${isSelected ? `
+        return`
+          ${isSelected ?`
             <g class="selection-highlight">
               <rect x="-6" y="-20" width="${len + 12}" height="40" rx="8" class="selection-halo" />
               <circle cx="-6" cy="-20" r="3.5" class="selection-corner" />
@@ -3310,7 +3310,7 @@
               <circle cx="-6" cy="20" r="3.5" class="selection-corner" />
               <circle cx="${len + 6}" cy="20" r="3.5" class="selection-corner" />
             </g>
-          ` : ''}
+` :''}
           <line x1="0" y1="0" x2="${len}" y2="0" class="component-body-outline" stroke="transparent" stroke-width="36" />
           <!-- Terminals -->
           <line x1="0" y1="0" x2="12" y2="0" stroke="#64748b" stroke-width="4" />
@@ -3326,14 +3326,14 @@
           <!-- Corner metal binding clips -->
           <rect x="12" y="-8" width="4" height="16" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1" rx="1" />
           <rect x="${len - 16}" y="-8" width="4" height="16" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1" rx="1" />
-        `;
-      } else if (comp.type === 'dinamo') {
+`;
+      } else if (comp.type ==='dinamo') {
         // Dinamo Motor DC (Stator Silinder Logam, Poros As Vertikal Menghadap ke Atas & Baling-Baling Kipas Bebas Hambatan)
         const cx = len / 2;
         const propHubX = cx;
         const propHubY = -34;
-        return `
-          ${isSelected ? `
+        return`
+          ${isSelected ?`
             <g class="selection-highlight">
               <rect x="-6" y="-62" width="${len + 12}" height="86" rx="12" class="selection-halo" />
               <circle cx="-6" cy="-62" r="3.5" class="selection-corner" />
@@ -3341,7 +3341,7 @@
               <circle cx="-6" cy="24" r="3.5" class="selection-corner" />
               <circle cx="${len + 6}" cy="24" r="3.5" class="selection-corner" />
             </g>
-          ` : ''}
+` :''}
           <line x1="0" y1="0" x2="${len}" y2="0" class="component-body-outline" stroke="transparent" stroke-width="44" />
 
           <!-- Terminal (-) Kiri (Terbuka dan Bebas Hambatan) -->
@@ -3386,27 +3386,27 @@
             <circle cx="${propHubX}" cy="${propHubY}" r="5.5" fill="#f8fafc" stroke="#0284c7" stroke-width="2" />
             <circle cx="${propHubX}" cy="${propHubY}" r="2.5" fill="#0284c7" />
           </g>
-        `;
-      } else if (comp.type === 'solar') {
+`;
+      } else if (comp.type ==='solar') {
         // Panel Surya Fotovoltaik (Silikon Monokristalin, Kisi Busbar & Frame Aluminium)
         const frameW = len - 28;
         const cellW = (frameW - 10) / 4;
         const cellH = 19;
-        let cellsSvg = '';
+        let cellsSvg ='';
         for (let r = 0; r < 2; r++) {
           const cy = -21 + r * 22;
           for (let c = 0; c < 4; c++) {
             const cx = 19 + c * cellW;
-            cellsSvg += `
+            cellsSvg +=`
               <rect x="${cx}" y="${cy}" width="${cellW - 2}" height="${cellH}" fill="#1e3a8a" stroke="#1d4ed8" stroke-width="0.8" rx="1.5" />
               <line x1="${cx + (cellW - 2) / 2}" y1="${cy}" x2="${cx + (cellW - 2) / 2}" y2="${cy + cellH}" stroke="#93c5fd" stroke-width="0.8" opacity="0.8" />
               <line x1="${cx}" y1="${cy + cellH / 2}" x2="${cx + cellW - 2}" y2="${cy + cellH / 2}" stroke="#60a5fa" stroke-width="0.5" opacity="0.5" stroke-dasharray="2 2" />
-            `;
+`;
           }
         }
 
-        return `
-          ${isSelected ? `
+        return`
+          ${isSelected ?`
             <g class="selection-highlight">
               <rect x="-6" y="-36" width="${len + 12}" height="72" rx="12" class="selection-halo" />
               <circle cx="-6" cy="-36" r="3.5" class="selection-corner" />
@@ -3414,7 +3414,7 @@
               <circle cx="-6" cy="36" r="3.5" class="selection-corner" />
               <circle cx="${len + 6}" cy="36" r="3.5" class="selection-corner" />
             </g>
-          ` : ''}
+` :''}
           <line x1="0" y1="0" x2="${len}" y2="0" class="component-body-outline" stroke="transparent" stroke-width="44" />
           <!-- Terminal (-) Kiri -->
           <line x1="0" y1="0" x2="14" y2="0" stroke="#64748b" stroke-width="5" />
@@ -3440,13 +3440,13 @@
           <!-- Badge Tegangan Surya Terang -->
           <g transform="translate(${len * 0.5}, 0)">
             <rect x="-26" y="-8.5" width="52" height="17" rx="8.5" fill="rgba(15, 23, 42, 0.9)" stroke="#f59e0b" stroke-width="1.5" />
-            <text x="0" y="0" font-family="'Fredoka', sans-serif" font-size="9" font-weight="700" fill="#fef08a" text-anchor="middle" dominant-baseline="central">☀️ ${(comp.voltage !== undefined ? comp.voltage : 3.0).toFixed(1)}V</text>
+            <text x="0" y="0" font-family="'Fredoka', sans-serif" font-size="9" font-weight="700" fill="#fef08a" text-anchor="middle" dominant-baseline="central"> ${(comp.voltage !== undefined ? comp.voltage : 3.0).toFixed(1)}V</text>
           </g>
-        `;
-      } else if (comp.type === 'ammeter') {
-        const valStr = comp.isShorted ? '> 10 A' : `${(comp.measuredCurrent || 0).toFixed(2)} A`;
-        return `
-          ${isSelected ? `
+`;
+      } else if (comp.type ==='ammeter') {
+        const valStr = comp.isShorted ?'> 10 A' :`${(comp.measuredCurrent || 0).toFixed(2)} A`;
+        return`
+          ${isSelected ?`
             <g class="selection-highlight">
               <rect x="-6" y="-24" width="${len + 12}" height="48" rx="10" class="selection-halo" />
               <circle cx="-6" cy="-24" r="3.5" class="selection-corner" />
@@ -3454,7 +3454,7 @@
               <circle cx="-6" cy="24" r="3.5" class="selection-corner" />
               <circle cx="${len + 6}" cy="24" r="3.5" class="selection-corner" />
             </g>
-          ` : ''}
+` :''}
           <line x1="0" y1="0" x2="${len}" y2="0" class="component-body-outline" stroke="transparent" stroke-width="40" />
           <!-- Terminal (-) Kiri -->
           <line x1="0" y1="0" x2="16" y2="0" stroke="#64748b" stroke-width="5" />
@@ -3474,8 +3474,8 @@
           <rect x="22" y="-4" width="${len - 44}" height="20" fill="#064e3b" stroke="#047857" stroke-width="1.2" rx="3" />
           <!-- Nilai Arus Digital Hijau Terang -->
           <text x="${len * 0.5}" y="7" font-family="'JetBrains Mono', monospace, sans-serif" font-size="11" font-weight="900" fill="#4ade80" text-anchor="middle" dominant-baseline="central">${valStr}</text>
-        `;
-      } else if (comp.type === 'voltmeter') {
+`;
+      } else if (comp.type ==='voltmeter') {
         const v1 = this.vertices.get(comp.v1Id);
         const v2 = this.vertices.get(comp.v2Id);
         let measuredV = 0;
@@ -3484,9 +3484,9 @@
           const p2 = this.vertexPotentials.has(v2.id) ? this.vertexPotentials.get(v2.id) : 0;
           measuredV = Math.abs(p1 - p2);
         }
-        const valStr = `${measuredV.toFixed(2)} V`;
-        return `
-          ${isSelected ? `
+        const valStr =`${measuredV.toFixed(2)} V`;
+        return`
+          ${isSelected ?`
             <g class="selection-highlight">
               <rect x="-6" y="-24" width="${len + 12}" height="48" rx="10" class="selection-halo" />
               <circle cx="-6" cy="-24" r="3.5" class="selection-corner" />
@@ -3494,7 +3494,7 @@
               <circle cx="-6" cy="24" r="3.5" class="selection-corner" />
               <circle cx="${len + 6}" cy="24" r="3.5" class="selection-corner" />
             </g>
-          ` : ''}
+` :''}
           <line x1="0" y1="0" x2="${len}" y2="0" class="component-body-outline" stroke="transparent" stroke-width="40" />
           <!-- Terminal (-) Kiri -->
           <line x1="0" y1="0" x2="16" y2="0" stroke="#64748b" stroke-width="5" />
@@ -3514,11 +3514,11 @@
           <rect x="22" y="-4" width="${len - 44}" height="20" fill="#451a03" stroke="#b45309" stroke-width="1.2" rx="3" />
           <!-- Nilai Tegangan Digital Kuning Emas Terang -->
           <text x="${len * 0.5}" y="7" font-family="'JetBrains Mono', monospace, sans-serif" font-size="11" font-weight="900" fill="#fef08a" text-anchor="middle" dominant-baseline="central">${valStr}</text>
-        `;
+`;
       } else {
         // Fallback for other items
-        return `
-          ${isSelected ? `
+        return`
+          ${isSelected ?`
             <g class="selection-highlight">
               <rect x="-6" y="-20" width="${len + 12}" height="40" rx="10" class="selection-halo" />
               <circle cx="-6" cy="-20" r="3.5" class="selection-corner" />
@@ -3526,14 +3526,14 @@
               <circle cx="-6" cy="20" r="3.5" class="selection-corner" />
               <circle cx="${len + 6}" cy="20" r="3.5" class="selection-corner" />
             </g>
-          ` : ''}
+` :''}
           <line x1="0" y1="0" x2="${len}" y2="0" class="component-body-outline" stroke="transparent" stroke-width="40" />
           <rect x="15" y="-12" width="${len - 30}" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="6" />
-          <text x="${len * 0.35}" y="0" font-size="16" dominant-baseline="central" text-anchor="middle">${comp.def.icon || '📦'}</text>
+          <text x="${len * 0.35}" y="0" font-size="16" dominant-baseline="central" text-anchor="middle">${comp.def.icon ||''}</text>
           <text x="${len * 0.65}" y="0" font-family="'Fredoka', sans-serif" font-size="10" font-weight="700" fill="#475569" dominant-baseline="central" text-anchor="middle">${comp.def.title}</text>
           <line x1="0" y1="0" x2="15" y2="0" stroke="#64748b" stroke-width="5" />
           <line x1="${len - 15}" y1="0" x2="${len}" y2="0" stroke="#64748b" stroke-width="5" />
-        `;
+`;
       }
     }
 
@@ -3551,7 +3551,7 @@
         const isAnyShorted = this.components.some(c => c.isShorted);
         let totalCurrent = 0;
         this.components.forEach(c => {
-          if (c.type === 'battery' || c.type === 'solar') {
+          if (c.type ==='battery' || c.type ==='solar') {
             if (c.measuredCurrent) totalCurrent += c.measuredCurrent;
           }
         });
@@ -3566,7 +3566,7 @@
 
         // Putar baling-baling dinamo secara dinamis per komponen berdasarkan tegangan terukur
         this.components.forEach(c => {
-          if (c.type === 'dinamo') {
+          if (c.type ==='dinamo') {
             const v = (c.isConducting && !c.isShorted && c.measuredVoltage !== undefined) ? c.measuredVoltage : 0;
             if (v > 0.05) {
               const vRatio = v / 1.5;
@@ -3587,7 +3587,7 @@
                 const len = c.def ? c.def.defaultLen : 110;
                 const propHubX = len / 2;
                 const propHubY = -34;
-                propGroup.setAttribute('transform', `rotate(${c.spinAngle.toFixed(1)}, ${propHubX}, ${propHubY})`);
+                propGroup.setAttribute('transform',`rotate(${c.spinAngle.toFixed(1)}, ${propHubX}, ${propHubY})`);
               }
 
               const blurEl = document.getElementById(`dinamo-blur-${c.id}`);
@@ -3596,13 +3596,13 @@
                   const blurOpacity = Math.min(0.75, (0.2 + (v / 24) * 0.55).toFixed(2));
                   blurEl.setAttribute('opacity', blurOpacity);
                 } else {
-                  blurEl.setAttribute('opacity', '0');
+                  blurEl.setAttribute('opacity','0');
                 }
               }
             } else {
               // Baling-baling berhenti jika tidak ada tegangan / rangkaian terbuka
               const blurEl = document.getElementById(`dinamo-blur-${c.id}`);
-              if (blurEl) blurEl.setAttribute('opacity', '0');
+              if (blurEl) blurEl.setAttribute('opacity','0');
             }
           }
         });
@@ -3614,25 +3614,25 @@
     }
 
     renderParticles() {
-      if (this.flowMode === 'none') {
-        if (this.electronsGroup.hasChildNodes()) this.electronsGroup.innerHTML = '';
+      if (this.flowMode ==='none') {
+        if (this.electronsGroup.hasChildNodes()) this.electronsGroup.innerHTML ='';
         return;
       }
 
       const conductingComps = this.components.filter(c => c.isConducting);
       if (conductingComps.length === 0 || (this.circuitVoltage <= 0 && !this.components.some(c => c.isShorted))) {
-        if (this.electronsGroup.hasChildNodes()) this.electronsGroup.innerHTML = '';
+        if (this.electronsGroup.hasChildNodes()) this.electronsGroup.innerHTML ='';
         return;
       }
 
-      this.electronsGroup.innerHTML = '';
+      this.electronsGroup.innerHTML ='';
 
       conductingComps.forEach(comp => {
         // Arah aliran:
         // Arus konvensional: mengalir dari comp.currentFromVId ke comp.currentToVId (+ ke -)
         // Aliran elektron: mengalir dari comp.currentToVId ke comp.currentFromVId (- ke +)
         let startVId, endVId;
-        if (this.flowMode === 'electrons') {
+        if (this.flowMode ==='electrons') {
           startVId = comp.currentToVId || comp.v2Id;
           endVId = comp.currentFromVId || comp.v1Id;
         } else {
@@ -3658,29 +3658,29 @@
           const px = vStart.x + dx * progress;
           const py = vStart.y + dy * progress;
 
-          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          const g = document.createElementNS('http://www.w3.org/2000/svg','g');
 
-          if (this.flowMode === 'electrons') {
-            g.setAttribute('class', 'electron-particle');
-            g.setAttribute('transform', `translate(${px}, ${py})`);
+          if (this.flowMode ==='electrons') {
+            g.setAttribute('class','electron-particle');
+            g.setAttribute('transform',`translate(${px}, ${py})`);
 
-            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-            circle.setAttribute('class', 'electron-circle');
-            circle.setAttribute('r', '7');
+            const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+            circle.setAttribute('class','electron-circle');
+            circle.setAttribute('r','7');
             g.appendChild(circle);
 
-            const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-            text.setAttribute('class', 'electron-text');
-            text.textContent = '−';
+            const text = document.createElementNS('http://www.w3.org/2000/svg','text');
+            text.setAttribute('class','electron-text');
+            text.textContent ='−';
             g.appendChild(text);
           } else {
             // Arus Konvensional: Panah oranye terarah
-            g.setAttribute('class', 'current-arrow-particle');
-            g.setAttribute('transform', `translate(${px}, ${py}) rotate(${angle})`);
+            g.setAttribute('class','current-arrow-particle');
+            g.setAttribute('transform',`translate(${px}, ${py}) rotate(${angle})`);
 
-            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            path.setAttribute('class', 'current-arrow-shape');
-            path.setAttribute('d', 'M -6 -5 L 5 0 L -6 5 L -3 0 Z');
+            const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+            path.setAttribute('class','current-arrow-shape');
+            path.setAttribute('d','M -6 -5 L 5 0 L -6 5 L -3 0 Z');
             g.appendChild(path);
           }
 
@@ -3698,26 +3698,26 @@
       document.getElementById('mission-badge').textContent = mission.badge;
       const lvlEl = document.getElementById('mission-level');
       if (lvlEl) {
-        lvlEl.textContent = mission.level || 'Dasar';
-        lvlEl.className = 'mission-level level-' + (mission.level || 'dasar').toLowerCase();
+        lvlEl.textContent = mission.level ||'Dasar';
+        lvlEl.className ='mission-level level-' + (mission.level ||'dasar').toLowerCase();
       }
-      document.getElementById('mission-text').textContent = `${mission.title}: ${mission.instruction}`;
+      document.getElementById('mission-text').textContent =`${mission.title}: ${mission.instruction}`;
       const hintBox = document.getElementById('mission-hint-box');
       const hintBtn = document.getElementById('btn-mission-hint');
       if (hintBox && hintBtn) {
         if (this.missionHintStep <= 0) {
           hintBox.classList.add('hidden');
-          hintBox.innerHTML = '';
-          hintBtn.innerHTML = '💡 <span class="mission-nav-full">Petunjuk</span><span class="mission-nav-short">Hint</span>';
+          hintBox.innerHTML ='';
+          hintBtn.innerHTML =' <span class="mission-nav-full">Petunjuk</span><span class="mission-nav-short">Hint</span>';
         } else {
           hintBox.classList.remove('hidden');
           hintBox.innerHTML = mission.hints
             .slice(0, this.missionHintStep)
-            .map((h, i) => `<div><strong>Petunjuk ${i + 1}:</strong> ${h}</div>`)
+            .map((h, i) =>`<div><strong>Petunjuk ${i + 1}:</strong> ${h}</div>`)
             .join('');
           hintBtn.innerHTML = this.missionHintStep < mission.hints.length
-            ? '💡 <span class="mission-nav-full">Petunjuk Lagi</span><span class="mission-nav-short">Lagi</span>'
-            : '💡 <span class="mission-nav-full">Lengkap</span><span class="mission-nav-short">Max</span>';
+            ?' <span class="mission-nav-full">Petunjuk Lagi</span><span class="mission-nav-short">Lagi</span>'
+            :' <span class="mission-nav-full">Lengkap</span><span class="mission-nav-short">Max</span>';
         }
       }
       this.checkMissions();
@@ -3729,14 +3729,14 @@
         this.currentMissionIdx++;
         this.missionHintStep = 0;
         this.updateMissionUI();
-        this.showToast(`Memulai ${MISSIONS[this.currentMissionIdx].badge}! 🚀`, 'normal');
+        this.showToast(`Memulai ${MISSIONS[this.currentMissionIdx].badge}!`,'normal');
       } else {
-        this.showToast('Selamat! Semua misi telah diselesaikan dengan gemilang! 🏆🌟', 'success');
+        this.showToast('Selamat! Semua misi telah diselesaikan dengan gemilang!','success');
       }
     }
 
     checkMissions() {
-      if (this.currentMode !== 'missions') return;
+      if (this.currentMode !=='missions') return;
       const mission = MISSIONS[this.currentMissionIdx];
       if (!mission) return;
 
@@ -3745,11 +3745,11 @@
         this.sound.playFanfare();
 
         const modalSuccess = document.getElementById('modal-success');
-        document.getElementById('celebrate-title').textContent = `${mission.badge} Berhasil! 🎉`;
-        document.getElementById('celebrate-desc').textContent = `Hebat! Kamu berhasil menyelesaikan: "${mission.title}".`;
+        document.getElementById('celebrate-title').textContent =`${mission.badge} Berhasil!`;
+        document.getElementById('celebrate-desc').textContent =`Hebat! Kamu berhasil menyelesaikan: "${mission.title}".`;
         const explainEl = document.getElementById('celebrate-explain');
         if (explainEl) {
-          explainEl.innerHTML = `<strong>Penjelasan Konsep:</strong> ${mission.explain || ''}`;
+          explainEl.innerHTML =`<strong>Penjelasan Konsep:</strong> ${mission.explain ||''}`;
         }
         modalSuccess.classList.remove('hidden');
       }
@@ -3780,12 +3780,12 @@
       const footer = document.getElementById('quiz-footer');
       const modal = document.getElementById('modal-quiz');
       if (!body || !footer) return;
-      const letters = ['A', 'B', 'C', 'D'];
+      const letters = ['A','B','C','D'];
       const { questions, idx, answers, locked } = this.quizSession;
 
       if (!questions.length) {
-        body.innerHTML = '<p style="text-align:center;color:#475569;">Bank soal belum dimuat.</p>';
-        footer.innerHTML = '';
+        body.innerHTML ='<p style="text-align:center;color:#475569;">Bank soal belum dimuat.</p>';
+        footer.innerHTML ='';
         return;
       }
 
@@ -3793,35 +3793,35 @@
         const correctCount = answers.filter(a => a.correct).length;
         const pct = Math.round((correctCount / questions.length) * 100);
         const msg = correctCount === 5
-          ? 'Luar biasa! Pemahaman rangkaian listrikmu sangat kuat!'
+          ?'Luar biasa! Pemahaman rangkaian listrikmu sangat kuat!'
           : correctCount >= 3
-          ? 'Bagus sekali! Simak pembahasan di bawah agar makin paham.'
-          : 'Ayo coba lagi! Baca pembahasan tiap soal lalu uji kembali di papan kerja.';
+          ?'Bagus sekali! Simak pembahasan di bawah agar makin paham.'
+          :'Ayo coba lagi! Baca pembahasan tiap soal lalu uji kembali di papan kerja.';
         const reviewHtml = questions.map((q, i) => {
           const a = answers[i];
-          return `
-            <div class="quiz-review-item ${a.correct ? 'is-right' : 'is-wrong'}">
+          return`
+            <div class="quiz-review-item ${a.correct ?'is-right' :'is-wrong'}">
               <div class="quiz-review-head">
                 <span>${i + 1}. ${q.q}</span>
-                <strong>${a.correct ? 'Benar' : 'Salah'}</strong>
+                <strong>${a.correct ?'Benar' :'Salah'}</strong>
               </div>
               <div class="quiz-review-key"><strong>Kunci Jawaban:</strong> ${letters[q.answer]}. ${q.options[q.answer]}</div>
               <div class="quiz-review-exp">${q.explain}</div>
             </div>
-          `;
+`;
         }).join('');
-        body.innerHTML = `
+        body.innerHTML =`
           <div class="quiz-score-box">
             <div class="quiz-score-label">SKOR AKHIR</div>
             <div class="quiz-score-val">${correctCount}/${questions.length} <span>(${pct}%)</span></div>
             <p>${msg}</p>
           </div>
           <div class="quiz-review-list">${reviewHtml}</div>
-        `;
-        footer.innerHTML = `
+`;
+        footer.innerHTML =`
           <button type="button" id="btn-quiz-done-close" class="btn-modal-secondary">Kembali ke Lab</button>
           <button type="button" id="btn-quiz-retry" class="btn-modal-action">Ulangi (5 Soal Baru)</button>
-        `;
+`;
         document.getElementById('btn-quiz-done-close').addEventListener('click', () => modal && modal.classList.add('hidden'));
         document.getElementById('btn-quiz-retry').addEventListener('click', () => this.startQuiz());
         if (correctCount >= 4) this.sound.playFanfare();
@@ -3830,39 +3830,39 @@
 
       const q = questions[idx];
       const chosen = answers[idx] ? answers[idx].choice : null;
-      const lvlCls = (q.level || 'Dasar').toLowerCase();
+      const lvlCls = (q.level ||'Dasar').toLowerCase();
       const optsHtml = q.options.map((opt, oi) => {
-        let stateCls = '';
-        let tag = '';
+        let stateCls ='';
+        let tag ='';
         if (locked) {
           if (oi === q.answer) {
-            stateCls = 'is-key';
-            tag = '<span class="quiz-opt-tag">Kunci</span>';
+            stateCls ='is-key';
+            tag ='<span class="quiz-opt-tag">Kunci</span>';
           } else if (oi === chosen) {
-            stateCls = 'is-wrong';
-            tag = '<span class="quiz-opt-tag">Pilihanmu</span>';
+            stateCls ='is-wrong';
+            tag ='<span class="quiz-opt-tag">Pilihanmu</span>';
           } else {
-            stateCls = 'is-dim';
+            stateCls ='is-dim';
           }
         }
-        return `
-          <button type="button" class="quiz-opt ${stateCls}" data-oi="${oi}" ${locked ? 'disabled' : ''}>
+        return`
+          <button type="button" class="quiz-opt ${stateCls}" data-oi="${oi}" ${locked ?'disabled' :''}>
             <span class="quiz-opt-letter">${letters[oi]}</span>
             <span class="quiz-opt-text">${opt}</span>
             ${tag}
           </button>
-        `;
+`;
       }).join('');
 
-      const feedbackHtml = locked ? `
-        <div class="quiz-feedback ${chosen === q.answer ? 'is-right' : 'is-wrong'}">
-          <div class="quiz-feedback-title">${chosen === q.answer ? 'Jawaban Benar!' : 'Kurang Tepat — Lihat Kunci Jawaban'}</div>
+      const feedbackHtml = locked ?`
+        <div class="quiz-feedback ${chosen === q.answer ?'is-right' :'is-wrong'}">
+          <div class="quiz-feedback-title">${chosen === q.answer ?'Jawaban Benar!' :'Kurang Tepat — Lihat Kunci Jawaban'}</div>
           <div><strong>Kunci:</strong> ${letters[q.answer]}. ${q.options[q.answer]}</div>
           <div class="quiz-feedback-exp">${q.explain}</div>
         </div>
-      ` : '';
+` :'';
 
-      body.innerHTML = `
+      body.innerHTML =`
         <div class="quiz-meta-row">
           <div class="quiz-badges">
             <span class="quiz-num-badge">Soal ${idx + 1}/${questions.length}</span>
@@ -3877,14 +3877,14 @@
         <p class="quiz-question">${q.q}</p>
         <div class="quiz-options">${optsHtml}</div>
         ${feedbackHtml}
-      `;
+`;
 
-      footer.innerHTML = `
+      footer.innerHTML =`
         <button type="button" id="btn-quiz-reroll" class="btn-modal-secondary">Acak Ulang</button>
-        <button type="button" id="btn-quiz-next" class="btn-modal-action" ${locked ? '' : 'disabled'}>
-          ${idx === questions.length - 1 ? 'Lihat Skor Akhir' : 'Soal Berikutnya'}
+        <button type="button" id="btn-quiz-next" class="btn-modal-action" ${locked ?'' :'disabled'}>
+          ${idx === questions.length - 1 ?'Lihat Skor Akhir' :'Soal Berikutnya'}
         </button>
-      `;
+`;
 
       body.querySelectorAll('.quiz-opt').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3911,33 +3911,33 @@
       if (!this.statusToast) return;
       const applyPos = () => {
         const missionBar = this.missionBar || document.getElementById('mission-bar');
-        const isMissionActive = this.currentMode === 'missions' && missionBar && !missionBar.classList.contains('hidden');
+        const isMissionActive = this.currentMode ==='missions' && missionBar && !missionBar.classList.contains('hidden');
         const referenceElem = isMissionActive ? missionBar : (this.header || document.querySelector('.app-header'));
         if (referenceElem) {
           const rect = referenceElem.getBoundingClientRect();
           const targetTop = Math.max(70, Math.round(rect.bottom + 10));
-          this.statusToast.style.top = `${targetTop}px`;
+          this.statusToast.style.top =`${targetTop}px`;
         }
       };
       applyPos();
       requestAnimationFrame(applyPos);
     }
 
-    showToast(message, type = 'normal') {
+    showToast(message, type ='normal') {
       if (this.toastTimer) {
         clearTimeout(this.toastTimer);
         this.toastTimer = null;
       }
       this.statusMsg.textContent = message;
-      this.statusToast.className = 'status-toast';
-      if (type === 'alert') {
+      this.statusToast.className ='status-toast';
+      if (type ==='alert') {
         this.statusToast.classList.add('alert');
-        this.statusIcon.textContent = '⚠️';
-      } else if (type === 'success') {
+        this.statusIcon.innerHTML ='<svg class="wd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;display:inline-block;vertical-align:-0.14em;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" fill="#F59E0B" fill-opacity="0.24"/><path d="M12 9v4M12 17h.01"/></svg>';
+      } else if (type ==='success') {
         this.statusToast.classList.add('success');
-        this.statusIcon.textContent = '🎉';
+        this.statusIcon.innerHTML ='<svg class="wd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;display:inline-block;vertical-align:-0.14em;"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="#F59E0B" fill-opacity="0.22"/></svg>';
       } else {
-        this.statusIcon.textContent = '💡';
+        this.statusIcon.innerHTML ='<svg class="wd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;display:inline-block;vertical-align:-0.14em;"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.1 1.3 1.2 2.1h4.6c.1-.8.5-1.6 1.2-2.1A6 6 0 0 0 12 3Z" fill="#FACC15" fill-opacity="0.35"/></svg>';
       }
 
       // Pastikan posisi melayang selalu tepat di bawah header atau bilah misi kuning
