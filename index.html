@@ -367,6 +367,15 @@
       <!-- Right Header Utility -->
       <div class="flex items-center gap-2 shrink-0">
         <button
+          id="btn-fullscreen"
+          type="button"
+          title="Layar Penuh"
+          aria-label="Masuk atau keluar layar penuh"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] shrink-0 shadow-sm transition-colors"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        </button>
+        <button
           id="btn-open-help"
           type="button"
           title="Petunjuk penggunaan portal"
@@ -2097,6 +2106,31 @@
     document.getElementById("btn-close-help").addEventListener("click", closeHelp);
     document.getElementById("btn-help-ok").addEventListener("click", closeHelp);
     elHelpModal.addEventListener("click", (e) => { if (e.target === elHelpModal) closeHelp(); });
+
+    // Fullscreen toggle (Portal Utama)
+    const btnPortalFs = document.getElementById("btn-fullscreen");
+    if (btnPortalFs) {
+      const icoExp = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>`;
+      const icoExt = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>`;
+      const isFs = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      const syncPortalFs = () => {
+        const active = isFs();
+        btnPortalFs.innerHTML = active ? icoExt : icoExp;
+        btnPortalFs.title = active ? "Keluar Layar Penuh" : "Layar Penuh";
+      };
+      btnPortalFs.addEventListener("click", () => {
+        const el = document.documentElement;
+        if (!isFs()) {
+          const req = el.requestFullscreen || el.webkitRequestFullscreen;
+          if (req) { const p = req.call(el); if (p && p.catch) p.catch(() => {}); }
+        } else {
+          const ex = document.exitFullscreen || document.webkitExitFullscreen;
+          if (ex) { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); }
+        }
+      });
+      document.addEventListener("fullscreenchange", syncPortalFs);
+      document.addEventListener("webkitfullscreenchange", syncPortalFs);
+    }
 
     // Keyboard shortcuts: "/" fokus search, "Esc" tutup modal
     document.addEventListener("keydown", (e) => {
