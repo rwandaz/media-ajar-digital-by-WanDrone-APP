@@ -33,7 +33,7 @@ Total Katalog: **39 media** (**2 Tersedia**, **37 Segera Hadir**).
 - **Bunyi CP:** Memahami gejala kelistrikan, rangkaian seri & paralel, perubahan energi listrik, serta benda konduktor dan isolator.
 - **Folder / URL:** `Rangkaian%20Listrik/`
 
-**Deskripsi:** Rakit kabel fisik fleksibel dengan snap magnetik, baterai & panel surya 0–24V, saklar, bohlam pijar, dinamo berputar, resistor 10Ω, benda uji konduktor/isolator, serta Voltmeter & Amperemeter digital. Lengkap Mode Lab Bebas dan 6 Tantangan Misi.
+**Deskripsi:** Rakit rangkaian listrik dengan kabel, baterai, saklar, lampu, dan dinamo. Uji benda konduktor maupun isolator lengkap dengan 6 tantangan misi.
 
 ### #01 — Lab Pemanas & Pendingin Wujud Zat
 
@@ -44,7 +44,7 @@ Total Katalog: **39 media** (**2 Tersedia**, **37 Segera Hadir**).
 - **Bunyi CP:** Menyimpulkan proses perubahan wujud zat.
 - **Folder / URL:** `Perubahan%20Wujud%20Zat/`
 
-**Deskripsi:** Simulator ruang eksperimen zat (air, lilin, cokelat, mentega, kamper, es kering). Murid meletakkan zat ke wadah di atas kompor/freezer/ruang terbuka, menggeser slider suhu (-20°C s.d. 120°C), dan melihat partikel molekul bergerak rapat/renggang/bebas 60 FPS lengkap dengan termometer digital, label proses (mencair, membeku, menguap, mengembun, menyublim, mengkristal), dan grafik suhu real-time. Dilengkapi Mode Lab Bebas dan Tantangan Misi (6 level).
+**Deskripsi:** Atur suhu dari -20°C hingga 120°C untuk mengamati 6 zat mencair, membeku, menguap, mengembun, menyublim, dan mengkristal beserta gerak partikelnya.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -63,7 +63,7 @@ Buatkan satu file index.html lengkap (HTML/CSS/JS, Tailwind CSS CDN, font Fredok
 - **Kode CP:** `CP-B-IPAS-01`
 - **Bunyi CP:** Menjelaskan sumber dan bentuk energi, serta proses perubahan bentuk energi dalam kehidupan sehari-hari.
 
-**Deskripsi:** Mirip Simulasi Rangkaian Listrik: murid merangkai Sumber Energi → Konverter → Output dengan snap magnetik (contoh: Matahari → Panel Surya → Lampu; Angin → Kincir → Generator → Kipas; Makanan → Sepeda → Dinamo → Bohlam; Air Terjun → Turbin → TV). Setiap blok menampilkan batang energi berwarna (kimia, gerak, cahaya, panas, listrik, bunyi) yang mengalir dan berubah warna saat berpindah blok.
+**Deskripsi:** Rangkai sumber energi, alat pengubah, dan hasil kerja seperti panel surya hingga kipas. Amati aliran energi yang berubah bentuk di setiap tahap.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -82,7 +82,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-B-IPAS-01`
 - **Bunyi CP:** Membedakan jenis gaya dan pengaruhnya terhadap arah, gerak, dan bentuk benda.
 
-**Deskripsi:** Lintasan fisika 2D interaktif dengan 4 stasiun mini: (1) Tarik-Dorong & Gesek (dorong kotak di es, kayu, karpet, aspal dengan vektor panah gaya Newton), (2) Magnet (geser dua magnet batang N/S tarik-menarik & tolak-menolak + uji benda logam/kayu), (3) Pegas/Elastis (ketapel/pegas tarik), (4) Gravitasi (jatuhkan bola/bulu di udara vs hampa).
+**Deskripsi:** Uji gaya dorong, gesek, magnet, pegas, dan gravitasi di empat stasiun interaktif untuk melihat pengaruhnya terhadap gerak benda.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -101,7 +101,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-B-IPAS-01`
 - **Bunyi CP:** Menganalisis siklus hidup makhluk hidup dan upaya pelestariannya; solusi pelestarian SDA sebagai mitigasi perubahan iklim.
 
-**Deskripsi:** Dua modul terhubung: (1) Roda Siklus Hidup drag-and-drop (kupu-kupu, katak, belalang, nyamuk, ayam, tanaman kacang) yang langsung hidup beranimasi bila urutannya benar; (2) Simulator Pulau Hijau: murid menambah/mengurangi pohon, kendaraan, pabrik, panel surya, dan pemilahan sampah sambil memantau meteran Suhu Bumi, Kualitas Udara, dan Ketersediaan Air.
+**Deskripsi:** Susun urutan siklus hidup makhluk hidup dan kelola Pulau Hijau dengan mengatur pohon, kendaraan, serta sampah demi menjaga lingkungan.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -120,7 +120,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-B-IPAS-01`
 - **Bunyi CP:** Menjelaskan bentuk dan fungsi pancaindra.
 
-**Deskripsi:** Murid memilih salah satu dari 5 indra (Mata, Telinga, Hidung, Lidah, Kulit), melakukan simulasi rangsangan langsung (mis. atur terang/gelap pada mata melihat pupil membesar/mengecil; sentuh es/air hangat pada kulit; dekatkan suara keras/pelan pada telinga), dan memasangkan bagian organ dengan fungsinya.
+**Deskripsi:** Jelajahi fungsi mata, telinga, hidung, lidah, dan kulit melalui simulasi rangsangan langsung serta permainan mencocokkan bagian organ.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -139,7 +139,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-B-IPAS-01`
 - **Bunyi CP:** Mengenali letak kabupaten/kota & provinsi via peta digital; ragam bentang alam & profesi; nilai mata uang & mengelola keuangan bijak.
 
-**Deskripsi:** Gabungan 2 wahana: (1) Peta Bentang Alam (pantai, dataran rendah, perbukitan, pegunungan, sungai) di mana murid menyeret ikon profesi, rumah adat, dan komoditas ke wilayah yang cocok; (2) Simulasi Pasar Pintar & Celengan: murid diberi uang saku virtual, berbelanja kebutuhan vs keinginan menggunakan pecahan Rupiah visual, menghitung kembalian, dan menyisihkan tabungan.
+**Deskripsi:** Cocokkan profesi dan budaya dengan bentang alam pada peta, lalu berlatih belanja kebutuhan dan menabung menggunakan pecahan Rupiah.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -158,7 +158,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-C-IPAS-01`
 - **Bunyi CP:** Menjelaskan fenomena gelombang bunyi dan cahaya dalam kehidupan sehari-hari.
 
-**Deskripsi:** Mirip Circuit Construction Kit, namun untuk cahaya & bunyi: murid menyeret Senter Laser, Cermin Datar/Cembung/Cekung, Prisma, Lensa, Kaca Bening/Buram/Tembok, lalu melihat berkas cahaya memantul, membias menjadi pelangi, atau terhalang membentuk bayangan real-time. Di tab Bunyi, murid memukul garpu tala/mengatur slider frekuensi & amplitudo untuk melihat gelombang longitudinal udara & tinggi/rendahnya nada.
+**Deskripsi:** Uji pemantulan dan pembiasan cahaya dengan cermin, lensa, serta prisma. Di tab bunyi, atur nada dan kuat suara untuk mengamati gelombangnya.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -177,7 +177,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-C-IPAS-01`
 - **Bunyi CP:** Menjelaskan sistem tata surya, serta kaitannya dengan rotasi dan revolusi bumi.
 
-**Deskripsi:** Simulasi Tata Surya interaktif 60 FPS (skala nyaman dilihat SD): murid menekan planet untuk melihat info orbit, suhu, satelit; mengubah kecepatan waktu; masuk ke mode Siang-Malam & Musim (terlihat sumbu miring 23,5°, titik kota Indonesia bergerak antara zona terang-gelap), serta mode Fase Bulan & Gerhana (Matahari–Bumi–Bulan sejajar).
+**Deskripsi:** Jelajahi tata surya dan atur waktu untuk melihat siang-malam, pergantian musim, fase bulan, serta terjadinya gerhana.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -196,7 +196,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-C-IPAS-01`
 - **Bunyi CP:** Merefleksikan sistem organ tubuh manusia yang dikaitkan dengan cara menjaga kesehatan tubuhnya.
 
-**Deskripsi:** Simulasi animasi aliran nyata di dalam tubuh manusia: (1) Pernapasan (drag diafragma turun-naik melihat paru mengembang/mengempis, bandingkan udara bersih vs asap rokok), (2) Pencernaan (ikuti perjalanan sepotong roti dari mulut ke usus besar), (3) Peredaran Darah (pompa jantung + slider olahraga/istirahat memengaruhi detak BPM dan aliran darah kaya O₂ vs CO₂).
+**Deskripsi:** Amati cara kerja organ pernapasan, pencernaan, dan peredaran darah secara animasi, termasuk pengaruh olahraga dan udara bersih.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -215,7 +215,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-C-IPAS-01`
 - **Bunyi CP:** Menganalisis hubungan antar komponen biotik dan abiotik, serta pengaruhnya terhadap ekosistem.
 
-**Deskripsi:** Murid menyusun rantai/jaring makanan (sawah, hutan, laut) dengan menarik panah energi dari produsen → konsumen I–III → pengurai, lalu masuk ke mode Simulasi Populasi: murid mengubah jumlah predator/hama/air/cahaya dan melihat grafik populasi berubah secara dinamis (mis. ular habis → tikus meledak → padi habis!).
+**Deskripsi:** Susun rantai dan jaring makanan pada sawah, hutan, atau laut. Ubah jumlah makhluk hidup dan pantau dampaknya pada grafik populasi.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -234,7 +234,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-C-IPAS-01`
 - **Bunyi CP:** Menghasilkan upaya penghematan energi dan pemanfaatan sumber energi alternatif; serta keterampilan proses ilmiah (CP-B-IPAS-02 & CP-C-IPAS-02).
 
-**Deskripsi:** Murid mengelola sebuah Rumah Pintar dengan saklar lampu, AC, kulkas, TV, mesin cuci, serta memasang panel surya/kincir angin/biogas. Meteran Watt, Tagihan Rupiah/Bulan, dan Emisi CO₂ berhitung real-time (lengkap slider jam pagi-siang-malam). Termasuk panel Catatan Penyelidikan (Hipotesis → Tabel Data → Grafik Otomatis → Kesimpulan) yang melatih Keterampilan Proses IPAS.
+**Deskripsi:** Atur pemakaian listrik rumah tangga dan pasang pembangkit hijau seperti panel surya. Pantau watt, biaya listrik, dan catatan hasil uji.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -255,7 +255,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-A-MTK-01`
 - **Bunyi CP:** Intuisi bilangan cacah s.d. 100, nilai tempat, penjumlahan/pengurangan benda konkret s.d. 20, pecahan setengah & seperempat.
 
-**Deskripsi:** Kanvas meja belajar kayu berisi blok satuan/puluhan magnetik: 10 balok satuan otomatis melebur/snap menjadi 1 batang puluhan (dan sebaliknya bisa dipecah!). Tersedia tab Pecahan Kue memotong pizza/kue bulat menjadi ½ dan ¼ dengan pisau virtual.
+**Deskripsi:** Belajar nilai tempat dengan balok satuan dan puluhan yang bisa digabung atau dipecah. Potong juga kue virtual menjadi ½ dan ¼.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -274,7 +274,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-A-MTK-02`
 - **Bunyi CP:** Makna simbol "=" dalam penjumlahan/pengurangan s.d. 20 dan pola bukan bilangan (gambar, warna, bunyi).
 
-**Deskripsi:** Neraca jungkat-jungkit fisika: tanda = hanya muncul hijau jika lengan kiri dan kanan benar-benar seimbang! Murid menaruh kubus angka di kedua sisi. Tab kedua berupa Mesin Pola Kereta (merah-biru-segitiga-?) yang juga bisa memainkan pola bunyi (tek-ting-tek-?).
+**Deskripsi:** Bandingkan nilai bilangan pada timbangan agar seimbang dan lengkapi pola bentuk maupun bunyi pada rangkaian kereta.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -293,7 +293,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-A-MTK-03`
 - **Bunyi CP:** Membandingkan panjang, berat, durasi waktu; mengukur dengan satuan tidak baku.
 
-**Deskripsi:** Meja ukur interaktif: murid mengukur pensil/buku/sepatu menggunakan klip kertas, korek api, jengkal, atau sedotan berjajar snap ujung ke ujung; membandingkan berat buah di timbangan gantung; dan membandingkan durasi waktu (cepat vs lambat) dengan timer pasir animasi.
+**Deskripsi:** Ukur panjang benda memakai satuan tidak baku seperti klip kertas atau jengkal, bandingkan berat buah, dan amati lama waktu dengan jam pasir.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -312,7 +312,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-A-MTK-04`
 - **Bunyi CP:** Bangun datar & bangun ruang, komposisi/dekomposisi, posisi benda (kanan, kiri, atas, bawah, depan, belakang).
 
-**Deskripsi:** Studio papan magnet berisi segitiga, segiempat, lingkaran untuk digeser/diputar/digabung menjadi bentuk rumah, kapal, roket (atau dipecah balik); plus tab Detektif Posisi berupa kamar 2D di mana murid meletakkan kucing/bola/buku sesuai instruksi posisi spasial.
+**Deskripsi:** Geser dan putar kepingan bangun datar untuk membuat bentuk baru. Latih pula arah posisi benda di ruang kamar dua dimensi.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -331,7 +331,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-A-MTK-05`
 - **Bunyi CP:** Mengurutkan, menyortir, mengelompokkan, menyajikan data dengan turus & piktogram (maks. 4 kategori).
 
-**Deskripsi:** Tumpukan mainan/buah acak (maks. 4 jenis) yang diseret murid ke 4 kotak sortir; setiap benda masuk ke kotak otomatis menuliskan goresan turus (4 garis tegak + 1 coret miring) dan menumpuk ikon piktogram yang bisa langsung dibandingkan paling banyak/sedikit.
+**Deskripsi:** Kelompokkan gambar buah atau mainan ke dalam kotak sortir. Sistem otomatis mencatat jumlahnya dalam bentuk turus dan piktogram.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -350,7 +350,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-B-MTK-01`
 - **Bunyi CP:** Bilangan s.d. 10.000, operasi hitung, kelipatan & faktor, pecahan senilai, desimal & persen.
 
-**Deskripsi:** Papan batang pecahan (Fraction Bars) + lingkaran + kotak 100 (Grid Persen) yang terhubung real-time: saat murid mewarnai 1/2, otomatis sejajar garis vertikal ke 2/4, 3/6, 4/8, 0,5, dan 50%! Ada juga mode visual susun array untuk perkalian, pembagian, kelipatan & faktor.
+**Deskripsi:** Warnai batang, lingkaran, dan kotak seratus untuk melihat hubungan pecahan senilai, desimal, serta persen secara bersamaan.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -369,7 +369,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-B-MTK-02`
 - **Bunyi CP:** Nilai tak diketahui dalam kalimat matematika (± s.d. 100) & pola bilangan membesar/mengecil.
 
-**Deskripsi:** Tampilan mesin pabrik kartun: angka masuk → Kotak Misteri (± ?) → angka keluar; murid menguji/menebak nilai kotak misteri dan memverifikasinya di pita lompatan bilangan. Tab kedua berupa jembatan batu bernomor dengan celah kosong untuk pola membesar/mengecil.
+**Deskripsi:** Tebak aturan tambah atau kurang pada mesin angka misterius, lalu lengkapi bilangan yang hilang di jembatan pola.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -388,7 +388,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-B-MTK-03`
 - **Bunyi CP:** Satuan baku cm-m, g-kg, serta estimasi & ukur luas/volume satuan tidak baku/baku.
 
-**Deskripsi:** Tampilan Tangga Satuan (km–mm, kg–g) di mana karakter melompat naik/turun sambil otomatis mengalikan/membagi 10; plus Kanvas Ubin Luas (seret persegi satuan menutup bentuk bebas) dan Wadah Kubus Volume (isi kotak transparan dengan kubus satuan).
+**Deskripsi:** Latih konversi satuan panjang dan berat di tangga satuan. Hitung juga luas memakai ubin dan volume dengan kubus satuan.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -407,7 +407,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-B-MTK-04`
 - **Bunyi CP:** Ciri bangun datar, komposisi & dekomposisi dengan lebih dari satu cara.
 
-**Deskripsi:** Papan paku 10×10 tempat murid menarik karet gelang warna-warni antar paku untuk membentuk segitiga, persegi, trapesium, layang-layang, segi lima, lalu otomatis mendeteksi nama bangun, jumlah sisi, titik sudut, simetri lipat, dan apakah bisa dibagi menjadi 2–3 bangun berbeda.
+**Deskripsi:** Tarik karet virtual di papan paku untuk membentuk aneka bangun datar. Lihat langsung nama bangun, sisi, sudut, dan simetrinya.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -426,7 +426,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-B-MTK-05`
 - **Bunyi CP:** Tabel, diagram gambar, piktogram, diagram batang (skala 1 satuan).
 
-**Deskripsi:** Murid mengetik/menambah data survei kelas (mis. warna favorit, olahraga, camilan) atau mengambil preset, lalu melihat 4 tampilan sinkron seketika: Tabel, Turus, Piktogram, dan Diagram Batang (bisa di-drag langsung tinggi batangnya!).
+**Deskripsi:** Masukkan data survei kelas atau pilih contoh siap pakai untuk melihat tabel, turus, piktogram, dan diagram batang yang saling terhubung.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -445,7 +445,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-C-MTK-01 & 02`
 - **Bunyi CP:** Operasi pecahan & desimal, KPK & FPB, masalah uang, rasio/proporsi & pola kali-bagi.
 
-**Deskripsi:** Tiga tab terpadu: (1) Garis Lompatan KPK & FPB (dua katak melompat setiap a dan b hingga bertemu di kelipatan persekutuan terkecil, plus bagi permen ke piring untuk FPB), (2) Area Model Kali/Bagi Pecahan (arsir tumpang tindih baris × kolom), (3) Dapur Rasio (ubah jumlah porsi kue, bahan otomatis dikali/bagi proporsional).
+**Deskripsi:** Pahami KPK dan FPB lewat lompatan angka dan pembagian benda. Tersedia pula model arsiran pecahan serta dapur latihan rasio.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -464,7 +464,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-C-MTK-03 s.d. 05`
 - **Bunyi CP:** Luas/keliling gabungan, busur derajat, kubus/balok & visualisasi spasial, lokasi peta berpetak, peluang percobaan acak.
 
-**Deskripsi:** Studio lengkap Fase C dalam 4 tab: (1) Busur Derajat Virtual (drag & putar busur transparan mengukur sudut lancip/siku/tumpul/garis berpotongan), (2) Jaring-Jaring 3D Lipat (slider 0%–100% melipat jaring-jaring kubus/balok menjadi bangun ruang + lihat tampak depan/atas/samping), (3) Peta Koordinat Berpetak (cari harta karun di grid huruf-angka), (4) Simulator Peluang (putar roda warna/dadu 1–100× sekaligus melihat grafik frekuensi!).
+**Deskripsi:** Ukur sudut dengan busur virtual, lipat jaring-jaring bangun ruang 3D, cari titik koordinat, dan putar roda peluang untuk mencatat hasil.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -485,7 +485,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-A-BIND-01 s.d. 04`
 - **Bunyi CP:** Membaca kata sederhana fasih, menulis permulaan, memahami pesan & menceritakan kembali.
 
-**Deskripsi:** Papan magnet warna-warni huruf & suku kata (ba-bi-bu-be-bo dst.) dengan fitur Web Speech API (membacakan bunyi suku kata & kata utuh dalam Bahasa Indonesia!), tempat murid menyusun kata dari gambar, plus papan latihan Menjiplak Huruf dengan jari di layar sentuh dan menyusun 3 panel cerita bergambar.
+**Deskripsi:** Susun huruf dan suku kata magnetik lengkap dengan suara pelafalan Bahasa Indonesia, latihan menjiplak huruf, serta urutkan cerita bergambar.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -504,7 +504,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-B-BIND-01 s.d. 04`
 - **Bunyi CP:** Ide pokok & pendukung, kosakata denotatif baru, merangkai kalimat beragam & teks sederhana.
 
-**Deskripsi:** Permainan detektif membaca: murid diberi paragraf pendek dengan stabilo virtual (kuning = ide pokok, biru = ide pendukung, hijau = kosakata baru). Tab kedua berupa Pabrik Kalimat S-P-O-K drag-and-drop blok warna untuk menyusun kalimat efektif, lengkap detektor otomatis tanda baca/huruf kapital & pembuat paragraf singkat.
+**Deskripsi:** Tandai ide pokok dan ide pendukung pada paragraf pendek, lalu susun blok kata menjadi kalimat S-P-O-K yang rapi.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -523,7 +523,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-C-BIND-01 s.d. 04`
 - **Bunyi CP:** Analisis teks visual/audiovisual, makna denotatif vs konotatif, kalimat kompleks kreatif & presentasi gagasan.
 
-**Deskripsi:** Laboratorium menulis ala studio modern: (1) Lab Denotatif vs Konotatif (geser saklar kalimat dari makna lugas ke makna kiasan/majas dan lihat ilustrasi perbedaannya), (2) Perakit Kalimat Kompleks (sambungkan 2 klausa memakai kata hubung karena, sehingga, walaupun, ketika), (3) Prompter Presentasi dengan timer latihan berbicara & daftar cek intonasi.
+**Deskripsi:** Bandingkan makna lugas dan kiasan, gabungkan kalimat dengan kata hubung, serta berlatih presentasi dengan pengatur waktu.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -544,7 +544,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-A-PPKN-01 s.d. 04`
 - **Bunyi CP:** Bendera, lagu, simbol & sila Pancasila; aturan rumah; keberagaman diri; kerja sama lingkungan.
 
-**Deskripsi:** Tiga wahana ramah kelas 1–2: (1) Perisai Garuda Magnetik (pasang 5 simbol emas ke perisai + bunyi sila, plus lagu Indonesia Raya instrumen Web Audio sederhana), (2) Rumah Aturan (drag situasi baik/buruk ke lampu hijau/merah), (3) Taman Teman Beragam (kenali hobi, bahasa, agama, dan kerja sama bersih-bersih).
+**Deskripsi:** Pasang simbol Pancasila di perisai Garuda, pilah perilaku taat aturan di rumah, dan kenali keberagaman teman di lingkungan sekolah.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -563,7 +563,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-B-PPKN-01 s.d. 04`
 - **Bunyi CP:** Makna sila & penerapan, aturan sekolah & hak-kewajiban, menghargai suku/budaya, peta RT–kecamatan.
 
-**Deskripsi:** Murid memainkan Timbangan Hak vs Kewajiban (setiap kartu hak di sekolah/rumah punya pasangan kewajiban agar seimbang!), Peta Wilayah Berjenjang (zoom dari Rumah → RT → RW → Desa/Kelurahan → Kecamatan → NKRI), dan Galeri Suku & Budaya Nusantara (pilih daerah, cocokkan rumah adat/pakaian/makanan/bahasa).
+**Deskripsi:** Seimbangkan kartu hak dan kewajiban, jelajahi jenjang wilayah dari rumah hingga Indonesia, serta cocokkan ragam budaya daerah.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -582,7 +582,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-C-PPKN-01 s.d. 04`
 - **Bunyi CP:** Sejarah kelahiran Pancasila, norma & musyawarah, melestarikan budaya, kabupaten/provinsi & gotong royong bela negara.
 
-**Deskripsi:** (1) Linimasa Interaktif 1945 (BPUPKI, tokoh pengusul, Piagam Jakarta, 18 Agustus 1945), (2) Simulator Musyawarah Kelas (choose-your-path interaktif: menghadapi perbedaan pendapat liburan/piket kelas dengan memilih sikap adil, menghargai suara minoritas, dan menyepakati aturan bersama!), (3) Peta Gotong Royong Provinsi.
+**Deskripsi:** Telusuri peristiwa lahirnya Pancasila tahun 1945, praktikkan cara bermusyawarah di kelas, dan kenali contoh gotong royong Nusantara.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -603,7 +603,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-A/B-SBD_RUPA-01 s.d. 05`
 - **Bunyi CP:** Unsur rupa (garis, bentuk, warna, tekstur), prinsip desain, uji alat/bahan.
 
-**Deskripsi:** Laboratorium warna & seni digital: murid meneteskan warna primer (Merah, Kuning, Biru) ke palet pencampur fisik yang langsung menghasilkan sekunder/tersier + roda warna interaktif; tab Kanvas Garis, Bentuk & Pola (garis lurus/lengkung/zig-zag, tekstur visual, motif batik sederhana simetris!).
+**Deskripsi:** Campurkan warna merah, kuning, dan biru untuk membuat warna baru di palet digital. Gambar pula garis, bentuk, dan pola batik simetris.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -622,7 +622,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-C-SBD_RUPA-01 s.d. 05`
 - **Bunyi CP:** Prinsip desain (keseimbangan, ritme, proporsi, pusat perhatian), variasi teknik & apresiasi karya.
 
-**Deskripsi:** Kanvas kolase interaktif di mana murid memindahkan elemen poster/lukisan sambil melihat garis bantu keseimbangan simetris/asimetris, ritme, kontras, proporsi, dan titik fokus; plus mode Kurator Cilik (menilai karya dengan kosakata seni rupa yang tepat).
+**Deskripsi:** Tata elemen poster untuk belajar keseimbangan, irama, kontras, dan proporsi. Beri penilaian karya sederhana memakai istilah seni rupa.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -643,7 +643,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-A/B-SBD_MUSIK-01/04`
 - **Bunyi CP:** Unsur musik (nada & irama), membuat pola irama tubuh/alat musik ritmis & melodis sederhana.
 
-**Deskripsi:** Drum-machine ramah anak (Web Audio API): 4 baris instrumen ritmis (Tepuk Tangan, Petik Jari, Hentak Kaki, Kendang/Tamborin) dengan 8 atau 16 ketukan menyala berjalan, slider tempo Lambat–Sedang–Cepat, plus Xylophone/Pianika Warna Do–Re–Mi–Fa–Sol–La–Si–Do untuk mencoba melodi!
+**Deskripsi:** Susun ketukan tepuk tangan, petik jari, hentak kaki, dan kendang dengan tempo pilihan. Coba juga memainkan melodi di pianika warna.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -662,7 +662,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-C-SBD_MUSIK-01/02/04/05`
 - **Bunyi CP:** Nada, irama, melodi & pola irama berbasis kearifan lokal; umpan balik memakai istilah musik tepat.
 
-**Deskripsi:** Sequencer ritmis & melodi dengan nuansa alat musik daerah (simulasi suara sintesis Web Audio mirip Gendang/Tifa, Gong/Kenong, Angklung/Saron), lengkap Metronom, Dinamika (p–mf–f), serta mode kuis umpan balik memakai istilah musik (tempo, dinamika, birama, melodi, ritme, timbre).
+**Deskripsi:** Buat irama bernuansa alat musik daerah dengan pengatur tempo dan dinamika, lalu uji pemahaman lewat kuis unsur musik.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -683,7 +683,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-A/B/C-SBD_TARI-01/02/04`
 - **Bunyi CP:** Unsur utama tari (gerak, ruang, tenaga, waktu), level, arah hadap, pola lantai & unsur pendukung tari tradisi.
 
-**Deskripsi:** Simulator panggung tari dilihat dari atas (denah pola lantai) sekaligus pratinjau siluet penari: murid menaruh 3–8 penari, membentuk pola lantai (Lurus, Diagonal, V, Melingkar, Zig-Zag), mengatur Level (Rendah/Sedang/Tinggi), Arah Hadap, Tenaga & Tempo, serta kostum/properti daerah (selendang, kipas, piring, payung), lalu menekan Play melihat koreografi bergerak dengan hitungan 1–8!
+**Deskripsi:** Atur posisi dan jumlah penari untuk membentuk pola lantai, arah hadap, level gerak, serta properti tari dalam hitungan 1–8.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -704,7 +704,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `CP-A/B/C-SBD_TEATER-01/03/04/05`
 - **Bunyi CP:** Mimesis gerak/suara & emosi, properti panggung, improvisasi & merangkai lakon sederhana.
 
-**Deskripsi:** Panggung boneka/teater virtual 2D: murid memilih latar panggung (hutan, kelas, rumah, laut, istana), menaruh aktor/tokoh dengan ekspresi wajah & pose emosi (senang, sedih, marah, kaget, takut), menyeret properti cerita, dan menulis balon dialog + efek suara tombol (tepuk tangan, angin, hujan, pintu terbuka) untuk diputar sebagai adegan lakon pendek!
+**Deskripsi:** Pilih latar panggung, susun tokoh dengan aneka ekspresi emosi, tambahkan properti, dialog, dan efek suara untuk membuat lakon pendek.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -725,7 +725,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `kka.json — 1.1`
 - **Bunyi CP:** Memecahkan masalah sistematis & menuliskan instruksi logis terstruktur menggunakan kosakata/simbol.
 
-**Deskripsi:** Papan grid labirin tempat murid menyeret blok perintah berwarna (Maju, Belok Kiri, Belok Kanan, Ulangi N×, Jika Ada Dinding) untuk memandu robot mengambil bintang ke garis finis. Jika nabrak, muncul debugging mode menyorot blok mana yang salah — persis konsep coding tanpa ribet!
+**Deskripsi:** Susun blok perintah maju, belok, ulangi, dan kondisi agar robot sampai ke garis finis. Temukan dan perbaiki langkah yang keliru.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -744,7 +744,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `kka.json — 1.2`
 - **Bunyi CP:** Sistem komputer pradasar, pengamanan informasi pribadi dalam komunikasi daring, manfaat/dampak digital.
 
-**Deskripsi:** Dua mini lab: (1) Rakit Sistem Komputer (Input → Proses → Output: pasangkan keyboard, mouse, kamera, CPU, RAM, monitor, speaker dengan snap magnetik agar komputer menyala!), (2) Perisai Data Pribadi (chat/formulir simulasi: murid memutuskan mana data aman dibagikan vs rahasia seperti alamat, kata sandi, foto rumah, nomor HP + pembuat sandi kuat meteran).
+**Deskripsi:** Rakit bagian input, proses, dan output komputer agar menyala. Pelajari pula data pribadi yang aman dibagikan serta cara membuat sandi kuat.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -763,7 +763,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 - **Kode CP:** `kka.json — 1.3 & 1.4`
 - **Bunyi CP:** Perbedaan mesin cerdas vs non-cerdas, etika penggunaan KA, serta simulasi kerja KA mengenali pola & mengklasifikasi benda konkret.
 
-**Deskripsi:** Cara super seru agar anak SD paham cara kerja AI: murid melatih "Robot Pintar" mengelompokkan buah/bentuk/sampah dengan memberi contoh data latih (kotak A vs kotak B). Jika data latihnya sedikit atau berat sebelah (bias!), robot akan salah menebak — anak belajar sendiri mengapa data latih yang adil & beragam itu penting! Plus mode bandingkan Mesin Biasa vs Mesin Cerdas dan studi kasus etika KA.
+**Deskripsi:** Latih robot sederhana mengelompokkan benda lewat contoh data. Amati bagaimana data yang adil dan beragam membuat tebakannya lebih tepat.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
