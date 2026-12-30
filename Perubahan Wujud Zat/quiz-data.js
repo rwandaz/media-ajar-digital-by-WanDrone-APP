@@ -17,7 +17,7 @@ window.QUIZ_BANK_WUJUD = [
     q: "Air sirup yang dimasukkan ke dalam freezer berubah menjadi es lilin yang keras. Agar hal ini terjadi, air sirup harus...",
     options: ["Menerima banyak panas", "Ditutup kaca dingin saja", "Melepas panas hingga dingin", "Ditiup terus-menerus"],
     answer: 2,
-    explain: "Membeku terjadi saat benda cair melepas kalor (didinginkan) sehingga partikelnya merapat dan terkunci menjadi padat."
+    explain: "Membeku terjadi saat benda cair melepas panas (didinginkan) sehingga partikelnya merapat dan terkunci menjadi padat."
   },
   {
     id: 3,
@@ -51,7 +51,7 @@ window.QUIZ_BANK_WUJUD = [
     topic: "Mengkristal",
     level: "Menengah",
     q: "Perubahan wujud dari gas langsung menjadi padat, seperti terbentuknya bunga es pada freezer atau kristal di tutup kaca dingin di atas uap kapur barus, disebut...",
-    options: ["Mengkristal (deposisi)", "Mencair", "Mengembun", "Menguap"],
+    options: ["Mengkristal", "Mencair", "Mengembun", "Menguap"],
     answer: 0,
     explain: "Saat gas dingin melepas panas sangat cepat, partikelnya langsung tersusun rapat menjadi kristal padat tanpa menjadi cair dulu."
   },
@@ -89,7 +89,7 @@ window.QUIZ_BANK_WUJUD = [
     q: "Saat air dipanaskan dari 20°C menuju 100°C, apa yang terjadi pada gerak partikel-partikelnya?",
     options: ["Semakin lambat hingga berhenti", "Tetap sama kecepatannya", "Semakin cepat dan saling menjauh", "Menjadi lebih rapat dan teratur"],
     answer: 2,
-    explain: "Penambahan kalor menambah energi gerak partikel sehingga partikel bergerak lebih cepat dan jaraknya melebar."
+    explain: "Penambahan panas membuat energi gerak partikel bertambah sehingga partikel bergerak lebih cepat dan jaraknya melebar."
   },
   {
     id: 11,
@@ -134,7 +134,7 @@ window.QUIZ_BANK_WUJUD = [
     q: "Pada pagi hari yang dingin, daun-daun di halaman tampak basah padahal semalam tidak turun hujan. Peristiwa apakah itu?",
     options: ["Air hujan yang tersimpan di daun", "Embun dari uap air udara yang mengembun karena dingin", "Es kering yang mencair", "Air tanah yang naik ke atas daun"],
     answer: 1,
-    explain: "Udara pagi yang dingin membuat uap air di dekat daun melepas kalor lalu mengembun menjadi titik-titik embun."
+    explain: "Udara pagi yang dingin membuat uap air di dekat daun melepas panas lalu mengembun menjadi titik-titik embun."
   },
   {
     id: 16,
@@ -183,16 +183,16 @@ window.QUIZ_BANK_WUJUD = [
   },
   {
     id: 21,
-    topic: "Energi Kalor",
+    topic: "Energi Panas",
     level: "Dasar",
-    q: "Manakah kelompok perubahan wujud yang semuanya membutuhkan PENYERAPAN panas (kalor)?",
+    q: "Manakah kelompok perubahan wujud yang semuanya membutuhkan PENYERAPAN panas?",
     options: ["Membeku, mengembun, mengkristal", "Mencair, menguap, menyublim", "Mencair, membeku, mengembun", "Menguap, mengkristal, membeku"],
     answer: 1,
     explain: "Mencair (padat→cair), menguap (cair→gas), dan menyublim (padat→gas) sama-sama membutuhkan panas agar partikel bergerak lebih bebas."
   },
   {
     id: 22,
-    topic: "Energi Kalor",
+    topic: "Energi Panas",
     level: "Menengah",
     q: "Manakah kelompok perubahan wujud yang semuanya terjadi karena PELEPASAN panas (pendinginan)?",
     options: ["Mencair, menguap, menyublim", "Membeku, mengembun, mengkristal", "Menguap, membeku, mencair", "Menyublim, mengembun, mencair"],
@@ -260,7 +260,7 @@ window.QUIZ_BANK_WUJUD = [
     q: "Es krim yang dibiarkan di luar kulkas lebih cepat meleleh di siang hari dibandingkan malam hari karena...",
     options: ["Siang hari lebih banyak udara", "Suhu siang hari lebih tinggi sehingga es krim menerima lebih banyak panas", "Es krim takut sinar matahari", "Malam hari gravitasi lebih kuat"],
     answer: 1,
-    explain: "Suhu lingkungan yang lebih panas mempercepat perpindahan kalor ke es krim sehingga es krim cepat mencair."
+    explain: "Suhu lingkungan yang lebih panas mempercepat perpindahan panas ke es krim sehingga es krim cepat mencair."
   },
   {
     id: 30,
@@ -305,7 +305,7 @@ window.QUIZ_BANK_WUJUD = [
     q: "Sumber energi panas utama di Bumi yang menyebabkan air laut, sungai, dan danau menguap adalah...",
     options: ["Angin malam", "Bulan", "Matahari", "Lampu jalan"],
     answer: 2,
-    explain: "Energi panas matahari memanaskan permukaan air di Bumi sehingga terjadi penguapan (evaporasi)."
+    explain: "Energi panas matahari memanaskan permukaan air di Bumi sehingga terjadi penguapan."
   },
   {
     id: 35,
@@ -314,7 +314,7 @@ window.QUIZ_BANK_WUJUD = [
     q: "Kaca depan mobil sering berembun saat di luar turun hujan deras. Mengapa hal itu terjadi?",
     options: ["Air hujan masuk menembus kaca", "Uap air hangat di dalam mobil mengembun saat menyentuh kaca yang dingin", "Kaca mobil mencair terkena hujan", "Ban mobil menghasilkan uap air"],
     answer: 1,
-    explain: "Suhu kaca luar yang dingin membuat uap air di udara dalam mobil melepas kalor lalu menempel sebagai embun."
+    explain: "Suhu kaca luar yang dingin membuat uap air di udara dalam mobil melepas panas lalu menempel sebagai embun."
   },
   {
     id: 36,
@@ -341,7 +341,7 @@ window.QUIZ_BANK_WUJUD = [
     q: "Mengapa es kering berbahaya jika dipegang langsung dengan tangan kosong?",
     options: ["Karena suhunya sangat panas di atas 100°C", "Karena suhunya jauh di bawah 0°C sehingga bisa melukai kulit karena beku", "Karena bisa langsung meledak seperti lampu", "Karena rasanya sangat manis"],
     answer: 1,
-    explain: "Es kering bersuhu sangat dingin (sekitar -78°C di alam), sehingga kontak langsung bisa menyebabkan cedera dingin (frostbite)."
+    explain: "Es kering bersuhu sangat dingin (sekitar -78°C di alam), sehingga jika dipegang langsung dapat melukai kulit karena terlalu dingin."
   },
   {
     id: 39,
@@ -350,7 +350,7 @@ window.QUIZ_BANK_WUJUD = [
     q: "Jika kamu ingin membuktikan bahwa es yang mencair tidak kehilangan berat/materinya, apa yang harus dilakukan?",
     options: ["Membuang air hasil lelehan", "Menimbang es di wadah tertutup sebelum dan sesudah mencair", "Membuka wadah dan merebusnya sampai habis", "Menghitung warna es batu"],
     answer: 1,
-    explain: "Dalam wadah tertutup tidak ada zat yang keluar atau masuk, sehingga massa total es dan air hasil lelehannya tetap sama."
+    explain: "Dalam wadah tertutup tidak ada zat yang keluar atau masuk, sehingga berat total es dan air hasil lelehannya tetap sama."
   },
   {
     id: 40,
@@ -366,13 +366,13 @@ window.QUIZ_BANK_WUJUD = [
     topic: "Kasus Nyata",
     level: "Menengah",
     q: "Pada pagi yang sangat dingin di daerah kutub atau pegunungan tinggi, uap air langsung membentuk kristal es tipis (embun beku) di dedaunan. Peristiwa ini adalah...",
-    options: ["Mencair", "Menguap", "Mengkristal (deposisi)", "Membeku dari cair"],
+    options: ["Mencair", "Menguap", "Mengkristal", "Membeku dari cair"],
     answer: 2,
     explain: "Karena suhu sangat rendah di bawah titik beku, uap air (gas) langsung berubah menjadi kristal es padat."
   },
   {
     id: 42,
-    topic: "Energi Kalor",
+    topic: "Energi Panas",
     level: "Mahir",
     q: "Pernyataan mana yang PALING TEPAT menjelaskan hubungan suhu dengan wujud zat?",
     options: ["Semua benda mencair pada suhu yang sama yaitu 0°C", "Suhu memengaruhi energi gerak partikel sehingga bisa mengubah wujud zat", "Wujud gas memiliki partikel yang lebih lambat dari padat", "Benda padat tidak bisa diubah wujudnya dengan panas"],
@@ -404,7 +404,7 @@ window.QUIZ_BANK_WUJUD = [
     q: "Siswa memanaskan kapur barus di lab pada suhu 60°C dengan wadah terbuka. Apa yang ia amati jika menaruh tutup kaca dingin di atasnya?",
     options: ["Kapur barus berubah menjadi air asin", "Uap kapur barus mengkristal kembali membentuk padatan putih di bawah kaca", "Tidak ada perubahan apa pun", "Kaca langsung meleleh"],
     answer: 1,
-    explain: "Uap (gas) kapur barus yang menyentuh kaca dingin melepas kalor dan mengkristal kembali menjadi padatan putih halus."
+    explain: "Uap (gas) kapur barus yang menyentuh kaca dingin melepas panas dan mengkristal kembali menjadi padatan putih halus."
   },
   {
     id: 46,
@@ -431,7 +431,7 @@ window.QUIZ_BANK_WUJUD = [
     q: "Mengapa es di dalam termos tertutup rapat jauh lebih lama mencair dibanding es di mangkuk terbuka?",
     options: ["Termos menghancurkan energi panas", "Dinding termos menghambat masuknya panas dari luar ke dalam", "Es di termos tidak punya partikel", "Di dalam termos tidak ada suhu"],
     answer: 1,
-    explain: "Termos memiliki isolator yang menghambat perpindahan kalor dari luar sehingga suhu es tetap rendah lebih lama."
+    explain: "Termos memiliki bahan penghambat panas sehingga panas dari luar sulit masuk dan suhu es tetap dingin lebih lama."
   },
   {
     id: 49,

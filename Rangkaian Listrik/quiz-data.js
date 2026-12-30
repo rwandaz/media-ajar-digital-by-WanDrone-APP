@@ -134,7 +134,7 @@ window.QUIZ_BANK_LISTRIK = [
     q: "Dalam mode 'Arus Konvensional', ke arah mana panah arus listrik digambarkan mengalir di luar baterai?",
     options: ["Dari kutub positif (+) menuju kutub negatif (−)", "Dari kutub negatif (−) menuju kutub positif (+)", "Selalu diam di bohlam", "Keluar ke udara bebas"],
     answer: 0,
-    explain: "Arus konvensional adalah kesepakatan historis yang digambarkan mengalir dari potensial tinggi (+) ke rendah (−)."
+    explain: "Arus konvensional adalah kesepakatan umum yang digambarkan mengalir dari kutub positif (+) ke kutub negatif (−)."
   },
   {
     id: 16,
@@ -152,7 +152,7 @@ window.QUIZ_BANK_LISTRIK = [
     q: "Alat ukur portabel mana yang digunakan untuk mengukur BESAR TEGANGAN (Volt) di antara dua titik rangkaian?",
     options: ["Amperemeter", "Voltmeter", "Termometer", "Penggaris"],
     answer: 1,
-    explain: "Voltmeter memiliki dua probe (+ dan −) untuk mengukur beda potensial atau tegangan dalam satuan Volt (V)."
+    explain: "Voltmeter memiliki dua probe (+ dan −) untuk mengukur besar tegangan listrik di antara dua titik dalam satuan Volt (V)."
   },
   {
     id: 18,
@@ -197,7 +197,7 @@ window.QUIZ_BANK_LISTRIK = [
     q: "Budi memasang 2 baterai secara seri tetapi kutub (+) bertemu (+) secara berlawanan. Apa akibatnya terhadap tegangan total?",
     options: ["Tegangan menjadi dua kali lipat", "Tegangan saling meniadakan sehingga lampu bisa padam", "Lampu meledak langsung", "Kabel berubah menjadi isolator"],
     answer: 1,
-    explain: "Dua baterai identik yang dipasang saling berlawanan kutub akan menghasilkan dorongan yang saling melawan sehingga beda potensial totalnya nol."
+    explain: "Dua baterai yang sama jika dipasang berlawanan kutub akan saling melawan sehingga dorongan tegangannya habis (nol)."
   },
   {
     id: 23,
@@ -224,7 +224,7 @@ window.QUIZ_BANK_LISTRIK = [
     q: "Pada bohlam pijar yang menyala, energi listrik berubah menjadi...",
     options: ["Energi gerak dan bunyi", "Energi cahaya dan panas", "Energi kimia dan air", "Energi angin dan magnet"],
     answer: 1,
-    explain: "Saat arus melewati filamen bohlam, filamen berpijar menghasilkan cahaya sekaligus rasa hangat (panas)."
+    explain: "Saat arus melewati kawat halus di dalam bohlam, kawat itu berpijar menghasilkan cahaya sekaligus rasa hangat (panas)."
   },
   {
     id: 26,
@@ -233,7 +233,7 @@ window.QUIZ_BANK_LISTRIK = [
     q: "Lampu senter tiba-tiba tidak mau menyala. Langkah pemeriksaan mana yang PALING logis dilakukan pertama kali?",
     options: ["Mengecat badan senter", "Memeriksa apakah baterai terpasang benar, saklar ON, dan tidak ada kabel putus", "Merendam senter di air", "Mengganti lampu dengan penghapus"],
     answer: 1,
-    explain: "Troubleshooting rangkaian dimulai dari sumber tegangan, arah kutub, posisi saklar, dan keutuhan jalur kabel."
+    explain: "Pemeriksaan masalah rangkaian selalu dimulai dari sumber listrik, arah kutub baterai, posisi saklar, dan keutuhan sambungan kabel."
   },
   {
     id: 27,
@@ -242,7 +242,7 @@ window.QUIZ_BANK_LISTRIK = [
     q: "Saat mengukur tegangan sebuah baterai 1,5V dengan Voltmeter, probe merah (+) ditempel ke kutub positif dan probe hitam (−) ke negatif. Berapa perkiraan pembacaannya?",
     options: ["0.00 V", "Sekitar 1.50 V", "150 V", "Tidak bisa diukur"],
     answer: 1,
-    explain: "Voltmeter membaca beda potensial antara dua titik. Pada baterai tunggal 1,5V nilainya sekitar 1,5V."
+    explain: "Voltmeter membaca besar tegangan di antara dua titik. Pada baterai tunggal 1,5V nilainya sekitar 1,5V."
   },
   {
     id: 28,
@@ -251,7 +251,7 @@ window.QUIZ_BANK_LISTRIK = [
     q: "Apa keunggulan panel surya dibandingkan pembangkit listrik tenaga batu bara?",
     options: ["Menghasilkan asap lebih tebal", "Ramah lingkungan dan sumber cahayanya dapat diperbarui", "Hanya bisa dipakai sekali lalu dibuang", "Tidak membutuhkan cahaya sama sekali"],
     answer: 1,
-    explain: "Energi surya berasal dari matahari yang terus tersedia dan tidak menghasilkan emisi asap pembakaran."
+    explain: "Energi surya berasal dari matahari yang terus tersedia dan tidak menghasilkan asap pembakaran yang mencemari udara."
   },
   {
     id: 29,
@@ -296,7 +296,7 @@ window.QUIZ_BANK_LISTRIK = [
     q: "Kamu ingin 2 lampu paralel bisa dinyalakan dan dimatikan secara TERPISAH satu sama lain. Di mana saklar harus dipasang?",
     options: ["Tidak perlu saklar", "Satu saklar di masing-masing cabang lampu", "Dua saklar menempel jadi satu tanpa kabel", "Di luar rangkaian"],
     answer: 1,
-    explain: "Memasang satu saklar di tiap cabang membuat setiap lampu punya kontrol independen tanpa mengganggu cabang lain."
+    explain: "Memasang satu saklar di tiap cabang membuat setiap lampu bisa diatur sendiri-sendiri tanpa mengganggu cabang lain."
   },
   {
     id: 34,
@@ -449,6 +449,6 @@ window.QUIZ_BANK_LISTRIK = [
     q: "Apa syarat utama agar energi listrik dapat diubah secara aman menjadi cahaya atau gerak dalam sebuah rangkaian?",
     options: ["Ada jalur terbuka dan tanpa beban", "Ada sumber tegangan, jalur tertutup, beban (lampu/dinamo), dan pengaman/kendali (saklar/isolator)", "Hanya perlu menempelkan dua kabel tanpa baterai", "Mengganti semua kabel dengan karet"],
     answer: 1,
-    explain: "Rangkaian listrik yang baik dan aman membutuhkan sumber listrik, lintasan tertutup konduktif, beban, serta pengendali dan pelindung."
+    explain: "Rangkaian listrik yang baik dan aman membutuhkan sumber listrik, jalur tertutup penghantar listrik, beban, serta pengendali dan pelindung."
   }
 ];
