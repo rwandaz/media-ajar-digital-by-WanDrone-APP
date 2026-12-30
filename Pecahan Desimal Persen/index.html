@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lab Pecahan Senilai, Desimal & Persen — Media Ajar Digital by WanDrone APP</title>
+  <meta name="description" content="Laboratorium virtual Matematika SD Fase B: pita pecahan senilai, kotak 100 desimal & persen, array faktor & kelipatan, 8 misi bertahap, dan kuis 5/50 soal acak." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            sans: ['"Inter"', "system-ui", "sans-serif"],
+            mono: ['"JetBrains Mono"', "monospace"],
+          },
+          colors: {
+            km: { blue: "#0E3F82", royal: "#0F4593", navy: "#0A2F66", bright: "#1D4ED8", amber: "#F59E0B" },
+            wan: { ink: "#0F172A", slate: "#475569", mist: "#F8FAFC", line: "#E2E8F0" },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body { max-width: 100%; overflow-x: hidden; background: #F8FAFC; color: #0F172A; -webkit-tap-highlight-color: transparent; }
+    .bg-dot-pattern { background-image: radial-gradient(#CBD5E1 1px, transparent 1px); background-size: 24px 24px; }
+    .wan-card-shadow { box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05); }
+    .touch-tap { touch-action: manipulation; }
+    .wan-boot-splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      background: linear-gradient(135deg, #0F4593 0%, #0E3F82 55%, #0A2F66 100%);
+      transition: opacity 0.36s ease, visibility 0.36s ease;
+    }
+    .wan-boot-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .wan-boot-logo {
+      width: 72px; height: 72px; border-radius: 20px; background: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 14px 36px rgba(10, 47, 102, 0.35);
+    }
+    .wan-boot-bar { width: 168px; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden; }
+    .wan-boot-bar-fill { height: 100%; width: 42%; border-radius: 999px; background: linear-gradient(90deg, #FBBF24, #F59E0B); animation: wanSlide 1.15s infinite ease-in-out; }
+    @keyframes wanSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+    @keyframes popIn { 0% { opacity: 0; transform: scale(0.96) translateY(6px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes cellPop { 0% { transform: scale(0.75); } 65% { transform: scale(1.08); } 100% { transform: scale(1); } }
+    .animate-pop-in { animation: popIn 0.22s ease-out both; }
+    .cell-pop { animation: cellPop 0.22s ease-out both; }
+    .math-slider {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 9px; border-radius: 999px; outline: none;
+      background: linear-gradient(90deg, #93C5FD 0%, #0E3F82 55%, #F59E0B 100%);
+    }
+    .math-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #FFFFFF; border: 3px solid #0E3F82;
+      box-shadow: 0 2px 8px rgba(14, 63, 130, 0.32); cursor: pointer;
+    }
+    .math-slider::-moz-range-thumb {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #FFFFFF; border: 3px solid #0E3F82;
+      box-shadow: 0 2px 8px rgba(14, 63, 130, 0.32); cursor: pointer;
+    }
+    .safe-pb { padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+    @media (prefers-reduced-motion: reduce) {
+      .wan-boot-bar-fill, .animate-pop-in, .cell-pop { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="font-sans bg-dot-pattern min-h-dvh flex flex-col">
+
+  <!-- Boot Splash -->
+  <div id="wan-boot-splash" class="wan-boot-splash" role="status" aria-live="polite">
+    <div class="wan-boot-logo"><img src="../favicon.svg" alt="WanDrone APP" style="width:48px;height:48px;object-fit:contain;" /></div>
+    <div class="text-center">
+      <div class="font-display font-extrabold text-xl text-white">Lab Pecahan &amp; Desimal</div>
+      <div class="text-[11px] font-extrabold tracking-[0.12em] uppercase text-[#FBBF24] mt-1">by WanDrone APP</div>
+    </div>
+    <div class="wan-boot-bar"><div class="wan-boot-bar-fill"></div></div>
+  </div>
+
+  <!-- Garis Aksen Gradasi 4px -->
+  <div class="h-1 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B] shrink-0 sticky top-0 z-50"></div>
+
+  <!-- Header -->
+  <header class="sticky top-1 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm shrink-0">
+    <div class="max-w-[1440px] mx-auto w-full px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 w-full sm:w-auto sm:flex-1">
+        <a href="../" class="touch-tap inline-flex items-center justify-center gap-1 h-9 px-2.5 sm:px-3.5 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shrink-0 shadow-sm transition-colors" aria-label="Kembali ke Portal Media Ajar Digital">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Portal</span>
+        </a>
+        <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 hidden sm:flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="#10B981" fill-opacity="0.16"/><path d="M3 12h18M12 4v16"/><circle cx="7.5" cy="8" r="1.2" fill="#F59E0B" stroke="none"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h1 class="font-display font-extrabold text-sm sm:text-base text-wan-ink leading-tight truncate">Lab Pecahan, Desimal &amp; Persen</h1>
+          <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+            <span class="text-[#0E3F82] font-bold">Matematika · Fase B</span><span>·</span><span>by WanDrone APP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0 border-t border-slate-100 pt-2 sm:border-t-0 sm:pt-0">
+        <div class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5" role="tablist">
+          <button id="tab-frac" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap">Pecahan</button>
+          <button id="tab-array" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold whitespace-nowrap">Faktor</button>
+          <button id="tab-missions" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-amber-800 hover:bg-amber-50 text-[11px] sm:text-xs font-bold whitespace-nowrap">Misi <span id="mission-progress-pill" class="font-mono text-[10px] opacity-85 ml-0.5">0/8</span></button>
+          <button id="tab-quiz" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-emerald-700 hover:bg-emerald-50 text-[11px] sm:text-xs font-bold whitespace-nowrap">Kuis <span class="font-mono text-[10px] opacity-80 ml-0.5">5</span></button>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-sound" type="button" title="Suara aktif" aria-label="Matikan atau nyalakan suara" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center">
+            <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+          </button>
+          <button id="btn-reset" type="button" title="Reset lab" aria-label="Reset lab" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button id="btn-help" type="button" title="Petunjuk" aria-label="Petunjuk" class="touch-tap h-9 w-9 rounded-full border border-amber-300 bg-amber-100 hover:bg-amber-200 text-amber-900 inline-flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Misi -->
+  <div id="mission-bar" class="hidden bg-amber-50 border-b border-amber-300 shrink-0">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-col gap-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-1 shrink-0">
+            <span id="mission-badge" class="inline-flex items-center rounded-lg bg-amber-500 text-white px-2.5 py-1 text-[11px] font-extrabold font-mono">Misi 1/8</span>
+            <span id="mission-level" class="inline-flex items-center rounded-lg bg-white border border-amber-300 text-amber-900 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide">Dasar</span>
+          </div>
+          <div class="min-w-0">
+            <div id="mission-title" class="font-display font-bold text-xs sm:text-sm text-amber-950 leading-tight"></div>
+            <div id="mission-desc" class="text-[11px] sm:text-xs text-amber-900/90 mt-0.5"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center flex-wrap justify-end">
+          <span id="mission-done-tag" class="hidden items-center gap-1 rounded-full bg-emerald-600 text-white px-2.5 py-1 text-[11px] font-bold">Selesai</span>
+          <button id="btn-mission-hint" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 text-[#0E3F82] text-xs font-bold">Petunjuk</button>
+          <button id="btn-prev-mission" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-amber-950 text-xs font-bold">Lalu</button>
+          <button id="btn-next-mission" type="button" class="touch-tap h-8 px-2.5 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Lanjut</button>
+        </div>
+      </div>
+      <div id="mission-hint-box" class="hidden rounded-xl border border-sky-200 bg-sky-50/90 px-3 py-2 text-[11px] sm:text-xs text-[#0A2F66] leading-relaxed"></div>
+    </div>
+  </div>
+
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-5 safe-pb">
+    <!-- TAB 1: PITA PECAHAN SENILAI + KOTAK 100 + LINGKARAN -->
+    <section id="panel-frac" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Kiri: Pita Pecahan -->
+      <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow p-3.5 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display font-extrabold text-sm sm:text-base text-wan-ink">Pita Pecahan Senilai</h2>
+            <p class="text-[11px] text-slate-500">Ketuk petak pada baris mana saja untuk mewarnai &amp; membandingkan panjangnya.</p>
+          </div>
+          <span id="eq-badge" class="inline-flex items-center rounded-full bg-blue-50 border border-blue-200 text-[#0E3F82] px-3 py-0.5 text-[11px] font-extrabold font-mono">1/2 = 0,50 = 50%</span>
+        </div>
+
+        <div class="relative space-y-2 pt-1" id="fraction-bars-wrap">
+          <div id="fraction-guide" class="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-amber-500/90 z-10 shadow-[0_0_8px_rgba(245,158,11,0.75)] transition-all duration-150" style="left:50%"></div>
+          <div id="fraction-bars" class="space-y-2"></div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-700">Geser Garis Sejajar (Pencari Senilai)</span>
+            <span id="guide-val" class="font-mono font-extrabold text-[#0E3F82] tabular-nums">50%</span>
+          </div>
+          <input id="guide-slider" type="range" min="0" max="100" step="5" value="50" class="math-slider" />
+          <p id="eq-matches" class="text-[11px] sm:text-xs font-semibold text-emerald-700 min-h-[18px]"></p>
+        </div>
+      </div>
+
+      <!-- Kanan: Kotak 100 & Diagram Lingkaran -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-white rounded-3xl border border-slate-200/90 wan-card-shadow p-4 space-y-3">
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-2xl bg-blue-50 border border-blue-200 p-2.5">
+              <div class="text-[10px] font-extrabold uppercase text-[#0E3F82]">Pecahan</div>
+              <div id="readout-frac" class="font-mono font-extrabold text-xl text-[#0A2F66] tabular-nums">1/2</div>
+            </div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-2.5">
+              <div class="text-[10px] font-extrabold uppercase text-emerald-800">Desimal</div>
+              <div id="readout-dec" class="font-mono font-extrabold text-xl text-emerald-900 tabular-nums">0,50</div>
+            </div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-300 p-2.5">
+              <div class="text-[10px] font-extrabold uppercase text-amber-900">Persen</div>
+              <div id="readout-pct" class="font-mono font-extrabold text-xl text-amber-950 tabular-nums">50%</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-4 pt-1">
+            <!-- Kotak 10x10 -->
+            <div class="w-full max-w-[230px] mx-auto">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 text-center mb-1.5">Kotak 10×10 (100 Petak)</div>
+              <div id="hundred-grid" class="grid grid-cols-10 gap-[2px] p-1.5 rounded-xl bg-slate-100 border border-slate-200 aspect-square"></div>
+            </div>
+            <!-- Lingkaran SVG -->
+            <div class="flex flex-col items-center shrink-0 mx-auto">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Bagian Lingkaran</div>
+              <svg id="pie-svg" class="w-36 h-36" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="48" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="2" />
+                <circle id="pie-arc" cx="60" cy="60" r="24" fill="none" stroke="#0E3F82" stroke-width="48" stroke-dasharray="75.4 150.8" transform="rotate(-90 60 60)" style="transition: stroke-dasharray 0.35s ease;" />
+                <circle cx="60" cy="60" r="19" fill="#FFFFFF" />
+                <text id="pie-text" x="60" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="14" fill="#0E3F82">50%</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KOTAK ARRAY FAKTOR & KELIPATAN -->
+    <section id="panel-array" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl border border-slate-200/90 wan-card-shadow p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display font-extrabold text-sm sm:text-base text-wan-ink">Kotak Array Faktor &amp; Kelipatan</h2>
+            <p class="text-[11px] text-slate-500">Ubah angka 1–36 lalu pilih pasangan faktor untuk melihat susunan titik persegi panjang.</p>
+          </div>
+          <span id="array-badge" class="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-0.5 text-xs font-extrabold font-mono">12 = 3 × 4</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-extrabold text-wan-ink">Pilih Bilangan</span>
+                <span id="num-val" class="font-mono font-extrabold text-lg text-[#0E3F82] tabular-nums">12</span>
+              </div>
+              <input id="num-slider" type="range" min="1" max="36" step="1" value="12" class="math-slider" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-extrabold text-slate-700">Semua Pasangan Faktor:</div>
+              <div id="factor-pairs" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="rounded-2xl border border-blue-100 bg-blue-50/70 p-3 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-extrabold text-[#0E3F82]">Loncat Kelipatan</span>
+                <span id="mult-val" class="font-mono font-bold text-[#0E3F82]">Kelipatan 3</span>
+              </div>
+              <input id="mult-slider" type="range" min="2" max="9" step="1" value="3" class="math-slider" />
+              <div id="mult-list" class="flex flex-wrap gap-1 pt-1"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl bg-gradient-to-br from-[#0A2F66] to-[#0F4593] p-4 min-h-[260px] flex flex-col items-center justify-center">
+            <div id="dot-array" class="inline-grid gap-2 justify-center items-center"></div>
+            <p id="array-caption" class="mt-3 text-xs font-bold text-sky-100 text-center"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="confetti-canvas" class="pointer-events-none fixed inset-0 w-full h-full z-[65]"></canvas>
+
+  <!-- Modal Bantuan -->
+  <div id="help-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/45 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg overflow-hidden animate-pop-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B]"></div>
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-base text-wan-ink">Petunjuk Lab Pecahan</h3>
+        <button id="btn-close-help" type="button" class="h-8 w-8 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center" aria-label="Tutup">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-2.5 text-xs text-slate-600 leading-relaxed">
+        <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3"><strong class="text-[#0E3F82]">1. Pita Pecahan:</strong> ketuk petak pada baris 1/2 s.d. 1/12 untuk langsung melihat padanan desimal, persen, kotak 100, dan lingkaran.</div>
+        <div class="rounded-xl bg-amber-50/70 border border-amber-300 p-3"><strong class="text-amber-950">2. Garis Sejajar:</strong> geser slider kuning untuk menemukan pecahan yang panjangnya sama (senilai).</div>
+        <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-3"><strong class="text-sky-900">3. Tab Faktor:</strong> pilih angka 1–36 untuk menyusun titik menjadi persegi panjang faktor dan mencoba loncat kelipatan.</div>
+        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3"><strong class="text-emerald-900">4. Misi &amp; Kuis:</strong> selesaikan 8 misi bertahap dan tekan <strong>Kuis</strong> untuk 5 soal acak dari bank 50 soal Matematika Fase B.</div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button id="btn-help-ok" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Misi Selesai -->
+  <div id="mission-success-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/50 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden animate-pop-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#059669] via-[#10B981] to-[#F59E0B]"></div>
+      <div class="p-5 text-center space-y-3">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-extrabold text-emerald-700 uppercase tracking-wide">Misi Berhasil!</div>
+        <h3 id="ms-title" class="font-display font-extrabold text-lg text-wan-ink leading-snug"></h3>
+        <div class="rounded-2xl border border-blue-100 bg-blue-50/70 p-3.5 text-left">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#0E3F82] mb-1">Penjelasan Konsep</div>
+          <p id="ms-explain" class="text-xs sm:text-[13px] text-slate-700 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button id="btn-ms-close" type="button" class="touch-tap h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Amati Lagi</button>
+        <button id="btn-ms-next" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Lanjut Misi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kuis 5/50 -->
+  <div id="quiz-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[92dvh] flex flex-col overflow-hidden animate-pop-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B]"></div>
+      <div class="px-4 sm:px-5 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 id="quiz-modal-title" class="font-display font-extrabold text-sm sm:text-base text-wan-ink truncate">Kuis Pecahan, Desimal &amp; Persen</h3>
+          <p class="text-[11px] text-slate-500 font-medium">5 soal acak dari bank <span id="quiz-bank-count" class="font-mono font-bold text-[#0E3F82]">50</span> soal</p>
+        </div>
+        <button id="btn-close-quiz" type="button" class="h-8 w-8 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center shrink-0" aria-label="Tutup Kuis">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="quiz-body" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1"></div>
+      <div id="quiz-footer" class="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2 shrink-0"></div>
+    </div>
+  </div>
+
+  <script src="quiz-data.js"></script>
+  <script>
+    // SFX Web Audio API
+    let soundOn = true, audioCtx = null;
+    function playTone(freq = 520, dur = 0.075, type = "sine", vol = 0.042) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+    function playTab() { playTone(500, 0.05, "triangle", 0.032); }
+    function playHint() { playTone(587, 0.07, "sine", 0.042); setTimeout(() => playTone(880, 0.09, "triangle", 0.038), 60); }
+    function playQuizRight() { playTone(659, 0.08, "triangle", 0.05); setTimeout(() => playTone(987, 0.12, "triangle", 0.045), 70); }
+    function playQuizWrong() { playTone(290, 0.11, "sine", 0.045); setTimeout(() => playTone(220, 0.15, "sine", 0.04), 90); }
+    function playWinChime() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.14, "triangle", 0.05), i * 85)); }
+    window.addEventListener("pointerdown", () => { if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); }, { once: true });
+
+    // Confetti
+    const cCanvas = document.getElementById("confetti-canvas"), cctx = cCanvas.getContext("2d");
+    let confetti = [];
+    function spawnConfetti() {
+      for (let i = 0; i < 45; i++) {
+        confetti.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 200, y: window.innerHeight * 0.28,
+          vx: (Math.random() - 0.5) * 7, vy: -Math.random() * 5 - 1.5,
+          r: Math.random() * 4.5 + 3, c: ["#F59E0B", "#10B981", "#38BDF8", "#F43F5E", "#A78BFA"][i % 5], life: 95
+        });
+      }
+    }
+    function tickConfetti() {
+      const w = window.innerWidth, h = window.innerHeight;
+      if (cCanvas.width !== w || cCanvas.height !== h) { cCanvas.width = w; cCanvas.height = h; }
+      cctx.clearRect(0, 0, w, h);
+      confetti = confetti.filter(p => p.life > 0);
+      for (const p of confetti) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life--;
+        cctx.globalAlpha = Math.max(0, p.life / 95);
+        cctx.fillStyle = p.c; cctx.beginPath(); cctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cctx.fill();
+      }
+      cctx.globalAlpha = 1;
+      requestAnimationFrame(tickConfetti);
+    }
+    requestAnimationFrame(tickConfetti);
+
+    // State
+    const DENOMS = [2, 3, 4, 5, 6, 8, 10, 12];
+    const ROW_COLORS = { 2: "#0E3F82", 3: "#0D9488", 4: "#2563EB", 5: "#D97706", 6: "#7C3AED", 8: "#059669", 10: "#E11D48", 12: "#4F46E5" };
+    let activeTab = "frac";
+    let missionMode = false, missionIdx = 0, hintStep = 0;
+    const completedMissions = new Set();
+    let activeNum = 1, activeDen = 2;
+    let arrayN = 12, arrayRows = 3, multStep = 3;
+
+    const MISSIONS = [
+      {
+        id: 1, tab: "frac", level: "Dasar", title: "Temukan Setengah di Perempat",
+        desc: "Warna pita 1/4 agar nilainya tepat sama panjang dengan 1/2 (50%)!",
+        hints: ["Lihat garis sejajar kuning di posisi 50%.", "Ketuk petak ke-2 pada baris 1/4 untuk membentuk 2/4."],
+        explain: "2 dari 4 bagian sama dengan setengah (2/4 = 1/2 = 0,50 = 50%).",
+        check: () => activeDen === 4 && activeNum === 2
+      },
+      {
+        id: 2, tab: "frac", level: "Dasar", title: "Target 75% (Tiga Perempat)",
+        desc: "Warnai salah satu pita pecahan sehingga kotak 100 menunjukkan tepat 75%!",
+        hints: ["Coba gunakan baris 1/4 atau 1/8.", "3/4 atau 6/8 sama dengan 0,75 = 75%."],
+        explain: "3/4 dan 6/8 sama panjang dan tepat mengisi 75 dari 100 petak (75%).",
+        check: () => Math.abs((activeNum / activeDen) * 100 - 75) < 0.01
+      },
+      {
+        id: 3, tab: "frac", level: "Menengah", title: "Bentuk Desimal 0,40",
+        desc: "Warnai pita pecahan (bukan baris 1/10) agar tepat bernilai 0,40 atau 40%!",
+        hints: ["Cari pecahan yang senilai dengan 4/10.", "Coba baris 1/5 lalu warnai 2 bagian (2/5)."],
+        explain: "2/5 = 4/10 = 40/100 = 0,40 = 40%.",
+        check: () => activeDen !== 10 && Math.abs((activeNum / activeDen) * 100 - 40) < 0.01
+      },
+      {
+        id: 4, tab: "frac", level: "Menengah", title: "Pecahan Senilai 1/3",
+        desc: "Temukan pecahan lain yang sama panjang dengan 1/3 menggunakan pita pecahan!",
+        hints: ["Gunakan baris 1/6 atau 1/12.", "2/6 dan 4/12 tepat sejajar dengan 1/3."],
+        explain: "Jika pembilang dan penyebut 1/3 dikalikan 2 menjadi 2/6, atau dikalikan 4 menjadi 4/12.",
+        check: () => activeDen !== 3 && Math.abs((activeNum / activeDen) - (1 / 3)) < 0.005
+      },
+      {
+        id: 5, tab: "frac", level: "Mahir", title: "Tiga Perlima di Baris Sepuluh",
+        desc: "Tunjukkan nilai yang sama dengan 3/5 (60%) menggunakan baris persepuluh (1/10)!",
+        hints: ["3/5 sama dengan berapa persen? (60%).", "Pada baris 1/10, warnai 6 petak (6/10)."],
+        explain: "3/5 dikali 2 atas dan bawah menjadi 6/10 = 0,60 = 60%.",
+        check: () => activeDen === 10 && activeNum === 6
+      },
+      {
+        id: 6, tab: "array", level: "Dasar", title: "Susun 12 Titik Persegi Panjang",
+        desc: "Di tab Faktor, pilih bilangan 12 lalu susun menjadi lebih dari 1 baris (mis. 3×4 atau 2×6)!",
+        hints: ["Pastikan slider Bilangan berada di angka 12.", "Ketuk pasangan faktor 2×6 atau 3×4."],
+        explain: "12 memiliki beberapa pasangan faktor: 1×12, 2×6, dan 3×4.",
+        check: () => activeTab === "array" && arrayN === 12 && arrayRows > 1 && arrayRows < 12
+      },
+      {
+        id: 7, tab: "array", level: "Menengah", title: "Buat Bujur Sangkar 16 Titik",
+        desc: "Di tab Faktor, pilih bilangan 16 lalu bentuk susunan persegi sama sisi (jumlah baris = kolom)!",
+        hints: ["Geser slider Bilangan ke angka 16.", "Pilih pasangan faktor 4×4."],
+        explain: "16 = 4 × 4 sehingga disebut bilangan persegi karena baris dan kolomnya sama.",
+        check: () => activeTab === "array" && arrayN === 16 && arrayRows === 4
+      },
+      {
+        id: 8, tab: "array", level: "Mahir", title: "Cari Kelipatan Bersama 3 & 4",
+        desc: "Atur slider Loncat Kelipatan di angka 4 dan periksa bilangan 12 pada deret kelipatan!",
+        hints: ["Pastikan Bilangan = 12.", "Geser Loncat Kelipatan ke angka 4."],
+        explain: "12 muncul di kelipatan 3 (3, 6, 9, 12) sekaligus kelipatan 4 (4, 8, 12).",
+        check: () => activeTab === "array" && arrayN === 12 && multStep === 4
+      },
+    ];
+
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+
+    function renderFractionBars() {
+      const container = document.getElementById("fraction-bars");
+      container.innerHTML = DENOMS.map(d => {
+        const ratio = activeNum / activeDen;
+        const filled = Math.round(ratio * d);
+        const exact = Math.abs(filled / d - ratio) < 0.005;
+        const color = ROW_COLORS[d];
+        const cells = Array.from({ length: d }, (_, i) => {
+          const isOn = i < filled;
+          const isActiveRow = d === activeDen;
+          return `<button type="button" data-d="${d}" data-n="${i + 1}" class="frac-cell touch-tap flex-1 h-8 sm:h-9 rounded-md border text-[10px] sm:text-[11px] font-mono font-bold transition-all ${isOn ? 'text-white border-transparent cell-pop' : 'bg-slate-50 border-slate-200 text-slate-400 hover:bg-blue-50'}" style="${isOn ? `background:${color};opacity:${isActiveRow ? 1 : exact ? 0.92 : 0.35};` : ''}">${d <= 8 ? `1/${d}` : ''}</button>`;
+        }).join("");
+        return `
+          <div class="flex items-center gap-2">
+            <span class="w-10 text-right font-mono text-[11px] font-extrabold shrink-0 ${d === activeDen ? 'text-[#0E3F82]' : 'text-slate-500'}">1/${d}</span>
+            <div class="flex-1 flex gap-[3px]">${cells}</div>
+          </div>`;
+      }).join("");
+
+      const pct = Math.round((activeNum / activeDen) * 100);
+      const dec = (activeNum / activeDen).toFixed(2).replace(".", ",");
+      document.getElementById("readout-frac").textContent = `${activeNum}/${activeDen}`;
+      document.getElementById("readout-dec").textContent = dec;
+      document.getElementById("readout-pct").textContent = `${pct}%`;
+      document.getElementById("eq-badge").textContent = `${activeNum}/${activeDen} = ${dec} = ${pct}%`;
+
+      // Guide slider & matches
+      document.getElementById("guide-slider").value = String(pct);
+      document.getElementById("guide-val").textContent = `${pct}%`;
+      document.getElementById("fraction-guide").style.left = `calc(48px + (100% - 48px) * ${pct / 100})`;
+      const eqList = DENOMS.filter(d => Math.abs(Math.round((activeNum / activeDen) * d) / d - activeNum / activeDen) < 0.005)
+        .map(d => `${Math.round((activeNum / activeDen) * d)}/${d}`);
+      document.getElementById("eq-matches").textContent = eqList.length > 1 ? `Senilai: ${eqList.join(" = ")}` : `Pecahan aktif: ${activeNum}/${activeDen}`;
+
+      // Kotak 100
+      const grid = document.getElementById("hundred-grid");
+      grid.innerHTML = Array.from({ length: 100 }, (_, i) => {
+        const on = i < pct;
+        return `<div class="rounded-[3px] transition-colors duration-200 ${on ? 'bg-[#0E3F82]' : 'bg-white'}"></div>`;
+      }).join("");
+
+      // Pie SVG (r=24 -> circumference = 150.796)
+      const circ = 2 * Math.PI * 24;
+      document.getElementById("pie-arc").setAttribute("stroke-dasharray", `${(pct / 100) * circ} ${circ}`);
+      document.getElementById("pie-text").textContent = `${pct}%`;
+    }
+
+    function renderArray() {
+      const n = arrayN;
+      document.getElementById("num-val").textContent = String(n);
+      const pairs = [];
+      for (let r = 1; r <= n; r++) if (n % r === 0) pairs.push([r, n / r]);
+      if (!pairs.some(([r]) => r === arrayRows)) arrayRows = pairs[Math.floor((pairs.length - 1) / 2)][0];
+      const cols = n / arrayRows;
+      document.getElementById("array-badge").textContent = `${n} = ${arrayRows} × ${cols}`;
+      document.getElementById("factor-pairs").innerHTML = pairs.map(([r, c]) => {
+        const active = r === arrayRows;
+        return `<button type="button" data-rows="${r}" class="factor-btn touch-tap px-2.5 py-1 rounded-xl border text-xs font-mono font-bold transition-colors ${active ? 'bg-[#0E3F82] text-white border-[#0E3F82]' : 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50'}">${r} × ${c}</button>`;
+      }).join("");
+
+      const dots = document.getElementById("dot-array");
+      dots.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+      dots.innerHTML = Array.from({ length: n }, () => `<span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#FBBF24] border-2 border-white/80 shadow-md cell-pop"></span>`).join("");
+      document.getElementById("array-caption").textContent = `${arrayRows} baris × ${cols} kolom = ${n} titik${arrayRows === cols ? ' (Persegi Sempurna!)' : ''}`;
+
+      // Kelipatan
+      document.getElementById("mult-val").textContent = `Kelipatan ${multStep}`;
+      const list = Array.from({ length: 10 }, (_, i) => multStep * (i + 1));
+      document.getElementById("mult-list").innerHTML = list.map(v => {
+        const match = v === n;
+        return `<span class="px-2 py-0.5 rounded-lg text-[11px] font-mono font-bold ${match ? 'bg-amber-400 text-amber-950 ring-2 ring-amber-600/30' : 'bg-white text-slate-700 border border-slate-200'}">${v}</span>`;
+      }).join("");
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById("panel-frac").classList.toggle("hidden", tab !== "frac");
+      document.getElementById("panel-array").classList.toggle("hidden", tab !== "array");
+      document.getElementById("tab-frac").className = tab === "frac"
+        ? "touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap"
+        : "touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold whitespace-nowrap";
+      document.getElementById("tab-array").className = tab === "array"
+        ? "touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap"
+        : "touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold whitespace-nowrap";
+      playTab();
+    }
+
+    function renderMissionUI() {
+      document.getElementById("mission-progress-pill").textContent = `${completedMissions.size}/${MISSIONS.length}`;
+      document.getElementById("mission-bar").classList.toggle("hidden", !missionMode);
+      const m = MISSIONS[missionIdx];
+      document.getElementById("mission-badge").textContent = `Misi ${m.id}/${MISSIONS.length}`;
+      const lvl = document.getElementById("mission-level");
+      lvl.textContent = m.level;
+      lvl.className = "inline-flex items-center rounded-lg px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide border " + (
+        m.level === "Dasar" ? "bg-emerald-50 border-emerald-200 text-emerald-700" :
+        m.level === "Menengah" ? "bg-blue-50 border-blue-200 text-[#0E3F82]" :
+        "bg-rose-50 border-rose-200 text-rose-700"
+      );
+      document.getElementById("mission-title").textContent = m.title;
+      document.getElementById("mission-desc").textContent = m.desc;
+      const hb = document.getElementById("mission-hint-box");
+      if (hintStep <= 0) { hb.classList.add("hidden"); hb.innerHTML = ""; document.getElementById("btn-mission-hint").textContent = "Petunjuk"; }
+      else {
+        hb.classList.remove("hidden");
+        hb.innerHTML = m.hints.slice(0, hintStep).map((h, i) => `<div><strong>Petunjuk ${i + 1}:</strong> ${h}</div>`).join("");
+        document.getElementById("btn-mission-hint").textContent = hintStep < m.hints.length ? "Petunjuk Lagi" : "Lengkap";
+      }
+      const done = completedMissions.has(m.id);
+      document.getElementById("mission-done-tag").classList.toggle("hidden", !done);
+      document.getElementById("mission-done-tag").classList.toggle("inline-flex", done);
+    }
+
+    function checkMission() {
+      if (!missionMode) return;
+      const m = MISSIONS[missionIdx];
+      if (!completedMissions.has(m.id) && m.check()) {
+        completedMissions.add(m.id); renderMissionUI(); spawnConfetti(); playWinChime();
+        document.getElementById("ms-title").textContent = `Misi ${m.id}: ${m.title}`;
+        document.getElementById("ms-explain").textContent = m.explain;
+        document.getElementById("btn-ms-next").textContent = missionIdx < MISSIONS.length - 1 ? "Lanjut Misi" : "Tutup & Ulangi";
+        document.getElementById("mission-success-modal").classList.remove("hidden");
+      }
+    }
+
+    // Event Listeners
+    document.getElementById("fraction-bars").addEventListener("click", e => {
+      const btn = e.target.closest(".frac-cell");
+      if (!btn) return;
+      activeDen = Number(btn.dataset.d); activeNum = Number(btn.dataset.n);
+      playTone(340 + (activeNum / activeDen) * 440, 0.07, "triangle", 0.045);
+      renderFractionBars(); checkMission();
+    });
+    document.getElementById("guide-slider").addEventListener("input", e => {
+      const pct = Number(e.target.value);
+      document.getElementById("guide-val").textContent = `${pct}%`;
+      document.getElementById("fraction-guide").style.left = `calc(48px + (100% - 48px) * ${pct / 100})`;
+    });
+    document.getElementById("num-slider").addEventListener("input", e => {
+      arrayN = Number(e.target.value); arrayRows = 1;
+      playTone(280 + arrayN * 12, 0.05, "sine", 0.03);
+      renderArray(); checkMission();
+    });
+    document.getElementById("factor-pairs").addEventListener("click", e => {
+      const btn = e.target.closest(".factor-btn");
+      if (!btn) return;
+      arrayRows = Number(btn.dataset.rows);
+      playTone(540, 0.06, "triangle", 0.04);
+      renderArray(); checkMission();
+    });
+    document.getElementById("mult-slider").addEventListener("input", e => {
+      multStep = Number(e.target.value);
+      playTone(360 + multStep * 45, 0.05, "triangle", 0.03);
+      renderArray(); checkMission();
+    });
+
+    document.getElementById("tab-frac").addEventListener("click", () => switchTab("frac"));
+    document.getElementById("tab-array").addEventListener("click", () => switchTab("array"));
+    document.getElementById("tab-missions").addEventListener("click", () => {
+      missionMode = !missionMode; if (missionMode) switchTab(MISSIONS[missionIdx].tab); renderMissionUI(); checkMission();
+    });
+    document.getElementById("btn-mission-hint").addEventListener("click", () => {
+      const m = MISSIONS[missionIdx]; if (hintStep < m.hints.length) { hintStep++; playHint(); } else playTab(); renderMissionUI();
+    });
+    document.getElementById("btn-prev-mission").addEventListener("click", () => {
+      missionIdx = (missionIdx - 1 + MISSIONS.length) % MISSIONS.length; hintStep = 0; switchTab(MISSIONS[missionIdx].tab); renderMissionUI();
+    });
+    document.getElementById("btn-next-mission").addEventListener("click", () => {
+      missionIdx = (missionIdx + 1) % MISSIONS.length; hintStep = 0; switchTab(MISSIONS[missionIdx].tab); renderMissionUI();
+    });
+    const elMs = document.getElementById("mission-success-modal");
+    document.getElementById("btn-ms-close").addEventListener("click", () => elMs.classList.add("hidden"));
+    document.getElementById("btn-ms-next").addEventListener("click", () => {
+      elMs.classList.add("hidden"); missionIdx = missionIdx < MISSIONS.length - 1 ? missionIdx + 1 : 0; hintStep = 0; switchTab(MISSIONS[missionIdx].tab); renderMissionUI();
+    });
+    document.getElementById("btn-sound").addEventListener("click", () => {
+      soundOn = !soundOn;
+      document.getElementById("icon-sound-on").classList.toggle("hidden", !soundOn);
+      document.getElementById("icon-sound-off").classList.toggle("hidden", soundOn);
+      if (soundOn) playTone(560, 0.06, "sine", 0.04);
+    });
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      activeNum = 1; activeDen = 2; arrayN = 12; arrayRows = 3; multStep = 3;
+      document.getElementById("num-slider").value = "12"; document.getElementById("mult-slider").value = "3";
+      playTone(460, 0.07, "sine", 0.04); renderFractionBars(); renderArray();
+    });
+    const elHelp = document.getElementById("help-modal");
+    document.getElementById("btn-help").addEventListener("click", () => elHelp.classList.remove("hidden"));
+    document.getElementById("btn-close-help").addEventListener("click", () => elHelp.classList.add("hidden"));
+    document.getElementById("btn-help-ok").addEventListener("click", () => elHelp.classList.add("hidden"));
+    elHelp.addEventListener("click", e => { if (e.target === elHelp) elHelp.classList.add("hidden"); });
+
+    // Kuis Interaktif 5/50
+    const QUIZ_LETTERS = ["A", "B", "C", "D"];
+    let quizSession = { questions: [], idx: 0, answers: [], locked: false };
+    const elQuizModal = document.getElementById("quiz-modal"), elQuizBody = document.getElementById("quiz-body"), elQuizFooter = document.getElementById("quiz-footer");
+    function shuffleArray(a) { const c = a.slice(); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
+    function startQuiz() {
+      const bank = Array.isArray(window.QUIZ_BANK_PECAHAN) ? window.QUIZ_BANK_PECAHAN : [];
+      document.getElementById("quiz-bank-count").textContent = String(bank.length);
+      quizSession = { questions: shuffleArray(bank).slice(0, Math.min(5, bank.length)), idx: 0, answers: [], locked: false };
+      elQuizModal.classList.remove("hidden"); renderQuiz();
+    }
+    function renderQuiz() {
+      const { questions, idx, answers, locked } = quizSession;
+      if (!questions.length) { elQuizBody.innerHTML = `<p class="text-sm text-slate-600 text-center py-6">Bank soal belum dimuat.</p>`; return; }
+      if (idx >= questions.length) {
+        const ok = answers.filter(a => a.correct).length, pct = Math.round((ok / questions.length) * 100);
+        elQuizBody.innerHTML = `
+          <div class="text-center space-y-1.5 py-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#0E3F82]">Skor Akhir</div>
+            <div class="font-mono font-extrabold text-4xl text-wan-ink tabular-nums">${ok}/${questions.length} <span class="text-lg text-emerald-600">(${pct}%)</span></div>
+            <p class="text-xs sm:text-sm text-slate-600">${ok === 5 ? "Hebat! Kamu sangat paham pecahan, desimal, dan persen!" : ok >= 3 ? "Bagus! Simak pembahasan di bawah supaya makin mantap." : "Ayo coba lagi setelah mencoba pita pecahan di lab."}</p>
+          </div>
+          <div class="space-y-2">${questions.map((q, i) => `
+            <div class="rounded-2xl border p-3 text-xs space-y-1 ${answers[i].correct ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/40'}">
+              <div class="flex items-start justify-between gap-2"><span class="font-bold text-slate-800">${i + 1}. ${q.q}</span><span class="shrink-0 font-extrabold ${answers[i].correct ? 'text-emerald-700' : 'text-rose-700'}">${answers[i].correct ? 'Benar' : 'Salah'}</span></div>
+              <div class="text-emerald-800"><strong>Kunci Jawaban:</strong> ${QUIZ_LETTERS[q.answer]}. ${q.options[q.answer]}</div>
+              <div class="text-slate-600 leading-relaxed">${q.explain}</div>
+            </div>`).join("")}</div>`;
+        elQuizFooter.innerHTML = `
+          <button id="btn-quiz-done-close" type="button" class="touch-tap h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Kembali ke Lab</button>
+          <button id="btn-quiz-retry" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Ulangi (5 Soal Baru)</button>`;
+        document.getElementById("btn-quiz-done-close").addEventListener("click", () => elQuizModal.classList.add("hidden"));
+        document.getElementById("btn-quiz-retry").addEventListener("click", startQuiz);
+        return;
+      }
+      const q = questions[idx], chosen = answers[idx] ? answers[idx].choice : null;
+      const lvlCls = q.level === "Dasar" ? "bg-emerald-50 border-emerald-200 text-emerald-700" : q.level === "Menengah" ? "bg-blue-50 border-blue-200 text-[#0E3F82]" : "bg-rose-50 border-rose-200 text-rose-700";
+      elQuizBody.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="rounded-lg bg-[#0E3F82] text-white px-2.5 py-0.5 text-[11px] font-extrabold font-mono">Soal ${idx + 1}/${questions.length}</span>
+            <span class="rounded-lg border px-2 py-0.5 text-[10px] font-extrabold uppercase ${lvlCls}">${q.level}</span>
+            <span class="rounded-lg bg-slate-100 text-slate-600 px-2 py-0.5 text-[10px] font-bold">${q.topic}</span>
+          </div>
+          <span class="font-mono text-[11px] text-slate-400">Benar: ${answers.filter(a => a.correct).length}</span>
+        </div>
+        <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-[#0E3F82] transition-all" style="width:${((idx + (locked ? 1 : 0)) / questions.length) * 100}%"></div></div>
+        <p class="font-display font-bold text-sm sm:text-base text-wan-ink leading-snug">${q.q}</p>
+        <div class="space-y-2">${q.options.map((opt, oi) => {
+          let cls = "border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-800", tag = "";
+          if (locked) {
+            if (oi === q.answer) { cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold"; tag = `<span class="ml-auto text-[10px] font-extrabold text-emerald-700 uppercase shrink-0">Kunci</span>`; }
+            else if (oi === chosen) { cls = "border-rose-400 bg-rose-50 text-rose-900"; tag = `<span class="ml-auto text-[10px] font-extrabold text-rose-700 uppercase shrink-0">Pilihanmu</span>`; }
+            else cls = "border-slate-200 bg-slate-50 text-slate-400";
+          }
+          return `<button type="button" data-oi="${oi}" ${locked ? "disabled" : ""} class="quiz-opt touch-tap w-full text-left rounded-2xl border-2 px-3.5 py-2.5 text-xs sm:text-sm flex items-center gap-2.5 ${cls}"><span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-mono font-bold text-xs inline-flex items-center justify-center shrink-0">${QUIZ_LETTERS[oi]}</span><span class="flex-1 leading-snug">${opt}</span>${tag}</button>`;
+        }).join("")}</div>
+        ${locked ? `<div class="rounded-2xl border p-3.5 text-xs sm:text-[13px] leading-relaxed ${chosen === q.answer ? 'border-emerald-200 bg-emerald-50 text-emerald-950' : 'border-amber-300 bg-amber-50 text-amber-950'}"><div class="font-extrabold mb-1">${chosen === q.answer ? 'Jawaban Benar!' : 'Kurang Tepat — Lihat Kunci Jawaban'}</div><div><strong>Kunci:</strong> ${QUIZ_LETTERS[q.answer]}. ${q.options[q.answer]}</div><div class="mt-1 text-slate-700">${q.explain}</div></div>` : ""}`;
+      elQuizFooter.innerHTML = `
+        <button id="btn-quiz-reroll" type="button" class="touch-tap h-9 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 text-xs font-bold">Acak Ulang</button>
+        <button id="btn-quiz-next" type="button" ${locked ? "" : "disabled"} class="touch-tap h-9 px-4 rounded-xl text-xs font-bold ${locked ? 'bg-[#0E3F82] hover:bg-[#0A2F66] text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">${idx === questions.length - 1 ? "Lihat Skor Akhir" : "Soal Berikutnya"}</button>`;
+      elQuizBody.querySelectorAll(".quiz-opt").forEach(btn => btn.addEventListener("click", () => {
+        if (quizSession.locked) return;
+        const choice = Number(btn.dataset.oi), correct = choice === q.answer;
+        quizSession.answers[idx] = { choice, correct }; quizSession.locked = true;
+        if (correct) playQuizRight(); else playQuizWrong(); renderQuiz();
+      }));
+      document.getElementById("btn-quiz-reroll").addEventListener("click", startQuiz);
+      document.getElementById("btn-quiz-next").addEventListener("click", () => {
+        if (!quizSession.locked) return; quizSession.idx++; quizSession.locked = false;
+        if (quizSession.idx >= quizSession.questions.length && quizSession.answers.filter(a => a.correct).length >= 4) { spawnConfetti(); playWinChime(); }
+        renderQuiz();
+      });
+    }
+    document.getElementById("tab-quiz").addEventListener("click", startQuiz);
+    document.getElementById("btn-close-quiz").addEventListener("click", () => elQuizModal.classList.add("hidden"));
+    elQuizModal.addEventListener("click", e => { if (e.target === elQuizModal) elQuizModal.classList.add("hidden"); });
+
+    renderFractionBars(); renderArray(); renderMissionUI();
+    (function hideSplash() {
+      const splash = document.getElementById("wan-boot-splash"); if (!splash) return;
+      const done = () => { splash.classList.add("is-hidden"); setTimeout(() => splash.remove(), 360); };
+      const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480;
+      if (document.readyState === "complete") setTimeout(done, delay);
+      else { window.addEventListener("load", () => setTimeout(done, delay), { once: true }); setTimeout(done, 1500); }
+    })();
+  </script>
+</body>
+</html>

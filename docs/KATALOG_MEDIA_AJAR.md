@@ -344,7 +344,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 
 ### #17 — Lab Pecahan Senilai, Desimal & Persen
 
-- **Status:** Segera Hadir (Gelombang 1)
+- **Status:** Tersedia ([Buka Simulasi](../Pecahan%20Desimal%20Persen/))
 - **Fase:** Fase B
 - **Elemen CP:** Bilangan
 - **Kode CP:** `CP-B-MTK-01`
