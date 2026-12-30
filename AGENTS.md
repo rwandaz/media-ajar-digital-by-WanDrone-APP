@@ -100,8 +100,9 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - **Umpan Balik Interaksi Fisik:** tampilkan indikasi visual langsung saat objek disentuh, digeser, disambungkan, atau berhasil aktif (mis. kursor `grab`/`grabbing`, *snap halo* hijau `#22c55e` saat terhubung valid, serta bayangan lembut yang memisahkan objek dari papan kerja).
 20. **Materi Lengkap Hingga Kesimpulan di Setiap Media Ajar (Sumber Belajar Utuh):**
     - Setiap media ajar digital **WAJIB menyediakan fitur `Materi` lengkap** hingga **`Kesimpulan`** — bukan hanya alat praktik/simulasi, tetapi juga **sumber belajar mandiri yang utuh** bagi murid.
-    - Akses materi wajib konsisten dan bersih: sediakan tombol **`Materi`** di header (memakai modal seragam `../materi-modal.js`, **bukan** banner panjang yang menutupi kanvas simulasi).
-    - Struktur wajib di dalam `Materi`: **(1) Tujuan Belajar**, **(2) Ringkasan Materi Inti bertahap** (bahasa sesuai Fase A/B/C), **(3) Contoh di Sekitar Kita**, dan **(4) Kesimpulan** yang jelas & mudah diingat.
+    - Akses materi wajib konsisten dan bersih: sediakan tombol **`Materi`** di header (memakai layar seragam `../materi-modal.js`, **bukan** banner panjang yang menutupi kanvas simulasi).
+    - **Satu Layar Penuh & Visual Animatif:** tampilan `Materi` **WAJIB memenuhi satu layar penuh yang lega (`100vw × 100dvh`)** dan **WAJIB menyertakan gambar/diagram SVG animatif yang mendukung pemahaman konsep** (bukan sekadar dinding teks).
+    - Struktur wajib di dalam `Materi`: **(1) Visual Animatif Konsep**, **(2) Tujuan Belajar**, **(3) Ringkasan Materi Inti bertahap** (bahasa sesuai Fase A/B/C), **(4) Contoh di Sekitar Kita**, dan **(5) Kesimpulan** yang jelas & mudah diingat.
 21. **Tampilan Pas ke Layar & Tombol Layar Penuh (`Fullscreen`):**
     - Setiap media ajar digital **WAJIB tampil pas dan lega memenuhi layar (`min-h-dvh`)** baik di desktop maupun ponsel (standar **`Rangkaian Listrik/`**), tanpa overflow horizontal maupun margin/padding berlebihan yang menyempitkan simulasi.
     - **WAJIB** menyediakan tombol **Layar Penuh (`Fullscreen`)** di header (terpasang seragam lewat `../materi-modal.js` atau tombol `#btn-fullscreen` bawaan) dengan ikon SVG WanDrone expand/exit yang bekerja mulus melalui Fullscreen API browser.
