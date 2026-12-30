@@ -645,13 +645,6 @@
       lctx.closePath(); lctx.fill();
       lctx.restore();
 
-      // Draw optics
-      for (const o of optics) {
-        const ep = getEndpoints(o);
-        const sel = o.id === selectedOpticId;
-        lctx.save();
-        if (o.type === "mirror") {
-          lctx.strokeStyle = sel ? "#FBBF24" : "#38BDF8";
       // Draw optics (realistis + sorotan seleksi bercahaya ala Rangkaian Listrik)
       for (const o of optics) {
         const ep = getEndpoints(o);
