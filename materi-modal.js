@@ -5,176 +5,176 @@
     listrik: {
       title: "Materi: Rangkaian Listrik",
       meta: "IPAS · Fase B–C (Kelas 5–6 SD)",
-      goal: "Memahami syarat rangkaian listrik menyala, perbedaan rangkaian seri & paralel, sifat konduktor–isolator, serta penggunaan listrik yang aman.",
+      goal: "Setelah membaca materi dan mencoba simulasi ini, kamu bisa menjelaskan kenapa lampu bisa menyala atau padam, membedakan rangkaian seri dan paralel, memilih bahan yang bisa atau tidak bisa mengalirkan listrik, serta menggunakan listrik di rumah dengan aman.",
       sections: [
         {
-          heading: "1. Rangkaian Tertutup vs Terbuka",
-          body: "Arus listrik hanya mengalir jika kabel, baterai, dan lampu membentuk lingkaran tertutup tanpa putus. Jika ada satu celah saja atau saklar dalam posisi OFF, aliran listrik berhenti dan lampu padam."
+          heading: "1. Mengapa Lampu Hanya Menyala di Rangkaian Tertutup?",
+          body: "Bayangkan aliran listrik seperti air yang mengalir memutar di dalam selang tanpa ujung yang putus. Agar lampu menyala, kabel harus menyambungkan kutub positif (+) baterai ke lampu, lalu kembali lagi ke kutub negatif (−) baterai membentuk satu lingkaran penuh (<strong>rangkaian tertutup</strong>). Jika ada satu kabel terlepas atau saklar dalam posisi <strong>OFF</strong>, jalurnya terputus (<strong>rangkaian terbuka</strong>) sehingga listrik berhenti mengalir dan lampu langsung padam."
         },
         {
-          heading: "2. Rangkaian Seri & Paralel",
-          body: "Pada rangkaian <strong>seri</strong> (satu jalur tanpa cabang), tegangan dibagi sehingga lampu lebih redup; bila satu putus, semua mati. Pada rangkaian <strong>paralel</strong> (bercabang), setiap lampu mendapat tegangan penuh sehingga tetap terang dan berdiri sendiri."
+          heading: "2. Beda Rangkaian Seri dan Rangkaian Paralel",
+          body: "Pada rangkaian <strong>seri</strong>, dua lampu dipasang berderet dalam <em>satu jalur saja</em> seperti gerbong kereta. Akibatnya tenaga baterai dibagi dua sehingga nyala lampu lebih redup, dan kalau satu lampu dilepas atau putus, lampu lainnya ikut padam. Pada rangkaian <strong>paralel</strong>, setiap lampu punya <em>jalur cabangnya sendiri</em> langsung ke baterai. Hasilnya kedua lampu tetap menyala terang, dan bila satu lampu dimatikan, lampu di cabang lain tetap menyala normal."
         },
         {
-          heading: "3. Konduktor & Isolator",
-          body: "<strong>Konduktor</strong> adalah benda yang menghantarkan listrik (paku besi, koin logam, kabel tembaga). <strong>Isolator</strong> menghambat arus listrik (penghapus karet, penggaris plastik, kayu kering) sehingga dipakai membungkus kabel agar aman."
+          heading: "3. Benda Penghantar (Konduktor) dan Penghambat (Isolator)",
+          body: "Tidak semua benda bisa dilalui listrik. Benda yang mudah mengalirkan listrik disebut <strong>konduktor</strong>, biasanya terbuat dari logam seperti <em>paku besi, koin logam, dan kawat tembaga</em> di dalam kabel. Sebaliknya, benda yang menahan aliran listrik disebut <strong>isolator</strong>, seperti <em>karet, plastik, dan kayu kering</em>. Itulah sebabnya bagian dalam kabel berupa tembaga, sedangkan bagian luarnya dibungkus plastik agar tangan kita tidak tersengat listrik."
         },
         {
-          heading: "4. Perubahan Energi & Alat Ukur",
-          body: "Baterai mengubah energi kimia menjadi listrik; panel surya mengubah cahaya menjadi listrik; bohlam menghasilkan cahaya &amp; panas; dinamo menghasilkan gerak. <strong>Voltmeter</strong> mengukur tegangan (Volt) dan <strong>Amperemeter</strong> mengukur arus (Ampere)."
+          heading: "4. Perubahan Energi, Sumber Daya, dan Alat Ukur",
+          body: "Di dalam rangkaian, listrik berubah menjadi berbagai bentuk energi: <strong>bohlam</strong> mengubah listrik menjadi cahaya (dan sedikit panas), sedangkan <strong>dinamo</strong> mengubah listrik menjadi gerak putar kipas. Sumber listriknya bisa dari <strong>baterai</strong> (energi kimia) maupun <strong>panel surya</strong> (energi cahaya matahari). Untuk mengukurnya, <strong>Voltmeter</strong> dipakai melihat kuat dorongan tegangan (Volt), dan <strong>Amperemeter</strong> dipakai melihat banyaknya arus yang mengalir (Ampere)."
         }
       ],
       examples: [
-        "Saklar lampu kamar (membuka & menutup jalur listrik)",
-        "Kabel listrik berbungkus karet/plastik (mencegah sengatan)",
-        "Instalasi lampu rumah (dirangkai paralel agar saling bebas)"
+        "Saklar lampu kamar — saat ditekan ON, jalurnya tertutup sehingga lampu menyala; saat OFF, jalurnya terbuka sehingga lampu padam.",
+        "Kabel charger dan colokan di rumah — bagian logam di dalam mengalirkan listrik, bungkus karet di luar melindungi tangan kita.",
+        "Lampu ruang tamu, kamar tidur, dan dapur — disusun paralel agar setiap ruangan bisa dinyalakan dan dimatikan sendiri-sendiri."
       ],
-      conclusion: "Agar listrik bekerja aman dan bermanfaat, kita memerlukan sumber energi, jalur tertutup berbahan konduktor, beban (lampu/dinamo), serta pengendali dan pelindung (saklar dan isolator). Rangkaian paralel cocok untuk rumah karena tiap lampu tetap terang dan aman diatur sendiri."
+      conclusion: "Listrik hanya mau mengalir jika diberi sumber tenaga dan jalur tertutup dari bahan konduktor tanpa celah. Rangkaian seri memakai satu jalur (lebih redup dan saling bergantung), sedangkan rangkaian paralel memakai jalur bercabang (lebih terang dan saling bebas). Selalu gunakan saklar untuk mengendalikan listrik dan bungkus isolator untuk menjaga keselamatan."
     },
     wujud: {
       title: "Materi: Perubahan Wujud Zat",
       meta: "IPAS · Fase B (Kelas 3–4 SD)",
-      goal: "Mengenali 6 jenis perubahan wujud zat, memahami pengaruh panas dan dingin terhadap partikel benda, serta mengaitkannya dengan peristiwa sehari-hari.",
+      goal: "Setelah membaca materi dan menggeser suhu di lab, kamu bisa mengenali 6 perubahan wujud zat (mencair, membeku, menguap, mengembun, menyublim, dan mengkristal), melihat bagaimana panas memengaruhi gerak partikel, serta memahami contohnya di rumah.",
       sections: [
         {
-          heading: "1. Tiga Wujud Zat & Partikelnya",
-          body: "<strong>Padat</strong> memiliki bentuk tetap karena partikelnya sangat rapat. <strong>Cair</strong> mengalir mengikuti bentuk wadah karena partikelnya agak renggang. <strong>Gas</strong> mengisi seluruh ruang karena partikelnya berjauhan dan bergerak bebas."
+          heading: "1. Mengapa Ada Benda Padat, Cair, dan Gas?",
+          body: "Semua benda tersusun dari butiran sangat kecil bernama <strong>partikel</strong>. Pada benda <strong>padat</strong> (seperti es batu atau balok kayu), partikelnya berjejalan rapat dan hanya bergetar di tempat sehingga bentuknya tetap keras. Pada benda <strong>cair</strong> (seperti air minum), partikelnya agak longgar sehingga mudah mengalir mengikuti bentuk gelas. Pada <strong>gas</strong> (seperti uap air), partikelnya berjauhan dan melayang bebas memenuhi seluruh ruang."
         },
         {
-          heading: "2. Perubahan Karena Menerima Panas",
-          body: "Saat benda dipanaskan, partikel bergerak makin cepat dan renggang: <strong>mencair</strong> (padat → cair, mis. es jadi air di 0°C), <strong>menguap</strong> (cair → gas, mis. air mendidih di 100°C), dan <strong>menyublim</strong> (padat → gas, mis. kapur barus &amp; es kering)."
+          heading: "2. Perubahan Karena Benda Menerima Panas",
+          body: "Saat sebuah benda dipanaskan, partikelnya mendapat tenaga sehingga bergerak makin cepat dan saling menjauh. Akibatnya terjadi: <strong>mencair</strong> (padat menjadi cair, seperti es batu yang berubah jadi air mulai 0°C), <strong>menguap</strong> (cair menjadi gas, seperti air mendidih menjadi uap di 100°C), serta <strong>menyublim</strong> (padat langsung menjadi gas tanpa mencair dulu, seperti kapur barus di lemari atau es kering yang berasap)."
         },
         {
-          heading: "3. Perubahan Karena Melepas Panas",
-          body: "Saat didinginkan, partikel melambat dan makin rapat: <strong>membeku</strong> (cair → padat, mis. air jadi es), <strong>mengembun</strong> (gas → cair, mis. titik air di tutup kaca dingin), dan <strong>mengkristal</strong> (gas → padat, mis. bunga es atau kristal kapur barus)."
+          heading: "3. Perubahan Karena Benda Melepas Panas (Didinginkan)",
+          body: "Kebalikannya, saat benda didinginkan, gerak partikelnya melambat dan kembali merapat. Akibatnya terjadi: <strong>membeku</strong> (cair menjadi padat, seperti air yang masuk freezer berubah jadi es), <strong>mengembun</strong> (gas menjadi cair, seperti uap panas yang menempel jadi titik air di tutup kaca dingin), dan <strong>mengkristal</strong> (gas langsung menjadi padat, seperti bunga es di freezer atau butiran putih kapur barus di kaca dingin)."
         },
         {
-          heading: "4. Titik Leleh Tiap Benda Berbeda",
-          body: "Tidak semua benda mencair di suhu yang sama. Di lab ini: es batu mencair di <strong>0°C</strong>, mentega sekitar <strong>32°C</strong>, cokelat sekitar <strong>34°C</strong>, dan lilin sekitar <strong>58°C</strong>."
+          heading: "4. Setiap Benda Punya Suhu Cair yang Berbeda",
+          body: "Tidak semua benda langsung mencair di suhu yang sama. Di simulasi ini kamu bisa membandingkannya: <strong>es batu</strong> mulai mencair di <strong>0°C</strong>, <strong>mentega</strong> cepat meleleh di sekitar <strong>32°C</strong>, <strong>cokelat</strong> meleleh di suhu hangat <strong>34°C</strong> (itulah kenapa cokelat gampang lembek di genggaman tangan!), sedangkan <strong>lilin</strong> baru mencair saat lebih panas sekitar <strong>58°C</strong>."
         }
       ],
       examples: [
-        "Gelas es teh berembun di bagian luar (mengembun)",
-        "Cokelat batang meleleh saat digenggam (mencair)",
-        "Pakaian basah kering dijemur di bawah matahari (menguap)"
+        "Gelas berisi es teh — dinding luarnya tampak basah bukan karena gelas bocor, melainkan uap air di udara yang mengembun kena dingin.",
+        "Cokelat batang di tangan — cepat mencair karena suhu tubuh kita (~37°C) lebih hangat dari titik leleh cokelat (~34°C).",
+        "Pakaian basah dijemur — air di kain menyerap panas matahari lalu menguap hilang ke udara sehingga baju menjadi kering."
       ],
-      conclusion: "Perubahan wujud zat terjadi karena benda menerima atau melepas panas. Panas membuat partikel bergerak lebih cepat dan renggang (mencair, menguap, menyublim), sedangkan dingin membuat partikel melambat dan rapat (membeku, mengembun, mengkristal)."
+      conclusion: "Perubahan wujud zat sebenarnya hanya soal panas yang masuk atau keluar. Kalau benda <strong>menerima panas</strong>, partikelnya jadi lebih bebas bergerak (mencair, menguap, menyublim). Kalau benda <strong>melepas panas</strong>, partikelnya melambat dan merapat lagi (membeku, mengembun, mengkristal)."
     },
     energi: {
       title: "Materi: Perubahan Bentuk Energi",
       meta: "IPAS · Fase B (Kelas 3–4 SD)",
-      goal: "Mengenal berbagai sumber dan bentuk energi serta menjelaskan alur perubahan bentuk energi dalam kehidupan sehari-hari.",
+      goal: "Setelah membaca materi dan merangkai mesin energi, kamu bisa mengenali bentuk-bentuk energi di sekitar kita, memahami bahwa energi tidak hilang melainkan berubah bentuk, serta tahu alat apa yang cocok dipakai untuk mengubah energi.",
       sections: [
         {
-          heading: "1. Energi Tidak Hilang, Hanya Berubah Bentuk",
-          body: "Energi tidak dapat hilang begitu saja, tetapi dapat berubah dari satu bentuk ke bentuk lain: <strong>cahaya</strong>, <strong>listrik</strong>, <strong>gerak</strong>, <strong>panas</strong>, <strong>bunyi</strong>, dan <strong>kimia</strong>."
+          heading: "1. Energi Tidak Pernah Hilang, Hanya Berubah Bentuk",
+          body: "Energi adalah tenaga yang membuat benda bisa menyala, bergerak, bersuara, atau menjadi panas. Ada 6 bentuk energi utama yang mudah kita temui: <strong>cahaya</strong> (sinar matahari &amp; lampu), <strong>listrik</strong> (aliran di kabel), <strong>gerak</strong> (angin, air mengalir, kayuhan sepeda), <strong>panas</strong> (api &amp; setrika), <strong>bunyi</strong> (suara radio), dan <strong>kimia</strong> (tenaga tersimpan di baterai, gas LPG, dan makanan)."
         },
         {
-          heading: "2. Sumber Energi Alam & Ramah Lingkungan",
-          body: "<strong>Matahari</strong> memberi cahaya &amp; panas, <strong>angin</strong> dan <strong>air mengalir</strong> memberi energi gerak. Ketiganya tersedia terus di alam dan tidak menghasilkan asap kotor."
+          heading: "2. Sumber Energi Alam yang Bersih dan Terus Tersedia",
+          body: "Alam memberi kita sumber energi yang tidak cepat habis dan tidak menghasilkan asap kotor: <strong>matahari</strong> memancarkan cahaya terang setiap siang, <strong>angin</strong> mendorong udara untuk bergerak, dan <strong>air mengalir</strong> di sungai membawa dorongan kuat. Dengan alat yang tepat, ketiganya bisa diubah menjadi listrik untuk rumah dan sekolah."
         },
         {
-          heading: "3. Peran Alat Pengubah Energi",
-          body: "Setiap alat pengubah hanya cocok dengan sumber tertentu: <strong>panel surya</strong> menangkap cahaya matahari, <strong>kincir angin</strong> berputar karena angin, <strong>turbin air</strong> berputar karena air mengalir, dan <strong>dinamo</strong> mengubah gerak putar sepeda menjadi listrik."
+          heading: "3. Alat Pengubah Harus Cocok dengan Sumbernya",
+          body: "Setiap alat pengubah punya pasangan kerjanya sendiri. <strong>Panel surya</strong> hanya bisa menangkap cahaya matahari (tidak bisa diputar angin). <strong>Kincir angin</strong> hanya berputar jika ditiup angin. <strong>Turbin air</strong> berputar karena dorongan air mengalir. Sedangkan <strong>dinamo sepeda</strong> bekerja ketika roda yang berputar memutar porosnya untuk menghasilkan listrik."
         },
         {
-          heading: "4. Energi Utama & Energi Sampingan",
-          body: "Pada bohlam, listrik diubah menjadi cahaya (utama) sekaligus sedikit panas (sampingan). Pada kipas, listrik menjadi gerak; pada setrika &amp; pemanggang menjadi panas; pada radio menjadi bunyi."
+          heading: "4. Energi Utama dan Energi Sampingan yang Muncul",
+          body: "Saat alat bekerja, kadang muncul lebih dari satu bentuk energi. Misalnya <strong>bohlam</strong> memang dibuat untuk menghasilkan <em>cahaya</em> (energi utama), tetapi kaca bohlam ikut terasa hangat karena ada energi <em>panas</em> (energi sampingan). Begitu pula <strong>kipas</strong> mengubah listrik menjadi gerak, <strong>setrika</strong> dan <strong>pemanggang</strong> menghasilkan panas, dan <strong>radio</strong> menghasilkan bunyi."
         }
       ],
       examples: [
-        "Senter baterai: kimia → listrik → cahaya",
-        "Setrika listrik: listrik → panas",
-        "Lampu sepeda berdinamo: gerak → listrik → cahaya"
+        "Senter baterai — energi kimia di dalam baterai berubah jadi listrik, lalu bohlam mengubahnya menjadi cahaya.",
+        "Setrika dan pemanggang roti — energi listrik dari colokan berubah menjadi energi panas untuk merapikan baju atau memanggang roti.",
+        "Lampu sepeda dengan dinamo — tenaga gerak kayuhan kaki memutar dinamo menjadi listrik sehingga lampu sepeda menyala."
       ],
-      conclusion: "Semua aktivitas dan alat di sekitar kita bekerja karena perubahan bentuk energi. Memilih sumber energi yang tepat dan ramah lingkungan membantu kita hidup hemat dan menjaga Bumi tetap bersih."
+      conclusion: "Semua alat di rumah dan alam bekerja karena energi berpindah dan berubah bentuk dari satu jenis ke jenis lain. Semakin kuat energi sumbernya (seperti sinar matahari terik atau angin kencang), semakin besar pula hasil kerja yang muncul. Memilih sumber alami dan mematikan alat saat tidak dipakai membantu menjaga Bumi."
     },
     optik: {
       title: "Materi: Cahaya & Bunyi",
       meta: "IPAS · Fase C (Kelas 5–6 SD)",
-      goal: "Menjelaskan sifat-sifat cahaya (merambat lurus, memantul, membiaskan, menguraikan warna) dan sifat bunyi (getaran, medium, frekuensi, amplitudo).",
+      goal: "Setelah membaca materi dan mencoba lab cahaya serta lab bunyi, kamu bisa menjelaskan sifat cahaya (merambat lurus, memantul, membiaskan, dan menguraikan warna pelangi) serta cara kerja bunyi (getaran, medium rambat, tinggi nada, dan keras suara).",
       sections: [
         {
-          heading: "1. Sifat Cahaya & Pemantulan",
-          body: "Cahaya <strong>merambat lurus</strong> sehingga benda gelap membentuk bayangan di belakangnya. Saat mengenai <strong>cermin datar</strong>, cahaya dipantulkan dengan sudut datang sama besar dengan sudut pantul (prinsip kerja periskop dan cermin spion)."
+          heading: "1. Cahaya Merambat Lurus dan Memantul di Cermin",
+          body: "Di ruangan biasa, sinar senter selalu berjalan lurus seperti garis penggaris. Itulah mengapa jika jalurnya terhalang <strong>benda gelap</strong> (kayu/balok), area di belakang benda itu tidak kena cahaya sehingga terbentuk <strong>bayangan</strong>. Ketika sinar mengenai permukaan halus mengilap seperti <strong>cermin datar</strong>, cahaya memantul teratur dengan <em>sudut datang sama besar dengan sudut pantul</em> — prinsip inilah yang dipakai pada spion dan periskop."
         },
         {
-          heading: "2. Pembiasan, Lensa & Pelangi",
-          body: "Cahaya berbelok (<strong>dibiaskan</strong>) saat berpindah dari satu benda bening ke benda bening lain. <strong>Lensa cembung</strong> mengumpulkan sinar (lup/kaca pembesar), sedangkan <strong>prisma</strong> mengurai cahaya putih menjadi spektrum pelangi (MeJiKuHiBiNiU)."
+          heading: "2. Pembiasan, Lensa Cembung, dan Pelangi dari Prisma",
+          body: "Saat cahaya berpindah dari udara ke benda bening lain seperti air atau kaca, arah jalannya berbelok — peristiwa ini disebut <strong>pembiasan</strong> (contohnya pensil dalam gelas air tampak seperti bengkok). <strong>Lensa cembung</strong> (kaca pembesar/lup) membelokkan sinar agar berkumpul di satu titik fokus. Sementara <strong>prisma kaca</strong> mengurai cahaya putih menjadi tujuh warna pelangi (<em>Merah, Jingga, Kuning, Hijau, Biru, Nila, Ungu</em>)."
         },
         {
-          heading: "3. Sumber Bunyi & Medium Rambat",
-          body: "Bunyi berasal dari benda yang <strong>bergetar</strong>. Tidak seperti cahaya, bunyi <strong>wajib memiliki medium</strong> untuk merambat: paling cepat di zat padat (<strong>besi</strong>), sedang di <strong>air</strong>, lambat di <strong>udara</strong>, dan tidak bisa merambat di <strong>ruang hampa</strong>."
+          heading: "3. Bunyi Berasal dari Getaran & Wajib Punya Medium",
+          body: "Setiap suara yang kita dengar — dari bel sekolah hingga petikan gitar — muncul karena ada benda yang <strong>bergetar</strong>. Berbeda dari cahaya yang bisa menembus luar angkasa, gelombang bunyi <strong>wajib memiliki zat perantara (medium)</strong> agar getarannya bisa merambat: paling cepat di zat padat (<strong>besi</strong>, partikel sangat rapat), cukup cepat di <strong>air</strong>, lebih lambat di <strong>udara</strong>, dan <strong>sama sekali tidak bisa merambat di ruang hampa</strong>."
         },
         {
-          heading: "4. Frekuensi & Amplitudo",
-          body: "<strong>Frekuensi (Hz)</strong> menentukan tinggi-rendah nada (makin tinggi, gelombang makin rapat). <strong>Amplitudo</strong> menentukan keras-pelannya suara (makin besar, puncak gelombang makin tinggi)."
+          heading: "4. Tinggi Nada (Frekuensi) & Keras Suara (Amplitudo)",
+          body: "Di grafik gelombang bunyi, ada dua hal yang mudah dibedakan. <strong>Frekuensi (Hz)</strong> adalah banyaknya getaran setiap detik: makin tinggi frekuensinya, gelombang tampak makin <em>rapat</em> dan bunyi terdengar makin <em>tinggi/melengking</em>. Sedangkan <strong>Amplitudo (%)</strong> adalah tinggi simpangan gelombang: makin besar amplitudonya, puncak gelombang makin <em>tinggi</em> dan suara terdengar makin <em>keras</em>."
         }
       ],
       examples: [
-        "Spion mobil & periskop sederhana (pemantulan cermin)",
-        "Pelangi setelah hujan (uraian cahaya di butiran air)",
-        "Bel sekolah & senar gitar (getaran bunyi lewat udara)"
+        "Cermin spion dan periskop — membelokkan arah pantulan cahaya agar kita bisa melihat benda di belakang atau di balik tembok.",
+        "Pelangi sehabis hujan — butiran air hujan bekerja seperti prisma yang menguraikan sinar matahari putih menjadi warna-warni.",
+        "Astronot memakai radio di luar angkasa — ruang hampa tidak memiliki udara, sehingga suara teriakan tidak bisa merambat langsung."
       ],
-      conclusion: "Cahaya dan bunyi sama-sama merupakan gelombang, tetapi berbeda sifat: cahaya merambat lurus tanpa butuh medium, sedangkan bunyi muncul dari getaran dan wajib membutuhkan zat perantara (padat, cair, atau gas)."
+      conclusion: "Cahaya dan bunyi sama-sama gelombang, tetapi cara merambatnya berbeda. Cahaya selalu merambat lurus, bisa dipantulkan/dibiaskan/diuraikan, dan <strong>tidak butuh medium</strong>. Bunyi lahir dari getaran benda, diatur oleh frekuensi (nada) dan amplitudo (kuat suara), serta <strong>wajib butuh medium</strong> padat, cair, atau gas untuk merambat."
     },
     pecahan: {
       title: "Materi: Pecahan Senilai, Desimal & Persen",
       meta: "Matematika · Fase B (Kelas 3–4 SD)",
-      goal: "Memahami hubungan pecahan senilai, bilangan desimal, dan persen secara visual, serta mengenal faktor dan kelipatan bilangan.",
+      goal: "Setelah membaca materi dan mencoba pita pecahan serta kotak titik faktor, kamu bisa melihat bahwa pecahan, desimal, dan persen adalah tiga cara berbeda untuk menulis bagian yang sama, sekaligus memahami cara menemukan faktor dan kelipatan bilangan.",
       sections: [
         {
-          heading: "1. Arti Pecahan & Pecahan Senilai",
-          body: "Pecahan menunjukkan bagian dari keseluruhan yang sama besar (<strong>pembilang/penyebut</strong>). Dua pecahan disebut <strong>senilai</strong> jika panjang/besarnya sama, misalnya <strong>1/2 = 2/4 = 3/6 = 5/10</strong>."
+          heading: "1. Mengenal Pecahan & Pecahan Senilai",
+          body: "Pecahan dipakai saat satu benda utuh (misalnya sebatang cokelat atau pizza) dipotong menjadi beberapa bagian <strong>sama besar</strong>. Angka di atas disebut <strong>pembilang</strong> (banyak bagian yang diambil), dan angka di bawah disebut <strong>penyebut</strong> (jumlah seluruh potongan). Dua pecahan disebut <strong>senilai</strong> jika panjang/ukurannya sama persis saat disejajarkan — misalnya <strong>1/2</strong> sama panjang dengan <strong>2/4</strong>, <strong>3/6</strong>, dan <strong>5/10</strong>."
         },
         {
-          heading: "2. Hubungan Pecahan, Desimal & Persen",
-          body: "<strong>Desimal</strong> memakai tanda koma (persepuluh/perseratus), sedangkan <strong>persen (%)</strong> berarti per seratus. Pada kotak 10×10: <strong>1/4 = 0,25 = 25%</strong>, <strong>1/2 = 0,50 = 50%</strong>, dan <strong>3/4 = 0,75 = 75%</strong>."
+          heading: "2. Mengubah Pecahan ke Desimal dan Persen",
+          body: "Selain pecahan biasa, bagian yang sama juga bisa ditulis sebagai <strong>desimal</strong> (memakai koma) atau <strong>persen (%)</strong> yang artinya <em>per seratus</em>. Coba bayangkan kotak 10×10 berisi 100 petak kecil: jika setengahnya terisi (50 petak), berarti nilainya <strong>1/2 = 50/100 = 0,50 = 50%</strong>. Kalau seperempatnya (25 petak), berarti <strong>1/4 = 0,25 = 25%</strong>. Dan kalau tiga perempat (75 petak), berarti <strong>3/4 = 0,75 = 75%</strong>."
         },
         {
-          heading: "3. Faktor Bilangan (Persegi Panjang Titik)",
-          body: "<strong>Faktor</strong> adalah bilangan yang membagi habis suatu bilangan tanpa sisa. Contohnya 12 dapat disusun menjadi <strong>1×12</strong>, <strong>2×6</strong>, dan <strong>3×4</strong> — jadi faktor dari 12 adalah 1, 2, 3, 4, 6, dan 12."
+          heading: "3. Faktor Bilangan dengan Susunan Titik",
+          body: "<strong>Faktor</strong> adalah bilangan yang bisa membagi habis suatu angka tanpa menyisakan satu pun titik. Cara termudah memahaminya adalah menyusun titik menjadi persegi panjang yang rapi. Misalnya angka <strong>12</strong> bisa disusun menjadi <strong>1 × 12</strong>, <strong>2 × 6</strong>, atau <strong>3 × 4</strong>. Karena semuanya pas tanpa sisa, maka semua faktor dari 12 adalah <em>1, 2, 3, 4, 6, dan 12</em>."
         },
         {
-          heading: "4. Kelipatan Bilangan",
-          body: "<strong>Kelipatan</strong> diperoleh dengan melompat sama besar di garis bilangan. Misalnya kelipatan 3 adalah 3, 6, 9, 12, ... dan kelipatan 4 adalah 4, 8, 12, ... sehingga 12 merupakan kelipatan bersama keduanya."
+          heading: "4. Kelipatan Bilangan (Loncatan Sama Besar)",
+          body: "<strong>Kelipatan</strong> terjadi saat kita melompat terus dengan jarak yang sama dari nol. Contohnya loncat 3 menghasilkan kelipatan 3: <em>3, 6, 9, 12, 15, ...</em> sedangkan loncat 4 menghasilkan kelipatan 4: <em>4, 8, 12, 16, ...</em> Perhatikan bahwa angka <strong>12</strong> muncul di kedua deret tersebut — artinya 12 adalah <em>kelipatan bersama</em> dari 3 dan 4."
         }
       ],
       examples: [
-        "Potongan pizza atau kue (1/2, 1/4, 3/4)",
-        "Baterai HP 25% (setara 1/4 penuh)",
-        "Diskon toko 50% (setengah harga awal)"
+        "Potongan pizza atau martabak — 2 potong dari 4 bagian sama besarnya dengan 1/2 atau setengah loyang.",
+        "Indikator baterai HP 25% — artinya sisa tenaga baterai tinggal 25/100 atau tepat seperempat (1/4) dari penuh.",
+        "Diskon 50% di toko buku — artinya harga buku dipotong setengahnya (0,5 atau 1/2 dari harga awal)."
       ],
-      conclusion: "Pecahan, desimal, dan persen hanyalah tiga cara berbeda untuk menulis nilai bagian yang sama. Dengan bantuan pita pecahan dan kotak seratus, kita bisa membandingkan dan mengubah bentuknya dengan mudah."
+      conclusion: "Pecahan, desimal, dan persen sebenarnya menceritakan jumlah bagian yang <strong>sama persis</strong>, hanya berbeda cara menulisnya. Dengan membayangkan pita sejajar dan kotak 100 petak, kamu bisa mudah membandingkannya. Sementara susunan titik membantu melihat faktor (pembagi pas) dan loncatan angka membantu menemukan kelipatan."
     },
     planet: {
       title: "Materi: Tata Surya, Rotasi & Revolusi",
       meta: "IPAS · Fase C (Kelas 5–6 SD)",
-      goal: "Memahami susunan tata surya, dampak rotasi & revolusi Bumi, perbedaan zona waktu Indonesia, perubahan fase Bulan, serta terjadinya gerhana.",
+      goal: "Setelah membaca materi dan menjelajahi ketiga tab planetarium, kamu bisa mengurutkan 8 planet di Tata Surya, membedakan akibat rotasi dan revolusi Bumi, memahami perbedaan jam WIB–WITA–WIT, serta menjelaskan terjadinya fase Bulan dan gerhana.",
       sections: [
         {
-          heading: "1. Susunan Tata Surya",
-          body: "<strong>Matahari</strong> adalah bintang pusat Tata Surya yang menahan planet di orbitnya dengan gaya gravitasi. Planet berurutan dari terdekat: <strong>Merkurius, Venus, Bumi, Mars</strong> (berbatu), lalu <strong>Jupiter, Saturnus, Uranus, Neptunus</strong> (raksasa gas/es)."
+          heading: "1. Susunan 8 Planet di Tata Surya",
+          body: "<strong>Matahari</strong> adalah bintang raksasa di pusat Tata Surya yang memancarkan cahaya sendiri dan menarik semua planet agar tetap berada di jalurnya (<strong>orbit</strong>) berkat gaya gravitasi. Dari yang terdekat, empat planet dalam yang berbatu adalah <strong>Merkurius, Venus, Bumi, Mars</strong>; diikuti empat planet luar raksasa gas dan es yaitu <strong>Jupiter</strong> (terbesar), <strong>Saturnus</strong> (bercincin lebar), <strong>Uranus</strong> (miring rebah), dan <strong>Neptunus</strong> (terjauh)."
         },
         {
-          heading: "2. Rotasi Bumi (24 Jam)",
-          body: "Bumi berputar pada porosnya dari barat ke timur setiap <strong>24 jam</strong>. Akibatnya terjadi <strong>siang–malam</strong>, gerak semu harian Matahari, serta 3 zona waktu di Indonesia (<strong>WIB, WITA, WIT</strong>)."
+          heading: "2. Rotasi Bumi (24 Jam): Siang–Malam & Zona Waktu",
+          body: "<strong>Rotasi</strong> adalah gerak Bumi berputar pada porosnya sendiri seperti gasing selama <strong>24 jam</strong> dari barat ke timur. Bagian Bumi yang sedang menghadap Matahari mengalami <strong>siang</strong>, sedangkan sisi sebaliknya yang gelap mengalami <strong>malam</strong>. Karena Bumi bulat dan berputar terus, matahari tampak seolah terbit di timur dan tenggelam di barat, serta muncul 3 zona waktu di Indonesia: <strong>WIB, WITA (+1 jam), dan WIT (+2 jam)</strong>."
         },
         {
-          heading: "3. Revolusi Bumi (365¼ Hari) & Musim",
-          body: "Bumi mengelilingi Matahari selama <strong>365¼ hari</strong> dengan poros miring <strong>23,5°</strong>. Kemiringan ini menimbulkan 4 musim di belahan utara &amp; selatan, sedangkan Indonesia di khatulistiwa mengalami 2 musim utama (hujan &amp; kemarau)."
+          heading: "3. Revolusi Bumi (365¼ Hari) & Pergantian Musim",
+          body: "Sambil berotasi, Bumi juga berjalan mengelilingi Matahari (<strong>revolusi</strong>) selama <strong>365¼ hari</strong> atau 1 tahun — sisa ¼ hari setiap tahun dikumpulkan setiap 4 tahun sekali menjadi <em>tahun kabisat</em> (Februari 29 hari). Karena sumbu Bumi <strong>miring 23,5°</strong>, belahan Bumi utara dan selatan bergantian condong menghadap Matahari sehingga mengalami 4 musim. Indonesia berada di dekat garis khatulistiwa sehingga menerima sinar matahari merata dan hanya memiliki 2 musim (hujan &amp; kemarau)."
         },
         {
-          heading: "4. Fase Bulan & Gerhana",
-          body: "Perubahan bagian Bulan yang terkena sinar Matahari menghasilkan siklus <strong>fase Bulan (~29,5 hari)</strong>. Saat segaris tepat: <strong>Matahari–Bulan–Bumi</strong> memicu <strong>Gerhana Matahari</strong>, dan <strong>Matahari–Bumi–Bulan</strong> memicu <strong>Gerhana Bulan</strong>."
+          heading: "4. Fase Bulan (~29,5 Hari) & Terjadinya Gerhana",
+          body: "Bulan tidak memancarkan cahaya sendiri, melainkan memantulkan sinar Matahari. Saat Bulan mengelilingi Bumi selama <strong>~29,5 hari</strong>, bagian terangnya yang tampak dari Bumi berubah-ubah (bulan baru → sabit → kuartal separuh → purnama). Ketika ketiganya berada dalam <strong>satu garis lurus</strong>: posisi <em>Matahari–Bulan–Bumi</em> memicu <strong>Gerhana Matahari</strong>, sedangkan posisi <em>Matahari–Bumi–Bulan</em> memicu <strong>Gerhana Bulan</strong>."
         }
       ],
       examples: [
-        "Siang–malam & perbedaan jam WIB–WITA–WIT",
-        "Kalender Masehi (365/366 hari, tahun kabisat)",
-        "Kalender Hijriah (~29,5 hari per bulan dari fase Bulan)"
+        "Siang–malam & beda jam — saat di Jakarta (WIB) pukul 08.00 pagi, di Makassar (WITA) pukul 09.00 dan di Jayapura (WIT) sudah 10.00.",
+        "Kalender Masehi — dihitung dari 1 kali revolusi Bumi mengelilingi Matahari (365 hari, dan 366 hari pada tahun kabisat).",
+        "Kalender Hijriah — dihitung dari perputaran fase Bulan (sekitar 29–30 hari setiap bulan)."
       ],
-      conclusion: "Seluruh peristiwa langit yang kita rasakan setiap hari—siang dan malam, musim, perubahan bentuk Bulan, hingga gerhana—terjadi karena keteraturan gerak rotasi dan revolusi Bumi serta Bulan mengelilingi Matahari."
+      conclusion: "Keteraturan gerak benda langit membentuk seluruh ritme waktu kita: <strong>rotasi Bumi (24 jam)</strong> membuat siang–malam dan zona waktu, <strong>revolusi Bumi (365¼ hari)</strong> bersama poros miring 23,5° menciptakan kalender tahunan dan musim, sedangkan <strong>orbit Bulan (~29,5 hari)</strong> menghasilkan fase Bulan serta gerhana saat segaris tepat dengan Matahari dan Bumi."
     }
   };
 
