@@ -91,6 +91,9 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - Sediakan **panduan konsep singkat & visual** (mis. panel **"Konsep Dasar — Mulai dari Sini"** 3 langkah: *ide paling sederhana → amati perubahan visual → coba sendiri di simulasi*) yang mudah dibuka tanpa menutupi area kerja utama.
     - **Visualisasi wajib dekat dengan benda sehari-hari:** sertakan contoh konkret yang akrab di rumah atau sekolah (mis. es teh berembun, potongan pizza, senter, saklar lampu kamar, spion, gitar, diskon toko, baterai HP) agar konsep terasa nyata dan mudah diingat siswa.
     - Urutan contoh, misi (`Dasar` → `Menengah` → `Mahir`), dan kontrol awal wajib dimulai dari **kasus paling konkret dan mudah berhasil** agar menumbuhkan rasa percaya diri siswa sejak detik pertama.
+18. **Rasio Aspek Objek Wajib Konsisten Saat Diputar & Dipindahkan (Anti-Distorsi):**
+    - Setiap kanvas simulasi, SVG, maupun objek interaktif yang **diputar, digeser, di-zoom, atau ditampilkan di ukuran layar berbeda (HP/tablet/desktop)** **WAJIB memakai skala seragam (`scaleX === scaleY`)** — mis. `Math.min(w / W, h / H)` terpusat pada `canvas`, `aspect-[...]` proporsional, atau `preserveAspectRatio="xMidYMid meet"` pada SVG.
+    - **Dilarang** meregangkan sumbu X dan Y dengan faktor berbeda (`w/W` vs `h/H`) atau memakai `preserveAspectRatio="none"` yang membuat lingkaran menjadi oval, bintang penyok, atau cermin/prisma/lensa berubah panjang saat diputar.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -110,4 +113,5 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan seluruh interaksi (tombol, slider, drag/geser kanvas) bekerja penuh di desktop (mouse) maupun HP (layar sentuh) tanpa overflow atau elemen terpotong.
 - [ ] Pastikan seluruh ikon, alat, dan objek visual memakai inline SVG dual-tone konsisten khas WanDrone APP (tanpa emoji OS).
 - [ ] Pastikan media ajar mengajarkan konsep secara bertahap dari yang termudah lewat visualisasi aplikasi (panel konsep singkat + alur belajar `Dasar` → `Menengah` → `Mahir`).
+- [ ] Pastikan seluruh kanvas & objek visual memakai skala seragam (`scaleX === scaleY`) sehingga rasio objek selalu konsisten saat diputar, dipindahkan, maupun di layar HP/desktop.
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.

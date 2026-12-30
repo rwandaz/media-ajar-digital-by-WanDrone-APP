@@ -60,6 +60,7 @@ Setiap aplikasi simulasi yang ditambahkan ke repositori ini **WAJIB** mengikuti 
 11. **Kompatibilitas Penuh Desktop & HP (Mouse & Layar Sentuh):** gunakan **Pointer Events** terpadu (`pointerdown/move/up/cancel`), `touch-action` yang tepat (`manipulation` untuk tombol, `none` untuk kanvas drag), area sentuh nyaman, dan hindari fitur utama berbasis *hover* saja — mengacu pada standar **`Rangkaian Listrik/`**.
 12. **Konsistensi Ikon & Objek Visual (Tanpa Emoji OS):** seluruh ikon, tombol, tab, alat, dan benda eksperimen wajib memakai **inline SVG dual-tone geometris** khas WanDrone APP (`fill-opacity: 0.14–0.28`, `stroke-width: 1.7–2.1` membulat, palet ekosistem + aksen `#F59E0B`), tanpa mencampur emoji OS atau gaya ikon yang berbeda-beda.
 13. **Ajarkan Konsep dari yang Termudah & Benda Sehari-hari:** setiap modul wajib menyertakan panduan konsep visual singkat bertahap (*mulai dari ide paling mudah → amati visualisasi → coba sendiri*) beserta **contoh benda sehari-hari di rumah/sekolah** agar siswa langsung mengaitkan konsep dengan kehidupan nyata.
+14. **Rasio Aspek Objek Konsisten (Anti-Distorsi):** seluruh kanvas, SVG, dan objek yang diputar/digeser wajib memakai skala seragam (`scaleX === scaleY`, misalnya `Math.min(w/W, h/H)` terpusat atau `preserveAspectRatio="xMidYMid meet"`), dilarang meregangkan sumbu X dan Y berbeda.
 
 ## 5. Aturan Bahasa & Tag Status
 - Gunakan hanya **`Tersedia`** (untuk modul live) dan **`Segera Hadir`** (untuk modul rencana) sebagai tag status, dilengkapi tag prioritas **`Gelombang 1` / `Gelombang 2` / `Gelombang 3`**.
