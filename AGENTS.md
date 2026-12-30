@@ -78,6 +78,10 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - Setiap media ajar digital **WAJIB memiliki efek suara (SFX) interaktif lengkap** berbasis **Web Audio API** mandiri (tanpa ketergantungan file MP3 eksternal agar ringan dan selalu berfungsi).
     - Sediakan bunyi yang lembut, ramah telinga anak, dan berbeda untuk setiap interaksi penting: klik/pilih alat & tombol, sambungan berhasil vs tidak cocok/error, reaksi perubahan simulasi (transisi proses/suhu/gerak/aliran), pembukaan petunjuk (*hint*), jawaban kuis benar/salah, serta fanfare perayaan saat misi/kuis selesai.
     - **Wajib** menyediakan tombol **toggle nyalakan/matikan suara (`Suara`)** yang mudah dijangkau di header dan menghormati kebijakan autoplay browser (mengaktifkan `AudioContext` pada interaksi pertama pengguna).
+15. **Kompatibilitas Penuh Desktop & HP (Mouse & Layar Sentuh — Standar `Rangkaian Listrik/`):**
+    - Setiap media ajar digital **WAJIB kompatibel penuh di desktop maupun ponsel (`360px`–`1920px+`)**, tanpa overflow horizontal, tanpa teks/tombol terpotong, dan tetap rapi di mode potret maupun lanskap.
+    - Semua interaksi kanvas, drag-and-drop, putar objek, slider, dan tombol **WAJIB bekerja mulus dengan mouse maupun layar sentuh** menggunakan **Pointer Events** terpadu (`pointerdown`, `pointermove`, `pointerup`, `pointercancel` + `setPointerCapture`), `touch-action: manipulation` pada kontrol, serta `touch-action: none` pada area kanvas interaktif.
+    - **Dilarang** menyembunyikan fungsi utama di balik *hover* mouse saja; sediakan area sentuh nyaman (`min 36–44px` di HP) dan tata letak adaptif mengikuti standar kenyamanan **`Rangkaian Listrik/`**.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -94,4 +98,5 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan seluruh misi dan soal kuis sesuai dengan Fase (A/B/C), rentang kelas, bahasa, dan tingkat berpikir siswa sasaran.
 - [ ] Pastikan media ajar menampilkan simulasi animatif dan interaktif yang bereaksi real-time terhadap input siswa (bukan hanya gambar statis).
 - [ ] Pastikan setiap modul aktif memiliki SFX interaktif lengkap (Web Audio API) beserta tombol toggle suara di header.
+- [ ] Pastikan seluruh interaksi (tombol, slider, drag/geser kanvas) bekerja penuh di desktop (mouse) maupun HP (layar sentuh) tanpa overflow atau elemen terpotong.
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
