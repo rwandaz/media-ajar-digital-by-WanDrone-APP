@@ -809,7 +809,7 @@
       elSubList.innerHTML = SUBSTANCES.map(sub => {
         const active = sub.id === activeSub.id;
         return `
-          <button type="button" data-sub="${sub.id}" class="sub-btn touch-tap rounded-xl border p-2 flex flex-col items-center gap-1 transition-all ${
+          <button type="button" data-sub="${sub.id}" aria-pressed="${active}" class="sub-btn touch-tap rounded-xl border-2 p-2 flex flex-col items-center gap-1 transition-all ${
             active
               ? "bg-[#EFF6FF] border-[#0E3F82] ring-2 ring-[#0E3F82]/20 shadow-sm"
               : "bg-slate-50 border-slate-200 hover:bg-blue-50/60 hover:border-blue-200"

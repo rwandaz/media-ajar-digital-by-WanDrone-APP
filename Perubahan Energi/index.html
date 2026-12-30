@@ -81,8 +81,10 @@
       box-shadow: 0 2px 8px rgba(14, 63, 130, 0.35); cursor: pointer;
     }
     .slot-active {
-      border-color: #0E3F82 !important;
-      box-shadow: 0 0 0 3px rgba(14, 63, 130, 0.14);
+      border-style: solid !important;
+      border-color: #F59E0B !important;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45), 0 0 20px rgba(245, 158, 11, 0.45) !important;
+      transform: scale(1.04);
     }
     .safe-pb { padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
     /* Animasi fisik PER BAGIAN OBJEK (hanya aktif saat .is-anim pada slot mesin) */
@@ -579,6 +581,7 @@
     let chain = { source: "matahari", converter: "panelsurya", output: "bohlam" };
     let intensity = 70;
     let mode = "sandbox";
+    let selectedSlot = "source";
     let missionIdx = 0;
     let hintStep = 0;
     const completedMissions = new Set();
@@ -758,6 +761,9 @@
       document.getElementById("slot-btn-source").classList.toggle("slot-live", Boolean(s && intensity > 0));
       document.getElementById("slot-btn-converter").classList.toggle("slot-live", ev.valid);
       document.getElementById("slot-btn-output").classList.toggle("slot-live", ev.valid);
+      ["source", "converter", "output"].forEach(k => {
+        document.getElementById(`slot-btn-${k}`).classList.toggle("slot-active", selectedSlot === k);
+      });
 
       document.getElementById("intensity-label").textContent = s ? s.sliderLabel : "Kekuatan Energi Sumber";
       document.getElementById("intensity-val").textContent = `${intensity}%`;
@@ -963,9 +969,18 @@
     // ========================================================================
     // EVENT HANDLERS
     // ========================================================================
+    ["source", "converter", "output"].forEach(slotKey => {
+      document.getElementById(`slot-btn-${slotKey}`).addEventListener("click", () => {
+        selectedSlot = slotKey;
+        playTab();
+        renderAll();
+      });
+    });
+
     document.body.addEventListener("click", e => {
       const btn = e.target.closest(".part-btn");
       if (!btn) return;
+      selectedSlot = btn.dataset.group;
       chain[btn.dataset.group] = btn.dataset.id;
       renderAll();
       const ev = evaluateChain();

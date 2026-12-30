@@ -729,6 +729,17 @@
       // Draw Laser emitter (senter/laser silinder metal realistis)
       lctx.save();
       lctx.translate(laser.x, laser.y);
+      if (selectedOpticId === "laser") {
+        lctx.save();
+        lctx.strokeStyle = "rgba(56, 189, 248, 0.9)";
+        lctx.shadowColor = "#0284C7";
+        lctx.shadowBlur = 14;
+        lctx.lineWidth = 2.4;
+        lctx.setLineDash([6, 4]);
+        lctx.beginPath(); lctx.arc(0, 0, 42, 0, Math.PI * 2); lctx.stroke();
+        lctx.setLineDash([]);
+        lctx.restore();
+      }
       lctx.rotate((laser.angleDeg * Math.PI) / 180);
       lctx.shadowColor = "rgba(15, 23, 42, 0.5)"; lctx.shadowBlur = 10;
       const fg = lctx.createLinearGradient(0, -14, 0, 14);
@@ -751,7 +762,9 @@
 
       const selObj = optics.find(x => x.id === selectedOpticId);
       const nameMap = { mirror: "Cermin Datar", prism: "Prisma Kaca", lens: "Lensa Cembung", blocker: "Penghalang Gelap" };
-      document.getElementById("obj-angle-label").textContent = selObj ? `Sudut ${nameMap[selObj.type] || "Objek"}` : "Pilih Objek di Kanvas";
+      document.getElementById("obj-angle-label").textContent = selectedOpticId === "laser"
+        ? "Senter Dipilih (Geser/Putar)"
+        : selObj ? `Sudut ${nameMap[selObj.type] || "Objek"}` : "Pilih Objek di Kanvas";
 
       // Update badges
       document.getElementById("light-readout").textContent = `Pantulan: ${lastRayStats.bounces}`;
@@ -872,6 +885,7 @@
         }
       }
       if (Math.hypot(p.x - laser.x, p.y - laser.y) < 42) {
+        selectedOpticId = "laser";
         dragInfo = { kind: "laser", dx: laser.x - p.x, dy: laser.y - p.y };
         lCanvas.setPointerCapture(e.pointerId);
         playTone(460, 0.05, "triangle", 0.03);
