@@ -2186,14 +2186,16 @@ html, body {
 
   /* Toast Status Ponsel: Bebas Halangan Sentuhan */
   .status-toast {
-    top: 92px;
-    max-width: 90vw;
-    font-size: 0.76rem;
-    padding: 5px 14px;
+    top: 96px;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    font-size: 0.75rem;
+    line-height: 1.3;
+    padding: 6px 12px;
+    border-radius: 14px;
     pointer-events: none;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    text-align: center;
   }
 
   /* Saat Bilah Misi Aktif di HP, nilai fallback aman melayang di bawah banner misi */
