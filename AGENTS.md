@@ -88,7 +88,7 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - Pastikan seluruh objek visual mengikuti palet ekosistem Kemendikdasmen SiMenulis (`#0E3F82`, `#0F4593`, `#1D4ED8`, `#0D9488`, `#059669`, `#F59E0B`, `#64748B`) agar tampil tajam dan seragam di Windows, macOS, Android, maupun iOS.
 17. **Mengajarkan Konsep dari yang Termudah Melalui Visualisasi:**
     - Setiap media ajar digital **WAJIB mengajarkan konsep inti secara bertahap mulai dari yang paling mudah dipahami**, sehingga siswa mengerti *mengapa* suatu fenomena terjadi lewat **visualisasi interaktif aplikasi**, bukan langsung melempar istilah rumit atau soal sulit.
-    - Sediakan **panduan konsep singkat & visual** (mis. panel **"Konsep Dasar — Mulai dari Sini"** 3 langkah: *ide paling sederhana → amati perubahan visual → coba sendiri di simulasi*) yang mudah dibuka tanpa menutupi area kerja utama.
+    - Sediakan **panduan konsep singkat & visual** (cukup ringkas di dalam modal bantuan `?` atau umpan balik langsung di simulasi — **tanpa** bar/banner bertele-tele atau label bernuansa AI di atas area kerja utama) agar antarmuka tetap bersih dan langsung fokus ke simulasi.
     - **Visualisasi wajib dekat dengan benda sehari-hari:** sertakan contoh konkret yang akrab di rumah atau sekolah (mis. es teh berembun, potongan pizza, senter, saklar lampu kamar, spion, gitar, diskon toko, baterai HP) agar konsep terasa nyata dan mudah diingat siswa.
     - Urutan contoh, misi (`Dasar` → `Menengah` → `Mahir`), dan kontrol awal wajib dimulai dari **kasus paling konkret dan mudah berhasil** agar menumbuhkan rasa percaya diri siswa sejak detik pertama.
 18. **Rasio Aspek Objek Wajib Konsisten Saat Diputar & Dipindahkan (Anti-Distorsi):**
