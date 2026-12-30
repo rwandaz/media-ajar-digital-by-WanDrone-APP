@@ -992,6 +992,7 @@
     });
     const elMs = document.getElementById("mission-success-modal");
     document.getElementById("btn-ms-close").addEventListener("click", () => elMs.classList.add("hidden"));
+    elMs.addEventListener("click", e => { if (e.target === elMs) elMs.classList.add("hidden"); });
     document.getElementById("btn-ms-next").addEventListener("click", () => {
       elMs.classList.add("hidden");
       missionIdx = missionIdx < MISSIONS.length - 1 ? missionIdx + 1 : 0; hintStep = 0; switchTab(MISSIONS[missionIdx].tab); renderMissionUI();

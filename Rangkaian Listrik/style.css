@@ -3117,6 +3117,10 @@ html, body {
 /* Aksesibilitas & Pengurangan Gerak (Rule 13 & 15) */
 button, .btn-icon, .tab-btn, .flow-btn, .meter-btn, .btn-sm, .tray-item {
   touch-action: manipulation;
+  transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+button:active:not(:disabled), .btn-icon:active, .tab-btn:active, .flow-btn:active, .meter-btn:active, .btn-sm:active {
+  transform: scale(0.96);
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

@@ -652,8 +652,10 @@
     document.getElementById("btn-mission-hint").addEventListener("click", () => { const m = MISSIONS[missionIdx]; if (hintStep < m.hints.length) { hintStep++; playHint(); } else playTab(); renderMissionUI(); });
     document.getElementById("btn-prev-mission").addEventListener("click", () => { missionIdx = (missionIdx - 1 + MISSIONS.length) % MISSIONS.length; hintStep = 0; switchTab(MISSIONS[missionIdx].tab); renderMissionUI(); });
     document.getElementById("btn-next-mission").addEventListener("click", () => { missionIdx = (missionIdx + 1) % MISSIONS.length; hintStep = 0; switchTab(MISSIONS[missionIdx].tab); renderMissionUI(); });
-    document.getElementById("btn-ms-close").addEventListener("click", () => document.getElementById("mission-success-modal").classList.add("hidden"));
-    document.getElementById("btn-ms-next").addEventListener("click", () => { document.getElementById("mission-success-modal").classList.add("hidden"); missionIdx = missionIdx < MISSIONS.length - 1 ? missionIdx + 1 : 0; hintStep = 0; switchTab(MISSIONS[missionIdx].tab); renderMissionUI(); });
+    const elMsModal = document.getElementById("mission-success-modal");
+    document.getElementById("btn-ms-close").addEventListener("click", () => elMsModal.classList.add("hidden"));
+    document.getElementById("btn-ms-next").addEventListener("click", () => { elMsModal.classList.add("hidden"); missionIdx = missionIdx < MISSIONS.length - 1 ? missionIdx + 1 : 0; hintStep = 0; switchTab(MISSIONS[missionIdx].tab); renderMissionUI(); });
+    elMsModal.addEventListener("click", e => { if (e.target === elMsModal) elMsModal.classList.add("hidden"); });
 
     document.getElementById("btn-play-solar").addEventListener("click", e => { solarPlaying = !solarPlaying; e.target.textContent = solarPlaying ? "Jeda" : "Mulai"; playTab(); });
     document.getElementById("solar-speed").addEventListener("input", e => { solarSpeed = Number(e.target.value); document.getElementById("solar-speed-val").textContent = `${solarSpeed.toFixed(1).replace(".", ",")}×`; });
