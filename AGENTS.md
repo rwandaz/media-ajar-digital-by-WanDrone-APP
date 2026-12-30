@@ -28,6 +28,8 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
    - Palet inti: Biru Kemendikdasmen **`#0E3F82`**, Biru Royal **`#0F4593`**, Navy **`#0A2F66`**, Biru Terang **`#1D4ED8`**, Aksen Amber **`#F59E0B`**, Status Tersedia Emerald **`#059669`**, Soft Blue **`#EFF6FF`**, Border **`#E2E8F0`** / **`#CBD5E1`**.
    - Latar area kerja: **`#F8FAFC`** berpola titik halus (`.bg-dot-pattern`).
    - Tipografi: **`Plus Jakarta Sans`** (judul/display), **`Inter`** (body/UI/tombol), **`JetBrains Mono`** (kode CP, nomor, angka `tabular-nums`).
+   - **Animasi Seragam Ekosistem:** sertakan layar muat awal **`.wan-boot-splash`** (gradasi `#0F4593 → #0E3F82 → #0A2F66`, logo putih membulat, sublabel amber `by WanDrone APP`, bar geser `wanSlide`) yang memudar mulus saat halaman siap, disertai animasi masuk kartu halus (`.wan-card-in`), `group-hover:scale-105` pada ikon, dan dukungan penuh `prefers-reduced-motion: reduce`.
+   - **Kesejajaran Chip & Kartu:** seluruh 10 chip mata pelajaran pada desktop (`≥ 1280px`) wajib pas pada **1 baris tanpa chip yatim**; tinggi judul (`min-h-[38px]`) dan deskripsi kartu (`min-h-[36px]`) seragam agar baris metadata dan tombol sejajar horizontal di tiap baris.
    - Rincian token & geometri lengkap tersedia di [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md).
 5. **Label Tombol Polos & Ringkas:**
    - Gunakan label aksi yang singkat, polos, dan ramah pengguna awam (mis. `Portal`, `Buka Simulasi`, `Detail`, `Reset`, `Mengerti`).

@@ -56,3 +56,9 @@ Setiap aplikasi simulasi yang ditambahkan ke repositori ini **WAJIB** mengikuti 
 - Gunakan hanya **`Tersedia`** (untuk modul live) dan **`Segera Hadir`** (untuk modul rencana) sebagai tag status, dilengkapi tag prioritas **`Gelombang 1` / `Gelombang 2` / `Gelombang 3`**.
 - Dilarang memakai tag **`BARU`** atau label internal pengembang (`PREVIEW`).
 - Gunakan Bahasa Indonesia yang jelas, ramah guru & siswa SD.
+
+## 6. Animasi & Transisi Standar (Selaras `guru.wandrone.web.id`)
+- **Boot Splash (`.wan-boot-splash`):** layar pembuka gradasi biru (`#0F4593 → #0E3F82 → #0A2F66`), kartu logo putih membulat `72×72`, judul **`Media Ajar Digital`** + sublabel amber **`by WanDrone APP`**, progress bar geser (`wanSlide 1.15s infinite`), memudar halus (`opacity` `380ms`) setelah siap (`~620ms`).
+- **Kartu & Kontrol:** animasi masuk kartu bertahap (`.wan-card-in`, jeda `28ms` per kartu, maks. `11` kartu awal), ikon `group-hover:scale-105`, hover kartu `-translate-y-0.5`, serta efek tekan halus `active:scale-[0.98]` pada tombol.
+- **Aksesibilitas:** wajib menghormati `@media (prefers-reduced-motion: reduce)`.
+
