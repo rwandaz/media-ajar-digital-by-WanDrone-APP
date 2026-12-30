@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lab Optik & Akustik SD — Media Ajar Digital by WanDrone APP</title>
+  <meta name="description" content="Simulasi interaktif cahaya (ray-casting 2D cermin, prisma, lensa, bayangan) dan bunyi (gelombang, frekuensi, amplitudo, medium) untuk SD Fase C, lengkap 8 misi dan kuis 5/50 soal acak." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            sans: ['"Inter"', "system-ui", "sans-serif"],
+            mono: ['"JetBrains Mono"', "monospace"],
+          },
+          colors: {
+            km: { blue: "#0E3F82", royal: "#0F4593", navy: "#0A2F66", bright: "#1D4ED8", amber: "#F59E0B" },
+            wan: { ink: "#0F172A", slate: "#475569", mist: "#F8FAFC", line: "#E2E8F0" },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body { max-width: 100%; overflow-x: hidden; background: #F8FAFC; color: #0F172A; -webkit-tap-highlight-color: transparent; }
+    .bg-dot-pattern { background-image: radial-gradient(#CBD5E1 1px, transparent 1px); background-size: 24px 24px; }
+    .wan-card-shadow { box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05); }
+    .touch-tap { touch-action: manipulation; }
+    .wan-boot-splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      background: linear-gradient(135deg, #0F4593 0%, #0E3F82 55%, #0A2F66 100%);
+      transition: opacity 0.36s ease, visibility 0.36s ease;
+    }
+    .wan-boot-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .wan-boot-logo {
+      width: 72px; height: 72px; border-radius: 20px; background: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 14px 36px rgba(10, 47, 102, 0.35);
+    }
+    .wan-boot-bar { width: 168px; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden; }
+    .wan-boot-bar-fill { height: 100%; width: 42%; border-radius: 999px; background: linear-gradient(90deg, #FBBF24, #F59E0B); animation: wanSlide 1.15s infinite ease-in-out; }
+    @keyframes wanSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+    @keyframes popIn { 0% { opacity: 0; transform: scale(0.96) translateY(6px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    .animate-pop-in { animation: popIn 0.22s ease-out both; }
+    .lab-slider {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 9px; border-radius: 999px; outline: none;
+      background: linear-gradient(90deg, #93C5FD 0%, #0E3F82 55%, #F59E0B 100%);
+    }
+    .lab-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #FFFFFF; border: 3px solid #0E3F82;
+      box-shadow: 0 2px 8px rgba(14, 63, 130, 0.32); cursor: pointer;
+    }
+    .lab-slider::-moz-range-thumb {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #FFFFFF; border: 3px solid #0E3F82;
+      box-shadow: 0 2px 8px rgba(14, 63, 130, 0.32); cursor: pointer;
+    }
+    .safe-pb { padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+    @media (prefers-reduced-motion: reduce) {
+      .wan-boot-bar-fill, .animate-pop-in { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="font-sans bg-dot-pattern min-h-dvh flex flex-col">
+
+  <!-- Boot Splash -->
+  <div id="wan-boot-splash" class="wan-boot-splash" role="status" aria-live="polite">
+    <div class="wan-boot-logo"><img src="../favicon.svg" alt="WanDrone APP" style="width:48px;height:48px;object-fit:contain;" /></div>
+    <div class="text-center">
+      <div class="font-display font-extrabold text-xl text-white">Lab Optik &amp; Akustik</div>
+      <div class="text-[11px] font-extrabold tracking-[0.12em] uppercase text-[#FBBF24] mt-1">by WanDrone APP</div>
+    </div>
+    <div class="wan-boot-bar"><div class="wan-boot-bar-fill"></div></div>
+  </div>
+
+  <!-- Garis Aksen Gradasi 4px -->
+  <div class="h-1 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B] shrink-0 sticky top-0 z-50"></div>
+
+  <!-- Header -->
+  <header class="sticky top-1 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm shrink-0">
+    <div class="max-w-[1440px] mx-auto w-full px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 w-full sm:w-auto sm:flex-1">
+        <a href="../" class="touch-tap inline-flex items-center justify-center gap-1 h-9 px-2.5 sm:px-3.5 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shrink-0 shadow-sm transition-colors" aria-label="Kembali ke Portal Media Ajar Digital">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Portal</span>
+        </a>
+        <div class="w-9 h-9 rounded-xl bg-violet-50 border border-violet-200 text-violet-700 hidden sm:flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 19h18L12 3Z" fill="#38BDF8" fill-opacity="0.18"/><path d="M2 12h6.5M15.5 11.5l6-2.5M16 13l6 0M15.5 14.5l6 2.5" stroke="#F59E0B" stroke-width="1.7"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h1 class="font-display font-extrabold text-sm sm:text-base text-wan-ink leading-tight truncate">Lab Optik &amp; Akustik SD</h1>
+          <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+            <span class="text-[#0E3F82] font-bold">IPAS · Fase C</span><span>·</span><span>by WanDrone APP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0 border-t border-slate-100 pt-2 sm:border-t-0 sm:pt-0">
+        <div class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5" role="tablist">
+          <button id="tab-light" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap">Cahaya</button>
+          <button id="tab-sound" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold whitespace-nowrap">Bunyi</button>
+          <button id="tab-missions" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-amber-800 hover:bg-amber-50 text-[11px] sm:text-xs font-bold whitespace-nowrap">Misi <span id="mission-progress-pill" class="font-mono text-[10px] opacity-85 ml-0.5">0/8</span></button>
+          <button id="tab-quiz" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-emerald-700 hover:bg-emerald-50 text-[11px] sm:text-xs font-bold whitespace-nowrap">Kuis <span class="font-mono text-[10px] opacity-80 ml-0.5">5</span></button>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-sound" type="button" title="Suara aktif" aria-label="Matikan atau nyalakan suara" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center">
+            <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+          </button>
+          <button id="btn-reset" type="button" title="Reset lab" aria-label="Reset lab" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button id="btn-help" type="button" title="Petunjuk" aria-label="Petunjuk" class="touch-tap h-9 w-9 rounded-full border border-amber-300 bg-amber-100 hover:bg-amber-200 text-amber-900 inline-flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Misi -->
+  <div id="mission-bar" class="hidden bg-amber-50 border-b border-amber-300 shrink-0">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-col gap-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-1 shrink-0">
+            <span id="mission-badge" class="inline-flex items-center rounded-lg bg-amber-500 text-white px-2.5 py-1 text-[11px] font-extrabold font-mono">Misi 1/8</span>
+            <span id="mission-level" class="inline-flex items-center rounded-lg bg-white border border-amber-300 text-amber-900 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide">Dasar</span>
+          </div>
+          <div class="min-w-0">
+            <div id="mission-title" class="font-display font-bold text-xs sm:text-sm text-amber-950 leading-tight"></div>
+            <div id="mission-desc" class="text-[11px] sm:text-xs text-amber-900/90 mt-0.5"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center flex-wrap justify-end">
+          <span id="mission-done-tag" class="hidden items-center gap-1 rounded-full bg-emerald-600 text-white px-2.5 py-1 text-[11px] font-bold">Selesai</span>
+          <button id="btn-mission-hint" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 text-[#0E3F82] text-xs font-bold">Petunjuk</button>
+          <button id="btn-prev-mission" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-amber-950 text-xs font-bold">Lalu</button>
+          <button id="btn-next-mission" type="button" class="touch-tap h-8 px-2.5 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Lanjut</button>
+        </div>
+      </div>
+      <div id="mission-hint-box" class="hidden rounded-xl border border-sky-200 bg-sky-50/90 px-3 py-2 text-[11px] sm:text-xs text-[#0A2F66] leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-5 safe-pb">
+
+    <!-- PANEL 1: LAB CAHAYA (RAY-CASTING 2D 60 FPS) -->
+    <section id="panel-light" class="space-y-3.5">
+      <div class="bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden">
+        <div class="px-3.5 sm:px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="light-status-badge" class="inline-flex items-center gap-1 rounded-full bg-blue-50 border border-blue-200 text-[#0E3F82] px-3 py-0.5 text-[11px] font-extrabold">Cahaya Merambat Lurus</span>
+            <span id="target-badge" class="hidden inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 px-3 py-0.5 text-[11px] font-extrabold">Target Bintang Terkena!</span>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-optic="mirror" class="add-optic touch-tap h-8 px-2.5 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-[#0E3F82] text-xs font-bold">+ Cermin</button>
+            <button type="button" data-optic="prism" class="add-optic touch-tap h-8 px-2.5 rounded-lg border border-violet-200 bg-violet-50 hover:bg-violet-100 text-violet-800 text-xs font-bold">+ Prisma</button>
+            <button type="button" data-optic="lens" class="add-optic touch-tap h-8 px-2.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold">+ Lensa</button>
+            <button type="button" data-optic="blocker" class="add-optic touch-tap h-8 px-2.5 rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">+ Penghalang</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-[320px] sm:h-[400px] bg-[#0B1E42] select-none touch-none">
+          <canvas id="light-canvas" class="block w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+          <canvas id="confetti-canvas" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+          <div class="pointer-events-none absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[10px] sm:text-[11px] text-sky-100/85 font-semibold">
+            <span>Geser objek di kanvas · Pilih objek lalu putar dengan slider sudut</span>
+            <span id="light-readout" class="font-mono text-amber-300 font-bold hidden sm:inline">Pantulan: 0</span>
+          </div>
+        </div>
+
+        <!-- Kontrol Objek Terpilih -->
+        <div class="p-3.5 sm:p-4 border-t border-slate-200/80 grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+          <div class="lg:col-span-5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="laser-angle" class="text-xs font-extrabold text-wan-ink">Sudut Senter / Laser</label>
+              <span id="laser-angle-val" class="font-mono font-extrabold text-xs text-[#0E3F82] tabular-nums">0°</span>
+            </div>
+            <input id="laser-angle" type="range" min="-55" max="55" step="1" value="0" class="lab-slider" />
+          </div>
+          <div class="lg:col-span-5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="obj-angle" class="text-xs font-extrabold text-wan-ink" id="obj-angle-label">Sudut Cermin / Objek Terpilih</label>
+              <span id="obj-angle-val" class="font-mono font-extrabold text-xs text-[#0E3F82] tabular-nums">-25°</span>
+            </div>
+            <input id="obj-angle" type="range" min="-90" max="90" step="1" value="-25" class="lab-slider" />
+          </div>
+          <div class="lg:col-span-2 flex items-center justify-end gap-2">
+            <button id="btn-remove-obj" type="button" class="touch-tap h-9 w-full lg:w-auto px-3 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Hapus Objek</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: LAB BUNYI (PARTIKEL + GELOMBANG + AUDIO) -->
+    <section id="panel-sound" class="hidden space-y-3.5">
+      <div class="bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden">
+        <div class="px-3.5 sm:px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="sound-status-badge" class="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-0.5 text-[11px] font-extrabold">Medium: Udara (~343 m/dtk)</span>
+            <span id="sound-pitch-label" class="font-mono text-xs font-bold text-[#0E3F82]">Nada Sedang</span>
+          </div>
+          <div class="inline-flex items-center rounded-xl bg-white border border-slate-200 p-0.5 gap-0.5">
+            <button type="button" data-med="udara" class="med-btn touch-tap h-7 px-2.5 rounded-lg bg-[#0E3F82] text-white text-[11px] font-bold">Udara</button>
+            <button type="button" data-med="air" class="med-btn touch-tap h-7 px-2.5 rounded-lg text-slate-600 hover:bg-slate-100 text-[11px] font-bold">Air</button>
+            <button type="button" data-med="besi" class="med-btn touch-tap h-7 px-2.5 rounded-lg text-slate-600 hover:bg-slate-100 text-[11px] font-bold">Besi</button>
+            <button type="button" data-med="hampa" class="med-btn touch-tap h-7 px-2.5 rounded-lg text-slate-600 hover:bg-slate-100 text-[11px] font-bold">Hampa</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-[270px] sm:h-[340px] bg-gradient-to-b from-[#0A2F66] to-[#0F3F86]">
+          <canvas id="sound-canvas" class="block w-full h-full"></canvas>
+        </div>
+
+        <div class="p-3.5 sm:p-5 border-t border-slate-200/80 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-4 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="freq-slider" class="text-xs font-extrabold text-wan-ink">Frekuensi (Tinggi Nada)</label>
+              <span id="freq-val" class="font-mono font-extrabold text-xs text-[#0E3F82] tabular-nums">440 Hz</span>
+            </div>
+            <input id="freq-slider" type="range" min="150" max="1200" step="10" value="440" class="lab-slider" />
+          </div>
+          <div class="lg:col-span-4 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="amp-slider" class="text-xs font-extrabold text-wan-ink">Amplitudo (Kuat Suara)</label>
+              <span id="amp-val" class="font-mono font-extrabold text-xs text-[#0E3F82] tabular-nums">65%</span>
+            </div>
+            <input id="amp-slider" type="range" min="0" max="100" step="5" value="65" class="lab-slider" />
+          </div>
+          <div class="lg:col-span-4 flex items-center justify-end gap-2">
+            <button id="btn-play-tone" type="button" class="touch-tap h-10 w-full lg:w-auto px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shadow-sm transition-colors">Bunyikan Nada</button>
+          </div>
+        </div>
+        <div id="sound-explain" class="px-3.5 sm:px-5 pb-3.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+          Ubah <strong>Frekuensi</strong> untuk melihat kerapatan gelombang dan ubah <strong>Amplitudo</strong> untuk melihat tinggi gelombang. Coba pilih <strong>Hampa</strong> untuk membuktikan apakah bunyi masih bisa merambat!
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Bantuan -->
+  <div id="help-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/45 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg max-h-[90dvh] flex flex-col overflow-hidden animate-pop-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B]"></div>
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-base text-wan-ink">Petunjuk Lab Optik &amp; Akustik</h3>
+        <button id="btn-close-help" type="button" class="h-8 w-8 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center" aria-label="Tutup">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-2.5 text-xs text-slate-600 leading-relaxed">
+        <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3"><strong class="text-[#0E3F82]">1. Tab Cahaya:</strong> geser Cermin, Prisma, Lensa, atau Penghalang langsung di kanvas. Gunakan slider untuk memutar sudut senter dan objek terpilih.</div>
+        <div class="rounded-xl bg-violet-50/70 border border-violet-200 p-3"><strong class="text-violet-900">2. Prisma &amp; Spektrum:</strong> arahkan sinar putih mengenai <strong>Prisma</strong> untuk melihat penguraian warna pelangi secara langsung.</div>
+        <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-3"><strong class="text-sky-900">3. Tab Bunyi:</strong> atur <strong>Frekuensi</strong> (nada), <strong>Amplitudo</strong> (keras suara), dan ganti <strong>Medium</strong> (Udara/Air/Besi/Hampa) sambil mengamati getaran speaker &amp; partikel.</div>
+        <div class="rounded-xl bg-amber-50/70 border border-amber-300 p-3"><strong class="text-amber-950">4. Selesaikan 8 Misi:</strong> buka tab <strong>Misi</strong> untuk memecahkan tantangan cahaya &amp; bunyi secara bertahap dengan bantuan <strong>Petunjuk</strong>.</div>
+        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3"><strong class="text-emerald-900">5. Kuis 5 Soal Acak:</strong> tekan <strong>Kuis</strong> untuk mengerjakan 5 soal acak dari bank 50 soal Fase C lengkap dengan kunci jawaban &amp; pembahasan.</div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button id="btn-help-ok" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Misi Selesai -->
+  <div id="mission-success-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/50 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden animate-pop-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#059669] via-[#10B981] to-[#F59E0B]"></div>
+      <div class="p-5 text-center space-y-3">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-extrabold text-emerald-700 uppercase tracking-wide">Misi Berhasil!</div>
+        <h3 id="ms-title" class="font-display font-extrabold text-lg text-wan-ink leading-snug"></h3>
+        <div class="rounded-2xl border border-blue-100 bg-blue-50/70 p-3.5 text-left">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#0E3F82] mb-1">Penjelasan Konsep</div>
+          <p id="ms-explain" class="text-xs sm:text-[13px] text-slate-700 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button id="btn-ms-close" type="button" class="touch-tap h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Amati Lagi</button>
+        <button id="btn-ms-next" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Lanjut Misi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kuis Interaktif (5 Soal Acak dari Bank 50 Soal) -->
+  <div id="quiz-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[92dvh] flex flex-col overflow-hidden animate-pop-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B]"></div>
+      <div class="px-4 sm:px-5 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 id="quiz-modal-title" class="font-display font-extrabold text-sm sm:text-base text-wan-ink truncate">Kuis Optik &amp; Akustik</h3>
+          <p class="text-[11px] text-slate-500 font-medium">5 soal acak dari bank <span id="quiz-bank-count" class="font-mono font-bold text-[#0E3F82]">50</span> soal</p>
+        </div>
+        <button id="btn-close-quiz" type="button" class="h-8 w-8 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center shrink-0" aria-label="Tutup Kuis">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="quiz-body" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1"></div>
+      <div id="quiz-footer" class="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2 shrink-0"></div>
+    </div>
+  </div>
+
+  <script src="quiz-data.js"></script>
+  <script>
+    // ========================================================================
+    // SFX INTERAKTIF LENGKAP (WEB AUDIO API)
+    // ========================================================================
+    let soundOn = true;
+    let audioCtx = null;
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+    function playTone(freq = 520, dur = 0.08, type = "sine", vol = 0.045) {
+      if (!soundOn) return;
+      try {
+        ensureAudio();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+    function playTab() { playTone(500, 0.05, "triangle", 0.032); }
+    function playHint() { playTone(587, 0.07, "sine", 0.042); setTimeout(() => playTone(880, 0.09, "triangle", 0.038), 60); }
+    function playQuizRight() { playTone(659, 0.08, "triangle", 0.05); setTimeout(() => playTone(987, 0.12, "triangle", 0.045), 70); }
+    function playQuizWrong() { playTone(290, 0.11, "sine", 0.045); setTimeout(() => playTone(220, 0.15, "sine", 0.04), 90); }
+    function playWinChime() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.14, "triangle", 0.05), i * 85)); }
+    window.addEventListener("pointerdown", () => { if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); }, { once: true });
+
+    // ========================================================================
+    // STATE UTAMA
+    // ========================================================================
+    let activeTab = "light"; // "light" | "sound"
+    let missionMode = false;
+    let missionIdx = 0;
+    let hintStep = 0;
+    const completedMissions = new Set();
+
+    // State Lab Cahaya (koordinat ternormalisasi 0..1000 x 0..400)
+    const W = 1000, H = 400;
+    let laser = { x: 85, y: 200, angleDeg: 0 };
+    let target = { x: 820, y: 92, r: 22 };
+    let optics = [
+      { id: 1, type: "mirror", x: 520, y: 200, angleDeg: -28, len: 110 },
+    ];
+    let selectedOpticId = 1;
+    let nextOpticId = 2;
+    let dragInfo = null;
+    let lastRayStats = { bounces: 0, hitTarget: false, hitPrism: false, hitLens: false, hitBlocker: false };
+    let confetti = [];
+
+    // State Lab Bunyi
+    const MEDIUMS = {
+      udara: { name: "Udara", speed: 343, density: 42, color: "#38BDF8", note: "Di udara, partikel cukup renggang sehingga bunyi merambat sedang (~343 m/dtk)." },
+      air:   { name: "Air", speed: 1480, density: 64, color: "#2DD4BF", note: "Di air, partikel lebih rapat dari udara sehingga bunyi merambat lebih cepat (~1.480 m/dtk)." },
+      besi:  { name: "Besi", speed: 5120, density: 86, color: "#F59E0B", note: "Di zat padat (besi), partikel sangat rapat sehingga bunyi merambat paling cepat (~5.120 m/dtk)." },
+      hampa: { name: "Ruang Hampa", speed: 0, density: 0, color: "#94A3B8", note: "Di ruang hampa tidak ada partikel penghantar. Bunyi SAMA SEKALI tidak dapat merambat!" },
+    };
+    let soundMed = "udara";
+    let soundFreq = 440;
+    let soundAmp = 65;
+    let soundPhase = 0;
+
+    const MISSIONS = [
+      {
+        id: 1, tab: "light", level: "Dasar", title: "Pantulan Pertama ke Bintang",
+        desc: "Arahkan sinar laser agar memantul dari Cermin Datar dan tepat mengenai Target Bintang kuning!",
+        hints: ["Pastikan ada Cermin Datar di jalur sinar laser.", "Geser slider Sudut Senter atau Sudut Cermin hingga sinar pantul melewati Bintang."],
+        explain: "Pada cermin datar, sudut datang sama besar dengan sudut pantul. Dengan memiringkan cermin secara tepat, cahaya bisa diarahkan ke target.",
+        check: () => lastRayStats.bounces >= 1 && lastRayStats.hitTarget
+      },
+      {
+        id: 2, tab: "light", level: "Dasar", title: "Urai Cahaya Jadi Pelangi",
+        desc: "Buktikan bahwa cahaya putih dapat diuraikan menjadi spektrum warna pelangi di Lab Cahaya!",
+        hints: ["Tambahkan alat + Prisma dari bar di atas kanvas.", "Geser Prisma atau putar Senter agar sinar putih menabrak Prisma."],
+        explain: "Prisma membelokkan setiap warna penyusun cahaya putih dengan sudut berbeda sehingga terurai menjadi pelangi (MeJiKuHiBiNiU).",
+        check: () => lastRayStats.hitPrism
+      },
+      {
+        id: 3, tab: "light", level: "Menengah", title: "Fokuskan Cahaya dengan Lensa",
+        desc: "Gunakan lensa untuk membelokkan sinar cahaya agar tetap terkumpul melintas ke sisi kanan lab!",
+        hints: ["Tambahkan + Lensa dari kotak alat atas.", "Arahkan sinar laser agar menembus bagian tengah Lensa."],
+        explain: "Lensa cembung membiaskan cahaya sehingga sinar yang melewatinya berbelok mendekati titik fokus (prinsip kerja lup/kaca pembesar).",
+        check: () => lastRayStats.hitLens
+      },
+      {
+        id: 4, tab: "light", level: "Menengah", title: "Bentuk Bayangan Benda Gelap",
+        desc: "Letakkan benda yang tidak tembus cahaya tepat di jalur laser sehingga membentuk bayangan di belakangnya!",
+        hints: ["Tambahkan + Penghalang ke kanvas cahaya.", "Geser Penghalang tepat memotong sinar laser."],
+        explain: "Karena cahaya merambat lurus, benda gelap menghalangi laju sinar sehingga area di belakangnya tidak terkena cahaya (terbentuk bayangan).",
+        check: () => lastRayStats.hitBlocker
+      },
+      {
+        id: 5, tab: "sound", level: "Dasar", title: "Buat Nada Tinggi Melengking",
+        desc: "Buka tab Bunyi lalu buktikan bagaimana gelombang terlihat saat kamu menghasilkan nada tinggi (≥ 850 Hz)!",
+        hints: ["Beralih ke tab Bunyi lalu geser Frekuensi ke kanan.", "Naikkan Frekuensi hingga minimal 850 Hz dan pastikan Amplitudo > 20%."],
+        explain: "Frekuensi tinggi berarti getaran terjadi lebih banyak setiap detik. Di grafik, jarak antar puncak gelombang tampak lebih rapat.",
+        check: () => activeTab === "sound" && soundMed !== "hampa" && soundFreq >= 850 && soundAmp >= 20
+      },
+      {
+        id: 6, tab: "sound", level: "Menengah", title: "Uji Bunyi di Ruang Hampa",
+        desc: "Buktikan mengapa astronot di luar angkasa tidak bisa saling mendengar teriakan tanpa radio!",
+        hints: ["Di tab Bunyi, perhatikan pilihan Medium di kanan atas.", "Pilih medium Hampa dan amati apa yang terjadi pada partikel dan gelombang."],
+        explain: "Gelombang bunyi membutuhkan medium (zat padat, cair, atau gas). Di ruang hampa tidak ada partikel sehingga getaran bunyi tidak bisa merambat.",
+        check: () => activeTab === "sound" && soundMed === "hampa"
+      },
+      {
+        id: 7, tab: "sound", level: "Menengah", title: "Medium Rambat Tercepat",
+        desc: "Pilih medium yang membuat getaran bunyi merambat PALING CEPAT dan amati kerapatan partikelnya!",
+        hints: ["Bandingkan kecepatan rambat di Udara, Air, dan Besi.", "Pilih medium Besi (zat padat memiliki partikel paling rapat)."],
+        explain: "Bunyi merambat paling cepat di zat padat (besi ~5.120 m/dtk) karena jarak antarpartikelnya sangat rapat.",
+        check: () => activeTab === "sound" && soundMed === "besi"
+      },
+      {
+        id: 8, tab: "light", level: "Mahir", title: "Tantangan Periskop 2 Pantulan",
+        desc: "Pasang minimal 2 Cermin Datar dan pantulkan sinar laser dua kali berturut-turut!",
+        hints: ["Klik + Cermin sehingga ada minimal 2 cermin di kanvas.", "Atur posisi dan sudut kedua cermin agar sinar memantul dari cermin 1 ke cermin 2."],
+        explain: "Prinsip periskop memakai 2 cermin datar untuk membelokkan cahaya dua kali agar pengamat bisa melihat melewati halangan.",
+        check: () => lastRayStats.bounces >= 2
+      },
+    ];
+
+    // ========================================================================
+    // RAY-CASTING 2D (LAB CAHAYA)
+    // ========================================================================
+    function intersectSegment(ox, oy, dx, dy, x1, y1, x2, y2) {
+      const rx = x2 - x1, ry = y2 - y1;
+      const denom = dx * ry - dy * rx;
+      if (Math.abs(denom) < 1e-6) return null;
+      const t = ((x1 - ox) * ry - (y1 - oy) * rx) / denom;
+      const u = ((x1 - ox) * dy - (y1 - oy) * dx) / denom;
+      if (t > 1.5 && u >= 0 && u <= 1) return { t, x: ox + dx * t, y: oy + dy * t };
+      return null;
+    }
+
+    function intersectCircle(ox, oy, dx, dy, cx, cy, r) {
+      const fx = ox - cx, fy = oy - cy;
+      const b = 2 * (fx * dx + fy * dy);
+      const c = fx * fx + fy * fy - r * r;
+      const disc = b * b - 4 * c;
+      if (disc < 0) return null;
+      const t = (-b - Math.sqrt(disc)) / 2;
+      return t > 1.5 ? { t, x: ox + dx * t, y: oy + dy * t } : null;
+    }
+
+    function getEndpoints(o) {
+      const rad = (o.angleDeg * Math.PI) / 180;
+      const hw = (o.len || 96) / 2;
+      return {
+        x1: o.x - Math.cos(rad) * hw, y1: o.y - Math.sin(rad) * hw,
+        x2: o.x + Math.cos(rad) * hw, y2: o.y + Math.sin(rad) * hw,
+        nx: -Math.sin(rad), ny: Math.cos(rad),
+      };
+    }
+
+    function traceRays() {
+      const rad = (laser.angleDeg * Math.PI) / 180;
+      let ox = laser.x + 28 * Math.cos(rad), oy = laser.y + 28 * Math.sin(rad);
+      let dx = Math.cos(rad), dy = Math.sin(rad);
+      const segments = [];
+      let bounces = 0, hitTarget = false, hitPrism = false, hitLens = false, hitBlocker = false;
+      const rainbowSegs = [];
+
+      for (let step = 0; step < 6; step++) {
+        let best = null;
+        let hitKind = null;
+        let hitObj = null;
+
+        // Check bounds
+        const walls = [
+          [0, 0, W, 0], [W, 0, W, H], [W, H, 0, H], [0, H, 0, 0]
+        ];
+        for (const [x1, y1, x2, y2] of walls) {
+          const h = intersectSegment(ox, oy, dx, dy, x1, y1, x2, y2);
+          if (h && (!best || h.t < best.t)) { best = h; hitKind = "wall"; }
+        }
+        // Check target star
+        const ht = intersectCircle(ox, oy, dx, dy, target.x, target.y, target.r);
+        if (ht && (!best || ht.t < best.t)) { best = ht; hitKind = "target"; }
+
+        // Check optics
+        for (const o of optics) {
+          const ep = getEndpoints(o);
+          const h = intersectSegment(ox, oy, dx, dy, ep.x1, ep.y1, ep.x2, ep.y2);
+          if (h && (!best || h.t < best.t)) { best = h; hitKind = o.type; hitObj = o; }
+        }
+
+        if (!best) break;
+        segments.push({ x1: ox, y1: oy, x2: best.x, y2: best.y, color: "#FEF08A" });
+
+        if (hitKind === "target") { hitTarget = true; break; }
+        if (hitKind === "blocker") { hitBlocker = true; break; }
+        if (hitKind === "mirror") {
+          const ep = getEndpoints(hitObj);
+          const dot = dx * ep.nx + dy * ep.ny;
+          dx = dx - 2 * dot * ep.nx;
+          dy = dy - 2 * dot * ep.ny;
+          ox = best.x; oy = best.y;
+          bounces++;
+          continue;
+        }
+        if (hitKind === "lens") {
+          hitLens = true;
+          const distFromCenter = Math.hypot(best.x - hitObj.x, best.y - hitObj.y);
+          const bend = (distFromCenter > 6 ? (best.y < hitObj.y ? 0.16 : -0.16) : 0);
+          const a = Math.atan2(dy, dx) + bend;
+          dx = Math.cos(a); dy = Math.sin(a);
+          ox = best.x + dx * 2; oy = best.y + dy * 2;
+          continue;
+        }
+        if (hitKind === "prism") {
+          hitPrism = true;
+          const baseA = Math.atan2(dy, dx) + 0.16;
+          const cols = ["#EF4444", "#F97316", "#FACC15", "#22C55E", "#3B82F6", "#6366F1", "#A855F7"];
+          cols.forEach((c, i) => {
+            const a = baseA + (i - 3) * 0.045;
+            rainbowSegs.push({
+              x1: best.x, y1: best.y,
+              x2: best.x + Math.cos(a) * 520, y2: best.y + Math.sin(a) * 520,
+              color: c
+            });
+          });
+          break;
+        }
+        break;
+      }
+
+      lastRayStats = { bounces, hitTarget, hitPrism, hitLens, hitBlocker };
+      return { segments, rainbowSegs };
+    }
+
+    // ========================================================================
+    // RENDER KANVAS CAHAYA & BUNYI (60 FPS)
+    // ========================================================================
+    const lCanvas = document.getElementById("light-canvas");
+    const lctx = lCanvas.getContext("2d");
+    const sCanvas = document.getElementById("sound-canvas");
+    const sctx = sCanvas.getContext("2d");
+    const cCanvas = document.getElementById("confetti-canvas");
+    const cctx = cCanvas.getContext("2d");
+
+    function fitCanvas(cv) {
+      const r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return { w: 0, h: 0 };
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(r.width * dpr);
+      cv.height = Math.round(r.height * dpr);
+      return { w: r.width, h: r.height, dpr };
+    }
+
+    function spawnConfetti() {
+      const r = cCanvas.getBoundingClientRect();
+      const cols = ["#F59E0B", "#10B981", "#38BDF8", "#F43F5E", "#A78BFA"];
+      for (let i = 0; i < 42; i++) {
+        confetti.push({
+          x: (r.width || 400) / 2 + (Math.random() - 0.5) * 140,
+          y: (r.height || 300) * 0.35,
+          vx: (Math.random() - 0.5) * 6, vy: -Math.random() * 5 - 1.5,
+          r: Math.random() * 4 + 3, c: cols[i % cols.length], life: 90
+        });
+      }
+    }
+
+    function drawLight() {
+      const { w, h, dpr } = fitCanvas(lCanvas);
+      if (!w) return;
+      lctx.setTransform((w / W) * dpr, 0, 0, (h / H) * dpr, 0, 0);
+
+      // Latar grid optik
+      lctx.clearRect(0, 0, W, H);
+      lctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+      lctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 40) { lctx.beginPath(); lctx.moveTo(x, 0); lctx.lineTo(x, H); lctx.stroke(); }
+      for (let y = 0; y < H; y += 40) { lctx.beginPath(); lctx.moveTo(0, y); lctx.lineTo(W, y); lctx.stroke(); }
+
+      const { segments, rainbowSegs } = traceRays();
+
+      // Draw rays with glow
+      const drawRay = (s, width) => {
+        lctx.save();
+        lctx.strokeStyle = s.color;
+        lctx.shadowColor = s.color;
+        lctx.shadowBlur = 12;
+        lctx.lineWidth = width;
+        lctx.lineCap = "round";
+        lctx.beginPath(); lctx.moveTo(s.x1, s.y1); lctx.lineTo(s.x2, s.y2); lctx.stroke();
+        lctx.restore();
+      };
+      segments.forEach(s => drawRay(s, 3.6));
+      rainbowSegs.forEach(s => drawRay(s, 3.2));
+
+      // Moving light pulse dots along main rays
+      const pulseT = (performance.now() * 0.0014) % 1;
+      segments.forEach(s => {
+        const px = s.x1 + (s.x2 - s.x1) * pulseT;
+        const py = s.y1 + (s.y2 - s.y1) * pulseT;
+        lctx.fillStyle = "#FFFFFF";
+        lctx.beginPath(); lctx.arc(px, py, 3.2, 0, Math.PI * 2); lctx.fill();
+      });
+
+      // Draw target star
+      lctx.save();
+      lctx.translate(target.x, target.y);
+      const tScale = lastRayStats.hitTarget ? 1.15 + Math.sin(performance.now() * 0.01) * 0.08 : 1;
+      lctx.scale(tScale, tScale);
+      lctx.fillStyle = lastRayStats.hitTarget ? "#10B981" : "#F59E0B";
+      lctx.shadowColor = lastRayStats.hitTarget ? "#34D399" : "#FACC15";
+      lctx.shadowBlur = lastRayStats.hitTarget ? 22 : 10;
+      lctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? 22 : 10;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        if (i === 0) lctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else lctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      lctx.closePath(); lctx.fill();
+      lctx.restore();
+
+      // Draw optics
+      for (const o of optics) {
+        const ep = getEndpoints(o);
+        const sel = o.id === selectedOpticId;
+        lctx.save();
+        if (o.type === "mirror") {
+          lctx.strokeStyle = sel ? "#FBBF24" : "#38BDF8";
+          lctx.lineWidth = sel ? 9 : 7;
+          lctx.lineCap = "round";
+          lctx.beginPath(); lctx.moveTo(ep.x1, ep.y1); lctx.lineTo(ep.x2, ep.y2); lctx.stroke();
+          lctx.strokeStyle = "#E0F2FE"; lctx.lineWidth = 3;
+          lctx.beginPath(); lctx.moveTo(ep.x1, ep.y1); lctx.lineTo(ep.x2, ep.y2); lctx.stroke();
+        } else if (o.type === "prism") {
+          lctx.translate(o.x, o.y); lctx.rotate((o.angleDeg * Math.PI) / 180);
+          lctx.fillStyle = "rgba(186, 230, 253, 0.28)";
+          lctx.strokeStyle = sel ? "#FBBF24" : "#BAE6FD";
+          lctx.lineWidth = 2.8;
+          lctx.beginPath(); lctx.moveTo(0, -42); lctx.lineTo(38, 32); lctx.lineTo(-38, 32); lctx.closePath(); lctx.fill(); lctx.stroke();
+        } else if (o.type === "lens") {
+          lctx.translate(o.x, o.y); lctx.rotate((o.angleDeg * Math.PI) / 180);
+          lctx.fillStyle = "rgba(52, 211, 153, 0.28)";
+          lctx.strokeStyle = sel ? "#FBBF24" : "#6EE7B7";
+          lctx.lineWidth = 2.8;
+          lctx.beginPath(); lctx.ellipse(0, 0, 48, 13, 0, 0, Math.PI * 2); lctx.fill(); lctx.stroke();
+        } else if (o.type === "blocker") {
+          lctx.strokeStyle = sel ? "#FBBF24" : "#64748B";
+          lctx.lineWidth = 14; lctx.lineCap = "round";
+          lctx.beginPath(); lctx.moveTo(ep.x1, ep.y1); lctx.lineTo(ep.x2, ep.y2); lctx.stroke();
+        }
+        lctx.restore();
+      }
+
+      // Draw Laser emitter
+      lctx.save();
+      lctx.translate(laser.x, laser.y);
+      lctx.rotate((laser.angleDeg * Math.PI) / 180);
+      lctx.fillStyle = "#1E293B";
+      lctx.strokeStyle = "#F59E0B";
+      lctx.lineWidth = 2.4;
+      lctx.beginPath(); lctx.roundRect(-24, -14, 50, 28, 8); lctx.fill(); lctx.stroke();
+      lctx.fillStyle = "#FEF08A";
+      lctx.beginPath(); lctx.arc(26, 0, 6, 0, Math.PI * 2); lctx.fill();
+      lctx.restore();
+
+      // Update badges
+      document.getElementById("light-readout").textContent = `Pantulan: ${lastRayStats.bounces}`;
+      document.getElementById("target-badge").classList.toggle("hidden", !lastRayStats.hitTarget);
+      document.getElementById("target-badge").classList.toggle("inline-flex", lastRayStats.hitTarget);
+
+      // Confetti
+      const cr = fitCanvas(cCanvas);
+      if (cr.w) {
+        cctx.setTransform(cr.dpr, 0, 0, cr.dpr, 0, 0);
+        cctx.clearRect(0, 0, cr.w, cr.h);
+        confetti = confetti.filter(p => p.life > 0);
+        for (const p of confetti) {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life--;
+          cctx.globalAlpha = Math.max(0, p.life / 90);
+          cctx.fillStyle = p.c;
+          cctx.beginPath(); cctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cctx.fill();
+        }
+        cctx.globalAlpha = 1;
+      }
+    }
+
+    function drawSound() {
+      const { w, h, dpr } = fitCanvas(sCanvas);
+      if (!w) return;
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sctx.clearRect(0, 0, w, h);
+
+      const med = MEDIUMS[soundMed];
+      const isVac = soundMed === "hampa";
+      const speedFactor = isVac ? 0 : (soundFreq / 440) * 0.12;
+      soundPhase += speedFactor;
+
+      // Speaker icon (left side, cone vibrates with amplitude)
+      const spX = 56, spY = h * 0.5;
+      const vib = isVac ? 0 : Math.sin(soundPhase * 2.2) * (soundAmp / 100) * 5;
+      sctx.fillStyle = "#1E293B"; sctx.strokeStyle = "#F59E0B"; sctx.lineWidth = 2.5;
+      sctx.beginPath(); sctx.roundRect(spX - 28, spY - 30, 28, 60, 8); sctx.fill(); sctx.stroke();
+      sctx.fillStyle = "#334155";
+      sctx.beginPath(); sctx.moveTo(spX, spY - 18); sctx.lineTo(spX + 22 + vib, spY - 34); sctx.lineTo(spX + 22 + vib, spY + 34); sctx.lineTo(spX, spY + 18); sctx.closePath(); sctx.fill(); sctx.stroke();
+
+      // Medium particles
+      if (!isVac) {
+        const rows = 5;
+        const cols = Math.floor(med.density / 5);
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const bx = 115 + (c / Math.max(1, cols - 1)) * (w - 150);
+            const by = 42 + (r / (rows - 1)) * (h - 84);
+            const waveOffset = Math.sin(bx * (soundFreq / 9500) * 0.5 - soundPhase) * (soundAmp / 100) * 14;
+            sctx.fillStyle = med.color;
+            sctx.globalAlpha = 0.72;
+            sctx.beginPath(); sctx.arc(bx + waveOffset, by, 3.8, 0, Math.PI * 2); sctx.fill();
+          }
+        }
+        sctx.globalAlpha = 1;
+      } else {
+        sctx.fillStyle = "rgba(226, 232, 240, 0.75)";
+        sctx.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
+        sctx.textAlign = "center";
+        sctx.fillText("Ruang Hampa — Tidak Ada Partikel Penghantar Bunyi", w / 2 + 20, h / 2 - 18);
+      }
+
+      // Sine wave oscilloscope line
+      sctx.strokeStyle = isVac ? "rgba(148,163,184,0.45)" : "#FACC15";
+      sctx.lineWidth = 3;
+      sctx.beginPath();
+      for (let x = 100; x < w - 24; x += 3) {
+        const ampPx = isVac ? 0 : (soundAmp / 100) * (h * 0.24);
+        const y = h * 0.5 + Math.sin((x - 100) * (soundFreq / 9000) * 0.65 - soundPhase) * ampPx;
+        if (x === 100) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+      }
+      sctx.stroke();
+    }
+
+    function loop() {
+      if (activeTab === "light") drawLight();
+      else drawSound();
+      if (missionMode) checkMission();
+      requestAnimationFrame(loop);
+    }
+
+    // ========================================================================
+    // DRAG OBJEK CAHAYA
+    // ========================================================================
+    function toWorld(e) {
+      const r = lCanvas.getBoundingClientRect();
+      return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
+    }
+    lCanvas.addEventListener("pointerdown", e => {
+      const p = toWorld(e);
+      for (let i = optics.length - 1; i >= 0; i--) {
+        const o = optics[i];
+        if (Math.hypot(p.x - o.x, p.y - o.y) < 52) {
+          selectedOpticId = o.id;
+          dragInfo = { kind: "optic", obj: o, dx: o.x - p.x, dy: o.y - p.y };
+          document.getElementById("obj-angle").value = String(o.angleDeg);
+          document.getElementById("obj-angle-val").textContent = `${o.angleDeg}°`;
+          lCanvas.setPointerCapture(e.pointerId);
+          playTone(540, 0.05, "triangle", 0.03);
+          return;
+        }
+      }
+      if (Math.hypot(p.x - laser.x, p.y - laser.y) < 42) {
+        dragInfo = { kind: "laser", dx: laser.x - p.x, dy: laser.y - p.y };
+        lCanvas.setPointerCapture(e.pointerId);
+        playTone(460, 0.05, "triangle", 0.03);
+      }
+    });
+    lCanvas.addEventListener("pointermove", e => {
+      if (!dragInfo) return;
+      const p = toWorld(e);
+      if (dragInfo.kind === "optic") {
+        dragInfo.obj.x = Math.max(120, Math.min(W - 60, p.x + dragInfo.dx));
+        dragInfo.obj.y = Math.max(45, Math.min(H - 45, p.y + dragInfo.dy));
+      } else {
+        laser.x = Math.max(45, Math.min(260, p.x + dragInfo.dx));
+        laser.y = Math.max(45, Math.min(H - 45, p.y + dragInfo.dy));
+      }
+    });
+    lCanvas.addEventListener("pointerup", () => { dragInfo = null; });
+    lCanvas.addEventListener("pointercancel", () => { dragInfo = null; });
+
+    // ========================================================================
+    // UI & MISI
+    // ========================================================================
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById("panel-light").classList.toggle("hidden", tab !== "light");
+      document.getElementById("panel-sound").classList.toggle("hidden", tab !== "sound");
+      document.getElementById("tab-light").className = tab === "light"
+        ? "touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap"
+        : "touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold whitespace-nowrap";
+      document.getElementById("tab-sound").className = tab === "sound"
+        ? "touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap"
+        : "touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold whitespace-nowrap";
+      playTab();
+    }
+
+    function renderMissionUI() {
+      document.getElementById("mission-progress-pill").textContent = `${completedMissions.size}/${MISSIONS.length}`;
+      document.getElementById("mission-bar").classList.toggle("hidden", !missionMode);
+      const m = MISSIONS[missionIdx];
+      document.getElementById("mission-badge").textContent = `Misi ${m.id}/${MISSIONS.length}`;
+      const lvl = document.getElementById("mission-level");
+      lvl.textContent = m.level;
+      lvl.className = "inline-flex items-center rounded-lg px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide border " + (
+        m.level === "Dasar" ? "bg-emerald-50 border-emerald-200 text-emerald-700" :
+        m.level === "Menengah" ? "bg-blue-50 border-blue-200 text-[#0E3F82]" :
+        "bg-rose-50 border-rose-200 text-rose-700"
+      );
+      document.getElementById("mission-title").textContent = m.title;
+      document.getElementById("mission-desc").textContent = m.desc;
+      const hb = document.getElementById("mission-hint-box");
+      if (hintStep <= 0) { hb.classList.add("hidden"); hb.innerHTML = ""; document.getElementById("btn-mission-hint").textContent = "Petunjuk"; }
+      else {
+        hb.classList.remove("hidden");
+        hb.innerHTML = m.hints.slice(0, hintStep).map((h, i) => `<div><strong>Petunjuk ${i + 1}:</strong> ${h}</div>`).join("");
+        document.getElementById("btn-mission-hint").textContent = hintStep < m.hints.length ? "Petunjuk Lagi" : "Lengkap";
+      }
+      const done = completedMissions.has(m.id);
+      document.getElementById("mission-done-tag").classList.toggle("hidden", !done);
+      document.getElementById("mission-done-tag").classList.toggle("inline-flex", done);
+    }
+
+    function checkMission() {
+      const m = MISSIONS[missionIdx];
+      if (!completedMissions.has(m.id) && m.check()) {
+        completedMissions.add(m.id);
+        renderMissionUI();
+        spawnConfetti();
+        playWinChime();
+        document.getElementById("ms-title").textContent = `Misi ${m.id}: ${m.title}`;
+        document.getElementById("ms-explain").textContent = m.explain;
+        document.getElementById("btn-ms-next").textContent = missionIdx < MISSIONS.length - 1 ? "Lanjut Misi" : "Tutup & Ulangi";
+        document.getElementById("mission-success-modal").classList.remove("hidden");
+      }
+    }
+
+    // Event Listeners
+    document.getElementById("tab-light").addEventListener("click", () => switchTab("light"));
+    document.getElementById("tab-sound").addEventListener("click", () => switchTab("sound"));
+    document.getElementById("tab-missions").addEventListener("click", () => {
+      missionMode = !missionMode;
+      if (missionMode) switchTab(MISSIONS[missionIdx].tab);
+      renderMissionUI();
+    });
+    document.getElementById("btn-mission-hint").addEventListener("click", () => {
+      const m = MISSIONS[missionIdx];
+      if (hintStep < m.hints.length) { hintStep++; playHint(); } else playTab();
+      renderMissionUI();
+    });
+    document.getElementById("btn-prev-mission").addEventListener("click", () => {
+      missionIdx = (missionIdx - 1 + MISSIONS.length) % MISSIONS.length; hintStep = 0; switchTab(MISSIONS[missionIdx].tab); renderMissionUI();
+    });
+    document.getElementById("btn-next-mission").addEventListener("click", () => {
+      missionIdx = (missionIdx + 1) % MISSIONS.length; hintStep = 0; switchTab(MISSIONS[missionIdx].tab); renderMissionUI();
+    });
+    const elMs = document.getElementById("mission-success-modal");
+    document.getElementById("btn-ms-close").addEventListener("click", () => elMs.classList.add("hidden"));
+    document.getElementById("btn-ms-next").addEventListener("click", () => {
+      elMs.classList.add("hidden");
+      missionIdx = missionIdx < MISSIONS.length - 1 ? missionIdx + 1 : 0; hintStep = 0; switchTab(MISSIONS[missionIdx].tab); renderMissionUI();
+    });
+
+    document.getElementById("laser-angle").addEventListener("input", e => {
+      laser.angleDeg = Number(e.target.value);
+      document.getElementById("laser-angle-val").textContent = `${laser.angleDeg}°`;
+    });
+    document.getElementById("obj-angle").addEventListener("input", e => {
+      const v = Number(e.target.value);
+      document.getElementById("obj-angle-val").textContent = `${v}°`;
+      const o = optics.find(x => x.id === selectedOpticId);
+      if (o) o.angleDeg = v;
+    });
+    document.querySelectorAll(".add-optic").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const type = btn.dataset.optic;
+        const o = { id: nextOpticId++, type, x: 340 + ((optics.length * 90) % 420), y: 200, angleDeg: type === "mirror" ? -20 : 0, len: type === "blocker" ? 90 : 108 };
+        optics.push(o); selectedOpticId = o.id;
+        document.getElementById("obj-angle").value = String(o.angleDeg);
+        document.getElementById("obj-angle-val").textContent = `${o.angleDeg}°`;
+        playTone(620, 0.07, "triangle", 0.04);
+      });
+    });
+    document.getElementById("btn-remove-obj").addEventListener("click", () => {
+      optics = optics.filter(x => x.id !== selectedOpticId);
+      selectedOpticId = optics.length ? optics[optics.length - 1].id : null;
+      playTone(300, 0.08, "sine", 0.04);
+    });
+
+    document.querySelectorAll(".med-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        soundMed = btn.dataset.med;
+        document.querySelectorAll(".med-btn").forEach(b => {
+          const active = b.dataset.med === soundMed;
+          b.className = active
+            ? "med-btn touch-tap h-7 px-2.5 rounded-lg bg-[#0E3F82] text-white text-[11px] font-bold"
+            : "med-btn touch-tap h-7 px-2.5 rounded-lg text-slate-600 hover:bg-slate-100 text-[11px] font-bold";
+        });
+        const m = MEDIUMS[soundMed];
+        document.getElementById("sound-status-badge").textContent = `Medium: ${m.name} (${m.speed} m/dtk)`;
+        document.getElementById("sound-explain").textContent = m.note;
+        playTone(soundMed === "hampa" ? 200 : 540, 0.07, "triangle", 0.04);
+      });
+    });
+    document.getElementById("freq-slider").addEventListener("input", e => {
+      soundFreq = Number(e.target.value);
+      document.getElementById("freq-val").textContent = `${soundFreq} Hz`;
+      document.getElementById("sound-pitch-label").textContent = soundFreq < 320 ? "Nada Rendah" : soundFreq < 750 ? "Nada Sedang" : "Nada Tinggi";
+    });
+    document.getElementById("amp-slider").addEventListener("input", e => {
+      soundAmp = Number(e.target.value);
+      document.getElementById("amp-val").textContent = `${soundAmp}%`;
+    });
+    document.getElementById("btn-play-tone").addEventListener("click", () => {
+      if (soundMed === "hampa" || soundAmp <= 0) { playTone(180, 0.12, "sine", 0.025); return; }
+      playTone(soundFreq, 0.32, "sine", (soundAmp / 100) * 0.09);
+    });
+
+    document.getElementById("btn-sound").addEventListener("click", () => {
+      soundOn = !soundOn;
+      document.getElementById("icon-sound-on").classList.toggle("hidden", !soundOn);
+      document.getElementById("icon-sound-off").classList.toggle("hidden", soundOn);
+      if (soundOn) playTone(560, 0.06, "sine", 0.04);
+    });
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      laser = { x: 85, y: 200, angleDeg: 0 };
+      optics = [{ id: 1, type: "mirror", x: 520, y: 200, angleDeg: -28, len: 110 }];
+      selectedOpticId = 1; nextOpticId = 2;
+      document.getElementById("laser-angle").value = "0"; document.getElementById("laser-angle-val").textContent = "0°";
+      document.getElementById("obj-angle").value = "-28"; document.getElementById("obj-angle-val").textContent = "-28°";
+      playTone(460, 0.07, "sine", 0.04);
+    });
+    const elHelp = document.getElementById("help-modal");
+    document.getElementById("btn-help").addEventListener("click", () => elHelp.classList.remove("hidden"));
+    document.getElementById("btn-close-help").addEventListener("click", () => elHelp.classList.add("hidden"));
+    document.getElementById("btn-help-ok").addEventListener("click", () => elHelp.classList.add("hidden"));
+    elHelp.addEventListener("click", e => { if (e.target === elHelp) elHelp.classList.add("hidden"); });
+
+    // ========================================================================
+    // KUIS INTERAKTIF (5 SOAL ACAK DARI BANK 50 SOAL)
+    // ========================================================================
+    const QUIZ_LETTERS = ["A", "B", "C", "D"];
+    let quizSession = { questions: [], idx: 0, answers: [], locked: false };
+    const elQuizModal = document.getElementById("quiz-modal");
+    const elQuizBody = document.getElementById("quiz-body");
+    const elQuizFooter = document.getElementById("quiz-footer");
+    function shuffleArray(arr) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+      return c;
+    }
+    function startQuiz() {
+      const bank = Array.isArray(window.QUIZ_BANK_OPTIK) ? window.QUIZ_BANK_OPTIK : [];
+      document.getElementById("quiz-bank-count").textContent = String(bank.length);
+      quizSession = { questions: shuffleArray(bank).slice(0, Math.min(5, bank.length)), idx: 0, answers: [], locked: false };
+      elQuizModal.classList.remove("hidden");
+      renderQuiz();
+    }
+    function renderQuiz() {
+      const { questions, idx, answers, locked } = quizSession;
+      if (!questions.length) { elQuizBody.innerHTML = `<p class="text-sm text-slate-600 text-center py-6">Bank soal belum dimuat.</p>`; return; }
+      if (idx >= questions.length) {
+        const ok = answers.filter(a => a.correct).length;
+        const pct = Math.round((ok / questions.length) * 100);
+        elQuizBody.innerHTML = `
+          <div class="text-center space-y-1.5 py-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#0E3F82]">Skor Akhir</div>
+            <div class="font-mono font-extrabold text-4xl text-wan-ink tabular-nums">${ok}/${questions.length} <span class="text-lg text-emerald-600">(${pct}%)</span></div>
+            <p class="text-xs sm:text-sm text-slate-600">${ok === 5 ? "Luar biasa! Konsep cahaya & bunyi sangat dikuasai!" : ok >= 3 ? "Bagus! Pelajari pembahasan di bawah agar makin mantap." : "Ayo coba lagi setelah bereksperimen di lab."}</p>
+          </div>
+          <div class="space-y-2">${questions.map((q, i) => `
+            <div class="rounded-2xl border p-3 text-xs space-y-1 ${answers[i].correct ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/40'}">
+              <div class="flex items-start justify-between gap-2"><span class="font-bold text-slate-800">${i + 1}. ${q.q}</span><span class="shrink-0 font-extrabold ${answers[i].correct ? 'text-emerald-700' : 'text-rose-700'}">${answers[i].correct ? 'Benar' : 'Salah'}</span></div>
+              <div class="text-emerald-800"><strong>Kunci Jawaban:</strong> ${QUIZ_LETTERS[q.answer]}. ${q.options[q.answer]}</div>
+              <div class="text-slate-600 leading-relaxed">${q.explain}</div>
+            </div>`).join("")}</div>`;
+        elQuizFooter.innerHTML = `
+          <button id="btn-quiz-done-close" type="button" class="touch-tap h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Kembali ke Lab</button>
+          <button id="btn-quiz-retry" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Ulangi (5 Soal Baru)</button>`;
+        document.getElementById("btn-quiz-done-close").addEventListener("click", () => elQuizModal.classList.add("hidden"));
+        document.getElementById("btn-quiz-retry").addEventListener("click", startQuiz);
+        return;
+      }
+      const q = questions[idx];
+      const chosen = answers[idx] ? answers[idx].choice : null;
+      const lvlCls = q.level === "Dasar" ? "bg-emerald-50 border-emerald-200 text-emerald-700" : q.level === "Menengah" ? "bg-blue-50 border-blue-200 text-[#0E3F82]" : "bg-rose-50 border-rose-200 text-rose-700";
+      elQuizBody.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="rounded-lg bg-[#0E3F82] text-white px-2.5 py-0.5 text-[11px] font-extrabold font-mono">Soal ${idx + 1}/${questions.length}</span>
+            <span class="rounded-lg border px-2 py-0.5 text-[10px] font-extrabold uppercase ${lvlCls}">${q.level}</span>
+            <span class="rounded-lg bg-slate-100 text-slate-600 px-2 py-0.5 text-[10px] font-bold">${q.topic}</span>
+          </div>
+          <span class="font-mono text-[11px] text-slate-400">Benar: ${answers.filter(a => a.correct).length}</span>
+        </div>
+        <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-[#0E3F82] transition-all" style="width:${((idx + (locked ? 1 : 0)) / questions.length) * 100}%"></div></div>
+        <p class="font-display font-bold text-sm sm:text-base text-wan-ink leading-snug">${q.q}</p>
+        <div class="space-y-2">${q.options.map((opt, oi) => {
+          let cls = "border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-800", tag = "";
+          if (locked) {
+            if (oi === q.answer) { cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold"; tag = `<span class="ml-auto text-[10px] font-extrabold text-emerald-700 uppercase shrink-0">Kunci</span>`; }
+            else if (oi === chosen) { cls = "border-rose-400 bg-rose-50 text-rose-900"; tag = `<span class="ml-auto text-[10px] font-extrabold text-rose-700 uppercase shrink-0">Pilihanmu</span>`; }
+            else cls = "border-slate-200 bg-slate-50 text-slate-400";
+          }
+          return `<button type="button" data-oi="${oi}" ${locked ? "disabled" : ""} class="quiz-opt touch-tap w-full text-left rounded-2xl border-2 px-3.5 py-2.5 text-xs sm:text-sm flex items-center gap-2.5 ${cls}"><span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-mono font-bold text-xs inline-flex items-center justify-center shrink-0">${QUIZ_LETTERS[oi]}</span><span class="flex-1 leading-snug">${opt}</span>${tag}</button>`;
+        }).join("")}</div>
+        ${locked ? `<div class="rounded-2xl border p-3.5 text-xs sm:text-[13px] leading-relaxed ${chosen === q.answer ? 'border-emerald-200 bg-emerald-50 text-emerald-950' : 'border-amber-300 bg-amber-50 text-amber-950'}"><div class="font-extrabold mb-1">${chosen === q.answer ? 'Jawaban Benar!' : 'Kurang Tepat — Lihat Kunci Jawaban'}</div><div><strong>Kunci:</strong> ${QUIZ_LETTERS[q.answer]}. ${q.options[q.answer]}</div><div class="mt-1 text-slate-700">${q.explain}</div></div>` : ""}`;
+      elQuizFooter.innerHTML = `
+        <button id="btn-quiz-reroll" type="button" class="touch-tap h-9 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 text-xs font-bold">Acak Ulang</button>
+        <button id="btn-quiz-next" type="button" ${locked ? "" : "disabled"} class="touch-tap h-9 px-4 rounded-xl text-xs font-bold ${locked ? 'bg-[#0E3F82] hover:bg-[#0A2F66] text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">${idx === questions.length - 1 ? "Lihat Skor Akhir" : "Soal Berikutnya"}</button>`;
+      elQuizBody.querySelectorAll(".quiz-opt").forEach(btn => btn.addEventListener("click", () => {
+        if (quizSession.locked) return;
+        const choice = Number(btn.dataset.oi), correct = choice === q.answer;
+        quizSession.answers[idx] = { choice, correct }; quizSession.locked = true;
+        if (correct) playQuizRight(); else playQuizWrong();
+        renderQuiz();
+      }));
+      document.getElementById("btn-quiz-reroll").addEventListener("click", startQuiz);
+      document.getElementById("btn-quiz-next").addEventListener("click", () => {
+        if (!quizSession.locked) return;
+        quizSession.idx++; quizSession.locked = false;
+        if (quizSession.idx >= quizSession.questions.length && quizSession.answers.filter(a => a.correct).length >= 4) { spawnConfetti(); playWinChime(); }
+        renderQuiz();
+      });
+    }
+    document.getElementById("tab-quiz").addEventListener("click", startQuiz);
+    document.getElementById("btn-close-quiz").addEventListener("click", () => elQuizModal.classList.add("hidden"));
+    elQuizModal.addEventListener("click", e => { if (e.target === elQuizModal) elQuizModal.classList.add("hidden"); });
+
+    renderMissionUI();
+    requestAnimationFrame(loop);
+
+    (function hideSplash() {
+      const splash = document.getElementById("wan-boot-splash");
+      if (!splash) return;
+      const done = () => { splash.classList.add("is-hidden"); setTimeout(() => splash.remove(), 360); };
+      const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480;
+      if (document.readyState === "complete") setTimeout(done, delay);
+      else { window.addEventListener("load", () => setTimeout(done, delay), { once: true }); setTimeout(done, 1500); }
+    })();
+  </script>
+</body>
+</html>

@@ -17,11 +17,12 @@ Portal pembelajaran interaktif SD lintas **9 mata pelajaran Kurikulum Merdeka (F
 ---
 
 ## Status Media Ajar (39 Katalog)
-- **Tersedia (3):**
+- **Tersedia (4):**
   - [Simulasi Rangkaian Listrik](https://belajar.wandrone.web.id/Rangkaian%20Listrik/) *(IPAS · Fase B–C)*
   - [Lab Pemanas & Pendingin Wujud Zat](https://belajar.wandrone.web.id/Perubahan%20Wujud%20Zat/) *(IPAS · Fase B)*
   - [Rantai Mesin Perubahan Energi](https://belajar.wandrone.web.id/Perubahan%20Energi/) *(IPAS · Fase B)*
-- **Segera Hadir (36):** Rencana pengembangan lintas IPAS, Matematika, Bahasa Indonesia, Pendidikan Pancasila, Seni Rupa, Seni Musik, Seni Tari, Seni Teater, dan Koding & KA. Daftar lengkap beserta prompt pengembangan tersedia di [docs/KATALOG_MEDIA_AJAR.md](./docs/KATALOG_MEDIA_AJAR.md).
+  - [Lab Optik & Akustik SD](https://belajar.wandrone.web.id/Optik%20dan%20Akustik/) *(IPAS · Fase C)*
+- **Segera Hadir (35):** Rencana pengembangan lintas IPAS, Matematika, Bahasa Indonesia, Pendidikan Pancasila, Seni Rupa, Seni Musik, Seni Tari, Seni Teater, dan Koding & KA. Daftar lengkap beserta prompt pengembangan tersedia di [docs/KATALOG_MEDIA_AJAR.md](./docs/KATALOG_MEDIA_AJAR.md).
 
 ---
 
@@ -44,6 +45,9 @@ media-ajar-digital-by-WanDrone-APP/
 │   ├── index.html
 │   └── quiz-data.js
 ├── Perubahan Energi/           # Modul aktif: Rantai Mesin Perubahan Energi (Tersedia)
+│   ├── index.html
+│   └── quiz-data.js
+├── Optik dan Akustik/          # Modul aktif: Lab Optik & Akustik SD (Tersedia)
 │   ├── index.html
 │   └── quiz-data.js
 ├── WEB/                        # Tema XML Blogger & panduan embed lama

@@ -152,7 +152,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 
 ### #07 — Lab Optik & Akustik SD
 
-- **Status:** Segera Hadir (Gelombang 1)
+- **Status:** Tersedia ([Buka Simulasi](../Optik%20dan%20Akustik/))
 - **Fase:** Fase C
 - **Elemen CP:** Pemahaman IPAS
 - **Kode CP:** `CP-C-IPAS-01`
