@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" name="viewport"/>
-  <title>Simulasi Rangkaian Listrik - oleh Pak Rwanda | Media Belajar IPA SD</title>
-  <meta content="Simulasi Rangkaian Listrik interaktif oleh Pak Rwanda. Media pembelajaran IPA SD untuk belajar rangkaian seri, paralel, saklar, dinamo, dan panel surya." name="description"/>
-  <meta content="simulasi rangkaian listrik, fisika sd, pak rwanda, rangkaian seri paralel, dinamo listrik, panel surya, simulasi sains interaktif" name="keywords"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, viewport-fit=cover" />
+  <title>Media Ajar Digital by WanDrone APP | Portal Pembelajaran Interaktif SD</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="description" content="Portal terpadu Media Ajar Digital interaktif SD by WanDrone APP. Cari dan saring simulasi interaktif lintas 9 mata pelajaran Kurikulum Merdeka (Fase A–C)." />
+  <meta name="wandrone-app" content="media-ajar-digital" />
 
-  <!-- Google Fonts: Fredoka, Plus Jakarta Sans, JetBrains Mono -->
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+  <!-- Fonts: Plus Jakarta Sans (Display), Inter (Body), JetBrains Mono (Codes/Data) — sesuai Design System e-raport-wandrone -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,432 +19,1749 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            heading: ['Fredoka', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
           colors: {
-            brand: {
-              sky: '#0284c7',
-              skyDark: '#0369a1',
-              skyLight: '#e0f2fe',
-              amber: '#f59e0b',
-              emerald: '#10b981',
-              rose: '#f43f5e',
-              slate: '#0f172a'
-            }
-          }
-        }
-      }
+            wan: {
+              ink: "#0F172A",
+              slate: "#475569",
+              line: "#E2E8F0",
+              mist: "#F8FAFC",
+              teal: "#0E3F82",
+              tealDeep: "#0E3F82",
+              tealHover: "#1D4ED8",
+              tealDown: "#0A2F66",
+              tutwuri: "#0E3F82",
+              tutwuriDeep: "#0A2F66",
+              tutwuriLight: "#EFF6FF",
+            },
+            km: {
+              blue: "#0E3F82",
+              royal: "#0F4593",
+              navy: "#0A2F66",
+              bright: "#1D4ED8",
+              amber: "#F59E0B",
+              emerald: "#059669",
+            },
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', '"Inter"', "system-ui", "-apple-system", "sans-serif"],
+            sans: ['"Inter"', '"Plus Jakarta Sans"', "system-ui", "-apple-system", '"Segoe UI"', "Roboto", "sans-serif"],
+            mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+          },
+        },
+      },
     };
   </script>
 
   <style>
     :root {
-      --primary: #0284c7;
-      --bg-main: #f8fafc;
+      --ink: #0f172a;
+      --slate: #475569;
+      --line: #e2e8f0;
+      --mist: #f8fafc;
+      --km-blue: #0e3f82;
+      --km-royal: #0f4593;
+      --km-navy: #0a2f66;
+      --km-amber: #f59e0b;
+      --km-emerald: #059669;
     }
-    * { 
-      box-sizing: border-box; 
-      scroll-behavior: smooth; 
-    }
+
+    * { box-sizing: border-box; }
     html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-main);
-      margin: 0; 
+      margin: 0;
       padding: 0;
+      background-color: var(--mist);
+      color: var(--slate);
+      font-family: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      accent-color: var(--km-blue);
     }
-    h1, h2, h3, h4, .font-heading { font-family: 'Fredoka', cursive, sans-serif; }
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+
+    h1, h2, h3, h4, .font-display {
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+      letter-spacing: -0.015em;
     }
-    .sim-card-shadow {
-      box-shadow: 0 20px 45px -10px rgba(2, 132, 199, 0.18), 0 8px 20px -6px rgba(15, 23, 42, 0.08);
+
+    .bg-dot-pattern {
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 24px 24px;
     }
-    .feature-card {
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+    .wan-card-shadow {
+      box-shadow: 0 4px 24px rgb(0 0 0 / 0.04);
     }
-    .feature-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 32px -8px rgba(2, 132, 199, 0.15);
-      border-color: #7dd3fc;
+
+    .wan-card-hover {
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 180ms ease,
+                  box-shadow 180ms ease,
+                  background-color 180ms ease;
     }
-    .launcher-cover {
-      background: radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 100%);
-      border: 2px dashed rgba(56, 189, 248, 0.3);
+    .wan-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -8px rgba(14, 63, 130, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Clean scrollbar matching e-raport-wandrone */
+    .chip-scroll::-webkit-scrollbar { height: 5px; }
+    .chip-scroll::-webkit-scrollbar-track { background: transparent; }
+    .chip-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    .chip-scroll::-webkit-scrollbar-thumb:hover { background: #0e3f82; }
+
+    .modal-backdrop {
+      background: rgba(10, 47, 102, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .hero-surface {
+      background:
+        radial-gradient(640px circle at 92% -10%, rgba(245, 158, 11, 0.22), transparent 55%),
+        radial-gradient(520px circle at 8% 110%, rgba(29, 78, 216, 0.48), transparent 60%),
+        linear-gradient(135deg, #0f4593 0%, #0e3f82 52%, #0a2f66 100%);
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal-in { animation: modalIn 180ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+    .wan-select {
+      padding: 0.45rem 0.75rem;
+      line-height: 1.25;
+      vertical-align: middle;
+    }
+    @media (max-width: 639px) {
+      .wan-select {
+        padding: 0.55rem 0.75rem;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .bg-dot-pattern { background-image: none; }
     }
   </style>
 </head>
-<body class="antialiased text-slate-800 bg-slate-50">
+<body class="bg-dot-pattern min-h-screen flex flex-col">
 
-  <!-- Top Glass Navigation -->
-  <header class="sticky top-0 z-50 glass-nav shadow-sm">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
-        <!-- Brand Logo & Title -->
-        <a class="flex items-center gap-2 sm:gap-3 group text-decoration-none min-w-0" href="#">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-sky-500 to-amber-400 flex items-center justify-center text-white text-xl sm:text-2xl shadow-md shadow-sky-500/25 group-hover:scale-105 transition-transform shrink-0">
-            ⚡
+  <!-- Garis Aksen Gradasi Kemendikdasmen SiMenulis (persis e-raport-wandrone) -->
+  <div class="h-1 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B] shrink-0 sticky top-0 z-50"></div>
+
+  <!-- Header Portal (Mode Portal: bersih, tanpa sidebar) -->
+  <header class="sticky top-1 z-40 min-h-[60px] bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm shrink-0">
+    <div class="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-2.5 min-w-0 group focus:outline-none">
+        <img src="favicon.svg" alt="Logo Media Ajar Digital by WanDrone APP" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 shadow-sm group-hover:scale-105 transition-transform" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="font-display font-extrabold text-sm sm:text-base text-wan-ink leading-tight truncate">
+              Media Ajar Digital
+            </h1>
+            <span class="text-[11px] font-bold text-[#0E3F82] tracking-wide shrink-0">
+              by WanDrone APP
+            </span>
           </div>
-          <div class="min-w-0 flex flex-col justify-center">
-            <div class="font-heading text-base sm:text-2xl font-bold text-slate-900 leading-tight truncate">
-              <span class="hidden xs:inline">Simulasi </span>Rangkaian Listrik
-            </div>
-            <div class="text-[11px] sm:text-xs font-semibold text-sky-600 flex items-center gap-1 sm:gap-1.5 truncate">
-              <span>oleh Pak Rwanda</span>
-              <span class="hidden sm:inline w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              <span class="hidden sm:inline text-emerald-600">Media Belajar IPA SD</span>
-            </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-wan-slate font-medium mt-0.5 truncate">
+            <span class="truncate">Portal Interaktif Guru Kelas SD</span>
+            <span class="hidden md:inline">•</span>
+            <span class="hidden md:inline text-[#0E3F82] font-semibold">Kurikulum Merdeka · Fase A–C</span>
           </div>
+        </div>
+      </a>
+
+      <!-- Right Header Utilities -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="Rangkaian%20Listrik/"
+          class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-blue-50 border border-blue-200 hover:bg-blue-100 text-[#0E3F82] text-xs font-bold transition-colors"
+          title="Buka simulasi yang sudah aktif"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Rangkaian Listrik</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
         </a>
 
-        <!-- Navigation Links -->
-        <nav class="hidden md:flex items-center gap-7 shrink-0">
-          <a class="text-sm font-bold text-slate-600 hover:text-sky-600 transition" href="#fitur">🌟 Fitur Simulasi</a>
-          <a class="text-sm font-bold text-slate-600 hover:text-sky-600 transition" href="#misi">🎯 Tantangan Misi</a>
-          <a class="text-sm font-bold text-slate-600 hover:text-sky-600 transition" href="#panduan">📖 Petunjuk Simulasi</a>
-        </nav>
-
-        <!-- Tombol Aksi di Header (Buka Tab Baru Full Aplikasi) -->
-        <div class="flex items-center gap-2 shrink-0">
-          <a id="btn-header-start" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-sky-600 text-white font-bold text-xs sm:text-sm shadow-md shadow-sky-500/25 hover:from-sky-600 hover:to-sky-700 hover:shadow-lg transition-all text-decoration-none active:scale-95" href="Rangkaian%20Listrik/index.html" target="_blank" rel="noopener noreferrer">
-            <span class="hidden xs:inline">Mulai </span>Simulasi
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-          </a>
-        </div>
+        <button
+          id="btn-open-help"
+          type="button"
+          title="Petunjuk penggunaan portal"
+          aria-label="Petunjuk penggunaan portal"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-amber-300 bg-amber-100 hover:bg-amber-200 text-amber-900 shrink-0 shadow-sm transition-colors"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden pt-8 pb-10 sm:pt-12 sm:pb-14 bg-gradient-to-b from-sky-50/70 via-slate-50 to-slate-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <!-- Badge Pengenal -->
-      <div class="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-sky-100/80 border border-sky-200 text-sky-800 text-[11px] sm:text-sm font-bold mb-5 sm:mb-6 shadow-sm max-w-full">
-        <span>🔬 Simulasi Rangkaian Listrik</span>
-        <span class="text-sky-400 hidden xs:inline">•</span>
-        <span class="text-sky-600">100% Layar Sentuh Ponsel &amp; PC</span>
-      </div>
+  <!-- Main Content -->
+  <main id="top" class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4">
 
-      <!-- Judul Utama -->
-      <h1 class="font-heading text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight max-w-4xl mx-auto mb-4 sm:mb-6 px-2">
-        Simulasi Rangkaian Listrik Interaktif
-      </h1>
-
-      <!-- Deskripsi -->
-      <p class="text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto mb-7 sm:mb-10 leading-relaxed font-normal px-2">
-        Rakit kabel mandiri, pasang baterai, saklar, bohlam, dinamo berputar, hingga panel surya. Pelajari Hukum Ohm, rangkaian seri, dan paralel langsung di browser Anda secara nyata, aman, dan mudah!
-      </p>
-
-      <!-- 4 Kartu Sorotan Cepat -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 max-w-3xl mx-auto text-left">
-        <div class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-sm">
-          <div class="text-xl sm:text-2xl mb-1">🧲</div>
-          <div class="font-heading font-bold text-slate-900 text-xs sm:text-sm">Snap Magnetik</div>
-          <div class="text-[11px] sm:text-xs text-slate-500">Sambung titik otomatis</div>
+    <!-- HERO SEARCH HUB (Fokus Utama Portal Terpadu) -->
+    <section class="hero-surface rounded-3xl border border-blue-900/50 shadow-[0_12px_36px_-12px_rgba(10,47,102,0.35)] px-4 py-6 sm:px-8 sm:py-8 text-white">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-3 py-1 text-[11px] font-semibold text-blue-100 mb-3">
+          <span class="w-2 h-2 rounded-full bg-[#FBBF24]"></span>
+          <span>belajar.wandrone.web.id · Dasar CP BSKAP No. 046/H/KR/2025</span>
         </div>
-        <div class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-sm">
-          <div class="text-xl sm:text-2xl mb-1">💡</div>
-          <div class="font-heading font-bold text-slate-900 text-xs sm:text-sm">Seri &amp; Paralel</div>
-          <div class="text-[11px] sm:text-xs text-slate-500">Fisika terang &amp; redup</div>
-        </div>
-        <div class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-sm">
-          <div class="text-xl sm:text-2xl mb-1">⚙️</div>
-          <div class="font-heading font-bold text-slate-900 text-xs sm:text-sm">Dinamo Berputar</div>
-          <div class="text-[11px] sm:text-xs text-slate-500">RPM proporsional voltase</div>
-        </div>
-        <div class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-sm">
-          <div class="text-xl sm:text-2xl mb-1">☀️</div>
-          <div class="font-heading font-bold text-slate-900 text-xs sm:text-sm">Panel Surya</div>
-          <div class="text-[11px] sm:text-xs text-slate-500">Energi hijau terbarukan</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Simulasi Showcase Section -->
-  <section class="py-6 sm:py-8 -mt-4 sm:-mt-6" id="simulasi">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-      <div class="bg-white p-2 sm:p-5 rounded-2xl sm:rounded-3xl border border-sky-200/80 sim-card-shadow">
+        <h2 class="font-display font-extrabold text-xl sm:text-3xl lg:text-[34px] text-white leading-tight tracking-tight">
+          Temukan Media Ajar Digital Interaktif
+        </h2>
+        <p class="text-xs sm:text-sm text-blue-100/90 mt-2 max-w-2xl mx-auto leading-relaxed">
+          Satu portal terpadu simulasi &amp; lab virtual SD lintas <strong class="text-white">9 mata pelajaran</strong>. Ketik topik, materi, atau kode CP untuk langsung menemukan media yang dibutuhkan.
+        </p>
 
-        <!-- TAMPILAN SHOWCASE LAUNCHER (Selalu Membuka Tab Baru Full Layar) -->
-        <div id="sim-cover-card" class="launcher-cover rounded-xl sm:rounded-2xl p-5 sm:p-14 text-center text-white my-1 sm:my-2">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-[11px] sm:text-xs font-bold mb-4 sm:mb-6 max-w-full">
-            <span>⚡ Simulasi Rangkaian Listrik Siap Digunakan</span>
-          </div>
-
-          <!-- Ikon & Ilustrasi Animatif -->
-          <div class="flex items-center justify-center gap-2 sm:gap-4 text-2xl sm:text-5xl mb-4 sm:mb-6">
-            <span class="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-800/80 border border-slate-700 shadow-inner">🔋</span>
-            <span class="text-amber-400 text-base sm:text-2xl">➔</span>
-            <span class="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-800/80 border border-slate-700 shadow-inner">💡</span>
-            <span class="text-sky-400 text-base sm:text-2xl">➔</span>
-            <span class="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-800/80 border border-slate-700 shadow-inner">⚙️</span>
-          </div>
-
-          <h2 class="font-heading text-xl sm:text-4xl font-extrabold text-white mb-2 sm:mb-4 px-2">
-            Simulasi Rangkaian Listrik Interaktif
-          </h2>
-          <p class="text-slate-300 text-xs sm:text-base max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed font-normal px-2">
-            Papan kerja eksperimen sirkuit listrik interaktif dengan kabel fisik fleksibel, baterai dinamis, bohlam pijar, dinamo berputar, dan alat ukur digital. Klik tombol di bawah untuk membuka simulasi penuh di tab baru.
-          </p>
-
-          <!-- SATU-SATUNYA TOMBOL MULAI SIMULASI (BUKA TAB BARU MANDIRI) -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-            <a id="btn-start-main" class="w-full xs:w-auto inline-flex items-center justify-center gap-2.5 sm:gap-3 px-6 py-3.5 sm:px-10 sm:py-5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-sky-500 via-sky-600 to-emerald-500 text-white font-heading text-base sm:text-xl font-bold shadow-xl shadow-sky-500/30 hover:scale-105 hover:shadow-sky-500/50 active:scale-95 transition-all text-decoration-none" href="Rangkaian%20Listrik/index.html" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-play text-sm sm:text-base"></i>
-              <span>Mulai Simulasi</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-xs sm:text-sm"></i>
-            </a>
-          </div>
-
-          <!-- Kompatibilitas Perangkat: Desktop, Ponsel, Tablet -->
-          <div class="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 max-w-2xl mx-auto text-left">
-            <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-2.5 sm:p-3 flex items-center gap-3">
-              <span class="text-xl sm:text-2xl shrink-0">💻</span>
-              <div>
-                <div class="font-bold text-white text-xs">Desktop &amp; Laptop</div>
-                <div class="text-[11px] text-slate-400">Layar penuh bebas &amp; luas</div>
-              </div>
-            </div>
-            <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-2.5 sm:p-3 flex items-center gap-3">
-              <span class="text-xl sm:text-2xl shrink-0">📱</span>
-              <div>
-                <div class="font-bold text-white text-xs">Ponsel Pintar</div>
-                <div class="text-[11px] text-slate-400">100% Layar sentuh responsif</div>
-              </div>
-            </div>
-            <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-2.5 sm:p-3 flex items-center gap-3">
-              <span class="text-xl sm:text-2xl shrink-0">📟</span>
-              <div>
-                <div class="font-bold text-white text-xs">Tablet &amp; iPad</div>
-                <div class="text-[11px] text-slate-400">Orientasi tegak &amp; mendatar</div>
-              </div>
+        <!-- Primary Search Bar -->
+        <div class="mt-5 sm:mt-6 relative max-w-3xl mx-auto">
+          <label for="search-input" class="sr-only">Cari media ajar digital</label>
+          <div class="relative flex items-center">
+            <svg class="w-5 h-5 text-[#0E3F82] absolute left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              autocomplete="off"
+              placeholder="Cari judul, materi, mapel, atau kode CP (contoh: listrik, pecahan, tata surya, AI)..."
+              class="w-full h-12 sm:h-14 pl-12 pr-20 sm:pr-24 rounded-2xl bg-white border-2 border-white/80 text-sm sm:text-base font-medium text-wan-ink placeholder:text-slate-400 shadow-lg focus:outline-none focus:ring-4 focus:ring-[#F59E0B]/40 focus:border-[#F59E0B] transition"
+            />
+            <div class="absolute right-3 flex items-center gap-1.5">
+              <button
+                id="btn-clear-search"
+                type="button"
+                aria-label="Hapus pencarian"
+                class="hidden h-8 w-8 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+              <kbd class="hidden sm:inline-flex items-center justify-center h-7 min-w-[28px] px-1.5 rounded-lg bg-slate-100 border border-slate-300 text-[11px] font-mono font-bold text-slate-500" title="Tekan / untuk langsung mencari">/</kbd>
             </div>
           </div>
+        </div>
 
-          <div class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[11px] sm:text-xs text-slate-300 font-semibold">
-            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> Buka Full di Tab Baru</span>
-            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> 100% Gratis &amp; Tanpa Unduh</span>
-            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> Aman untuk Siswa SD</span>
+        <!-- Quick Status Shortcuts (Compact 1-click chips inside hero) -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+          <button type="button" data-quick="all" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white text-[#0E3F82] font-bold shadow-sm transition">
+            <span>Semua</span>
+            <span class="font-mono text-[11px] opacity-80" id="q-count-all">39</span>
+          </button>
+          <button type="button" data-quick="live" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Tersedia</span>
+            <span class="font-mono text-[11px] text-emerald-200" id="q-count-live">1</span>
+          </button>
+          <button type="button" data-quick="soon" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition">
+            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+            <span>Segera Hadir</span>
+            <span class="font-mono text-[11px] text-blue-100" id="q-count-soon">38</span>
+          </button>
+        </div>
+
+        <!-- Suggested Search Keywords -->
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-[11px] text-blue-200">
+          <span class="opacity-80">Populer:</span>
+          <button type="button" data-keyword="listrik" class="kw-btn underline decoration-white/40 hover:decoration-[#FBBF24] hover:text-white transition">listrik</button>
+          <span class="opacity-40">•</span>
+          <button type="button" data-keyword="pecahan" class="kw-btn underline decoration-white/40 hover:decoration-[#FBBF24] hover:text-white transition">pecahan</button>
+          <span class="opacity-40">•</span>
+          <button type="button" data-keyword="wujud zat" class="kw-btn underline decoration-white/40 hover:decoration-[#FBBF24] hover:text-white transition">wujud zat</button>
+          <span class="opacity-40">•</span>
+          <button type="button" data-keyword="tata surya" class="kw-btn underline decoration-white/40 hover:decoration-[#FBBF24] hover:text-white transition">tata surya</button>
+          <span class="opacity-40">•</span>
+          <button type="button" data-keyword="pola lantai" class="kw-btn underline decoration-white/40 hover:decoration-[#FBBF24] hover:text-white transition">pola lantai</button>
+          <span class="opacity-40">•</span>
+          <button type="button" data-keyword="AI" class="kw-btn underline decoration-white/40 hover:decoration-[#FBBF24] hover:text-white transition">AI</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER & CONTROL PANEL (Utama & Mudah Dijangkau) -->
+    <section aria-label="Filter media ajar" class="bg-white rounded-2xl border border-slate-200/80 wan-card-shadow p-3.5 sm:p-4 space-y-3">
+      <!-- Baris 1: Chip Mata Pelajaran (horizontal scroll di HP, rapi di desktop) -->
+      <div class="flex items-center gap-2">
+        <span class="hidden md:inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-500 shrink-0 mr-1">
+          <svg class="w-3.5 h-3.5 text-[#0E3F82]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Mapel
+        </span>
+        <div id="subject-chips" class="chip-scroll flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap flex-1 min-w-0"></div>
+      </div>
+
+      <!-- Divider tipis -->
+      <div class="border-t border-slate-100"></div>
+
+      <!-- Baris 2: Filter Fase, Prioritas, Status, Urutkan, View Mode, Reset -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 flex-1 min-w-0">
+          <!-- Fase -->
+          <div class="min-w-0">
+            <label for="filter-phase" class="sr-only">Filter Fase</label>
+            <select id="filter-phase" class="wan-select w-full sm:w-auto rounded-xl border border-slate-300 bg-white text-xs font-semibold text-wan-ink focus:outline-none focus:border-[#0E3F82] focus:ring-2 focus:ring-[#0E3F82]/15 cursor-pointer">
+              <option value="all">Semua Fase</option>
+              <option value="A">Fase A (Kls 1–2)</option>
+              <option value="B">Fase B (Kls 3–4)</option>
+              <option value="C">Fase C (Kls 5–6)</option>
+            </select>
+          </div>
+
+          <!-- Prioritas -->
+          <div class="min-w-0">
+            <label for="filter-priority" class="sr-only">Filter Prioritas</label>
+            <select id="filter-priority" class="wan-select w-full sm:w-auto rounded-xl border border-slate-300 bg-white text-xs font-semibold text-wan-ink focus:outline-none focus:border-[#0E3F82] focus:ring-2 focus:ring-[#0E3F82]/15 cursor-pointer">
+              <option value="all">Semua Prioritas</option>
+              <option value="Live">Sudah Tersedia</option>
+              <option value="Gelombang 1">Gelombang 1</option>
+              <option value="Gelombang 2">Gelombang 2</option>
+              <option value="Gelombang 3">Gelombang 3</option>
+            </select>
+          </div>
+
+          <!-- Status -->
+          <div class="min-w-0">
+            <label for="filter-status" class="sr-only">Filter Status</label>
+            <select id="filter-status" class="wan-select w-full sm:w-auto rounded-xl border border-slate-300 bg-white text-xs font-semibold text-wan-ink focus:outline-none focus:border-[#0E3F82] focus:ring-2 focus:ring-[#0E3F82]/15 cursor-pointer">
+              <option value="all">Semua Status</option>
+              <option value="live">Tersedia / Live</option>
+              <option value="soon">Segera Hadir</option>
+            </select>
+          </div>
+
+          <!-- Sort -->
+          <div class="min-w-0">
+            <label for="filter-sort" class="sr-only">Urutkan</label>
+            <select id="filter-sort" class="wan-select w-full sm:w-auto rounded-xl border border-slate-300 bg-white text-xs font-semibold text-wan-ink focus:outline-none focus:border-[#0E3F82] focus:ring-2 focus:ring-[#0E3F82]/15 cursor-pointer">
+              <option value="priority">Urut: Prioritas</option>
+              <option value="title">Urut: Judul (A–Z)</option>
+              <option value="subject">Urut: Mapel</option>
+              <option value="number">Urut: Nomor</option>
+            </select>
           </div>
         </div>
 
-      </div>
-    </div>
-  </section>
+        <!-- Kanan: Counter + Reset + View Switcher -->
+        <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-1 lg:pt-0">
+          <div class="text-xs font-medium text-wan-slate">
+            Menampilkan <strong id="result-count" class="font-mono tabular-nums text-[#0E3F82]">39</strong> dari <span class="font-mono tabular-nums" id="total-count">39</span> media
+          </div>
 
-  <!-- Fitur Unggulan Section -->
-  <section class="py-10 sm:py-16 bg-white" id="fitur">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
-        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900 mb-2 sm:mb-4">
-          Fitur Simulasi Rangkaian Listrik
-        </h2>
-        <p class="text-slate-600 text-xs sm:text-base px-2">
-          Dirancang sesuai kurikulum IPA sekolah dasar dengan mekanisme fisika sirkuit yang akurat, aman, dan mudah dimainkan siswa.
+          <button
+            id="btn-reset-filters"
+            type="button"
+            class="hidden h-9 px-3 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition-colors items-center gap-1"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Reset
+          </button>
+
+          <div class="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5" role="group" aria-label="Mode tampilan">
+            <button
+              id="btn-view-grid"
+              type="button"
+              title="Tampilan Kartu"
+              aria-label="Tampilan Kartu"
+              class="h-8 w-8 rounded-lg inline-flex items-center justify-center bg-[#0E3F82] text-white shadow-sm transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            </button>
+            <button
+              id="btn-view-list"
+              type="button"
+              title="Tampilan Daftar"
+              aria-label="Tampilan Daftar"
+              class="h-8 w-8 rounded-lg inline-flex items-center justify-center text-slate-500 hover:text-[#0E3F82] transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Filter Tag Bar (muncul hanya saat ada filter aktif) -->
+      <div id="active-filters-bar" class="hidden flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100"></div>
+    </section>
+
+    <!-- CATALOG GRID / LIST RESULTS -->
+    <section aria-live="polite" aria-label="Daftar media ajar digital">
+      <div id="results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4"></div>
+
+      <div id="results-list" class="hidden bg-white rounded-2xl border border-slate-200/80 wan-card-shadow overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-600">
+                <th class="py-3 px-4 w-14">No</th>
+                <th class="py-3 px-4 min-w-[240px]">Media Ajar Digital</th>
+                <th class="py-3 px-4 whitespace-nowrap">Mata Pelajaran</th>
+                <th class="py-3 px-4 whitespace-nowrap">Fase</th>
+                <th class="py-3 px-4 whitespace-nowrap">Kode CP</th>
+                <th class="py-3 px-4 whitespace-nowrap">Status</th>
+                <th class="py-3 px-4 text-right whitespace-nowrap">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="results-list-body" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200/80 wan-card-shadow px-6 py-12 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-200 text-[#0E3F82] flex items-center justify-center mx-auto mb-3 text-2xl">
+          🔎
+        </div>
+        <h3 class="font-display font-extrabold text-base text-wan-ink">Media tidak ditemukan</h3>
+        <p class="text-xs text-wan-slate mt-1 max-w-md mx-auto">
+          Tidak ada media ajar yang cocok dengan kata kunci atau kombinasi filter yang dipilih. Coba kata lain atau bersihkan filter.
         </p>
+        <button
+          id="btn-empty-reset"
+          type="button"
+          class="mt-4 inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shadow-sm transition-colors"
+        >
+          Tampilkan Semua Media
+        </button>
       </div>
+    </section>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
-        <!-- 1. Kabel -->
-        <div class="feature-card p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl sm:text-2xl mb-3 sm:mb-4 font-bold shrink-0">
-            🔌
-          </div>
-          <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-900 mb-1 sm:mb-2">Kabel Fisik Fleksibel</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Siswa bebas mengambil kabel tanpa batas, menarik panjangnya, memendekkannya, dan mengaturnya membentuk pola sirkuit kotak atau melingkar.
-          </p>
+    <!-- Ringkasan Ekosistem & Petunjuk Singkat (Bottom Strip) -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 wan-card-shadow p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="font-display font-extrabold text-sm sm:text-base text-wan-ink">Tahapan Pengembangan Media</h3>
+          <p class="text-xs text-wan-slate mt-0.5">Seluruh simulasi berjalan langsung di browser HP &amp; PC — tanpa instalasi dan tanpa login.</p>
         </div>
-
-        <!-- 2. Bohlam Pijar -->
-        <div class="feature-card p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl sm:text-2xl mb-3 sm:mb-4 font-bold shrink-0">
-            💡
-          </div>
-          <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-900 mb-1 sm:mb-2">Bohlam Pijar Berpendar Nyata</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Kecerahan lampu dan pancaran sinar cahaya berubah secara mulus sesuai tegangan baterai (0–24V) dan pembagian tegangan pada rangkaian seri/paralel.
-          </p>
-        </div>
-
-        <!-- 3. Dinamo Motor DC -->
-        <div class="feature-card p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center text-xl sm:text-2xl mb-3 sm:mb-4 font-bold shrink-0">
-            ⚙️
-          </div>
-          <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-900 mb-1 sm:mb-2">Dinamo Motor DC Berputar</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Desain baling-baling menghadap ke atas sehingga terminal kabel bebas hambatan. Kecepatan putaran dan efek pusaran motion blur meningkat seiring naiknya voltase.
-          </p>
-        </div>
-
-        <!-- 4. Baterai & Panel Surya -->
-        <div class="feature-card p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl sm:text-2xl mb-3 sm:mb-4 font-bold shrink-0">
-            ☀️
-          </div>
-          <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-900 mb-1 sm:mb-2">Baterai & Panel Surya 0–24V</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Sumber listrik dapat diatur tegangannya dengan slider halus. Siswa dapat merangkai beberapa baterai secara seri untuk melihat akumulasi GGL.
-          </p>
-        </div>
-
-        <!-- 5. Resistor Hambatan -->
-        <div class="feature-card p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl sm:text-2xl mb-3 sm:mb-4 font-bold shrink-0">
-            ⚡
-          </div>
-          <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-900 mb-1 sm:mb-2">Resistor Hambatan 10Ω</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Resistor keramik dengan gelang warna presisi. Berfungsi sebagai beban yang membagi voltase dan membatasi arus, meredupkan lampu serta memperlambat dinamo.
-          </p>
-        </div>
-
-        <!-- 6. Multimeter & Amperemeter -->
-        <div class="feature-card p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl sm:text-2xl mb-3 sm:mb-4 font-bold shrink-0">
-            📟
-          </div>
-          <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-900 mb-1 sm:mb-2">Multimeter & Amperemeter Portabel</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Ukur beda potensial dengan jarum probe Voltmeter, dan ukur kuat arus listrik dengan sensor crosshair Amperemeter tanpa memutus sambungan sirkuit.
-          </p>
-        </div>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-[11px] font-bold text-[#0E3F82] self-start sm:self-auto">
+          1 Tersedia · 38 Segera Hadir
+        </span>
       </div>
-    </div>
-  </section>
-
-  <!-- Tantangan Misi Section -->
-  <section class="py-10 sm:py-16 bg-slate-100/70 border-y border-slate-200" id="misi">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] sm:text-xs font-bold mb-2 sm:mb-3">
-          🏆 Mode Gamifikasi Edukatif
-        </div>
-        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900 mb-2 sm:mb-3">
-          Tantangan Misi Simulasi
-        </h2>
-        <p class="text-slate-600 text-xs sm:text-base px-2">
-          Siswa diajak memecahkan tantangan bertingkat dengan validasi otomatis dan perayaan bintang keberhasilan.
-        </p>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mt-3.5">
+        <button type="button" data-quick="live" class="stage-btn text-left rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-50 p-3 transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-emerald-800">Tersedia</span>
+            <span class="font-mono text-sm font-extrabold text-emerald-700">1</span>
+          </div>
+          <div class="text-xs text-emerald-900/80 mt-1">Siap dipakai langsung di kelas</div>
+        </button>
+        <button type="button" data-quick="g1" class="stage-btn text-left rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-50 p-3 transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-amber-900">Gelombang 1</span>
+            <span class="font-mono text-sm font-extrabold text-amber-800">4</span>
+          </div>
+          <div class="text-xs text-amber-900/80 mt-1">Prioritas IPAS &amp; Matematika</div>
+        </button>
+        <button type="button" data-quick="g2" class="stage-btn text-left rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-50 p-3 transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-[#0E3F82]">Gelombang 2</span>
+            <span class="font-mono text-sm font-extrabold text-[#0E3F82]">4</span>
+          </div>
+          <div class="text-xs text-slate-600 mt-1">Planetarium, Tari, Koding &amp; AI</div>
+        </button>
+        <button type="button" data-quick="g3" class="stage-btn text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 p-3 transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-slate-700">Gelombang 3</span>
+            <span class="font-mono text-sm font-extrabold text-slate-700">30</span>
+          </div>
+          <div class="text-xs text-slate-500 mt-1">Pelengkap 9 mapel SD (A–C)</div>
+        </button>
       </div>
+    </section>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
-        <div class="bg-white p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3 sm:gap-4">
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-100 text-sky-600 font-heading font-bold text-sm sm:text-base flex items-center justify-center shrink-0">1</span>
-          <div>
-            <h4 class="font-heading font-bold text-slate-900 text-sm sm:text-base mb-0.5 sm:mb-1">Nyalakan Satu Lampu</h4>
-            <p class="text-xs text-slate-500">Hubungkan baterai ke bohlam hingga menyala terang.</p>
-          </div>
-        </div>
-
-        <div class="bg-white p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3 sm:gap-4">
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 text-emerald-600 font-heading font-bold text-sm sm:text-base flex items-center justify-center shrink-0">2</span>
-          <div>
-            <h4 class="font-heading font-bold text-slate-900 text-sm sm:text-base mb-0.5 sm:mb-1">Kendalikan dengan Saklar</h4>
-            <p class="text-xs text-slate-500">Pasang saklar mekanik lalu cetek tuas ON/OFF.</p>
-          </div>
-        </div>
-
-        <div class="bg-white p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3 sm:gap-4">
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-100 text-amber-600 font-heading font-bold text-sm sm:text-base flex items-center justify-center shrink-0">3</span>
-          <div>
-            <h4 class="font-heading font-bold text-slate-900 text-sm sm:text-base mb-0.5 sm:mb-1">Rangkaian Seri 2 Lampu</h4>
-            <p class="text-xs text-slate-500">Amati pembagian tegangan yang membuat lampu meredup.</p>
-          </div>
-        </div>
-
-        <div class="bg-white p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3 sm:gap-4">
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-100 text-purple-600 font-heading font-bold text-sm sm:text-base flex items-center justify-center shrink-0">4</span>
-          <div>
-            <h4 class="font-heading font-bold text-slate-900 text-sm sm:text-base mb-0.5 sm:mb-1">Uji Konduktor & Isolator</h4>
-            <p class="text-xs text-slate-500">Gunakan paku besi, koin emas, penghapus, dan mistar.</p>
-          </div>
-        </div>
-
-        <div class="bg-white p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3 sm:gap-4">
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-cyan-100 text-cyan-600 font-heading font-bold text-sm sm:text-base flex items-center justify-center shrink-0">5</span>
-          <div>
-            <h4 class="font-heading font-bold text-slate-900 text-sm sm:text-base mb-0.5 sm:mb-1">Putar Dinamo Motor</h4>
-            <p class="text-xs text-slate-500">Ubah energi listrik menjadi gerak kinetik baling-baling.</p>
-          </div>
-        </div>
-
-        <div class="bg-white p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3 sm:gap-4">
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-100 text-rose-600 font-heading font-bold text-sm sm:text-base flex items-center justify-center shrink-0">6</span>
-          <div>
-            <h4 class="font-heading font-bold text-slate-900 text-sm sm:text-base mb-0.5 sm:mb-1">Energi Surya Terbarukan</h4>
-            <p class="text-xs text-slate-500">Gunakan panel surya sebagai pembangkit energi hijau.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Petunjuk Simulasi Section -->
-  <section class="py-10 sm:py-16 bg-white" id="panduan">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
-        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900 mb-2 sm:mb-3">
-          Petunjuk Simulasi Rangkaian Listrik
-        </h2>
-        <p class="text-slate-600 text-xs sm:text-base px-2">
-          Trik praktis untuk memaksimalkan eksplorasi sirkuit listrik di kelas atau di rumah.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-        <div class="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-sky-50/60 border border-sky-100">
-          <div class="text-2xl sm:text-3xl mb-2 sm:mb-3">🧲</div>
-          <h4 class="font-heading font-bold text-slate-900 text-base sm:text-lg mb-1 sm:mb-2">1. Menyambung Otomatis</h4>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Dekatkan ujung merah kabel ke ujung komponen lain hingga berbunyi <em>"KLEK"</em> dan bersatu menjadi titik sambung hitam.
-          </p>
-        </div>
-
-        <div class="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-amber-50/60 border border-amber-100">
-          <div class="text-2xl sm:text-3xl mb-2 sm:mb-3">✂️</div>
-          <h4 class="font-heading font-bold text-slate-900 text-base sm:text-lg mb-1 sm:mb-2">2. Memutus Sambungan</h4>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Ketuk bulatan hitam sambungan pada kanvas, lalu tekan ikon <strong>✂️ Gunting</strong> yang muncul di dekatnya untuk memisahkan kembali.
-          </p>
-        </div>
-
-        <div class="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-emerald-50/60 border border-emerald-100">
-          <div class="text-2xl sm:text-3xl mb-2 sm:mb-3">🔄</div>
-          <h4 class="font-heading font-bold text-slate-900 text-base sm:text-lg mb-1 sm:mb-2">3. Putar & Atur Tegangan</h4>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Ketuk komponen apa saja untuk memunculkan tombol rotasi 90° (`🔄`) atau tombol kilat (`⚡`) untuk mengatur tegangan baterai (0–24V).
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  </main>
 
   <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-400 py-8 sm:py-12 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-sky-500 to-amber-400 flex items-center justify-center text-white text-xl sm:text-2xl mx-auto mb-3 sm:mb-4 shadow-lg shadow-sky-500/20">
-        ⚡
+  <footer class="bg-white border-t border-slate-200/80 mt-8 shrink-0">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-wan-slate">
+      <div class="flex items-center gap-2.5 text-center sm:text-left">
+        <img src="favicon.svg" alt="" class="w-7 h-7 rounded-lg shrink-0" />
+        <span>
+          <strong class="text-wan-ink">Media Ajar Digital</strong> <span class="text-[#0E3F82] font-semibold">by WanDrone APP</span> · Referensi CP: Kep. Kepala BSKAP No. 046/H/KR/2025
+        </span>
       </div>
-      <h3 class="font-heading text-lg sm:text-xl font-bold text-white mb-2">
-        Simulasi Rangkaian Listrik
-      </h3>
-      <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mb-5 sm:mb-6 px-2">
-        Media simulasi pembelajaran interaktif berbasis web untuk siswa Sekolah Dasar (SD) oleh Pak Rwanda. Didedikasikan untuk kemajuan literasi sains Indonesia.
-      </p>
-      <div class="text-[11px] sm:text-xs text-slate-500 border-t border-slate-800 pt-5 sm:pt-6">
-        © 2026 <strong>Pak Rwanda</strong> • Seluruh hak cipta dilindungi. Siap disematkan pada Blogger & GitHub Pages.
+      <div class="flex items-center gap-4 text-[11px] font-semibold">
+        <a href="Rangkaian%20Listrik/" class="text-[#0E3F82] hover:underline">Simulasi Rangkaian Listrik</a>
+        <span class="text-slate-300">|</span>
+        <span class="text-slate-500">© 2026 WanDrone APP</span>
       </div>
     </div>
   </footer>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden animate-modal-in">
+      <!-- Top accent bar -->
+      <div id="modal-accent" class="h-1.5 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B] shrink-0"></div>
+      <!-- Header -->
+      <div class="px-5 py-4 border-b border-slate-100 flex items-start gap-3">
+        <div id="modal-icon" class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shrink-0 border"></div>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1" id="modal-badges"></div>
+          <h3 id="modal-title" class="font-display font-extrabold text-base sm:text-lg text-wan-ink leading-snug"></h3>
+        </div>
+        <button id="btn-close-modal" type="button" aria-label="Tutup dialog" class="h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center shrink-0 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <!-- Body -->
+      <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed flex-1">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Deskripsi Media</div>
+          <p id="modal-desc" class="text-xs sm:text-sm text-slate-700"></p>
+        </div>
+
+        <div class="rounded-2xl border border-blue-100 bg-blue-50/60 p-3.5 space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2 text-[11px]">
+            <span class="font-bold uppercase tracking-wider text-[#0E3F82]">Acuan Capaian Pembelajaran</span>
+            <span id="modal-cp-code" class="font-mono font-bold text-[11px] px-2 py-0.5 rounded-md bg-white border border-blue-200 text-[#0E3F82]"></span>
+          </div>
+          <div class="text-xs font-semibold text-slate-800" id="modal-elemen"></div>
+          <p class="text-xs text-slate-600" id="modal-cp-text"></p>
+        </div>
+      </div>
+      <!-- Footer Actions -->
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <span id="modal-footer-meta" class="text-[11px] font-medium text-slate-500"></span>
+        <div class="flex items-center gap-2 ml-auto">
+          <button id="btn-modal-dismiss" type="button" class="h-9 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors">
+            Tutup
+          </button>
+          <a id="btn-modal-launch" href="#" class="hidden h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shadow-sm transition-colors inline-flex items-center gap-1.5">
+            <span>Buka Simulasi</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg overflow-hidden animate-modal-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B]"></div>
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
+        <h3 id="help-title" class="font-display font-extrabold text-base text-wan-ink">Panduan Portal Terpadu</h3>
+        <button id="btn-close-help" type="button" aria-label="Tutup panduan" class="h-8 w-8 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-xs text-slate-600 leading-relaxed">
+        <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3">
+          <div class="font-bold text-[#0E3F82] mb-0.5">1. Pencarian Cepat</div>
+          Ketik kata apa saja di kolom pencarian (judul, materi, mapel, fase, atau kode CP). Tekan tombol <kbd class="px-1.5 py-0.5 rounded bg-white border border-blue-200 font-mono text-[10px]">/</kbd> di keyboard untuk langsung fokus ke kolom cari.
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+          <div class="font-bold text-wan-ink mb-0.5">2. Filter Berlapis</div>
+          Kombinasikan pilihan <strong>Mata Pelajaran</strong>, <strong>Fase (A/B/C)</strong>, <strong>Prioritas Gelombang</strong>, dan <strong>Status</strong> untuk menyaring daftar secara instan.
+        </div>
+        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3">
+          <div class="font-bold text-emerald-800 mb-0.5">3. Status Media</div>
+          Media bertanda hijau <strong>Tersedia</strong> dapat langsung dijalankan di layar sentuh HP maupun PC. Media bertanda <strong>Segera Hadir</strong> sedang dalam tahap pengembangan sesuai urutan prioritas.
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button id="btn-help-ok" type="button" class="h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========================================================================
+    // META MATA PELAJARAN (selaras palet Kemendikdasmen SiMenulis / WanDrone)
+    // ========================================================================
+    const SUBJECT_META = {
+      "IPAS":                 { icon: "🔬", chipBg: "bg-sky-50",     chipText: "text-sky-800",     chipBorder: "border-sky-200",     iconBox: "bg-sky-50 border-sky-200 text-sky-700",       bar: "bg-[#0284C7]" },
+      "Matematika":           { icon: "📐", chipBg: "bg-blue-50",    chipText: "text-[#0E3F82]",   chipBorder: "border-blue-200",    iconBox: "bg-blue-50 border-blue-200 text-[#0E3F82]",   bar: "bg-[#0E3F82]" },
+      "Bahasa Indonesia":     { icon: "📖", chipBg: "bg-amber-50",   chipText: "text-amber-800",   chipBorder: "border-amber-200",   iconBox: "bg-amber-50 border-amber-200 text-amber-700", bar: "bg-[#D97706]" },
+      "Pendidikan Pancasila": { icon: "🏛️", chipBg: "bg-rose-50",    chipText: "text-rose-800",    chipBorder: "border-rose-200",    iconBox: "bg-rose-50 border-rose-200 text-rose-700",    bar: "bg-[#BE123C]" },
+      "Seni Rupa":            { icon: "🎨", chipBg: "bg-violet-50",  chipText: "text-violet-800",  chipBorder: "border-violet-200",  iconBox: "bg-violet-50 border-violet-200 text-violet-700", bar: "bg-[#7C3AED]" },
+      "Seni Musik":           { icon: "🎵", chipBg: "bg-emerald-50", chipText: "text-emerald-800", chipBorder: "border-emerald-200", iconBox: "bg-emerald-50 border-emerald-200 text-emerald-700", bar: "bg-[#059669]" },
+      "Seni Tari":            { icon: "💃", chipBg: "bg-pink-50",    chipText: "text-pink-800",    chipBorder: "border-pink-200",    iconBox: "bg-pink-50 border-pink-200 text-pink-700",    bar: "bg-[#DB2777]" },
+      "Seni Teater":          { icon: "🎭", chipBg: "bg-indigo-50",  chipText: "text-indigo-800",  chipBorder: "border-indigo-200",  iconBox: "bg-indigo-50 border-indigo-200 text-indigo-700", bar: "bg-[#4F46E5]" },
+      "Koding & KA":          { icon: "🤖", chipBg: "bg-teal-50",    chipText: "text-teal-800",    chipBorder: "border-teal-200",    iconBox: "bg-teal-50 border-teal-200 text-teal-700",    bar: "bg-[#0F766E]" },
+    };
+
+    const SUBJECT_ORDER = [
+      "IPAS",
+      "Matematika",
+      "Bahasa Indonesia",
+      "Pendidikan Pancasila",
+      "Seni Rupa",
+      "Seni Musik",
+      "Seni Tari",
+      "Seni Teater",
+      "Koding & KA",
+    ];
+
+    // ========================================================================
+    // KATALOG DATA (1 Simulasi Live + 38 Rencana dari Katalog BSKAP 046/2025)
+    // ========================================================================
+    const CATALOG = [
+      {
+        "no": 0,
+        "icon": "⚡",
+        "subject": "IPAS",
+        "phase": "Fase B–C",
+        "phases": [
+          "B",
+          "C"
+        ],
+        "elemen": "Pemahaman IPAS",
+        "cpCode": "CP-B/C-IPAS-01",
+        "cpText": "Memahami gejala kelistrikan, rangkaian seri & paralel, perubahan energi listrik, serta benda konduktor dan isolator.",
+        "title": "Simulasi Rangkaian Listrik",
+        "priority": "Live",
+        "status": "live",
+        "url": "Rangkaian%20Listrik/",
+        "description": "Rakit kabel fisik fleksibel dengan snap magnetik, baterai & panel surya 0–24V, saklar, bohlam pijar, dinamo berputar, resistor 10Ω, benda uji konduktor/isolator, serta Voltmeter & Amperemeter digital. Lengkap Mode Lab Bebas dan 6 Tantangan Misi."
+      },
+      {
+        "no": 1,
+        "icon": "🌡️",
+        "subject": "IPAS",
+        "phase": "Fase B",
+        "phases": [
+          "B"
+        ],
+        "elemen": "Pemahaman IPAS",
+        "cpCode": "CP-B-IPAS-01",
+        "cpText": "Menyimpulkan proses perubahan wujud zat.",
+        "title": "Lab Pemanas & Pendingin Wujud Zat",
+        "priority": "Gelombang 1",
+        "status": "soon",
+        "url": "",
+        "description": "Simulator ruang eksperimen zat (air, lilin, cokelat, mentega, kamper, es kering). Murid meletakkan zat ke wadah di atas kompor/freezer/ruang terbuka, menggeser slider suhu (-20°C s.d. 120°C), dan melihat partikel molekul bergerak rapat/renggang/bebas 60 FPS lengkap dengan termometer digital, label proses (mencair, membeku, menguap, mengembun, menyublim, mengkristal), dan grafik suhu real-time. Dilengkapi Mode Lab Bebas dan Tantangan Misi (6 level)."
+      },
+      {
+        "no": 2,
+        "icon": "🔋",
+        "subject": "IPAS",
+        "phase": "Fase B",
+        "phases": [
+          "B"
+        ],
+        "elemen": "Pemahaman IPAS",
+        "cpCode": "CP-B-IPAS-01",
+        "cpText": "Menjelaskan sumber dan bentuk energi, serta proses perubahan bentuk energi dalam kehidupan sehari-hari.",
+        "title": "Rantai Mesin Perubahan Energi",
+        "priority": "Gelombang 1",
+        "status": "soon",
+        "url": "",
+        "description": "Mirip Simulasi Rangkaian Listrik: murid merangkai Sumber Energi → Konverter → Output dengan snap magnetik (contoh: Matahari → Panel Surya → Lampu; Angin → Kincir → Generator → Kipas; Makanan → Sepeda → Dinamo → Bohlam; Air Terjun → Turbin → TV). Setiap blok menampilkan batang energi berwarna (kimia, gerak, cahaya, panas, listrik, bunyi) yang mengalir dan berubah warna saat berpindah blok."
+      },
+      {
+        "no": 3,
+        "icon": "🧲",
+        "subject": "IPAS",
+        "phase": "Fase B",
+        "phases": [
+          "B"
+        ],
+        "elemen": "Pemahaman IPAS",
+        "cpCode": "CP-B-IPAS-01",
+        "cpText": "Membedakan jenis gaya dan pengaruhnya terhadap arah, gerak, dan bentuk benda.",
+        "title": "Arena Laboratorium Gaya & Gerak",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Lintasan fisika 2D interaktif dengan 4 stasiun mini: (1) Tarik-Dorong & Gesek (dorong kotak di es, kayu, karpet, aspal dengan vektor panah gaya Newton), (2) Magnet (geser dua magnet batang N/S tarik-menarik & tolak-menolak + uji benda logam/kayu), (3) Pegas/Elastis (ketapel/pegas tarik), (4) Gravitasi (jatuhkan bola/bulu di udara vs hampa)."
+      },
+      {
+        "no": 4,
+        "icon": "🦋",
+        "subject": "IPAS",
+        "phase": "Fase B",
+        "phases": [
+          "B"
+        ],
+        "elemen": "Pemahaman IPAS",
+        "cpCode": "CP-B-IPAS-01",
+        "cpText": "Menganalisis siklus hidup makhluk hidup dan upaya pelestariannya; solusi pelestarian SDA sebagai mitigasi perubahan iklim.",
+        "title": "Terarium Siklus Hidup & Pulau Hijau",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Dua modul terhubung: (1) Roda Siklus Hidup drag-and-drop (kupu-kupu, katak, belalang, nyamuk, ayam, tanaman kacang) yang langsung hidup beranimasi bila urutannya benar; (2) Simulator Pulau Hijau: murid menambah/mengurangi pohon, kendaraan, pabrik, panel surya, dan pemilahan sampah sambil memantau meteran Suhu Bumi, Kualitas Udara, dan Ketersediaan Air."
+      },
+      {
+        "no": 5,
+        "icon": "👁️",
+        "subject": "IPAS",
+        "phase": "Fase B",
+        "phases": [
+          "B"
+        ],
+        "elemen": "Pemahaman IPAS",
+        "cpCode": "CP-B-IPAS-01",
+        "cpText": "Menjelaskan bentuk dan fungsi pancaindra.",
+        "title": "Explorer Interaktif Pancaindra",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Murid memilih salah satu dari 5 indra (Mata, Telinga, Hidung, Lidah, Kulit), melakukan simulasi rangsangan langsung (mis. atur terang/gelap pada mata melihat pupil membesar/mengecil; sentuh es/air hangat pada kulit; dekatkan suara keras/pelan pada telinga), dan memasangkan bagian organ dengan fungsinya."
+      },
+      {
+        "no": 6,
+        "icon": "🗺️",
+        "subject": "IPAS",
+        "phase": "Fase B",
+        "phases": [
+          "B"
+        ],
+        "elemen": "Pemahaman IPAS",
+        "cpCode": "CP-B-IPAS-01",
+        "cpText": "Mengenali letak kabupaten/kota & provinsi via peta digital; ragam bentang alam & profesi; nilai mata uang & mengelola keuangan bijak.",
+        "title": "Peta Bentang Alam & Pasar Pintar",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Gabungan 2 wahana: (1) Peta Bentang Alam (pantai, dataran rendah, perbukitan, pegunungan, sungai) di mana murid menyeret ikon profesi, rumah adat, dan komoditas ke wilayah yang cocok; (2) Simulasi Pasar Pintar & Celengan: murid diberi uang saku virtual, berbelanja kebutuhan vs keinginan menggunakan pecahan Rupiah visual, menghitung kembalian, dan menyisihkan tabungan."
+      },
+      {
+        "no": 7,
+        "icon": "🔦",
+        "subject": "IPAS",
+        "phase": "Fase C",
+        "phases": [
+          "C"
+        ],
+        "elemen": "Pemahaman IPAS",
+        "cpCode": "CP-C-IPAS-01",
+        "cpText": "Menjelaskan fenomena gelombang bunyi dan cahaya dalam kehidupan sehari-hari.",
+        "title": "Lab Optik & Akustik SD",
+        "priority": "Gelombang 1",
+        "status": "soon",
+        "url": "",
+        "description": "Mirip Circuit Construction Kit, namun untuk cahaya & bunyi: murid menyeret Senter Laser, Cermin Datar/Cembung/Cekung, Prisma, Lensa, Kaca Bening/Buram/Tembok, lalu melihat berkas cahaya memantul, membias menjadi pelangi, atau terhalang membentuk bayangan real-time. Di tab Bunyi, murid memukul garpu tala/mengatur slider frekuensi & amplitudo untuk melihat gelombang longitudinal udara & tinggi/rendahnya nada."
+      },
+      {
+        "no": 8,
+        "icon": "🪐",
+        "subject": "IPAS",
+        "phase": "Fase C",
+        "phases": [
+          "C"
+        ],
+        "elemen": "Pemahaman IPAS",
+        "cpCode": "CP-C-IPAS-01",
+        "cpText": "Menjelaskan sistem tata surya, serta kaitannya dengan rotasi dan revolusi bumi.",
+        "title": "Planetarium & Simulator Rotasi–Revolusi",
+        "priority": "Gelombang 2",
+        "status": "soon",
+        "url": "",
+        "description": "Simulasi Tata Surya interaktif 60 FPS (skala nyaman dilihat SD): murid menekan planet untuk melihat info orbit, suhu, satelit; mengubah kecepatan waktu; masuk ke mode Siang-Malam & Musim (terlihat sumbu miring 23,5°, titik kota Indonesia bergerak antara zona terang-gelap), serta mode Fase Bulan & Gerhana (Matahari–Bumi–Bulan sejajar)."
+      },
+      {
+        "no": 9,
+        "icon": "🫀",
+        "subject": "IPAS",
+        "phase": "Fase C",
+        "phases": [
+          "C"
+        ],
+        "elemen": "Pemahaman IPAS",
+        "cpCode": "CP-C-IPAS-01",
+        "cpText": "Merefleksikan sistem organ tubuh manusia yang dikaitkan dengan cara menjaga kesehatan tubuhnya.",
+        "title": "Simulator Organ Tubuh: Napas, Cerna & Darah",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Simulasi animasi aliran nyata di dalam tubuh manusia: (1) Pernapasan (drag diafragma turun-naik melihat paru mengembang/mengempis, bandingkan udara bersih vs asap rokok), (2) Pencernaan (ikuti perjalanan sepotong roti dari mulut ke usus besar), (3) Peredaran Darah (pompa jantung + slider olahraga/istirahat memengaruhi detak BPM dan aliran darah kaya O₂ vs CO₂)."
+      },
+      {
+        "no": 10,
+        "icon": "🌾",
+        "subject": "IPAS",
+        "phase": "Fase C",
+        "phases": [
+          "C"
+        ],
+        "elemen": "Pemahaman IPAS",
+        "cpCode": "CP-C-IPAS-01",
+        "cpText": "Menganalisis hubungan antar komponen biotik dan abiotik, serta pengaruhnya terhadap ekosistem.",
+        "title": "Simulator Jaring-Jaring Makanan & Ekosistem",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Murid menyusun rantai/jaring makanan (sawah, hutan, laut) dengan menarik panah energi dari produsen → konsumen I–III → pengurai, lalu masuk ke mode Simulasi Populasi: murid mengubah jumlah predator/hama/air/cahaya dan melihat grafik populasi berubah secara dinamis (mis. ular habis → tikus meledak → padi habis!)."
+      },
+      {
+        "no": 11,
+        "icon": "🏡",
+        "subject": "IPAS",
+        "phase": "Fase C",
+        "phases": [
+          "C"
+        ],
+        "elemen": "Pemahaman IPAS",
+        "cpCode": "CP-C-IPAS-01",
+        "cpText": "Menghasilkan upaya penghematan energi dan pemanfaatan sumber energi alternatif; serta keterampilan proses ilmiah (CP-B-IPAS-02 & CP-C-IPAS-02).",
+        "title": "Rumah Hemat Energi & Pembangkit Hijau",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Murid mengelola sebuah Rumah Pintar dengan saklar lampu, AC, kulkas, TV, mesin cuci, serta memasang panel surya/kincir angin/biogas. Meteran Watt, Tagihan Rupiah/Bulan, dan Emisi CO₂ berhitung real-time (lengkap slider jam pagi-siang-malam). Termasuk panel Catatan Penyelidikan (Hipotesis → Tabel Data → Grafik Otomatis → Kesimpulan) yang melatih Keterampilan Proses IPAS."
+      },
+      {
+        "no": 12,
+        "icon": "🧱",
+        "subject": "Matematika",
+        "phase": "Fase A",
+        "phases": [
+          "A"
+        ],
+        "elemen": "Bilangan",
+        "cpCode": "CP-A-MTK-01",
+        "cpText": "Intuisi bilangan cacah s.d. 100, nilai tempat, penjumlahan/pengurangan benda konkret s.d. 20, pecahan setengah & seperempat.",
+        "title": "Papan Balok Puluhan & Kue Pecahan",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Kanvas meja belajar kayu berisi blok satuan/puluhan magnetik: 10 balok satuan otomatis melebur/snap menjadi 1 batang puluhan (dan sebaliknya bisa dipecah!). Tersedia tab Pecahan Kue memotong pizza/kue bulat menjadi ½ dan ¼ dengan pisau virtual."
+      },
+      {
+        "no": 13,
+        "icon": "⚖️",
+        "subject": "Matematika",
+        "phase": "Fase A",
+        "phases": [
+          "A"
+        ],
+        "elemen": "Aljabar",
+        "cpCode": "CP-A-MTK-02",
+        "cpText": "Makna simbol \"=\" dalam penjumlahan/pengurangan s.d. 20 dan pola bukan bilangan (gambar, warna, bunyi).",
+        "title": "Timbangan Sama Dengan & Mesin Pola",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Neraca jungkat-jungkit fisika: tanda = hanya muncul hijau jika lengan kiri dan kanan benar-benar seimbang! Murid menaruh kubus angka di kedua sisi. Tab kedua berupa Mesin Pola Kereta (merah-biru-segitiga-?) yang juga bisa memainkan pola bunyi (tek-ting-tek-?)."
+      },
+      {
+        "no": 14,
+        "icon": "📏",
+        "subject": "Matematika",
+        "phase": "Fase A",
+        "phases": [
+          "A"
+        ],
+        "elemen": "Pengukuran",
+        "cpCode": "CP-A-MTK-03",
+        "cpText": "Membandingkan panjang, berat, durasi waktu; mengukur dengan satuan tidak baku.",
+        "title": "Meja Ukur Satuan Tidak Baku & Timbangan",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Meja ukur interaktif: murid mengukur pensil/buku/sepatu menggunakan klip kertas, korek api, jengkal, atau sedotan berjajar snap ujung ke ujung; membandingkan berat buah di timbangan gantung; dan membandingkan durasi waktu (cepat vs lambat) dengan timer pasir animasi."
+      },
+      {
+        "no": 15,
+        "icon": "🧩",
+        "subject": "Matematika",
+        "phase": "Fase A",
+        "phases": [
+          "A"
+        ],
+        "elemen": "Geometri",
+        "cpCode": "CP-A-MTK-04",
+        "cpText": "Bangun datar & bangun ruang, komposisi/dekomposisi, posisi benda (kanan, kiri, atas, bawah, depan, belakang).",
+        "title": "Tangram Pintar & Peta Posisi Kamar",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Studio papan magnet berisi segitiga, segiempat, lingkaran untuk digeser/diputar/digabung menjadi bentuk rumah, kapal, roket (atau dipecah balik); plus tab Detektif Posisi berupa kamar 2D di mana murid meletakkan kucing/bola/buku sesuai instruksi posisi spasial."
+      },
+      {
+        "no": 16,
+        "icon": "🧺",
+        "subject": "Matematika",
+        "phase": "Fase A",
+        "phases": [
+          "A"
+        ],
+        "elemen": "Analisis Data",
+        "cpCode": "CP-A-MTK-05",
+        "cpText": "Mengurutkan, menyortir, mengelompokkan, menyajikan data dengan turus & piktogram (maks. 4 kategori).",
+        "title": "Papan Sortir, Turus & Piktogram",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Tumpukan mainan/buah acak (maks. 4 jenis) yang diseret murid ke 4 kotak sortir; setiap benda masuk ke kotak otomatis menuliskan goresan turus (4 garis tegak + 1 coret miring) dan menumpuk ikon piktogram yang bisa langsung dibandingkan paling banyak/sedikit."
+      },
+      {
+        "no": 17,
+        "icon": "🍰",
+        "subject": "Matematika",
+        "phase": "Fase B",
+        "phases": [
+          "B"
+        ],
+        "elemen": "Bilangan",
+        "cpCode": "CP-B-MTK-01",
+        "cpText": "Bilangan s.d. 10.000, operasi hitung, kelipatan & faktor, pecahan senilai, desimal & persen.",
+        "title": "Lab Pecahan Senilai, Desimal & Persen",
+        "priority": "Gelombang 1",
+        "status": "soon",
+        "url": "",
+        "description": "Papan batang pecahan (Fraction Bars) + lingkaran + kotak 100 (Grid Persen) yang terhubung real-time: saat murid mewarnai 1/2, otomatis sejajar garis vertikal ke 2/4, 3/6, 4/8, 0,5, dan 50%! Ada juga mode visual susun array untuk perkalian, pembagian, kelipatan & faktor."
+      },
+      {
+        "no": 18,
+        "icon": "📦",
+        "subject": "Matematika",
+        "phase": "Fase B",
+        "phases": [
+          "B"
+        ],
+        "elemen": "Aljabar",
+        "cpCode": "CP-B-MTK-02",
+        "cpText": "Nilai tak diketahui dalam kalimat matematika (± s.d. 100) & pola bilangan membesar/mengecil.",
+        "title": "Mesin Kotak Misteri & Jembatan Pola",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Tampilan mesin pabrik kartun: angka masuk → Kotak Misteri (± ?) → angka keluar; murid menguji/menebak nilai kotak misteri dan memverifikasinya di pita lompatan bilangan. Tab kedua berupa jembatan batu bernomor dengan celah kosong untuk pola membesar/mengecil."
+      },
+      {
+        "no": 19,
+        "icon": "🪜",
+        "subject": "Matematika",
+        "phase": "Fase B",
+        "phases": [
+          "B"
+        ],
+        "elemen": "Pengukuran",
+        "cpCode": "CP-B-MTK-03",
+        "cpText": "Satuan baku cm-m, g-kg, serta estimasi & ukur luas/volume satuan tidak baku/baku.",
+        "title": "Tangga Konversi & Ubin Luas/Volume",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Tampilan Tangga Satuan (km–mm, kg–g) di mana karakter melompat naik/turun sambil otomatis mengalikan/membagi 10; plus Kanvas Ubin Luas (seret persegi satuan menutup bentuk bebas) dan Wadah Kubus Volume (isi kotak transparan dengan kubus satuan)."
+      },
+      {
+        "no": 20,
+        "icon": "🔷",
+        "subject": "Matematika",
+        "phase": "Fase B",
+        "phases": [
+          "B"
+        ],
+        "elemen": "Geometri",
+        "cpCode": "CP-B-MTK-04",
+        "cpText": "Ciri bangun datar, komposisi & dekomposisi dengan lebih dari satu cara.",
+        "title": "Papan Geoboard Karet Digital",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Papan paku 10×10 tempat murid menarik karet gelang warna-warni antar paku untuk membentuk segitiga, persegi, trapesium, layang-layang, segi lima, lalu otomatis mendeteksi nama bangun, jumlah sisi, titik sudut, simetri lipat, dan apakah bisa dibagi menjadi 2–3 bangun berbeda."
+      },
+      {
+        "no": 21,
+        "icon": "📊",
+        "subject": "Matematika",
+        "phase": "Fase B",
+        "phases": [
+          "B"
+        ],
+        "elemen": "Analisis Data",
+        "cpCode": "CP-B-MTK-05",
+        "cpText": "Tabel, diagram gambar, piktogram, diagram batang (skala 1 satuan).",
+        "title": "Studio Diagram Batang Pintar",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Murid mengetik/menambah data survei kelas (mis. warna favorit, olahraga, camilan) atau mengambil preset, lalu melihat 4 tampilan sinkron seketika: Tabel, Turus, Piktogram, dan Diagram Batang (bisa di-drag langsung tinggi batangnya!)."
+      },
+      {
+        "no": 22,
+        "icon": "🐸",
+        "subject": "Matematika",
+        "phase": "Fase C",
+        "phases": [
+          "C"
+        ],
+        "elemen": "Bilangan & Aljabar",
+        "cpCode": "CP-C-MTK-01 & 02",
+        "cpText": "Operasi pecahan & desimal, KPK & FPB, masalah uang, rasio/proporsi & pola kali-bagi.",
+        "title": "Lab KPK–FPB, Pecahan & Racikan Rasio",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Tiga tab terpadu: (1) Garis Lompatan KPK & FPB (dua katak melompat setiap a dan b hingga bertemu di kelipatan persekutuan terkecil, plus bagi permen ke piring untuk FPB), (2) Area Model Kali/Bagi Pecahan (arsir tumpang tindih baris × kolom), (3) Dapur Rasio (ubah jumlah porsi kue, bahan otomatis dikali/bagi proporsional)."
+      },
+      {
+        "no": 23,
+        "icon": "🎲",
+        "subject": "Matematika",
+        "phase": "Fase C",
+        "phases": [
+          "C"
+        ],
+        "elemen": "Pengukuran, Geometri & Peluang",
+        "cpCode": "CP-C-MTK-03 s.d. 05",
+        "cpText": "Luas/keliling gabungan, busur derajat, kubus/balok & visualisasi spasial, lokasi peta berpetak, peluang percobaan acak.",
+        "title": "Lab Sudut, Jaring 3D & Roda Peluang",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Studio lengkap Fase C dalam 4 tab: (1) Busur Derajat Virtual (drag & putar busur transparan mengukur sudut lancip/siku/tumpul/garis berpotongan), (2) Jaring-Jaring 3D Lipat (slider 0%–100% melipat jaring-jaring kubus/balok menjadi bangun ruang + lihat tampak depan/atas/samping), (3) Peta Koordinat Berpetak (cari harta karun di grid huruf-angka), (4) Simulator Peluang (putar roda warna/dadu 1–100× sekaligus melihat grafik frekuensi!)."
+      },
+      {
+        "no": 24,
+        "icon": "🔤",
+        "subject": "Bahasa Indonesia",
+        "phase": "Fase A",
+        "phases": [
+          "A"
+        ],
+        "elemen": "Menyimak, Membaca, Berbicara & Menulis",
+        "cpCode": "CP-A-BIND-01 s.d. 04",
+        "cpText": "Membaca kata sederhana fasih, menulis permulaan, memahami pesan & menceritakan kembali.",
+        "title": "Papan Suku Kata Magnetik & Buku Suara",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Papan magnet warna-warni huruf & suku kata (ba-bi-bu-be-bo dst.) dengan fitur Web Speech API (membacakan bunyi suku kata & kata utuh dalam Bahasa Indonesia!), tempat murid menyusun kata dari gambar, plus papan latihan Menjiplak Huruf dengan jari di layar sentuh dan menyusun 3 panel cerita bergambar."
+      },
+      {
+        "no": 25,
+        "icon": "🕵️",
+        "subject": "Bahasa Indonesia",
+        "phase": "Fase B",
+        "phases": [
+          "B"
+        ],
+        "elemen": "Menyimak, Membaca, Berbicara & Menulis",
+        "cpCode": "CP-B-BIND-01 s.d. 04",
+        "cpText": "Ide pokok & pendukung, kosakata denotatif baru, merangkai kalimat beragam & teks sederhana.",
+        "title": "Detektif Ide Pokok & Pabrik Kalimat",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Permainan detektif membaca: murid diberi paragraf pendek dengan stabilo virtual (kuning = ide pokok, biru = ide pendukung, hijau = kosakata baru). Tab kedua berupa Pabrik Kalimat S-P-O-K drag-and-drop blok warna untuk menyusun kalimat efektif, lengkap detektor otomatis tanda baca/huruf kapital & pembuat paragraf singkat."
+      },
+      {
+        "no": 26,
+        "icon": "✍️",
+        "subject": "Bahasa Indonesia",
+        "phase": "Fase C",
+        "phases": [
+          "C"
+        ],
+        "elemen": "Menyimak, Membaca, Berbicara & Menulis",
+        "cpCode": "CP-C-BIND-01 s.d. 04",
+        "cpText": "Analisis teks visual/audiovisual, makna denotatif vs konotatif, kalimat kompleks kreatif & presentasi gagasan.",
+        "title": "Studio Editor Teks Kreatif & Majas",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Laboratorium menulis ala studio modern: (1) Lab Denotatif vs Konotatif (geser saklar kalimat dari makna lugas ke makna kiasan/majas dan lihat ilustrasi perbedaannya), (2) Perakit Kalimat Kompleks (sambungkan 2 klausa memakai kata hubung karena, sehingga, walaupun, ketika), (3) Prompter Presentasi dengan timer latihan berbicara & daftar cek intonasi."
+      },
+      {
+        "no": 27,
+        "icon": "🛡️",
+        "subject": "Pendidikan Pancasila",
+        "phase": "Fase A",
+        "phases": [
+          "A"
+        ],
+        "elemen": "Pancasila, UUD 1945, Bhinneka & NKRI",
+        "cpCode": "CP-A-PPKN-01 s.d. 04",
+        "cpText": "Bendera, lagu, simbol & sila Pancasila; aturan rumah; keberagaman diri; kerja sama lingkungan.",
+        "title": "Papan Magnet Garuda & Rumah Aturan",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Tiga wahana ramah kelas 1–2: (1) Perisai Garuda Magnetik (pasang 5 simbol emas ke perisai + bunyi sila, plus lagu Indonesia Raya instrumen Web Audio sederhana), (2) Rumah Aturan (drag situasi baik/buruk ke lampu hijau/merah), (3) Taman Teman Beragam (kenali hobi, bahasa, agama, dan kerja sama bersih-bersih)."
+      },
+      {
+        "no": 28,
+        "icon": "🤝",
+        "subject": "Pendidikan Pancasila",
+        "phase": "Fase B",
+        "phases": [
+          "B"
+        ],
+        "elemen": "Pancasila, UUD 1945, Bhinneka & NKRI",
+        "cpCode": "CP-B-PPKN-01 s.d. 04",
+        "cpText": "Makna sila & penerapan, aturan sekolah & hak-kewajiban, menghargai suku/budaya, peta RT–kecamatan.",
+        "title": "Papan Hak–Kewajiban & Peta Lingkungan",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Murid memainkan Timbangan Hak vs Kewajiban (setiap kartu hak di sekolah/rumah punya pasangan kewajiban agar seimbang!), Peta Wilayah Berjenjang (zoom dari Rumah → RT → RW → Desa/Kelurahan → Kecamatan → NKRI), dan Galeri Suku & Budaya Nusantara (pilih daerah, cocokkan rumah adat/pakaian/makanan/bahasa)."
+      },
+      {
+        "no": 29,
+        "icon": "🏛️",
+        "subject": "Pendidikan Pancasila",
+        "phase": "Fase C",
+        "phases": [
+          "C"
+        ],
+        "elemen": "Pancasila, UUD 1945, Bhinneka & NKRI",
+        "cpCode": "CP-C-PPKN-01 s.d. 04",
+        "cpText": "Sejarah kelahiran Pancasila, norma & musyawarah, melestarikan budaya, kabupaten/provinsi & gotong royong bela negara.",
+        "title": "Linimasa Sejarah Pancasila & Simulator Musyawarah",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "(1) Linimasa Interaktif 1945 (BPUPKI, tokoh pengusul, Piagam Jakarta, 18 Agustus 1945), (2) Simulator Musyawarah Kelas (choose-your-path interaktif: menghadapi perbedaan pendapat liburan/piket kelas dengan memilih sikap adil, menghargai suara minoritas, dan menyepakati aturan bersama!), (3) Peta Gotong Royong Provinsi."
+      },
+      {
+        "no": 30,
+        "icon": "🎨",
+        "subject": "Seni Rupa",
+        "phase": "Fase A–B",
+        "phases": [
+          "A",
+          "B"
+        ],
+        "elemen": "Mengalami, Berpikir Artistik & Menciptakan",
+        "cpCode": "CP-A/B-SBD_RUPA-01 s.d. 05",
+        "cpText": "Unsur rupa (garis, bentuk, warna, tekstur), prinsip desain, uji alat/bahan.",
+        "title": "Studio Pencampur Warna & Unsur Rupa",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Laboratorium warna & seni digital: murid meneteskan warna primer (Merah, Kuning, Biru) ke palet pencampur fisik yang langsung menghasilkan sekunder/tersier + roda warna interaktif; tab Kanvas Garis, Bentuk & Pola (garis lurus/lengkung/zig-zag, tekstur visual, motif batik sederhana simetris!)."
+      },
+      {
+        "no": 31,
+        "icon": "🖼️",
+        "subject": "Seni Rupa",
+        "phase": "Fase C",
+        "phases": [
+          "C"
+        ],
+        "elemen": "Mengalami, Berpikir Artistik & Menciptakan",
+        "cpCode": "CP-C-SBD_RUPA-01 s.d. 05",
+        "cpText": "Prinsip desain (keseimbangan, ritme, proporsi, pusat perhatian), variasi teknik & apresiasi karya.",
+        "title": "Galeri Prinsip Desain & Apresiasi Karya",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Kanvas kolase interaktif di mana murid memindahkan elemen poster/lukisan sambil melihat garis bantu keseimbangan simetris/asimetris, ritme, kontras, proporsi, dan titik fokus; plus mode Kurator Cilik (menilai karya dengan kosakata seni rupa yang tepat)."
+      },
+      {
+        "no": 32,
+        "icon": "🥁",
+        "subject": "Seni Musik",
+        "phase": "Fase A–B",
+        "phases": [
+          "A",
+          "B"
+        ],
+        "elemen": "Mengalami & Menciptakan",
+        "cpCode": "CP-A/B-SBD_MUSIK-01/04",
+        "cpText": "Unsur musik (nada & irama), membuat pola irama tubuh/alat musik ritmis & melodis sederhana.",
+        "title": "Studio Beat & Pola Irama Tubuh",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Drum-machine ramah anak (Web Audio API): 4 baris instrumen ritmis (Tepuk Tangan, Petik Jari, Hentak Kaki, Kendang/Tamborin) dengan 8 atau 16 ketukan menyala berjalan, slider tempo Lambat–Sedang–Cepat, plus Xylophone/Pianika Warna Do–Re–Mi–Fa–Sol–La–Si–Do untuk mencoba melodi!"
+      },
+      {
+        "no": 33,
+        "icon": "🎶",
+        "subject": "Seni Musik",
+        "phase": "Fase C",
+        "phases": [
+          "C"
+        ],
+        "elemen": "Mengalami, Merefleksikan & Menciptakan",
+        "cpCode": "CP-C-SBD_MUSIK-01/02/04/05",
+        "cpText": "Nada, irama, melodi & pola irama berbasis kearifan lokal; umpan balik memakai istilah musik tepat.",
+        "title": "Mixer Irama Nusantara & Tebak Unsur Musik",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Sequencer ritmis & melodi dengan nuansa alat musik daerah (simulasi suara sintesis Web Audio mirip Gendang/Tifa, Gong/Kenong, Angklung/Saron), lengkap Metronom, Dinamika (p–mf–f), serta mode kuis umpan balik memakai istilah musik (tempo, dinamika, birama, melodi, ritme, timbre)."
+      },
+      {
+        "no": 34,
+        "icon": "💃",
+        "subject": "Seni Tari",
+        "phase": "Fase A–C",
+        "phases": [
+          "A",
+          "B",
+          "C"
+        ],
+        "elemen": "Mengalami, Merefleksikan & Menciptakan",
+        "cpCode": "CP-A/B/C-SBD_TARI-01/02/04",
+        "cpText": "Unsur utama tari (gerak, ruang, tenaga, waktu), level, arah hadap, pola lantai & unsur pendukung tari tradisi.",
+        "title": "Panggung Koreografi & Pola Lantai Digital",
+        "priority": "Gelombang 2",
+        "status": "soon",
+        "url": "",
+        "description": "Simulator panggung tari dilihat dari atas (denah pola lantai) sekaligus pratinjau siluet penari: murid menaruh 3–8 penari, membentuk pola lantai (Lurus, Diagonal, V, Melingkar, Zig-Zag), mengatur Level (Rendah/Sedang/Tinggi), Arah Hadap, Tenaga & Tempo, serta kostum/properti daerah (selendang, kipas, piring, payung), lalu menekan Play melihat koreografi bergerak dengan hitungan 1–8!"
+      },
+      {
+        "no": 35,
+        "icon": "🎭",
+        "subject": "Seni Teater",
+        "phase": "Fase A–C",
+        "phases": [
+          "A",
+          "B",
+          "C"
+        ],
+        "elemen": "Mengalami, Bekerja Artistik & Menciptakan",
+        "cpCode": "CP-A/B/C-SBD_TEATER-01/03/04/05",
+        "cpText": "Mimesis gerak/suara & emosi, properti panggung, improvisasi & merangkai lakon sederhana.",
+        "title": "Panggung Mini Sutradara & Properti",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Panggung boneka/teater virtual 2D: murid memilih latar panggung (hutan, kelas, rumah, laut, istana), menaruh aktor/tokoh dengan ekspresi wajah & pose emosi (senang, sedih, marah, kaget, takut), menyeret properti cerita, dan menulis balon dialog + efek suara tombol (tepuk tangan, angin, hujan, pintu terbuka) untuk diputar sebagai adegan lakon pendek!"
+      },
+      {
+        "no": 36,
+        "icon": "🤖",
+        "subject": "Koding & KA",
+        "phase": "Fase C",
+        "phases": [
+          "C"
+        ],
+        "elemen": "Berpikir Komputasional",
+        "cpCode": "kka.json — 1.1",
+        "cpText": "Memecahkan masalah sistematis & menuliskan instruksi logis terstruktur menggunakan kosakata/simbol.",
+        "title": "Labirin Robot & Blok Algoritma",
+        "priority": "Gelombang 2",
+        "status": "soon",
+        "url": "",
+        "description": "Papan grid labirin tempat murid menyeret blok perintah berwarna (Maju, Belok Kiri, Belok Kanan, Ulangi N×, Jika Ada Dinding) untuk memandu robot mengambil bintang ke garis finis. Jika nabrak, muncul debugging mode menyorot blok mana yang salah — persis konsep coding tanpa ribet!"
+      },
+      {
+        "no": 37,
+        "icon": "💻",
+        "subject": "Koding & KA",
+        "phase": "Fase C",
+        "phases": [
+          "C"
+        ],
+        "elemen": "Literasi Digital",
+        "cpCode": "kka.json — 1.2",
+        "cpText": "Sistem komputer pradasar, pengamanan informasi pribadi dalam komunikasi daring, manfaat/dampak digital.",
+        "title": "Simulator Keamanan Digital & Rakit PC",
+        "priority": "Gelombang 3",
+        "status": "soon",
+        "url": "",
+        "description": "Dua mini lab: (1) Rakit Sistem Komputer (Input → Proses → Output: pasangkan keyboard, mouse, kamera, CPU, RAM, monitor, speaker dengan snap magnetik agar komputer menyala!), (2) Perisai Data Pribadi (chat/formulir simulasi: murid memutuskan mana data aman dibagikan vs rahasia seperti alamat, kata sandi, foto rumah, nomor HP + pembuat sandi kuat meteran)."
+      },
+      {
+        "no": 38,
+        "icon": "🧠",
+        "subject": "Koding & KA",
+        "phase": "Fase C",
+        "phases": [
+          "C"
+        ],
+        "elemen": "Literasi, Etika & Pemanfaatan KA",
+        "cpCode": "kka.json — 1.3 & 1.4",
+        "cpText": "Perbedaan mesin cerdas vs non-cerdas, etika penggunaan KA, serta simulasi kerja KA mengenali pola & mengklasifikasi benda konkret.",
+        "title": "Lab Latih AI Sederhana & Detektif Etika",
+        "priority": "Gelombang 2",
+        "status": "soon",
+        "url": "",
+        "description": "Cara super seru agar anak SD paham cara kerja AI: murid melatih \"Robot Pintar\" mengelompokkan buah/bentuk/sampah dengan memberi contoh data latih (kotak A vs kotak B). Jika data latihnya sedikit atau berat sebelah (bias!), robot akan salah menebak — anak belajar sendiri mengapa data latih yang adil & beragam itu penting! Plus mode bandingkan Mesin Biasa vs Mesin Cerdas dan studi kasus etika KA."
+      }
+    ];
+
+    // ========================================================================
+    // STATE
+    // ========================================================================
+    const state = {
+      q: "",
+      subject: "all",
+      phase: "all",
+      priority: "all",
+      status: "all",
+      sort: "priority",
+      view: "grid",
+    };
+
+    const PRIORITY_RANK = {
+      "Live": 0,
+      "Gelombang 1": 1,
+      "Gelombang 2": 2,
+      "Gelombang 3": 3,
+    };
+
+    // DOM Elements
+    const elSearch = document.getElementById("search-input");
+    const elClearSearch = document.getElementById("btn-clear-search");
+    const elSubjectChips = document.getElementById("subject-chips");
+    const elPhase = document.getElementById("filter-phase");
+    const elPriority = document.getElementById("filter-priority");
+    const elStatus = document.getElementById("filter-status");
+    const elSort = document.getElementById("filter-sort");
+    const elReset = document.getElementById("btn-reset-filters");
+    const elActiveBar = document.getElementById("active-filters-bar");
+    const elResultCount = document.getElementById("result-count");
+    const elTotalCount = document.getElementById("total-count");
+    const elGrid = document.getElementById("results-grid");
+    const elList = document.getElementById("results-list");
+    const elListBody = document.getElementById("results-list-body");
+    const elEmpty = document.getElementById("empty-state");
+    const elViewGrid = document.getElementById("btn-view-grid");
+    const elViewList = document.getElementById("btn-view-list");
+
+    // Modal Elements
+    const elModal = document.getElementById("detail-modal");
+    const elHelpModal = document.getElementById("help-modal");
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Update static counts
+    function initCounts() {
+      const total = CATALOG.length;
+      const live = CATALOG.filter(i => i.status === "live").length;
+      const soon = total - live;
+      document.getElementById("q-count-all").textContent = total;
+      document.getElementById("q-count-live").textContent = live;
+      document.getElementById("q-count-soon").textContent = soon;
+      elTotalCount.textContent = total;
+    }
+
+    function renderSubjectChips() {
+      const counts = {};
+      CATALOG.forEach(item => {
+        counts[item.subject] = (counts[item.subject] || 0) + 1;
+      });
+
+      const makeChip = (key, label, icon, count) => {
+        const active = state.subject === key;
+        const cls = active
+          ? "bg-[#0E3F82] text-white border-[#0E3F82] shadow-sm"
+          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50 hover:border-blue-200 hover:text-[#0E3F82]";
+        return `
+          <button type="button" data-subject="${escapeHtml(key)}"
+            class="subject-chip shrink-0 inline-flex items-center gap-1.5 h-8 px-2.5 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap ${cls}">
+            ${icon ? `<span class="text-sm leading-none">${icon}</span>` : ""}
+            <span>${escapeHtml(label)}</span>
+            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-md ${active ? "bg-white/20 text-white" : "bg-white text-slate-500 border border-slate-200/80"}">${count}</span>
+          </button>
+        `;
+      };
+
+      const chips = [makeChip("all", "Semua", "📚", CATALOG.length)];
+      SUBJECT_ORDER.forEach(subj => {
+        const meta = SUBJECT_META[subj] || { icon: "📘" };
+        const short = subj === "Pendidikan Pancasila" ? "Pancasila" : subj === "Bahasa Indonesia" ? "B. Indonesia" : subj;
+        chips.push(makeChip(subj, short, meta.icon, counts[subj] || 0));
+      });
+      elSubjectChips.innerHTML = chips.join("");
+    }
+
+    function syncQuickPills() {
+      document.querySelectorAll(".quick-pill").forEach(btn => {
+        const qk = btn.dataset.quick;
+        const isActive =
+          (qk === "all" && state.status === "all" && state.priority === "all") ||
+          (qk === "live" && state.status === "live" && state.priority === "all") ||
+          (qk === "soon" && state.status === "soon" && state.priority === "all");
+
+        if (isActive) {
+          btn.className = "quick-pill inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white text-[#0E3F82] font-bold shadow-sm transition";
+        } else {
+          btn.className = "quick-pill inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition";
+        }
+      });
+    }
+
+    function getFilteredItems() {
+      const q = state.q.trim().toLowerCase();
+      const filtered = CATALOG.filter(item => {
+        if (state.subject !== "all" && item.subject !== state.subject) return false;
+        if (state.phase !== "all" && !item.phases.includes(state.phase)) return false;
+        if (state.priority !== "all" && item.priority !== state.priority) return false;
+        if (state.status !== "all" && item.status !== state.status) return false;
+        if (q) {
+          const hay = [
+            item.title,
+            item.subject,
+            item.phase,
+            item.elemen,
+            item.cpCode,
+            item.cpText,
+            item.priority,
+            item.description,
+            item.status === "live" ? "tersedia live aktif" : "segera hadir rencana",
+          ].join(" ").toLowerCase();
+          return q.split(/\s+/).every(tok => hay.includes(tok));
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (state.sort === "priority") {
+          const pa = PRIORITY_RANK[a.priority] ?? 9;
+          const pb = PRIORITY_RANK[b.priority] ?? 9;
+          if (pa !== pb) return pa - pb;
+          return a.no - b.no;
+        }
+        if (state.sort === "title") {
+          return a.title.localeCompare(b.title, "id");
+        }
+        if (state.sort === "subject") {
+          const sa = SUBJECT_ORDER.indexOf(a.subject);
+          const sb = SUBJECT_ORDER.indexOf(b.subject);
+          if (sa !== sb) return sa - sb;
+          return a.no - b.no;
+        }
+        return a.no - b.no;
+      });
+
+      return filtered;
+    }
+
+    function statusBadgeHtml(item) {
+      if (item.status === "live") {
+        return `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-800 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Tersedia</span>`;
+      }
+      return `<span class="inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-2 py-0.5 text-[10px] font-semibold text-slate-600 whitespace-nowrap">Segera Hadir</span>`;
+    }
+
+    function renderActiveFiltersBar() {
+      const tags = [];
+      if (state.q.trim()) tags.push({ key: "q", label: `Cari: "${state.q.trim()}"` });
+      if (state.subject !== "all") tags.push({ key: "subject", label: `Mapel: ${state.subject}` });
+      if (state.phase !== "all") tags.push({ key: "phase", label: `Fase ${state.phase}` });
+      if (state.priority !== "all") tags.push({ key: "priority", label: state.priority });
+      if (state.status !== "all") tags.push({ key: "status", label: state.status === "live" ? "Tersedia" : "Segera Hadir" });
+
+      if (tags.length === 0) {
+        elActiveBar.classList.add("hidden");
+        elActiveBar.classList.remove("flex");
+        elReset.classList.add("hidden");
+        elReset.classList.remove("inline-flex");
+        return;
+      }
+
+      elReset.classList.remove("hidden");
+      elReset.classList.add("inline-flex");
+      elActiveBar.classList.remove("hidden");
+      elActiveBar.classList.add("flex");
+      elActiveBar.innerHTML =
+        `<span class="text-[11px] font-semibold text-slate-500 mr-1">Filter aktif:</span>` +
+        tags.map(t => `
+          <button type="button" data-remove="${t.key}" class="remove-tag inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-blue-50 border border-blue-200 text-[#0E3F82] text-[11px] font-bold hover:bg-blue-100 transition-colors">
+            <span>${escapeHtml(t.label)}</span>
+            <span aria-hidden="true">×</span>
+          </button>
+        `).join("");
+    }
+
+    function render() {
+      elClearSearch.classList.toggle("hidden", state.q.length === 0);
+      elClearSearch.classList.toggle("inline-flex", state.q.length > 0);
+      elPhase.value = state.phase;
+      elPriority.value = state.priority;
+      elStatus.value = state.status;
+      elSort.value = state.sort;
+
+      renderSubjectChips();
+      syncQuickPills();
+      renderActiveFiltersBar();
+
+      const items = getFilteredItems();
+      elResultCount.textContent = items.length;
+
+      // View switcher styles
+      const isGrid = state.view === "grid";
+      elViewGrid.className = isGrid
+        ? "h-8 w-8 rounded-lg inline-flex items-center justify-center bg-[#0E3F82] text-white shadow-sm transition-colors"
+        : "h-8 w-8 rounded-lg inline-flex items-center justify-center text-slate-500 hover:text-[#0E3F82] transition-colors";
+      elViewList.className = !isGrid
+        ? "h-8 w-8 rounded-lg inline-flex items-center justify-center bg-[#0E3F82] text-white shadow-sm transition-colors"
+        : "h-8 w-8 rounded-lg inline-flex items-center justify-center text-slate-500 hover:text-[#0E3F82] transition-colors";
+
+      if (items.length === 0) {
+        elGrid.classList.add("hidden");
+        elList.classList.add("hidden");
+        elEmpty.classList.remove("hidden");
+        return;
+      }
+
+      elEmpty.classList.add("hidden");
+      elGrid.classList.toggle("hidden", !isGrid);
+      elList.classList.toggle("hidden", isGrid);
+
+      if (isGrid) {
+        elGrid.innerHTML = items.map(item => {
+          const meta = SUBJECT_META[item.subject] || SUBJECT_META["IPAS"];
+          const isLive = item.status === "live";
+          const cardBorder = isLive
+            ? "border-emerald-300 ring-1 ring-emerald-200/70 bg-gradient-to-b from-white via-white to-emerald-50/35"
+            : "border-slate-200/90 bg-white";
+
+          return `
+            <article class="wan-card-hover rounded-2xl border ${cardBorder} wan-card-shadow overflow-hidden flex flex-col h-full">
+              <div class="h-1 w-full ${isLive ? "bg-gradient-to-r from-emerald-500 to-[#0E3F82]" : meta.bar}"></div>
+              <div class="p-4 flex flex-col flex-1">
+                <!-- Header row: Icon + Title + Status -->
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-xl border ${isLive ? "bg-emerald-50 border-emerald-200 text-emerald-700" : meta.iconBox} flex items-center justify-center text-xl shrink-0">
+                    ${item.icon}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-start justify-between gap-1.5">
+                      <span class="text-[10px] font-bold uppercase tracking-wider ${meta.chipText} truncate">${escapeHtml(item.subject)}</span>
+                      ${statusBadgeHtml(item)}
+                    </div>
+                    <h3 class="font-display font-extrabold text-[15px] text-wan-ink leading-snug mt-0.5 line-clamp-2">
+                      ${escapeHtml(item.title)}
+                    </h3>
+                  </div>
+                </div>
+
+                <!-- Description -->
+                <p class="text-xs text-wan-slate leading-relaxed mt-3 line-clamp-3 flex-1">
+                  ${escapeHtml(item.description)}
+                </p>
+
+                <!-- Meta badges -->
+                <div class="flex flex-wrap items-center gap-1.5 mt-3 pt-3 border-t border-slate-100">
+                  <span class="inline-flex items-center rounded-md bg-blue-50 border border-blue-200/80 px-2 py-0.5 text-[10px] font-bold text-[#0E3F82]">
+                    ${escapeHtml(item.phase)}
+                  </span>
+                  <span class="inline-flex items-center rounded-md bg-slate-50 border border-slate-200 px-2 py-0.5 text-[10px] font-mono font-medium text-slate-600 truncate max-w-[155px]" title="${escapeHtml(item.cpCode)}">
+                    ${escapeHtml(item.cpCode)}
+                  </span>
+                  ${item.no > 0 ? `<span class="ml-auto text-[10px] font-mono font-semibold text-slate-400">#${String(item.no).padStart(2, "0")}</span>` : `<span class="ml-auto text-[10px] font-mono font-bold text-emerald-700">LIVE</span>`}
+                </div>
+
+                <!-- Actions -->
+                <div class="mt-3 flex items-center gap-2">
+                  ${isLive ? `
+                    <a href="${escapeHtml(item.url)}" class="flex-1 h-9 px-3 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors">
+                      <span>Buka Simulasi</span>
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                    </a>
+                    <button type="button" data-detail="${item.no}"
+                      class="btn-detail h-9 px-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-200 text-slate-700 hover:text-[#0E3F82] text-xs font-bold transition-colors">
+                      Detail
+                    </button>
+                  ` : `
+                    <button type="button" data-detail="${item.no}"
+                      class="btn-detail w-full h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 text-slate-700 hover:text-[#0E3F82] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+                      <span>Lihat Detail &amp; CP</span>
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                  `}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      } else {
+        elListBody.innerHTML = items.map(item => {
+          const meta = SUBJECT_META[item.subject] || SUBJECT_META["IPAS"];
+          const isLive = item.status === "live";
+          return `
+            <tr class="hover:bg-blue-50/40 transition-colors">
+              <td class="py-3 px-4 font-mono text-[11px] font-bold ${isLive ? "text-emerald-700" : "text-slate-400"}">
+                ${isLive ? "LIVE" : "#" + String(item.no).padStart(2, "0")}
+              </td>
+              <td class="py-3 px-4">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg border ${meta.iconBox} flex items-center justify-center text-base shrink-0">${item.icon}</span>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-sm text-wan-ink leading-snug">${escapeHtml(item.title)}</div>
+                    <div class="text-[11px] text-slate-500 line-clamp-2 mt-0.5 max-w-xl">${escapeHtml(item.description)}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-4 whitespace-nowrap">
+                <span class="inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold ${meta.chipBg} ${meta.chipText} ${meta.chipBorder}">${escapeHtml(item.subject)}</span>
+              </td>
+              <td class="py-3 px-4 whitespace-nowrap">
+                <span class="inline-flex items-center rounded-md bg-blue-50 border border-blue-200 px-2 py-0.5 text-[11px] font-bold text-[#0E3F82]">${escapeHtml(item.phase)}</span>
+              </td>
+              <td class="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-slate-600">${escapeHtml(item.cpCode)}</td>
+              <td class="py-3 px-4 whitespace-nowrap">${statusBadgeHtml(item)}</td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  ${isLive ? `
+                    <a href="${escapeHtml(item.url)}" class="h-8 px-3 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-[11px] font-bold inline-flex items-center gap-1">
+                      Buka
+                    </a>
+                  ` : ""}
+                  <button type="button" data-detail="${item.no}"
+                    class="btn-detail h-8 px-3 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-200 text-slate-700 hover:text-[#0E3F82] text-[11px] font-bold">
+                    Detail
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    function openDetailModal(no) {
+      const item = CATALOG.find(i => i.no === Number(no));
+      if (!item) return;
+      const meta = SUBJECT_META[item.subject] || SUBJECT_META["IPAS"];
+      const isLive = item.status === "live";
+
+      document.getElementById("modal-accent").className = `h-1.5 w-full shrink-0 ${isLive ? "bg-gradient-to-r from-emerald-500 to-[#0E3F82]" : meta.bar}`;
+      const iconEl = document.getElementById("modal-icon");
+      iconEl.className = `w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shrink-0 border ${isLive ? "bg-emerald-50 border-emerald-200" : meta.iconBox}`;
+      iconEl.textContent = item.icon;
+
+      document.getElementById("modal-badges").innerHTML = `
+        <span class="inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-bold ${meta.chipBg} ${meta.chipText} ${meta.chipBorder}">${escapeHtml(item.subject)}</span>
+        <span class="inline-flex items-center rounded-md bg-blue-50 border border-blue-200 px-2 py-0.5 text-[10px] font-bold text-[#0E3F82]">${escapeHtml(item.phase)}</span>
+        ${statusBadgeHtml(item)}
+      `;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-desc").textContent = item.description;
+      document.getElementById("modal-cp-code").textContent = item.cpCode;
+      document.getElementById("modal-elemen").textContent = "Elemen: " + item.elemen;
+      document.getElementById("modal-cp-text").textContent = item.cpText;
+      document.getElementById("modal-footer-meta").textContent = isLive
+        ? "Status: Tersedia dan siap digunakan"
+        : `Status: Segera Hadir · Prioritas ${item.priority}`;
+
+      const launchBtn = document.getElementById("btn-modal-launch");
+      if (isLive) {
+        launchBtn.href = item.url;
+        launchBtn.classList.remove("hidden");
+        launchBtn.classList.add("inline-flex");
+      } else {
+        launchBtn.classList.add("hidden");
+        launchBtn.classList.remove("inline-flex");
+      }
+
+      elModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDetailModal() {
+      elModal.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function resetAllFilters() {
+      state.q = "";
+      state.subject = "all";
+      state.phase = "all";
+      state.priority = "all";
+      state.status = "all";
+      elSearch.value = "";
+      render();
+    }
+
+    function applyQuick(qk, scrollToList = false) {
+      state.priority = "all";
+      state.status = "all";
+      if (qk === "live") state.status = "live";
+      else if (qk === "soon") state.status = "soon";
+      else if (qk === "g1") state.priority = "Gelombang 1";
+      else if (qk === "g2") state.priority = "Gelombang 2";
+      else if (qk === "g3") state.priority = "Gelombang 3";
+      render();
+      if (scrollToList) {
+        document.getElementById("subject-chips").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    // Event Listeners
+    elSearch.addEventListener("input", () => { state.q = elSearch.value; render(); });
+    elClearSearch.addEventListener("click", () => { state.q = ""; elSearch.value = ""; elSearch.focus(); render(); });
+    elPhase.addEventListener("change", () => { state.phase = elPhase.value; render(); });
+    elPriority.addEventListener("change", () => { state.priority = elPriority.value; render(); });
+    elStatus.addEventListener("change", () => { state.status = elStatus.value; render(); });
+    elSort.addEventListener("change", () => { state.sort = elSort.value; render(); });
+    elReset.addEventListener("click", resetAllFilters);
+    document.getElementById("btn-empty-reset").addEventListener("click", resetAllFilters);
+
+    elViewGrid.addEventListener("click", () => { state.view = "grid"; render(); });
+    elViewList.addEventListener("click", () => { state.view = "list"; render(); });
+
+    elSubjectChips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".subject-chip");
+      if (!btn) return;
+      state.subject = btn.dataset.subject;
+      render();
+    });
+
+    elActiveBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".remove-tag");
+      if (!btn) return;
+      const key = btn.dataset.remove;
+      if (key === "q") { state.q = ""; elSearch.value = ""; }
+      else state[key] = "all";
+      render();
+    });
+
+    document.addEventListener("click", (e) => {
+      const quickBtn = e.target.closest(".quick-pill, .stage-btn");
+      if (quickBtn) { applyQuick(quickBtn.dataset.quick, quickBtn.classList.contains("stage-btn")); return; }
+
+      const kwBtn = e.target.closest(".kw-btn");
+      if (kwBtn) {
+        state.q = kwBtn.dataset.keyword;
+        elSearch.value = state.q;
+        render();
+        elSearch.focus();
+        return;
+      }
+
+      const detailBtn = e.target.closest(".btn-detail");
+      if (detailBtn) { openDetailModal(detailBtn.dataset.detail); return; }
+    });
+
+    // Modal controls
+    document.getElementById("btn-close-modal").addEventListener("click", closeDetailModal);
+    document.getElementById("btn-modal-dismiss").addEventListener("click", closeDetailModal);
+    elModal.addEventListener("click", (e) => { if (e.target === elModal) closeDetailModal(); });
+
+    // Help Modal controls
+    const openHelp = () => { elHelpModal.classList.remove("hidden"); document.body.style.overflow = "hidden"; };
+    const closeHelp = () => { elHelpModal.classList.add("hidden"); document.body.style.overflow = ""; };
+    document.getElementById("btn-open-help").addEventListener("click", openHelp);
+    document.getElementById("btn-close-help").addEventListener("click", closeHelp);
+    document.getElementById("btn-help-ok").addEventListener("click", closeHelp);
+    elHelpModal.addEventListener("click", (e) => { if (e.target === elHelpModal) closeHelp(); });
+
+    // Keyboard shortcuts: "/" fokus search, "Esc" tutup modal
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!elModal.classList.contains("hidden")) closeDetailModal();
+        if (!elHelpModal.classList.contains("hidden")) closeHelp();
+      } else if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        elSearch.focus();
+      }
+    });
+
+    // Init
+    initCounts();
+    render();
+  </script>
 </body>
 </html>

@@ -1,0 +1,58 @@
+# Design System & Kontrak UI — Media Ajar Digital by WanDrone APP
+
+Panduan visual dan tata letak resmi agar halaman portal utama maupun seluruh modul simulasi interaktif di **`belajar.wandrone.web.id`** tampil seragam dengan ekosistem **`e-raport-wandrone`** (**Kemendikdasmen SiMenulis**).
+
+## 1. Palet Warna Resmi
+
+| Peran | Token / Hex | Pemakaian |
+|---|---|---|
+| Biru Kemendikdasmen (Utama) | `km-blue` / `#0E3F82` | Tombol utama (`Buka Simulasi`, `Portal`), tab/chip aktif, ikon brand, teks aksen |
+| Biru Royal & Navy | `km-royal` `#0F4593` / `km-navy` `#0A2F66` | Gradasi hero & header accent bar, hover tombol utama, border gelap |
+| Biru Terang | `km-bright` / `#1D4ED8` | Gradasi aksen tengah bar atas & sorotan interaktif |
+| Aksen Amber | `km-amber` / `#F59E0B` | Ujung kanan garis aksen 4px, tombol bantuan `?`, ring fokus pencarian |
+| Soft Blue | `wan-tutwuriLight` / `#EFF6FF` | Latar badge fase, filter aktif, hover chip sekunder |
+| Canvas (Dot-Grid) | `wan-mist` / `#F8FAFC` + `.bg-dot-pattern` | Latar halaman utama berpola titik halus (`#CBD5E1`, ukuran `24px`) |
+| Border Garis | `wan-line` / `#E2E8F0` (`#CBD5E1` untuk input/select) | Border kartu putih, header, dropdown, input |
+| Ink & Teks | `wan-ink` `#0F172A` / `wan-slate` `#475569` | Judul tegas dan teks isi di latar terang |
+| Status Tersedia | `emerald-50` / `emerald-200` / `emerald-700` (`#059669`) | Khusus modul yang **sudah aktif & siap digunakan** |
+| Status Segera Hadir | `slate-100` / `slate-200` / `slate-600` | Seluruh modul yang **belum selesai dibuat** |
+
+## 2. Tipografi & Geometri
+- **Display / Judul / Kartu:** `Plus Jakarta Sans` (`font-display`), tebal & modern (`letter-spacing: -0.015em`).
+- **Body / Label / Tombol:** `Inter` (`font-sans`), nyaman dibaca di layar HP maupun desktop.
+- **Kode CP / Nomor / Angka:** `JetBrains Mono` (`font-mono`) + `tabular-nums`.
+- **Radius & Bayangan:**
+  - Kartu utama, panel filter, dan modal: **`rounded-2xl`** / **`rounded-3xl`** dengan bayangan halus (`0 4px 24px rgb(0 0 0 / 0.04)`).
+  - Tombol, chip, input, dan dropdown: **`rounded-xl`** (`rounded-2xl` untuk search bar hero).
+- **Ruang Tepi Proporsional:**
+  - Container portal: **`max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8`**.
+  - Tinggi kontrol sentuh: **`h-10`** di mobile, **`h-9`** di desktop.
+  - Dropdown `<select>` memakai padding vertikal alami (`.wan-select`) agar teks selalu rata tengah vertikal di semua browser.
+
+## 3. Arsitektur Shell Portal (Tanpa Sidebar)
+1. **Top Accent Bar:** garis tipis `4px` penuh dengan gradasi `linear-gradient(90deg, #0F4593, #1D4ED8, #F59E0B)`.
+2. **Header Atas Putih Sticky:** `bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm`, berisi logo **`favicon.svg`**, judul **`Media Ajar Digital`** + sublabel **`by WanDrone APP`**, tautan cepat ke modul aktif, dan tombol bantuan lingkaran kuning **`?`**.
+3. **Hero Search Hub:** kartu gradasi biru gelap (`#0F4593 → #0E3F82 → #0A2F66`) dengan **Search Bar besar** di tengah, pintasan filter status (`Semua`, `Tersedia`, `Segera Hadir`), dan saran kata kunci populer.
+4. **Panel Filter Terpadu:** baris chip **Mata Pelajaran** (9 mapel dengan angka jumlah live) + baris kontrol **Fase**, **Prioritas**, **Status**, **Urutkan**, tombol **Reset**, dan switcher **Kartu / Daftar Tabel**.
+5. **Grid Kartu / Tabel Katalog:**
+   - Desktop `xl`: `grid-cols-4`; `lg`: `grid-cols-3`; tablet `sm`: `grid-cols-2`; HP: `grid-cols-1`.
+   - Kartu modul **`Tersedia`** selalu berada di urutan teratas secara bawaan (accent strip hijau-biru + tombol primer **`Buka Simulasi`**).
+   - Seluruh modul lain memakai tag status seragam **`Segera Hadir`** dan tombol **`Lihat Detail & CP`**.
+6. **Modal Detail & Bantuan:** menampilkan deskripsi lengkap, acuan Elemen CP, Kode CP, Bunyi CP resmi, dan status ketersediaan (tanpa mengekspos prompt developer di UI publik).
+
+## 4. Kontrak Wajib Setiap Modul Media Ajar (`FolderModul/`)
+Setiap aplikasi simulasi yang ditambahkan ke repositori ini **WAJIB** mengikuti aturan berikut:
+1. **Garis Aksen 4px Atas:** tampilkan bar gradasi `#0F4593 → #1D4ED8 → #F59E0B` tipis di tepi paling atas agar terasa satu ekosistem.
+2. **Tombol Kembali ke Portal (`← Portal`):**
+   - Ditempatkan di **paling kiri** header modul (`.header-left`).
+   - Wajib menggunakan tautan relatif **`href="../"`** (bukan URL absolut hardcode).
+   - Gaya visual: latar `#0E3F82` (hover `#0A2F66`), teks putih tegas, sudut membulat `10–12px`, `aria-label="Kembali ke Portal Media Ajar Digital"`.
+   - Responsif HP: pada layar sangat sempit (`< 420px`), label teks boleh disembunyikan sehingga hanya ikon panah `←` yang tampil tanpa memotong judul aplikasi.
+3. **Favicon Bersama:** sertakan `<link rel="icon" type="image/svg+xml" href="../favicon.svg">`.
+4. **Aksesibilitas & Sentuh HP:** seluruh tombol interaktif memiliki area sentuh nyaman, tanpa overflow horizontal di `360–390px`, dan tanpa ketergantungan backend/login/data pribadi siswa.
+5. **Registrasi di Portal:** setelah modul selesai diuji, ubah `status: "live"` dan isi `url: "NamaFolder/"` di `index.html`, lalu perbarui status di `docs/KATALOG_MEDIA_AJAR.md`.
+
+## 5. Aturan Bahasa & Tag Status
+- Gunakan hanya **`Tersedia`** (untuk modul live) dan **`Segera Hadir`** (untuk modul rencana).
+- Dilarang memakai tag **`BARU`** atau label internal pengembang (`PREVIEW`, `Gelombang 1/2/3` sebagai tag status kartu).
+- Gunakan Bahasa Indonesia yang jelas, ramah guru & siswa SD.
