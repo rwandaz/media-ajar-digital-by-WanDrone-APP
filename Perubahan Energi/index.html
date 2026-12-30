@@ -84,26 +84,55 @@
       box-shadow: 0 0 0 3px rgba(14, 63, 130, 0.14);
     }
     .safe-pb { padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
-    /* Animasi dinamis ikon komponen di 3 slot (mengikuti intensitas slider) */
-    @keyframes slotSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes slotSway { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
-    @keyframes slotBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
-    @keyframes slotBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.13); } }
-    @keyframes slotFlicker {
-      0%, 100% { transform: scale(1) rotate(-2deg); filter: brightness(1); }
-      35% { transform: scale(1.08) rotate(2deg); filter: brightness(1.18); }
-      70% { transform: scale(0.98) rotate(-1deg); filter: brightness(1.06); }
+    /* Animasi fisik PER BAGIAN OBJEK (hanya aktif saat .is-anim pada slot mesin) */
+    @keyframes objSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes objWind { 0%, 100% { transform: translateX(-2px); opacity: 0.7; } 50% { transform: translateX(2.5px); opacity: 1; } }
+    @keyframes objRipple { 0%, 100% { transform: translateY(-0.5px); opacity: 0.6; } 50% { transform: translateY(1.2px); opacity: 1; } }
+    @keyframes objHeatRise {
+      0% { transform: translateY(1.5px); opacity: 0.25; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-2.4px); opacity: 0.15; }
     }
-    @keyframes slotGlow {
-      0%, 100% { filter: drop-shadow(0 0 2px var(--glow-c, #FACC15)); transform: scale(1); }
-      50% { filter: drop-shadow(0 0 10px var(--glow-c, #FACC15)); transform: scale(1.07); }
+    @keyframes objRayPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.1); }
     }
-    .anim-spin { transform-origin: 50% 50%; animation: slotSpin var(--anim-dur, 1.4s) linear infinite; }
-    .anim-sway { animation: slotSway var(--anim-dur, 1.1s) ease-in-out infinite; }
-    .anim-bob { animation: slotBob var(--anim-dur, 0.9s) ease-in-out infinite; }
-    .anim-beat { animation: slotBeat var(--anim-dur, 0.7s) ease-in-out infinite; }
-    .anim-flicker { transform-origin: 50% 80%; animation: slotFlicker var(--anim-dur, 0.65s) ease-in-out infinite; }
-    .anim-glow { animation: slotGlow var(--anim-dur, 1.0s) ease-in-out infinite; }
+    @keyframes objSoundArc {
+      0% { opacity: 0.2; transform: translateX(-0.6px) scale(0.94); }
+      50% { opacity: 1; }
+      100% { opacity: 0.15; transform: translateX(1.6px) scale(1.08); }
+    }
+    @keyframes objFlameDance {
+      0%, 100% { transform: scaleY(1) skewX(0deg); }
+      30% { transform: scaleY(1.1) skewX(-4deg); }
+      65% { transform: scaleY(0.95) skewX(4deg); }
+    }
+    @keyframes objGlint {
+      0%, 100% { transform: translateX(-6px); opacity: 0; }
+      45% { opacity: 0.9; }
+      85% { transform: translateX(6px); opacity: 0; }
+    }
+    @keyframes objCharge {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+    @keyframes objDash { to { stroke-dashoffset: -12; } }
+
+    .is-anim .p-spin-center { transform-box: view-box; transform-origin: 12px 12px; animation: objSpin var(--anim-dur, 1.4s) linear infinite; }
+    .is-anim .p-spin-hub { transform-box: view-box; transform-origin: 12px 10.5px; animation: objSpin var(--anim-dur, 1.4s) linear infinite; }
+    .is-anim .p-wheel-l { transform-box: view-box; transform-origin: 6.5px 16.5px; animation: objSpin var(--anim-dur, 1.1s) linear infinite; }
+    .is-anim .p-wheel-r { transform-box: view-box; transform-origin: 17.5px 16.5px; animation: objSpin var(--anim-dur, 1.1s) linear infinite; }
+    .is-anim .p-spin-dinamo { transform-box: view-box; transform-origin: 10.5px 12px; animation: objSpin var(--anim-dur, 1.0s) linear infinite; }
+    .is-anim .p-wind { animation: objWind var(--anim-dur, 0.95s) ease-in-out infinite; }
+    .is-anim .p-ripple { animation: objRipple var(--anim-dur, 0.85s) ease-in-out infinite; }
+    .is-anim .p-heat { animation: objHeatRise var(--anim-dur, 0.95s) ease-in-out infinite; }
+    .is-anim .p-ray-glow { transform-box: view-box; transform-origin: 12px 9.5px; animation: objRayPulse var(--anim-dur, 0.85s) ease-in-out infinite; }
+    .is-anim .p-sound-wave { transform-box: view-box; transform-origin: 16px 13px; animation: objSoundArc var(--anim-dur, 0.8s) ease-out infinite; }
+    .is-anim .p-flame { transform-box: view-box; transform-origin: 12px 17px; animation: objFlameDance var(--anim-dur, 0.55s) ease-in-out infinite; }
+    .is-anim .p-sun-glint { animation: objGlint var(--anim-dur, 1.4s) ease-in-out infinite; }
+    .is-anim .p-charge { animation: objCharge var(--anim-dur, 1.1s) ease-in-out infinite; }
+    .is-anim .p-dash { stroke-dasharray: 3.5 2.5; animation: objDash var(--anim-dur, 0.5s) linear infinite; }
+    .is-anim .p-bulb-halo { fill-opacity: 0.72; filter: drop-shadow(0 0 4px #FACC15); }
     .slot-live {
       border-style: solid !important;
       border-color: #34D399 !important;
@@ -111,7 +140,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .wan-boot-bar-fill, .animate-pop-in,
-      .anim-spin, .anim-sway, .anim-bob, .anim-beat, .anim-flicker, .anim-glow { animation: none !important; }
+      .is-anim * { animation: none !important; }
     }
   </style>
 </head>
@@ -406,77 +435,77 @@
     const SOURCES = [
       {
         id: "matahari", name: "Matahari", energy: "Cahaya", sliderLabel: "Terik Cahaya Matahari",
-        icon: `<circle cx="12" cy="12" r="4.5" fill="#FACC15" fill-opacity="0.45" stroke="#CA8A04" stroke-width="1.9"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" stroke="#EAB308" stroke-width="1.9" stroke-linecap="round"/>`
+        icon: `<g class="p-spin-center"><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7" stroke="#EAB308" stroke-width="2" stroke-linecap="round"/></g><circle class="p-charge" cx="12" cy="12" r="4.5" fill="#FACC15" fill-opacity="0.72" stroke="#CA8A04" stroke-width="1.8"/>`
       },
       {
         id: "angin", name: "Angin", energy: "Gerak", sliderLabel: "Kecepatan Tiupan Angin",
-        icon: `<path d="M4 9h11.5a2.5 2.5 0 1 0-2.4-3.2M4 13h14a2.5 2.5 0 1 1-2.4 3.2M4 17h7" stroke="#0D9488" stroke-width="2" stroke-linecap="round"/>`
+        icon: `<path class="p-wind" d="M3.5 9h11.5a2.4 2.4 0 1 0-2.3-3" stroke="#0D9488" stroke-width="2" stroke-linecap="round"/><path class="p-wind" style="animation-delay:0.18s" d="M3.5 13h14a2.4 2.4 0 1 1-2.3 3" stroke="#14B8A6" stroke-width="2" stroke-linecap="round"/><path class="p-wind" style="animation-delay:0.35s" d="M3.5 17h7" stroke="#0D9488" stroke-width="2" stroke-linecap="round"/>`
       },
       {
         id: "air", name: "Air Mengalir", energy: "Gerak", sliderLabel: "Derasnya Aliran Air",
-        icon: `<path d="M12 3s6.5 6.8 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 9.8 12 3 12 3Z" fill="#0EA5E9" fill-opacity="0.22" stroke="#0284C7" stroke-width="1.9"/><path d="M9.5 14.5c.8 1.2 2.2 1.8 3.6 1.2" stroke="#0284C7" stroke-width="1.6" stroke-linecap="round"/>`
+        icon: `<path d="M12 3s6.5 6.8 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 9.8 12 3 12 3Z" fill="#0EA5E9" fill-opacity="0.26" stroke="#0284C7" stroke-width="1.9"/><path class="p-ripple" d="M9.2 14.3c1 1.3 2.5 1.8 4 1.1" stroke="#0284C7" stroke-width="1.7" stroke-linecap="round"/><path class="p-ripple" style="animation-delay:0.25s" d="M10.2 11.3c.6.8 1.5 1.1 2.4.7" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>`
       },
       {
         id: "sepeda", name: "Bersepeda", energy: "Gerak", sliderLabel: "Kecepatan Kayuhan",
-        icon: `<circle cx="7" cy="16" r="3.2" fill="#10B981" fill-opacity="0.18" stroke="#059669" stroke-width="1.8"/><circle cx="17" cy="16" r="3.2" fill="#10B981" fill-opacity="0.18" stroke="#059669" stroke-width="1.8"/><path d="M7 16l4-6h4l2 6M11 10l2 6M13.5 7.5a1.2 1.2 0 1 1 2.4 0" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
+        icon: `<g class="p-wheel-l"><circle cx="6.5" cy="16.5" r="3.4" fill="#10B981" fill-opacity="0.16" stroke="#059669" stroke-width="1.7"/><path d="M6.5 13.3v6.4M3.3 16.5h6.4" stroke="#059669" stroke-width="1.1"/></g><g class="p-wheel-r"><circle cx="17.5" cy="16.5" r="3.4" fill="#10B981" fill-opacity="0.16" stroke="#059669" stroke-width="1.7"/><path d="M17.5 13.3v6.4M14.3 16.5h6.4" stroke="#059669" stroke-width="1.1"/></g><path d="M6.5 16.5l4.2-6h4.2l2.6 6M10.7 10.5l1.6 6M9.4 10.5h2.2M14.2 8.2h2.2" stroke="#0E3F82" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`
       },
       {
         id: "baterai", name: "Baterai", energy: "Kimia", sliderLabel: "Kekuatan Baterai",
-        icon: `<rect x="4" y="8" width="14" height="8" rx="2" fill="#F97316" fill-opacity="0.22" stroke="#EA580C" stroke-width="1.9"/><path d="M18 10.5h2v3h-2M8 12h4M10 10v4" stroke="#EA580C" stroke-width="1.8" stroke-linecap="round"/>`
+        icon: `<rect x="3.5" y="7.5" width="14.5" height="9" rx="2" fill="#F97316" fill-opacity="0.14" stroke="#EA580C" stroke-width="1.9"/><path d="M18 10h2.2v4H18" fill="#EA580C"/><rect class="p-charge" x="5.5" y="9.5" width="3.2" height="5" rx="0.7" fill="#F97316"/><rect class="p-charge" style="animation-delay:0.2s" x="9.6" y="9.5" width="3.2" height="5" rx="0.7" fill="#FB923C"/><rect class="p-charge" style="animation-delay:0.4s" x="13.7" y="9.5" width="2.4" height="5" rx="0.7" fill="#FDBA74"/>`
       },
       {
         id: "api", name: "Api Gas", energy: "Kimia", sliderLabel: "Besarnya Api",
-        icon: `<path d="M12 3c2.8 3 5.5 6 5.5 10a5.5 5.5 0 0 1-11 0c0-2.5 1.3-4.7 2.8-6.4.4 1.6 1.5 2.4 2.4 2.4C12.2 6.8 11.7 4.7 12 3Z" fill="#F43F5E" fill-opacity="0.28" stroke="#E11D48" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="14.5" r="2" fill="#FBBF24" stroke="none"/>`
+        icon: `<path d="M7 19.5h10" stroke="#475569" stroke-width="2" stroke-linecap="round"/><g class="p-flame"><path d="M12 3.2c2.8 3 5.5 6 5.5 9.8a5.5 5.5 0 0 1-11 0c0-2.5 1.3-4.6 2.8-6.3.4 1.6 1.5 2.4 2.4 2.4.5-2.1 0-4.2.3-5.9Z" fill="#F43F5E" fill-opacity="0.4" stroke="#E11D48" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.5c1.3 1.4 2.3 2.7 2.3 4.3a2.3 2.3 0 0 1-4.6 0c0-1.5 1-2.8 2.3-4.3Z" fill="#FACC15" stroke="none"/></g>`
       },
     ];
 
     const CONVERTERS = [
       {
         id: "panelsurya", name: "Panel Surya", accepts: ["matahari"], output: "Listrik",
-        icon: `<rect x="3" y="6" width="18" height="10" rx="2" fill="#0E3F82" fill-opacity="0.18" stroke="#0E3F82" stroke-width="1.8"/><path d="M3 11h18M9 6v10M15 6v10M12 16v4M8.5 20h7" stroke="#0E3F82" stroke-width="1.6" stroke-linecap="round"/>`
+        icon: `<path d="M12 16v4.2M8.5 20.2h7" stroke="#0E3F82" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="5.5" width="18" height="10.5" rx="2" fill="#0E3F82" fill-opacity="0.2" stroke="#0E3F82" stroke-width="1.8"/><path d="M3 10.7h18M9 5.5V16M15 5.5V16" stroke="#0E3F82" stroke-width="1.5"/><path class="p-sun-glint" d="M10 6l-3 9.5" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>`
       },
       {
         id: "kincir", name: "Kincir Angin", accepts: ["angin"], output: "Listrik",
-        icon: `<path d="M12 12v8.5M9 20.5h6" stroke="#0E3F82" stroke-width="1.8" stroke-linecap="round"/><path d="M12 12L7.5 6.5M12 12l6.8-1.2M12 12l-1.5 6.2" stroke="#0D9488" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="#F59E0B"/>`
+        icon: `<path d="M12 10.5v10M8.8 20.5h6.4" stroke="#0E3F82" stroke-width="1.9" stroke-linecap="round"/><g class="p-spin-hub"><path d="M12 10.5L12 3.2M12 10.5l6.2 3.8M12 10.5l-6.2 3.8" stroke="#0D9488" stroke-width="2.3" stroke-linecap="round"/></g><circle cx="12" cy="10.5" r="1.9" fill="#F59E0B" stroke="#0E3F82" stroke-width="1"/>`
       },
       {
         id: "turbin", name: "Turbin Air", accepts: ["air"], output: "Listrik",
-        icon: `<circle cx="12" cy="12" r="6.5" fill="#0EA5E9" fill-opacity="0.18" stroke="#0284C7" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#0284C7" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="#F59E0B"/>`
+        icon: `<circle cx="12" cy="12" r="7.2" fill="#0EA5E9" fill-opacity="0.16" stroke="#0284C7" stroke-width="1.8"/><g class="p-spin-center"><path d="M12 5.4v13.2M5.4 12h13.2M7.3 7.3l9.4 9.4M16.7 7.3l-9.4 9.4" stroke="#0284C7" stroke-width="1.7" stroke-linecap="round"/></g><circle cx="12" cy="12" r="2.1" fill="#F59E0B" stroke="#0E3F82" stroke-width="0.9"/>`
       },
       {
         id: "dinamo", name: "Dinamo", accepts: ["sepeda"], output: "Listrik",
-        icon: `<rect x="5" y="7" width="11" height="10" rx="2.5" fill="#3B82F6" fill-opacity="0.2" stroke="#1D4ED8" stroke-width="1.8"/><path d="M16 10h3.5v4H16M9.5 12h3M11 10.5l-1.5 1.5 1.5 1.5" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="9.5" r="1" fill="#F59E0B"/>`
+        icon: `<rect x="4" y="6.8" width="13" height="10.4" rx="2.5" fill="#3B82F6" fill-opacity="0.18" stroke="#1D4ED8" stroke-width="1.8"/><path d="M17 10h3.5v4H17" stroke="#0E3F82" stroke-width="1.7" stroke-linejoin="round"/><g class="p-spin-dinamo"><circle cx="10.5" cy="12" r="3" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="2.4 1.8"/><path d="M10.5 9v6" stroke="#F59E0B" stroke-width="1.7" stroke-linecap="round"/></g><circle cx="10.5" cy="12" r="1" fill="#0E3F82"/>`
       },
       {
         id: "kabel", name: "Kabel Langsung", accepts: ["baterai"], output: "Listrik",
-        icon: `<path d="M3 15c4-8 6 4 10-4s4 4 8-2" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/><circle cx="4" cy="14" r="2" fill="#F59E0B"/><circle cx="20" cy="9" r="2" fill="#F59E0B"/>`
+        icon: `<path d="M3 15c4-8 6 4 10-4s4 4 8-2" stroke="#1E40AF" stroke-width="3" stroke-linecap="round" opacity="0.28"/><path class="p-dash" d="M3 15c4-8 6 4 10-4s4 4 8-2" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="14" r="2" fill="#F59E0B" stroke="#0E3F82" stroke-width="0.9"/><circle cx="20" cy="9" r="2" fill="#F59E0B" stroke="#0E3F82" stroke-width="0.9"/>`
       },
       {
         id: "tungku", name: "Pemanas Api", accepts: ["api"], output: "Panas",
-        icon: `<path d="M5 14h14l-1.5 5h-11L5 14Z" fill="#FB923C" fill-opacity="0.25" stroke="#EA580C" stroke-width="1.8"/><path d="M9 11c0-2 1.2-3 1.2-4.5M12 10.5c0-2 1.2-3 1.2-4.5M15 11c0-2 1.2-3 1.2-4.5" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round"/>`
+        icon: `<path d="M4.5 14.5h15l-1.5 5h-12l-1.5-5Z" fill="#FB923C" fill-opacity="0.28" stroke="#EA580C" stroke-width="1.8"/><path class="p-heat" d="M8.5 12c0-2 1.2-2.8 1.2-4.6" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round"/><path class="p-heat" style="animation-delay:0.22s" d="M12 11.6c0-2 1.2-2.8 1.2-4.8" stroke="#F43F5E" stroke-width="1.9" stroke-linecap="round"/><path class="p-heat" style="animation-delay:0.44s" d="M15.5 12c0-2 1.2-2.8 1.2-4.6" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round"/>`
       },
     ];
 
     const OUTPUTS = [
       {
         id: "bohlam", name: "Bohlam", accepts: ["Listrik"], result: "Cahaya + Panas", primary: "Cahaya",
-        icon: `<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.1 1.3 1.2 2.1h4.6c.1-.8.5-1.6 1.2-2.1A6 6 0 0 0 12 3Z" fill="#FACC15" fill-opacity="0.32" stroke="#CA8A04" stroke-width="1.8" stroke-linejoin="round"/>`
+        icon: `<g class="p-ray-glow"><path d="M12 1.8v1.6M4.8 4.4l1.1 1.1M19.2 4.4l-1.1 1.1M2.8 10h1.7M19.5 10h1.7" stroke="#EAB308" stroke-width="1.9" stroke-linecap="round"/></g><path class="p-bulb-halo" d="M12 4.5a5.4 5.4 0 0 0-3.2 9.8c.6.4.9 1.1 1 1.8h4.4c.1-.7.4-1.4 1-1.8A5.4 5.4 0 0 0 12 4.5Z" fill="#FACC15" fill-opacity="0.32" stroke="#CA8A04" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.4 18.2h5.2M10.2 20.6h3.6" stroke="#475569" stroke-width="1.9" stroke-linecap="round"/>`
       },
       {
         id: "kipas", name: "Kipas", accepts: ["Listrik"], result: "Gerak", primary: "Gerak",
-        icon: `<circle cx="12" cy="12" r="2" fill="#0E3F82"/><path d="M12 10C10.5 6.5 12 3.5 14.5 4.2c1.6.5 1.6 3.5-2.5 5.8ZM14 12c3.5-1.5 6.5 0 5.8 2.5-.5 1.6-3.5 1.6-5.8-2.5ZM12 14c1.5 3.5 0 6.5-2.5 5.8-1.6-.5-1.6-3.5 2.5-5.8ZM10 12c-3.5 1.5-6.5 0-5.8-2.5.5-1.6 3.5-1.6 5.8 2.5Z" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-width="1.5"/>`
+        icon: `<circle cx="12" cy="12" r="8.6" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="2 2"/><g class="p-spin-center"><path d="M12 10.3C10.5 6.8 12 4 14.3 4.6c1.5.5 1.5 3.3-2.3 5.7ZM13.7 12c3.5-1.5 6.3 0 5.7 2.3-.5 1.5-3.3 1.5-5.7-2.3ZM12 13.7c1.5 3.5 0 6.3-2.3 5.7-1.5-.5-1.5-3.3 2.3-5.7ZM10.3 12c-3.5 1.5-6.3 0-5.7-2.3.5-1.5 3.3-1.5 5.7 2.3Z" fill="#10B981" fill-opacity="0.36" stroke="#059669" stroke-width="1.4"/></g><circle cx="12" cy="12" r="1.9" fill="#0E3F82"/>`
       },
       {
         id: "setrika", name: "Setrika", accepts: ["Listrik"], result: "Panas", primary: "Panas",
-        icon: `<path d="M5 17h14l-1.5-5.5a3 3 0 0 0-2.9-2.2H9L5 17Z" fill="#F43F5E" fill-opacity="0.2" stroke="#E11D48" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.3V7a2 2 0 0 1 2-2h4.5" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>`
+        icon: `<path d="M4.5 18.5h15l-1.5-5.2a3 3 0 0 0-2.9-2.2H8.8L4.5 18.5Z" fill="#F43F5E" fill-opacity="0.22" stroke="#E11D48" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 11V8.6a2 2 0 0 1 2-2h4" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/><path class="p-heat" d="M9 5.5c0-1.2.9-1.8.9-3" stroke="#F43F5E" stroke-width="1.6" stroke-linecap="round"/><path class="p-heat" style="animation-delay:0.25s" d="M13 5.2c0-1.2.9-1.8.9-3" stroke="#FB923C" stroke-width="1.6" stroke-linecap="round"/>`
       },
       {
         id: "radio", name: "Radio", accepts: ["Listrik"], result: "Bunyi", primary: "Bunyi",
-        icon: `<rect x="4" y="8" width="16" height="11" rx="2.5" fill="#8B5CF6" fill-opacity="0.2" stroke="#6D28D9" stroke-width="1.8"/><circle cx="9.5" cy="13.5" r="2.6" stroke="#6D28D9" stroke-width="1.6"/><path d="M15 11.5h2.5M15 14.5h2.5M7 8l9-3.5" stroke="#6D28D9" stroke-width="1.7" stroke-linecap="round"/>`
+        icon: `<rect x="3" y="8.5" width="14.5" height="10.5" rx="2.3" fill="#8B5CF6" fill-opacity="0.18" stroke="#6D28D9" stroke-width="1.8"/><circle cx="8.2" cy="13.8" r="2.5" stroke="#6D28D9" stroke-width="1.6"/><path d="M13 11.8h2M13 15h2M6 8.5l8-3.4" stroke="#6D28D9" stroke-width="1.6" stroke-linecap="round"/><path class="p-sound-wave" d="M19.2 11a3.2 3.2 0 0 1 0 5.5" stroke="#8B5CF6" stroke-width="1.8" stroke-linecap="round"/><path class="p-sound-wave" style="animation-delay:0.22s" d="M21 9.2a5.5 5.5 0 0 1 0 9" stroke="#A78BFA" stroke-width="1.6" stroke-linecap="round"/>`
       },
       {
         id: "pemanggang", name: "Pemanggang", accepts: ["Listrik", "Panas"], result: "Panas", primary: "Panas",
-        icon: `<rect x="4" y="9" width="16" height="10" rx="2.5" fill="#FB923C" fill-opacity="0.24" stroke="#EA580C" stroke-width="1.8"/><path d="M8 9V6.5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2V9M8 14h8" stroke="#EA580C" stroke-width="1.7" stroke-linecap="round"/>`
+        icon: `<rect x="4" y="10.5" width="16" height="9" rx="2.4" fill="#FB923C" fill-opacity="0.26" stroke="#EA580C" stroke-width="1.8"/><path d="M8 10.5V8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2.5M8 15h8" stroke="#EA580C" stroke-width="1.7" stroke-linecap="round"/><path class="p-heat" d="M9.5 4.8c0-1.1.8-1.6.8-2.6" stroke="#F43F5E" stroke-width="1.6" stroke-linecap="round"/><path class="p-heat" style="animation-delay:0.25s" d="M13.5 4.8c0-1.1.8-1.6.8-2.6" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round"/>`
       },
     ];
 
@@ -668,23 +697,23 @@
     }
 
     const SLOT_ANIM = {
-      matahari:   { cls: "anim-spin",    glow: "#FACC15", base: 9.0, min: 2.8 },
-      angin:      { cls: "anim-sway",    glow: "#14B8A6", base: 1.6, min: 0.42 },
-      air:        { cls: "anim-bob",     glow: "#0EA5E9", base: 1.4, min: 0.38 },
-      sepeda:     { cls: "anim-bob",     glow: "#10B981", base: 0.9, min: 0.26 },
-      baterai:    { cls: "anim-glow",    glow: "#F97316", base: 1.4, min: 0.55 },
-      api:        { cls: "anim-flicker", glow: "#F43F5E", base: 0.9, min: 0.30 },
-      panelsurya: { cls: "anim-glow",    glow: "#38BDF8", base: 1.6, min: 0.60 },
-      kincir:     { cls: "anim-spin",    glow: "#0D9488", base: 2.6, min: 0.45 },
-      turbin:     { cls: "anim-spin",    glow: "#0EA5E9", base: 2.4, min: 0.40 },
-      dinamo:     { cls: "anim-beat",    glow: "#3B82F6", base: 0.95, min: 0.30 },
-      kabel:      { cls: "anim-glow",    glow: "#3B82F6", base: 1.2, min: 0.40 },
-      tungku:     { cls: "anim-flicker", glow: "#F97316", base: 0.85, min: 0.30 },
-      bohlam:     { cls: "anim-glow",    glow: "#FACC15", base: 1.2, min: 0.45 },
-      kipas:      { cls: "anim-spin",    glow: "#10B981", base: 2.2, min: 0.32 },
-      setrika:    { cls: "anim-glow",    glow: "#F43F5E", base: 1.1, min: 0.42 },
-      radio:      { cls: "anim-beat",    glow: "#8B5CF6", base: 0.85, min: 0.32 },
-      pemanggang: { cls: "anim-glow",    glow: "#F97316", base: 1.1, min: 0.40 },
+      matahari:   { base: 8.5, min: 2.2 },
+      angin:      { base: 1.5, min: 0.42 },
+      air:        { base: 1.3, min: 0.35 },
+      sepeda:     { base: 2.0, min: 0.32 },
+      baterai:    { base: 1.6, min: 0.55 },
+      api:        { base: 0.85, min: 0.28 },
+      panelsurya: { base: 2.2, min: 0.72 },
+      kincir:     { base: 2.6, min: 0.38 },
+      turbin:     { base: 2.4, min: 0.36 },
+      dinamo:     { base: 1.8, min: 0.30 },
+      kabel:      { base: 0.95, min: 0.22 },
+      tungku:     { base: 1.3, min: 0.42 },
+      bohlam:     { base: 1.35, min: 0.42 },
+      kipas:      { base: 2.2, min: 0.28 },
+      setrika:    { base: 1.3, min: 0.42 },
+      radio:      { base: 1.15, min: 0.38 },
+      pemanggang: { base: 1.3, min: 0.42 },
     };
 
     function renderSlot(slotId, item, placeholder, isActive) {
@@ -699,11 +728,11 @@
         const cfg = SLOT_ANIM[item.id];
         const k = intensity / 100;
         const dur = (cfg.base - (cfg.base - cfg.min) * k).toFixed(2);
-        animCls = cfg.cls;
-        animStyle = `style="--anim-dur:${dur}s;--glow-c:${cfg.glow};"`;
+        animCls = "is-anim";
+        animStyle = `style="--anim-dur:${dur}s;"`;
       }
       el.innerHTML = `
-        <svg class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 ${animCls}" ${animStyle} viewBox="0 0 24 24" fill="none">${item.icon}</svg>
+        <svg class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 overflow-visible ${animCls}" ${animStyle} viewBox="0 0 24 24" fill="none">${item.icon}</svg>
         <span class="text-[10px] sm:text-xs font-extrabold text-wan-ink leading-tight mt-0.5">${item.name}</span>
       `;
     }
