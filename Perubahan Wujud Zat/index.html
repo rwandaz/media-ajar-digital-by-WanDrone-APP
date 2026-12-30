@@ -519,13 +519,16 @@
     let soundOn = true;
     let lastProcess = "Stabil";
     let lastMatterState = "Padat";
+    let meltProgress = 0;       // 0 = padat penuh, 1 = cair penuh
+    let boilProgress = 0;       // 0 = cair penuh, 1 = gas penuh
+    let sublimateProgress = 0;  // 0 = padat penuh, 1 = gas penuh (sublimasi)
     let tempHistory = [];
     let historyTimer = 0;
     let dropletAmount = 0; // 0..1 embun/kristal di tutup kaca
     let toastTimer = null;
     let audioCtx = null;
 
-    // Partikel mikroskop & efek uap wadah
+    // Partikel mikroskop & efek uap wadah (dengan ambang bertahap per partikel)
     const molecules = Array.from({ length: 30 }, (_, i) => ({
       x: 0.14 + (i % 6) * 0.14,
       y: 0.62 + Math.floor(i / 6) * 0.068,
@@ -534,6 +537,8 @@
       phase: Math.random() * Math.PI * 2,
       col: i % 6,
       row: Math.floor(i / 6),
+      threshold: 0.06 + (i / 29) * 0.88,
+      meltSeed: Math.random(),
     }));
 
     const vaporParticles = Array.from({ length: 28 }, () => ({
@@ -696,6 +701,53 @@
       doneEl.classList.toggle("inline-flex", isDone);
     }
 
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
+    }
+
+    function smoothstep(edge0, edge1, x) {
+      const t = clamp01((x - edge0) / Math.max(0.0001, edge1 - edge0));
+      return t * t * (3 - 2 * t);
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+    }
+
+    function lerpColor(hexA, hexB, t) {
+      const a = hexToRgb(hexA);
+      const b = hexToRgb(hexB);
+      const k = clamp01(t);
+      const r = Math.round(a[0] + (b[0] - a[0]) * k);
+      const g = Math.round(a[1] + (b[1] - a[1]) * k);
+      const bl = Math.round(a[2] + (b[2] - a[2]) * k);
+      return `rgb(${r}, ${g}, ${bl})`;
+    }
+
+    function getPhaseTargets(sub, temp) {
+      if (sub.sublimate) {
+        return {
+          melt: 0,
+          boil: 0,
+          sublimate: smoothstep(sub.melt - 8, sub.melt + 10, temp),
+        };
+      }
+      return {
+        melt: smoothstep(sub.melt - 4, sub.melt + 8, temp),
+        boil: smoothstep(sub.boil - 10, sub.boil + 8, temp),
+        sublimate: 0,
+      };
+    }
+
+    function syncPhaseToEquilibrium(sub, temp) {
+      const tgt = getPhaseTargets(sub, temp);
+      meltProgress = tgt.melt;
+      boilProgress = tgt.boil;
+      sublimateProgress = tgt.sublimate;
+    }
+
     function getMatterState(sub, temp) {
       if (sub.sublimate) return temp >= sub.melt ? "Gas" : "Padat";
       if (temp < sub.melt) return "Padat";
@@ -742,31 +794,52 @@
         elTempZone.className = "text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-800";
       }
 
+      const isTransitioning = activeSub.sublimate
+        ? (sublimateProgress > 0.04 && sublimateProgress < 0.96)
+        : ((meltProgress > 0.04 && meltProgress < 0.96) || (boilProgress > 0.04 && boilProgress < 0.96));
+
+      let stateLabel = `Wujud: ${state}`;
+      if (activeSub.sublimate && sublimateProgress > 0.04 && sublimateProgress < 0.96) {
+        stateLabel = delta >= 0 ? "Padat → Gas" : "Gas → Padat";
+      } else if (!activeSub.sublimate && boilProgress > 0.04 && boilProgress < 0.96) {
+        stateLabel = delta >= 0 ? "Cair → Gas" : "Gas → Cair";
+      } else if (!activeSub.sublimate && meltProgress > 0.04 && meltProgress < 0.96) {
+        stateLabel = delta >= 0 ? "Padat → Cair" : "Cair → Padat";
+      }
+
       const stateStyles = {
         Padat: "bg-sky-50 border-sky-200 text-sky-900",
         Cair: "bg-blue-50 border-blue-200 text-[#0E3F82]",
         Gas: "bg-amber-50 border-amber-300 text-amber-950",
       };
-      elBadgeState.className = `inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${stateStyles[state]}`;
-      elBadgeState.textContent = `Wujud: ${state}`;
+      elBadgeState.className = `inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
+        isTransitioning ? "bg-indigo-50 border-indigo-200 text-indigo-900" : stateStyles[state]
+      }`;
+      elBadgeState.textContent = stateLabel;
 
       let process = "Stabil";
       let heatLabel = "Suhu tetap";
       let heatClass = "bg-slate-100 border-slate-200 text-slate-600";
 
-      const isHeating = delta > 0.04;
-      const isCooling = delta < -0.04;
+      const isHeating = delta > 0.025;
+      const isCooling = delta < -0.025;
 
       if (activeSub.sublimate) {
-        if (state === "Gas" && lidOn) {
+        if (sublimateProgress > 0.04 && sublimateProgress < 0.96) {
+          process = delta >= 0 ? "Menyublim" : "Mengkristal";
+        } else if (state === "Gas" && lidOn) {
           process = isCooling ? "Mengkristal" : "Menyublim & Mengkristal";
-        } else if (state === "Gas" && (isHeating || Math.abs(displayTemp - activeSub.melt) < 12)) {
+        } else if (state === "Gas" && (isHeating || Math.abs(displayTemp - activeSub.melt) < 14)) {
           process = "Menyublim";
-        } else if (state === "Padat" && isCooling && Math.abs(displayTemp - activeSub.melt) < 12) {
+        } else if (state === "Padat" && isCooling && Math.abs(displayTemp - activeSub.melt) < 14) {
           process = "Mengkristal";
         }
       } else {
-        if (state === "Gas" && lidOn) {
+        if (boilProgress > 0.04 && boilProgress < 0.96) {
+          process = (delta < 0 || lidOn) ? "Mengembun" : "Menguap";
+        } else if (meltProgress > 0.04 && meltProgress < 0.96) {
+          process = delta >= 0 ? "Mencair" : "Membeku";
+        } else if (state === "Gas" && lidOn) {
           process = "Mengembun";
         } else if (lastMatterState === "Padat" && state === "Cair") {
           process = "Mencair";
@@ -778,9 +851,9 @@
           process = "Mengembun";
         } else if (state === "Gas") {
           process = "Menguap";
-        } else if (state === "Cair" && Math.abs(displayTemp - activeSub.melt) <= 6 && isHeating) {
+        } else if (state === "Cair" && Math.abs(displayTemp - activeSub.melt) <= 8 && isHeating) {
           process = "Mencair";
-        } else if (state === "Padat" && Math.abs(displayTemp - activeSub.melt) <= 6 && isCooling) {
+        } else if (state === "Padat" && Math.abs(displayTemp - activeSub.melt) <= 8 && isCooling) {
           process = "Membeku";
         }
       }
@@ -890,104 +963,157 @@
       roundRect(ctx, cx - 18, plateY + 9, 36, 4, 2);
       ctx.fill();
 
-      // Isi wadah berdasarkan wujud
+      // Isi wadah berdasarkan progres perubahan wujud (halus & bertahap)
       const innerX = bx + 6;
       const innerW = bw - 12;
       const innerBottom = by + bh - 6;
 
-      if (state === "Padat") {
-        // Balok padat tersusun rapi
-        const blockW = innerW * 0.28;
-        const blockH = bh * 0.19;
-        const shake = Math.max(0, (displayTemp - (activeSub.melt - 15)) / 20) * 0.9;
-        const cols = 3;
-        const rows = 2;
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const ox = Math.sin(t * 0.03 + r * 3 + c) * shake;
-            const x = innerX + 6 + c * (blockW + 4) + ox;
-            const y = innerBottom - (r + 1) * (blockH + 3) + (r === 1 ? 2 : 0);
-            ctx.fillStyle = activeSub.solidColor;
-            ctx.strokeStyle = activeSub.solidStroke;
-            ctx.lineWidth = 2;
-            roundRect(ctx, x, y, blockW, blockH, 6);
-            ctx.fill();
-            ctx.stroke();
-            // Highlight sudut atas
-            ctx.fillStyle = "rgba(255,255,255,0.45)";
-            roundRect(ctx, x + 4, y + 3, blockW * 0.55, 4, 2);
-            ctx.fill();
+      if (!activeSub.sublimate) {
+        // 1. Lapisan Cair (naik perlahan saat mencair, turun perlahan saat menguap)
+        const liqFraction = clamp01(meltProgress * (1 - boilProgress * 0.9));
+        if (liqFraction > 0.015) {
+          const liqH = Math.max(4, bh * 0.54 * liqFraction);
+          const liqTop = innerBottom - liqH;
+          const grad = ctx.createLinearGradient(0, liqTop, 0, innerBottom);
+          grad.addColorStop(0, activeSub.liquidColor);
+          grad.addColorStop(1, activeSub.liquidDark);
+          ctx.save();
+          ctx.globalAlpha = clamp01(0.2 + liqFraction * 0.8);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(innerX, innerBottom);
+          ctx.lineTo(innerX, liqTop);
+          const nearBoil = smoothstep(activeSub.boil - 26, activeSub.boil, displayTemp);
+          const waveAmp = 1.5 + nearBoil * 3.5 + boilProgress * 1.4;
+          for (let x = 0; x <= innerW; x += 6) {
+            const wy = liqTop + Math.sin(x * 0.06 + t * (0.004 + nearBoil * 0.005)) * waveAmp;
+            ctx.lineTo(innerX + x, wy);
+          }
+          ctx.lineTo(innerX + innerW, innerBottom);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          // Gelembung panas naik bertahap saat mendekati titik didih
+          if (nearBoil > 0.05 && liqH > 12) {
+            ctx.fillStyle = `rgba(255,255,255,${0.5 * nearBoil})`;
+            bubbles.forEach(b => {
+              b.y -= b.speed * (0.35 + nearBoil * 1.25);
+              if (b.y < 0) b.y = 1;
+              const bx2 = innerX + b.x * innerW;
+              const by2 = liqTop + 4 + b.y * (liqH - 8);
+              ctx.beginPath();
+              ctx.arc(bx2, by2, b.r * (0.5 + 0.5 * nearBoil), 0, Math.PI * 2);
+              ctx.fill();
+            });
           }
         }
-      } else if (state === "Cair") {
-        const liqH = bh * 0.52;
-        const liqTop = innerBottom - liqH;
-        const grad = ctx.createLinearGradient(0, liqTop, 0, innerBottom);
-        grad.addColorStop(0, activeSub.liquidColor);
-        grad.addColorStop(1, activeSub.liquidDark);
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(innerX, innerBottom);
-        ctx.lineTo(innerX, liqTop);
-        const waveAmp = displayTemp >= activeSub.boil - 18 ? 4.5 : 2;
-        for (let x = 0; x <= innerW; x += 6) {
-          const wy = liqTop + Math.sin(x * 0.06 + t * 0.006) * waveAmp;
-          ctx.lineTo(innerX + x, wy);
-        }
-        ctx.lineTo(innerX + innerW, innerBottom);
-        ctx.closePath();
-        ctx.fill();
 
-        // Gelembung panas saat mendekati titik didih
-        if (displayTemp >= activeSub.boil - 25) {
-          const intensity = Math.min(1, (displayTemp - (activeSub.boil - 25)) / 25);
-          ctx.fillStyle = `rgba(255,255,255,${0.45 * intensity})`;
-          bubbles.forEach(b => {
-            b.y -= b.speed * (0.4 + intensity * 1.1);
-            if (b.y < 0) b.y = 1;
-            const bx2 = innerX + b.x * innerW;
-            const by2 = liqTop + 6 + b.y * (liqH - 12);
+        // 2. Balok Padat (menyusut, membulat, dan memudar bertahap saat mencair)
+        const solidAmount = clamp01(1 - meltProgress);
+        if (solidAmount > 0.02) {
+          const baseBlockW = innerW * 0.28;
+          const baseBlockH = bh * 0.19;
+          const scale = 0.22 + 0.78 * Math.pow(solidAmount, 0.72);
+          const blockW = baseBlockW * scale;
+          const blockH = baseBlockH * scale;
+          const cornerR = 6 + (1 - solidAmount) * 6;
+          const shake = Math.max(0, (displayTemp - (activeSub.melt - 16)) / 20) * 1.05;
+          const cols = 3;
+          const rows = 2;
+          const solidAlpha = clamp01(Math.pow(solidAmount, 0.55));
+          const sinkOffset = (1 - solidAmount) * 10;
+
+          ctx.save();
+          ctx.globalAlpha = solidAlpha;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const ox = Math.sin(t * 0.03 + r * 3 + c) * shake;
+              const slotX = innerX + 6 + c * (baseBlockW + 4) + (baseBlockW - blockW) / 2;
+              const x = slotX + ox;
+              const y = innerBottom - (r + 1) * (blockH + 3) + (r === 1 ? 2 : 0) + sinkOffset * r * 0.4;
+              ctx.fillStyle = activeSub.solidColor;
+              ctx.strokeStyle = activeSub.solidStroke;
+              ctx.lineWidth = 1.8;
+              roundRect(ctx, x, y, blockW, blockH, Math.min(cornerR, blockH * 0.45));
+              ctx.fill();
+              ctx.stroke();
+              // Highlight sudut atas
+              ctx.fillStyle = "rgba(255,255,255,0.45)";
+              roundRect(ctx, x + 3, y + 2.5, blockW * 0.52, Math.max(2, blockH * 0.18), 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+        }
+
+        // 3. Uap / Gas (muncul tipis sebelum mendidih lalu makin pekat bertahap)
+        const vaporIntensity = clamp01(
+          Math.max(boilProgress, smoothstep(activeSub.boil - 20, activeSub.boil + 4, displayTemp) * 0.45)
+        );
+        if (vaporIntensity > 0.03) {
+          const activeCount = Math.max(4, Math.round(vaporParticles.length * vaporIntensity));
+          vaporParticles.forEach((v, idx) => {
+            v.y -= v.speed * (lidOn ? 0.52 : 0.95) * (0.55 + vaporIntensity * 0.7);
+            v.x += v.drift;
+            if (v.x < 0.08 || v.x > 0.92) v.drift *= -1;
+            const topBound = lidOn ? 0.08 : -0.32;
+            if (v.y < topBound) {
+              v.y = 0.88;
+              v.x = 0.14 + Math.random() * 0.72;
+            }
+            if (idx >= activeCount) return;
+            const vx = innerX + v.x * innerW;
+            const vy = by + v.y * bh;
+            ctx.fillStyle = activeSub.id === "cokelat" ? "rgba(254, 243, 199, 0.58)" : "rgba(186, 230, 253, 0.62)";
+            ctx.globalAlpha = v.alpha * vaporIntensity * (v.y < 0 ? 0.5 : 0.92);
             ctx.beginPath();
-            ctx.arc(bx2, by2, b.r * (0.6 + 0.4 * intensity), 0, Math.PI * 2);
+            ctx.arc(vx, vy, v.r * (0.65 + vaporIntensity * 0.45), 0, Math.PI * 2);
             ctx.fill();
           });
+          ctx.globalAlpha = 1;
         }
       } else {
-        // Wujud Gas: sisa tipis di dasar + partikel uap memenuhi/naik
-        if (!activeSub.sublimate) {
-          ctx.fillStyle = activeSub.liquidColor;
-          ctx.globalAlpha = 0.25;
-          roundRect(ctx, innerX + 2, innerBottom - 16, innerW - 4, 15, 4);
-          ctx.fill();
-          ctx.globalAlpha = 1;
-        } else {
-          ctx.fillStyle = activeSub.solidColor;
-          ctx.strokeStyle = activeSub.solidStroke;
-          ctx.globalAlpha = 0.6;
-          roundRect(ctx, cx - 22, innerBottom - 18, 44, 16, 5);
-          ctx.fill();
-          ctx.stroke();
+        // Sublimasi bertahap (Padat ↔ Gas langsung tanpa mencair)
+        const solidAmount = clamp01(1 - sublimateProgress * 0.74);
+        const scale = 0.4 + 0.6 * solidAmount;
+        const bwSub = innerW * 0.68 * scale;
+        const bhSub = bh * 0.24 * scale;
+        ctx.save();
+        ctx.globalAlpha = clamp01(0.35 + solidAmount * 0.65);
+        ctx.fillStyle = activeSub.solidColor;
+        ctx.strokeStyle = activeSub.solidStroke;
+        ctx.lineWidth = 2;
+        roundRect(ctx, cx - bwSub / 2, innerBottom - bhSub - 2, bwSub, bhSub, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.45)";
+        roundRect(ctx, cx - bwSub / 2 + 5, innerBottom - bhSub + 2, bwSub * 0.45, Math.max(2, bhSub * 0.18), 2);
+        ctx.fill();
+        ctx.restore();
+
+        if (sublimateProgress > 0.03) {
+          const activeCount = Math.max(4, Math.round(vaporParticles.length * sublimateProgress));
+          vaporParticles.forEach((v, idx) => {
+            v.y -= v.speed * (lidOn ? 0.52 : 0.98) * (0.55 + sublimateProgress * 0.7);
+            v.x += v.drift;
+            if (v.x < 0.08 || v.x > 0.92) v.drift *= -1;
+            const topBound = lidOn ? 0.08 : -0.32;
+            if (v.y < topBound) {
+              v.y = 0.88;
+              v.x = 0.16 + Math.random() * 0.68;
+            }
+            if (idx >= activeCount) return;
+            const vx = innerX + v.x * innerW;
+            const vy = by + v.y * bh;
+            ctx.fillStyle = "rgba(224, 242, 254, 0.7)";
+            ctx.globalAlpha = v.alpha * sublimateProgress * (v.y < 0 ? 0.5 : 0.92);
+            ctx.beginPath();
+            ctx.arc(vx, vy, v.r * (0.65 + sublimateProgress * 0.4), 0, Math.PI * 2);
+            ctx.fill();
+          });
           ctx.globalAlpha = 1;
         }
-
-        vaporParticles.forEach(v => {
-          v.y -= v.speed * (lidOn ? 0.55 : 1.15);
-          v.x += v.drift;
-          if (v.x < 0.08 || v.x > 0.92) v.drift *= -1;
-          const topBound = lidOn ? 0.08 : -0.32;
-          if (v.y < topBound) {
-            v.y = 0.9;
-            v.x = 0.14 + Math.random() * 0.72;
-          }
-          const vx = innerX + v.x * innerW;
-          const vy = by + v.y * bh;
-          ctx.fillStyle = activeSub.id === "cokelat" ? "rgba(254, 243, 199, 0.55)" : "rgba(186, 230, 253, 0.58)";
-          ctx.globalAlpha = v.alpha * (v.y < 0 ? 0.55 : 0.95);
-          ctx.beginPath();
-          ctx.arc(vx, vy, v.r, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        ctx.globalAlpha = 1;
       }
 
       // Gelas beaker kaca (foreground outline + kilap)
@@ -1142,52 +1268,92 @@
         ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
       }
 
-      const color =
-        state === "Padat" ? activeSub.particleSolid :
-        state === "Cair" ? activeSub.particleLiquid :
-        activeSub.particleGas;
+      molecules.forEach(m => {
+        const tx = 0.24 + m.col * 0.104;
+        const ty = 0.42 + m.row * 0.115;
+        let pColor;
+        let radius;
 
-      molecules.forEach((m, i) => {
-        if (state === "Padat") {
-          const tx = 0.24 + m.col * 0.104;
-          const ty = 0.42 + m.row * 0.115;
-          m.x += (tx - m.x) * 0.12 + Math.sin(t * 0.03 + m.phase) * 0.0028;
-          m.y += (ty - m.y) * 0.12 + Math.cos(t * 0.034 + m.phase) * 0.0028;
-        } else if (state === "Cair") {
-          m.vx += (Math.random() - 0.5) * 0.0024;
-          m.vy += (Math.random() - 0.5) * 0.0024 + 0.0005;
-          m.vx *= 0.94;
-          m.vy *= 0.94;
-          m.x += m.vx;
-          m.y += m.vy;
-          if (m.x < 0.08) { m.x = 0.08; m.vx *= -0.7; }
-          if (m.x > 0.92) { m.x = 0.92; m.vx *= -0.7; }
-          if (m.y < 0.36) { m.y = 0.36; m.vy = Math.abs(m.vy) * 0.7; }
-          if (m.y > 0.90) { m.y = 0.90; m.vy = -Math.abs(m.vy) * 0.7; }
-        } else {
-          const sp = 0.011 + Math.max(0, (displayTemp - 30) / 100) * 0.008;
-          if (Math.hypot(m.vx, m.vy) < 0.006) {
-            const ang = Math.random() * Math.PI * 2;
-            m.vx = Math.cos(ang) * sp;
-            m.vy = Math.sin(ang) * sp;
+        if (activeSub.sublimate) {
+          // Tiap partikel terlepas bertahap dari susunan padat ke gas
+          const localGas = smoothstep(m.threshold - 0.18, m.threshold + 0.18, sublimateProgress);
+          const latticeX = tx + Math.sin(t * 0.03 + m.phase) * 0.0028;
+          const latticeY = ty + Math.cos(t * 0.034 + m.phase) * 0.0028;
+
+          if (localGas > 0.05) {
+            const sp = (0.008 + Math.max(0, (displayTemp - 20) / 100) * 0.008) * (0.45 + localGas * 0.65);
+            if (Math.hypot(m.vx, m.vy) < 0.004) {
+              const ang = Math.random() * Math.PI * 2;
+              m.vx = Math.cos(ang) * sp;
+              m.vy = Math.sin(ang) * sp;
+            }
+            m.x += (latticeX - m.x) * (0.12 * (1 - localGas)) + m.vx * localGas;
+            m.y += (latticeY - m.y) * (0.12 * (1 - localGas)) + m.vy * localGas;
+            if (m.x < 0.06 || m.x > 0.94) m.vx *= -1;
+            if (m.y < 0.08 || m.y > 0.92) m.vy *= -1;
+            m.x = Math.max(0.06, Math.min(0.94, m.x));
+            m.y = Math.max(0.08, Math.min(0.92, m.y));
+          } else {
+            m.x += (latticeX - m.x) * 0.12;
+            m.y += (latticeY - m.y) * 0.12;
           }
-          m.x += m.vx;
-          m.y += m.vy;
-          if (m.x < 0.06 || m.x > 0.94) m.vx *= -1;
-          if (m.y < 0.08 || m.y > 0.92) m.vy *= -1;
-          m.x = Math.max(0.06, Math.min(0.94, m.x));
-          m.y = Math.max(0.08, Math.min(0.92, m.y));
+          pColor = lerpColor(activeSub.particleSolid, activeSub.particleGas, localGas);
+          radius = 7 - localGas * 1.5;
+        } else {
+          const localLiq = smoothstep(m.threshold - 0.2, m.threshold + 0.18, meltProgress);
+          const localGas = smoothstep(m.threshold - 0.2, m.threshold + 0.18, boilProgress);
+          const vib = 0.0025 + Math.max(0, (displayTemp - (activeSub.melt - 15)) / 30) * 0.0025;
+          const latticeX = tx + Math.sin(t * 0.03 + m.phase) * vib;
+          const latticeY = ty + Math.cos(t * 0.034 + m.phase) * vib;
+
+          if (localGas > 0.06) {
+            // Gas: bergerak makin cepat & bebas ke seluruh kotak
+            const sp = 0.009 + Math.max(0, (displayTemp - 30) / 100) * 0.009;
+            if (Math.hypot(m.vx, m.vy) < 0.005) {
+              const ang = Math.random() * Math.PI * 2;
+              m.vx = Math.cos(ang) * sp;
+              m.vy = Math.sin(ang) * sp;
+            }
+            m.x += m.vx * (0.45 + 0.65 * localGas);
+            m.y += m.vy * (0.45 + 0.65 * localGas);
+            if (m.x < 0.06 || m.x > 0.94) m.vx *= -1;
+            if (m.y < 0.08 || m.y > 0.92) m.vy *= -1;
+            m.x = Math.max(0.06, Math.min(0.94, m.x));
+            m.y = Math.max(0.08, Math.min(0.92, m.y));
+          } else if (localLiq > 0.06) {
+            // Transisi Padat ↔ Cair: melonggar perlahan lalu mengalir di area bawah
+            m.vx += (Math.random() - 0.5) * (0.0026 * localLiq);
+            m.vy += (Math.random() - 0.5) * (0.0026 * localLiq) + 0.00045 * localLiq;
+            m.vx *= 0.94;
+            m.vy *= 0.94;
+            const pull = 0.12 * (1 - localLiq);
+            m.x += (latticeX - m.x) * pull + m.vx * localLiq;
+            m.y += (latticeY - m.y) * pull + m.vy * localLiq;
+            if (m.x < 0.08) { m.x = 0.08; m.vx *= -0.7; }
+            if (m.x > 0.92) { m.x = 0.92; m.vx *= -0.7; }
+            if (m.y < 0.36) { m.y = 0.36; m.vy = Math.abs(m.vy) * 0.7; }
+            if (m.y > 0.90) { m.y = 0.90; m.vy = -Math.abs(m.vy) * 0.7; }
+          } else {
+            // Padat: tetap rapi bergetar di kisi
+            m.x += (latticeX - m.x) * 0.12;
+            m.y += (latticeY - m.y) * 0.12;
+          }
+
+          pColor = localGas > 0.02
+            ? lerpColor(activeSub.particleLiquid, activeSub.particleGas, localGas)
+            : lerpColor(activeSub.particleSolid, activeSub.particleLiquid, localLiq);
+          radius = 7 - localGas * 1.5;
         }
 
         const px = m.x * w;
         const py = m.y * h;
-        ctx.fillStyle = color;
+        ctx.fillStyle = pColor;
         ctx.beginPath();
-        ctx.arc(px, py, state === "Gas" ? 5.5 : 7, 0, Math.PI * 2);
+        ctx.arc(px, py, radius, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = "rgba(255,255,255,0.42)";
         ctx.beginPath();
-        ctx.arc(px - 2, py - 2, 2.2, 0, Math.PI * 2);
+        ctx.arc(px - 2, py - 2, Math.max(1.6, radius * 0.31), 0, Math.PI * 2);
         ctx.fill();
       });
     }
@@ -1267,11 +1433,24 @@
     // ========================================================================
     // MAIN 60 FPS LOOP
     // ========================================================================
+    function moveToward(curr, target, maxStep) {
+      if (Math.abs(target - curr) <= maxStep) return target;
+      return curr + Math.sign(target - curr) * maxStep;
+    }
+
     function tick(t) {
       prevDisplayTemp = displayTemp;
-      displayTemp += (targetTemp - displayTemp) * 0.08;
-      if (Math.abs(targetTemp - displayTemp) < 0.05) displayTemp = targetTemp;
+      const rawStep = (targetTemp - displayTemp) * 0.032;
+      const clampedStep = Math.max(-1.05, Math.min(1.05, rawStep));
+      displayTemp += clampedStep;
+      if (Math.abs(targetTemp - displayTemp) < 0.04) displayTemp = targetTemp;
       const delta = displayTemp - prevDisplayTemp;
+
+      // Perbarui progres perubahan wujud secara halus & bertahap (~2.5-3.5 detik penuh)
+      const phaseTargets = getPhaseTargets(activeSub, displayTemp);
+      meltProgress = moveToward(meltProgress, phaseTargets.melt, 0.0075);
+      boilProgress = moveToward(boilProgress, phaseTargets.boil, 0.0068);
+      sublimateProgress = moveToward(sublimateProgress, phaseTargets.sublimate, 0.0065);
 
       const state = getMatterState(activeSub, displayTemp);
       updateStatusBadges(state, delta);
@@ -1311,6 +1490,7 @@
       if (!found) return;
       activeSub = found;
       dropletAmount = 0;
+      syncPhaseToEquilibrium(activeSub, displayTemp);
       playTone(620, 0.07, "triangle", 0.045);
       renderSubstances();
       drawChart();
@@ -1360,6 +1540,7 @@
       elSlider.value = "-10";
       lidOn = false;
       dropletAmount = 0;
+      syncPhaseToEquilibrium(activeSub, displayTemp);
       tempHistory = Array(10).fill(-10);
       renderSubstances();
       renderLidBtn();
@@ -1375,6 +1556,7 @@
 
     // Init
     tempHistory = Array(10).fill(-10);
+    syncPhaseToEquilibrium(activeSub, displayTemp);
     renderSubstances();
     renderLidBtn();
     renderMissionUI();
