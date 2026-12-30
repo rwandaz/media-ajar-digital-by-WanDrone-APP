@@ -86,6 +86,10 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - **SEMUA** ikon mata pelajaran, tombol, tab, kartu, alat ukur, benda eksperimen, dan ilustrasi objek di **portal maupun di dalam setiap modul media ajar** **WAJIB** menggunakan gaya **inline SVG dual-tone geometris khas WanDrone APP** (soft fill `fill-opacity: 0.14–0.28`, stroke tegas & membulat `stroke-width: 1.7–2.1`, `round` cap/join, serta aksen emas **`#F59E0B`**).
     - **Dilarang** mencampur **emoji bawaan OS** (`⚡`, `🔋`, `💡`, `🛠️`, `🏆`, `🎉`, dll.), ikon dari library berbeda yang tidak serasi, atau gambar objek bergaya kartun acak pada antarmuka utama dan komponen simulasi.
     - Pastikan seluruh objek visual mengikuti palet ekosistem Kemendikdasmen SiMenulis (`#0E3F82`, `#0F4593`, `#1D4ED8`, `#0D9488`, `#059669`, `#F59E0B`, `#64748B`) agar tampil tajam dan seragam di Windows, macOS, Android, maupun iOS.
+17. **Mengajarkan Konsep dari yang Termudah Melalui Visualisasi:**
+    - Setiap media ajar digital **WAJIB mengajarkan konsep inti secara bertahap mulai dari yang paling mudah dipahami**, sehingga siswa mengerti *mengapa* suatu fenomena terjadi lewat **visualisasi interaktif aplikasi**, bukan langsung melempar istilah rumit atau soal sulit.
+    - Sediakan **panduan konsep singkat & visual** (mis. panel **"Konsep Dasar — Mulai dari Sini"** 3 langkah: *ide paling sederhana → amati perubahan visual → coba sendiri di simulasi*) yang mudah dibuka tanpa menutupi area kerja utama.
+    - Urutan contoh, misi (`Dasar` → `Menengah` → `Mahir`), dan kontrol awal wajib dimulai dari **kasus paling konkret dan mudah berhasil** agar menumbuhkan rasa percaya diri siswa sejak detik pertama.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -104,4 +108,5 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan setiap modul aktif memiliki SFX interaktif lengkap (Web Audio API) beserta tombol toggle suara di header.
 - [ ] Pastikan seluruh interaksi (tombol, slider, drag/geser kanvas) bekerja penuh di desktop (mouse) maupun HP (layar sentuh) tanpa overflow atau elemen terpotong.
 - [ ] Pastikan seluruh ikon, alat, dan objek visual memakai inline SVG dual-tone konsisten khas WanDrone APP (tanpa emoji OS).
+- [ ] Pastikan media ajar mengajarkan konsep secara bertahap dari yang termudah lewat visualisasi aplikasi (panel konsep singkat + alur belajar `Dasar` → `Menengah` → `Mahir`).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
