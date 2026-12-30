@@ -62,6 +62,13 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - Setiap sesi latihan **mengacak (*roll random*) 5 soal tanpa duplikasi** dari bank 50 soal. Saat siswa mengulang latihan, sistem kembali mengacak 5 soal baru.
     - **Alur interaktif wajib:** soal ditampilkan untuk dijawab siswa → setelah menjawab (atau saat selesai), tampilkan **kunci jawaban yang benar** beserta **penjelasan/pembahasan konsep singkat** mengapa jawaban tersebut benar → di akhir sesi tampilkan ringkasan skor dan tombol ulangi latihan.
     - Kualitas soal wajib selaras dengan Aturan no. 10: memicu pemahaman dan penalaran siswa SD (Fase A–C), bukan hafalan dangkal.
+12. **Kesesuaian Misi & Soal dengan Fase dan Tingkat Berpikir Kelas (Wajib):**
+    - Setiap misi, tantangan, dan soal kuis **WAJIB disesuaikan dengan Fase dan tingkat berpikir siswa SD pada kelas sasaran modul**:
+      - **Fase A (Kelas 1–2 SD):** bahasa sangat sederhana dengan kalimat pendek, konkret dan dekat dengan kehidupan sehari-hari anak, fokus pada mengenali, mengelompokkan, membandingkan sederhana, serta mencoba langsung dengan sedikit langkah (ranah berpikir dasar/konkret).
+      - **Fase B (Kelas 3–4 SD):** penalaran sebab-akibat sederhana, membandingkan sifat atau pola, eksperimen terarah, dan penerapan pada kasus nyata yang akrab bagi anak (pemahaman & penerapan).
+      - **Fase C (Kelas 5–6 SD):** pemecahan masalah multi-langkah, analisis data/grafik/pengukuran, diagnosis penyebab masalah, serta membandingkan strategi atau solusi alternatif (penerapan, analisis, hingga evaluasi sederhana).
+    - **Dilarang** membuat soal/misi yang terlalu abstrak atau melampaui perkembangan usia kelas sasaran, maupun sebaliknya terlalu mudah/kekanak-kanakan untuk fase yang lebih tinggi.
+    - Bahasa, istilah ilmiah, panjang teks soal, dan tingkat kesulitan `Dasar` / `Menengah` / `Mahir` wajib mencerminkan rentang kemampuan fase tersebut (bukan menyamaratakan standar antar fase).
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -75,4 +82,5 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan tidak ada file pratinjau sementara (`preview-*.html`) yang tertinggal di root.
 - [ ] Pastikan setiap modul aktif memiliki game/tantangan yang menantang, bertahap, dan memicu anak berpikir dengan umpan balik konseptual.
 - [ ] Pastikan setiap modul aktif memiliki Kuis Interaktif berisi 5 soal acak dari bank minimal 50 soal unik lengkap dengan kunci jawaban & pembahasan.
+- [ ] Pastikan seluruh misi dan soal kuis sesuai dengan Fase (A/B/C), rentang kelas, bahasa, dan tingkat berpikir siswa sasaran.
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
