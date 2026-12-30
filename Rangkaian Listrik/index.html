@@ -91,6 +91,10 @@
             <span class="tab-icon">🏆</span>
             <span class="tab-label"><span class="tab-text-full">Tantangan Misi</span><span class="tab-text-short">Misi</span></span>
           </button>
+          <button id="tab-quiz" class="tab-btn tab-btn-quiz" title="Kuis Interaktif 5 Soal Acak dari 50 Soal">
+            <span class="tab-icon">📝</span>
+            <span class="tab-label"><span class="tab-text-full">Kuis 5/50</span><span class="tab-text-short">Kuis</span></span>
+          </button>
         </div>
 
         <!-- Flow Mode Switcher: Elektron vs Arus vs Mati -->
@@ -125,14 +129,19 @@
 
     <!-- Mission Banner (Visible in Mission Mode) -->
     <div id="mission-bar" class="mission-bar hidden">
-      <div class="mission-info">
-        <span class="mission-badge" id="mission-badge">Misi 1</span>
-        <span class="mission-text" id="mission-text">Hubungkan kabel dari baterai ke bohlam agar menyala!</span>
+      <div class="mission-bar-top">
+        <div class="mission-info">
+          <span class="mission-badge" id="mission-badge">Misi 1/8</span>
+          <span class="mission-level" id="mission-level">Dasar</span>
+          <span class="mission-text" id="mission-text">Misi</span>
+        </div>
+        <div class="mission-nav">
+          <button id="btn-mission-hint" class="btn-sm btn-hint" title="Tampilkan Petunjuk Bertahap">💡 <span class="mission-nav-full">Petunjuk</span><span class="mission-nav-short">Hint</span></button>
+          <button id="btn-prev-mission" class="btn-sm" title="Misi Sebelumnya">◀ <span class="mission-nav-full">Lalu</span><span class="mission-nav-short">Lalu</span></button>
+          <button id="btn-next-mission" class="btn-sm btn-accent" title="Misi Berikutnya"><span class="mission-nav-full">Lanjut</span><span class="mission-nav-short">Lanjut</span> ▶</button>
+        </div>
       </div>
-      <div class="mission-nav">
-        <button id="btn-prev-mission" class="btn-sm" title="Misi Sebelumnya">◀ <span class="mission-nav-full">Misi Lalu</span><span class="mission-nav-short">Lalu</span></button>
-        <button id="btn-next-mission" class="btn-sm btn-accent" title="Misi Berikutnya"><span class="mission-nav-full">Misi Berikut</span><span class="mission-nav-short">Lanjut</span> ▶</button>
-      </div>
+      <div id="mission-hint-box" class="mission-hint-box hidden"></div>
     </div>
 
     <!-- Status Toast Bar -->
@@ -547,9 +556,26 @@
         <div class="celebrate-badge">🎉 HEBAT SEKALI! 🎉</div>
         <h2 id="celebrate-title">Misi Berhasil Diselesaikan!</h2>
         <p id="celebrate-desc">Kamu berhasil merakit rangkaian listrik dengan sempurna!</p>
+        <div id="celebrate-explain" class="celebrate-explain"></div>
         <div class="modal-footer">
+          <button id="btn-close-mission-modal" class="btn-modal-secondary">Amati Lagi</button>
           <button id="btn-next-mission-modal" class="btn-modal-action">Lanjut Misi Berikutnya 🚀</button>
         </div>
+      </div>
+    </div>
+
+    <!-- Modal Dialog: Kuis Interaktif (5 Soal Acak dari Bank 50 Soal) -->
+    <div id="modal-quiz" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+      <div class="modal-card modal-quiz-card">
+        <div class="modal-header">
+          <div>
+            <h2 id="quiz-title">📝 Kuis Rangkaian Listrik</h2>
+            <div class="quiz-subtitle">5 soal acak dari bank <span id="quiz-bank-count">50</span> soal</div>
+          </div>
+          <button class="modal-close" id="btn-close-quiz" aria-label="Tutup Kuis">✖</button>
+        </div>
+        <div class="modal-body quiz-body" id="quiz-body"></div>
+        <div class="modal-footer quiz-footer" id="quiz-footer"></div>
       </div>
     </div>
 
@@ -557,6 +583,7 @@
     <div id="drag-ghost" class="drag-ghost hidden"></div>
   </div>
 
+  <script src="quiz-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

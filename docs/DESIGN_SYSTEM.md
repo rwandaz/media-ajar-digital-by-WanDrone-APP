@@ -52,6 +52,8 @@ Setiap aplikasi simulasi yang ditambahkan ke repositori ini **WAJIB** mengikuti 
 3. **Favicon Bersama:** sertakan `<link rel="icon" type="image/svg+xml" href="../favicon.svg">`.
 4. **Aksesibilitas & Sentuh HP:** seluruh tombol interaktif memiliki area sentuh nyaman, tanpa overflow horizontal di `360–390px`, dan tanpa ketergantungan backend/login/data pribadi siswa.
 5. **Registrasi di Portal:** setelah modul selesai diuji, ubah `status: "live"` dan isi `url: "NamaFolder/"` di `index.html`, lalu perbarui status di `docs/KATALOG_MEDIA_AJAR.md`.
+6. **Game & Tantangan Memicu Berpikir:** setiap game atau misi interaktif dalam modul wajib menantang (bukan sekadar klik acak/hafalan pasif), memakai tingkat kesulitan bertahap, melibatkan penalaran sebab-akibat/strategi/eksperimen, dan memberi umpan balik konseptual tanpa langsung membocorkan jawaban.
+7. **Soal Latihan / Kuis Interaktif Wajib:** setiap modul wajib menyediakan kuis interaktif mandiri yang mengambil **5 soal acak (tanpa duplikasi)** dari **bank minimal 50 soal unik** di dalam modul; setiap soal yang dijawab menampilkan **kunci jawaban + pembahasan singkat**, serta skor akhir dan tombol ulangi (acak ulang 5 soal).
 
 ## 5. Aturan Bahasa & Tag Status
 - Gunakan hanya **`Tersedia`** (untuk modul live) dan **`Segera Hadir`** (untuk modul rencana) sebagai tag status, dilengkapi tag prioritas **`Gelombang 1` / `Gelombang 2` / `Gelombang 3`**.

@@ -51,6 +51,17 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 9. **Deployment & Alur Rilis:**
    - Deployment terhubung otomatis melalui **Cloudflare Pages** dari branch `main` ke **`https://belajar.wandrone.web.id/`**.
    - Jangan commit rahasia, token, `.env*`, atau file lokal sementara.
+10. **Game & Tantangan Wajib Menantang dan Memicu Anak Berpikir:**
+    - Setiap game, misi, atau tantangan di dalam media ajar digital **WAJIB dirancang menantang dan memicu anak berpikir** (bukan sekadar klik acak, hafalan pasif, atau terlalu mudah ditebak).
+    - Libatkan elemen **pemecahan masalah, penalaran sebab-akibat, pengambilan keputusan, strategi, atau eksperimen coba-uji** sesuai tahap perkembangan siswa SD (Fase A–C).
+    - Gunakan **tingkat kesulitan bertahap** (mulai dari pemahaman dasar menuju tantangan lebih kompleks/kasus nyata) dan berikan **umpan balik yang menjelaskan alasan/konsep** ketika jawaban benar maupun keliru, bukan sekadar "Benar/Salah".
+    - Hindari petunjuk yang langsung membocorkan jawaban; beri petunjuk (*hint*) bertahap hanya jika anak membutuhkannya agar proses berpikir tetap terjadi.
+11. **Soal Latihan / Kuis Interaktif Wajib di Setiap Media Ajar (5 Acak dari Bank 50 Soal):**
+    - **SETIAP** media ajar digital **WAJIB** menyediakan fitur **Soal Latihan / Kuis Interaktif** mandiri (tanpa backend/login) yang mudah diakses dari antarmuka modul.
+    - Setiap media ajar **WAJIB** memiliki **database/bank minimal 50 soal unik** sesuai materi & CP modul tersebut.
+    - Setiap sesi latihan **mengacak (*roll random*) 5 soal tanpa duplikasi** dari bank 50 soal. Saat siswa mengulang latihan, sistem kembali mengacak 5 soal baru.
+    - **Alur interaktif wajib:** soal ditampilkan untuk dijawab siswa → setelah menjawab (atau saat selesai), tampilkan **kunci jawaban yang benar** beserta **penjelasan/pembahasan konsep singkat** mengapa jawaban tersebut benar → di akhir sesi tampilkan ringkasan skor dan tombol ulangi latihan.
+    - Kualitas soal wajib selaras dengan Aturan no. 10: memicu pemahaman dan penalaran siswa SD (Fase A–C), bukan hafalan dangkal.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -62,4 +73,6 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan pencarian, filter mapel/fase/prioritas/status, mode kartu/daftar, dan modal detail bebas error console.
 - [ ] Pastikan tidak ada overflow horizontal di layar ponsel (`~390px`).
 - [ ] Pastikan tidak ada file pratinjau sementara (`preview-*.html`) yang tertinggal di root.
+- [ ] Pastikan setiap modul aktif memiliki game/tantangan yang menantang, bertahap, dan memicu anak berpikir dengan umpan balik konseptual.
+- [ ] Pastikan setiap modul aktif memiliki Kuis Interaktif berisi 5 soal acak dari bank minimal 50 soal unik lengkap dengan kunci jawaban & pembahasan.
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.

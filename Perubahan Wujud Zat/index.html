@@ -182,7 +182,10 @@
             Lab Bebas
           </button>
           <button id="tab-missions" type="button" role="tab" aria-selected="false" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap">
-            Misi <span id="mission-progress-pill" class="font-mono text-[10px] opacity-85 ml-0.5">0/6</span>
+            Misi <span id="mission-progress-pill" class="font-mono text-[10px] opacity-85 ml-0.5">0/8</span>
+          </button>
+          <button id="tab-quiz" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-emerald-700 hover:bg-emerald-50 text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap">
+            Kuis <span class="font-mono text-[10px] opacity-80 ml-0.5">5</span>
           </button>
         </div>
 
@@ -207,22 +210,29 @@
 
   <!-- Banner Tantangan Misi (muncul hanya di mode Misi) -->
   <div id="mission-bar" class="hidden bg-amber-50 border-b border-amber-300 shrink-0">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-      <div class="flex items-start sm:items-center gap-2.5 min-w-0">
-        <span id="mission-badge" class="inline-flex items-center shrink-0 rounded-lg bg-amber-500 text-white px-2.5 py-1 text-[11px] font-extrabold font-mono">Misi 1/6</span>
-        <div class="min-w-0">
-          <div id="mission-title" class="font-display font-bold text-xs sm:text-sm text-amber-950 leading-tight"></div>
-          <div id="mission-desc" class="text-[11px] sm:text-xs text-amber-900/90 mt-0.5"></div>
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-col gap-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-1 shrink-0">
+            <span id="mission-badge" class="inline-flex items-center rounded-lg bg-amber-500 text-white px-2.5 py-1 text-[11px] font-extrabold font-mono">Misi 1/8</span>
+            <span id="mission-level" class="inline-flex items-center rounded-lg bg-white border border-amber-300 text-amber-900 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide">Dasar</span>
+          </div>
+          <div class="min-w-0">
+            <div id="mission-title" class="font-display font-bold text-xs sm:text-sm text-amber-950 leading-tight"></div>
+            <div id="mission-desc" class="text-[11px] sm:text-xs text-amber-900/90 mt-0.5"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center flex-wrap justify-end">
+          <span id="mission-done-tag" class="hidden items-center gap-1 rounded-full bg-emerald-600 text-white px-2.5 py-1 text-[11px] font-bold">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
+            Selesai
+          </span>
+          <button id="btn-mission-hint" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 text-[#0E3F82] text-xs font-bold">Petunjuk</button>
+          <button id="btn-prev-mission" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-amber-950 text-xs font-bold">Lalu</button>
+          <button id="btn-next-mission" type="button" class="touch-tap h-8 px-2.5 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Lanjut</button>
         </div>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
-        <span id="mission-done-tag" class="hidden items-center gap-1 rounded-full bg-emerald-600 text-white px-2.5 py-1 text-[11px] font-bold">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
-          Selesai
-        </span>
-        <button id="btn-prev-mission" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-amber-950 text-xs font-bold">Sebelumnya</button>
-        <button id="btn-next-mission" type="button" class="touch-tap h-8 px-2.5 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Berikutnya</button>
-      </div>
+      <div id="mission-hint-box" class="hidden rounded-xl border border-sky-200 bg-sky-50/90 px-3 py-2 text-[11px] sm:text-xs text-[#0A2F66] leading-relaxed"></div>
     </div>
   </div>
 
@@ -367,7 +377,8 @@
         <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3"><strong class="text-[#0E3F82]">1. Pilih Zat Uji:</strong> ketuk salah satu dari 6 bahan (Es/Air, Lilin, Cokelat, Mentega, Kapur Barus, Es Kering).</div>
         <div class="rounded-xl bg-slate-50 border border-slate-200 p-3"><strong class="text-wan-ink">2. Ubah Suhu:</strong> geser slider dari <span class="font-mono">-20°C</span> hingga <span class="font-mono">120°C</span> atau tekan tombol <strong>Pendingin / Ruang / Pemanas</strong>.</div>
         <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-3"><strong class="text-sky-900">3. Pasang Tutup Kaca Dingin:</strong> aktifkan untuk mengamati uap yang <strong>mengembun</strong> menjadi tetesan air, atau gas yang <strong>mengkristal</strong>.</div>
-        <div class="rounded-xl bg-amber-50/70 border border-amber-300 p-3"><strong class="text-amber-950">4. Selesaikan 6 Misi:</strong> beralih ke tab <strong>Misi</strong> untuk menguji pemahaman perubahan wujud zat secara bertahap.</div>
+        <div class="rounded-xl bg-amber-50/70 border border-amber-300 p-3"><strong class="text-amber-950">4. Selesaikan 8 Misi:</strong> beralih ke tab <strong>Misi</strong> untuk memecahkan tantangan kasus nyata secara bertahap. Gunakan <strong>Petunjuk</strong> bila perlu.</div>
+        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3"><strong class="text-emerald-900">5. Kuis 5 Soal Acak:</strong> tekan tombol <strong>Kuis</strong> untuk mengerjakan 5 soal acak dari bank 50 soal lengkap dengan kunci jawaban &amp; pembahasan.</div>
       </div>
       <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
         <button id="btn-help-ok" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Mengerti</button>
@@ -381,6 +392,47 @@
     <span id="mission-toast-text">Misi selesai!</span>
   </div>
 
+  <!-- Modal Misi Selesai dengan Penjelasan Konsep -->
+  <div id="mission-success-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/50 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden animate-pop-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#059669] via-[#10B981] to-[#F59E0B]"></div>
+      <div class="p-5 text-center space-y-3">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-extrabold text-emerald-700 uppercase tracking-wide">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
+          Misi Berhasil!
+        </div>
+        <h3 id="ms-title" class="font-display font-extrabold text-lg text-wan-ink leading-snug"></h3>
+        <div class="rounded-2xl border border-blue-100 bg-blue-50/70 p-3.5 text-left">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#0E3F82] mb-1">Penjelasan Konsep</div>
+          <p id="ms-explain" class="text-xs sm:text-[13px] text-slate-700 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button id="btn-ms-close" type="button" class="touch-tap h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Amati Lagi</button>
+        <button id="btn-ms-next" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Lanjut Misi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kuis Interaktif (5 Soal Acak dari Bank 50 Soal) -->
+  <div id="quiz-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[92dvh] flex flex-col overflow-hidden animate-pop-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B]"></div>
+      <div class="px-4 sm:px-5 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 id="quiz-modal-title" class="font-display font-extrabold text-sm sm:text-base text-wan-ink truncate">Kuis Perubahan Wujud Zat</h3>
+          <p class="text-[11px] text-slate-500 font-medium">5 soal acak dari bank <span id="quiz-bank-count" class="font-mono font-bold text-[#0E3F82]">50</span> soal</p>
+        </div>
+        <button id="btn-close-quiz" type="button" class="h-8 w-8 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center shrink-0" aria-label="Tutup Kuis">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="quiz-body" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1"></div>
+      <div id="quiz-footer" class="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2 shrink-0"></div>
+    </div>
+  </div>
+
+  <script src="quiz-data.js"></script>
   <script>
     // ========================================================================
     // DATA ZAT UJI (IPAS SD FASE B)
@@ -497,12 +549,102 @@
     ];
 
     const MISSIONS = [
-      { id: 1, title: "Cairkan Es Batu", desc: "Pilih Es / Air, lalu naikkan suhu di atas 5°C agar es mencair.", check: s => s.sub.id === "air" && s.temp >= 5 && s.state === "Cair" },
-      { id: 2, title: "Bekukan Air", desc: "Gunakan Es / Air, lalu turunkan suhu hingga ≤ -5°C sampai membeku.", check: s => s.sub.id === "air" && s.temp <= -5 && s.state === "Padat" },
-      { id: 3, title: "Didihkan & Uapkan Air", desc: "Panaskan Es / Air hingga ≥ 100°C sampai berubah menjadi gas (uap).", check: s => s.sub.id === "air" && s.temp >= 100 && s.state === "Gas" },
-      { id: 4, title: "Buat Embun di Tutup Kaca", desc: "Saat Es / Air menguap (≥ 100°C), pasang Tutup Kaca Dingin agar mengembun.", check: s => s.sub.id === "air" && s.temp >= 100 && s.lid },
-      { id: 5, title: "Amati Sublimasi Kamper", desc: "Pilih Kapur Barus lalu panaskan hingga ≥ 55°C sampai menyublim jadi gas.", check: s => s.sub.id === "kamper" && s.temp >= 55 && s.state === "Gas" },
-      { id: 6, title: "Lelehkan Cokelat", desc: "Pilih Cokelat lalu atur suhu 36°C–65°C agar mencair lembut tanpa mendidih.", check: s => s.sub.id === "cokelat" && s.temp >= 36 && s.temp <= 65 && s.state === "Cair" },
+      {
+        id: 1,
+        level: "Dasar",
+        title: "Bekal Es yang Meleleh",
+        desc: "Es batu di meja sekolah berubah menjadi genangan air saat hari panas. Tanpa mengganti bahan, buat kondisi agar es berubah menjadi cair!",
+        hints: [
+          "Amati titik leleh Es/Air atau coba geser suhu ke arah yang lebih hangat.",
+          "Es batu mulai mencair saat suhu melewati titik bekunya di atas 0°C."
+        ],
+        explain: "Mencair terjadi ketika benda padat menyerap panas (kalor). Partikel es yang awalnya rapat bergetar makin kuat hingga ikatannya renggang dan mengalir menjadi air cair.",
+        check: s => s.sub.id === "air" && s.temp >= 5 && s.state === "Cair"
+      },
+      {
+        id: 2,
+        level: "Dasar",
+        title: "Membuat Es Balok Lagi",
+        desc: "Air minum dituang ke cetakan es. Bagaimana caranya mengubah air cair kembali menjadi padat seperti semula?",
+        hints: [
+          "Untuk membeku, air harus melepas panas atau ditambah panas?",
+          "Turunkan suhu di bawah titik beku air (kurang dari 0°C)."
+        ],
+        explain: "Membeku terjadi saat cairan melepas kalor. Ketika dingin, gerak partikel melambat dan saling mengunci membentuk susunan padat yang rapi.",
+        check: s => s.sub.id === "air" && s.temp <= -5 && s.state === "Padat"
+      },
+      {
+        id: 3,
+        level: "Menengah",
+        title: "Jejak Awan dari Panci",
+        desc: "Air di panci dipanaskan hingga bergolak dan berubah menjadi uap gas yang naik ke udara. Buat peristiwa itu terjadi di laboratorium!",
+        hints: [
+          "Geser suhu terus ke atas melampaui suhu ruang biasa.",
+          "Air mulai mendidih dan menguap kuat pada suhu 100°C ke atas."
+        ],
+        explain: "Menguap terjadi saat cairan menerima banyak kalor sehingga partikel-partikelnya lepas dari ikatan cairan dan melesat bebas menjadi gas.",
+        check: s => s.sub.id === "air" && s.temp >= 100 && s.state === "Gas"
+      },
+      {
+        id: 4,
+        level: "Menengah",
+        title: "Misteri Embun di Tutup Kaca",
+        desc: "Air mendidih terus berkurang karena uapnya terbang. Pasang alat yang tepat agar uap panas kembali menjadi tetesan air!",
+        hints: [
+          "Pastikan air sedang menguap menjadi gas terlebih dahulu.",
+          "Aktifkan tombol Tutup Kaca Dingin di panel kiri untuk mendinginkan uap."
+        ],
+        explain: "Mengembun terjadi ketika uap (gas) menyentuh permukaan dingin sehingga melepas kalor lalu berubah kembali menjadi tetesan air cair.",
+        check: s => s.sub.id === "air" && s.temp >= 100 && s.lid
+      },
+      {
+        id: 5,
+        level: "Menengah",
+        title: "Bahan Dapur Paling Cepat Meleleh",
+        desc: "Selain Es/Air, ada bahan dapur padat yang sudah meleleh pada suhu sekitar 33°C. Temukan bahannya dan buktikan ia mencair di suhu hangat!",
+        hints: [
+          "Bandingkan titik leleh bahan padat yang ada di dapur: Mentega, Cokelat, dan Lilin.",
+          "Pilih Mentega (titik leleh ~32°C) lalu uji pada suhu hangat antara 32°C–42°C."
+        ],
+        explain: "Setiap zat memiliki titik leleh berbeda. Mentega (~32°C) lebih cepat meleleh dibanding cokelat (~34°C) dan lilin (~58°C) karena ikatan partikelnya lebih mudah renggang.",
+        check: s => s.sub.id === "mentega" && s.temp >= 32 && s.temp <= 42 && s.state === "Cair"
+      },
+      {
+        id: 6,
+        level: "Mahir",
+        title: "Cokelat Hangat Tanpa Hangus",
+        desc: "Koki kue ingin cokelat yang cair lembut—sudah cair sempurna, tetapi dijaga agar belum terlalu panas (jangan melebihi 55°C). Atur dengan teliti!",
+        hints: [
+          "Pilih Cokelat lalu cari suhu di atas titik lelehnya agar berubah cair.",
+          "Jaga agar suhu berada di kisaran 36°C–55°C supaya cokelat tidak kepanasan."
+        ],
+        explain: "Mengendalikan suhu sangat penting dalam kehidupan nyata. Cokelat meleleh lembut di atas ~34°C; suhu terlalu tinggi membuatnya cepat rusak/gosong.",
+        check: s => s.sub.id === "cokelat" && s.temp >= 36 && s.temp <= 55 && s.state === "Cair"
+      },
+      {
+        id: 7,
+        level: "Mahir",
+        title: "Menghilang Tanpa Menjadi Cair",
+        desc: "Ada benda padat pengharum lemari yang makin lama makin kecil dan habis tanpa meninggalkan cairan. Buktikan peristiwa itu di lab!",
+        hints: [
+          "Cari bahan uji yang bisa berubah langsung dari padat ke gas tanpa fase cair.",
+          "Pilih Kapur Barus lalu panaskan hingga menyublim menjadi gas."
+        ],
+        explain: "Menyublim adalah perubahan wujud langsung dari padat menjadi gas tanpa melewati wujud cair. Karena itu lemari berbau harum tanpa menjadi basah.",
+        check: s => s.sub.id === "kamper" && s.state === "Gas"
+      },
+      {
+        id: 8,
+        level: "Mahir",
+        title: "Kabut Panggung & Kristal Dingin",
+        desc: "Untuk efek kabut panggung dipakai padatan super dingin yang langsung jadi kabut di suhu ruang. Buktikan gasnya dan tangkap dengan tutup kaca dingin!",
+        hints: [
+          "Pilih bahan padat super dingin yang langsung berasap tanpa mencair (Es Kering).",
+          "Pastikan Es Kering berwujud gas lalu pasang Tutup Kaca Dingin."
+        ],
+        explain: "Es kering (CO₂ padat) menyublim menjadi gas dingin. Saat gas menyentuh kaca dingin, ia melepas kalor dan dapat mengalami pengendapan/mengkristal.",
+        check: s => s.sub.id === "eskering" && s.state === "Gas" && s.lid
+      },
     ];
 
     // ========================================================================
@@ -515,6 +657,7 @@
     let lidOn = false;
     let mode = "sandbox"; // "sandbox" | "missions"
     let missionIdx = 0;
+    let hintStep = 0;
     const completedMissions = new Set();
     let soundOn = true;
     let lastProcess = "Stabil";
@@ -693,8 +836,27 @@
 
       const m = MISSIONS[missionIdx];
       document.getElementById("mission-badge").textContent = `Misi ${m.id}/${MISSIONS.length}`;
+      const lvlEl = document.getElementById("mission-level");
+      lvlEl.textContent = m.level;
+      lvlEl.className = "inline-flex items-center rounded-lg px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide border " + (
+        m.level === "Dasar" ? "bg-emerald-50 border-emerald-200 text-emerald-700" :
+        m.level === "Menengah" ? "bg-blue-50 border-blue-200 text-[#0E3F82]" :
+        "bg-rose-50 border-rose-200 text-rose-700"
+      );
       document.getElementById("mission-title").textContent = m.title;
       document.getElementById("mission-desc").textContent = m.desc;
+      const hintBox = document.getElementById("mission-hint-box");
+      const hintBtn = document.getElementById("btn-mission-hint");
+      if (hintStep <= 0) {
+        hintBox.classList.add("hidden");
+        hintBox.innerHTML = "";
+        hintBtn.textContent = "Petunjuk";
+      } else {
+        hintBox.classList.remove("hidden");
+        const shown = m.hints.slice(0, hintStep).map((h, i) => `<div><strong>Petunjuk ${i + 1}:</strong> ${h}</div>`).join("");
+        hintBox.innerHTML = shown;
+        hintBtn.textContent = hintStep < m.hints.length ? "Petunjuk Lagi" : "Petunjuk Lengkap";
+      }
       const doneEl = document.getElementById("mission-done-tag");
       const isDone = completedMissions.has(m.id);
       doneEl.classList.toggle("hidden", !isDone);
@@ -1474,6 +1636,10 @@
           spawnConfetti();
           playWinChime();
           showToast(`Misi ${m.id} selesai: ${m.title}!`);
+          document.getElementById("ms-title").textContent = `Misi ${m.id}: ${m.title}`;
+          document.getElementById("ms-explain").textContent = m.explain;
+          document.getElementById("btn-ms-next").textContent = missionIdx < MISSIONS.length - 1 ? "Lanjut Misi" : "Tutup & Ulangi";
+          document.getElementById("mission-success-modal").classList.remove("hidden");
         }
       }
 
@@ -1517,14 +1683,205 @@
     elTabSandbox.addEventListener("click", () => { mode = "sandbox"; renderMissionUI(); });
     elTabMissions.addEventListener("click", () => { mode = "missions"; renderMissionUI(); });
 
+    document.getElementById("btn-mission-hint").addEventListener("click", () => {
+      const m = MISSIONS[missionIdx];
+      if (hintStep < m.hints.length) {
+        hintStep++;
+        playTone(520, 0.06, "triangle", 0.04);
+      }
+      renderMissionUI();
+    });
+
     document.getElementById("btn-prev-mission").addEventListener("click", () => {
       missionIdx = (missionIdx - 1 + MISSIONS.length) % MISSIONS.length;
+      hintStep = 0;
       renderMissionUI();
     });
     document.getElementById("btn-next-mission").addEventListener("click", () => {
       missionIdx = (missionIdx + 1) % MISSIONS.length;
+      hintStep = 0;
       renderMissionUI();
     });
+
+    const elMsModal = document.getElementById("mission-success-modal");
+    document.getElementById("btn-ms-close").addEventListener("click", () => elMsModal.classList.add("hidden"));
+    document.getElementById("btn-ms-next").addEventListener("click", () => {
+      elMsModal.classList.add("hidden");
+      if (missionIdx < MISSIONS.length - 1) missionIdx++;
+      else missionIdx = 0;
+      hintStep = 0;
+      renderMissionUI();
+    });
+    elMsModal.addEventListener("click", e => { if (e.target === elMsModal) elMsModal.classList.add("hidden"); });
+
+    // ========================================================================
+    // KUIS INTERAKTIF (5 SOAL ACAK DARI BANK 50 SOAL)
+    // ========================================================================
+    const QUIZ_LETTERS = ["A", "B", "C", "D"];
+    let quizSession = { questions: [], idx: 0, answers: [], locked: false };
+    const elQuizModal = document.getElementById("quiz-modal");
+    const elQuizBody = document.getElementById("quiz-body");
+    const elQuizFooter = document.getElementById("quiz-footer");
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      const bank = Array.isArray(window.QUIZ_BANK_WUJUD) ? window.QUIZ_BANK_WUJUD : [];
+      document.getElementById("quiz-bank-count").textContent = String(bank.length);
+      quizSession = {
+        questions: shuffleArray(bank).slice(0, Math.min(5, bank.length)),
+        idx: 0,
+        answers: [],
+        locked: false,
+      };
+      elQuizModal.classList.remove("hidden");
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const { questions, idx, answers, locked } = quizSession;
+      if (!questions.length) {
+        elQuizBody.innerHTML = `<p class="text-sm text-slate-600 text-center py-6">Bank soal belum dimuat.</p>`;
+        elQuizFooter.innerHTML = "";
+        return;
+      }
+
+      if (idx >= questions.length) {
+        const correctCount = answers.filter(a => a.correct).length;
+        const pct = Math.round((correctCount / questions.length) * 100);
+        const msg = correctCount === 5
+          ? "Luar biasa! Pemahamanmu tentang perubahan wujud zat sangat kuat!"
+          : correctCount >= 3
+          ? "Bagus sekali! Pelajari kembali pembahasan di bawah agar makin mantap."
+          : "Ayo coba lagi! Baca pembahasan tiap soal lalu uji kembali di lab.";
+        const reviewHtml = questions.map((q, i) => {
+          const a = answers[i];
+          return `
+            <div class="rounded-2xl border p-3 text-xs space-y-1 ${a.correct ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/40'}">
+              <div class="flex items-start justify-between gap-2">
+                <span class="font-bold text-slate-800">${i + 1}. ${q.q}</span>
+                <span class="shrink-0 font-extrabold ${a.correct ? 'text-emerald-700' : 'text-rose-700'}">${a.correct ? 'Benar' : 'Salah'}</span>
+              </div>
+              <div class="text-emerald-800"><strong>Kunci Jawaban:</strong> ${QUIZ_LETTERS[q.answer]}. ${q.options[q.answer]}</div>
+              <div class="text-slate-600 leading-relaxed">${q.explain}</div>
+            </div>
+          `;
+        }).join("");
+        elQuizBody.innerHTML = `
+          <div class="text-center space-y-1.5 py-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#0E3F82]">Skor Akhir</div>
+            <div class="font-mono font-extrabold text-4xl text-wan-ink tabular-nums">${correctCount}/${questions.length} <span class="text-lg text-emerald-600">(${pct}%)</span></div>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">${msg}</p>
+          </div>
+          <div class="space-y-2">${reviewHtml}</div>
+        `;
+        elQuizFooter.innerHTML = `
+          <button id="btn-quiz-done-close" type="button" class="touch-tap h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Kembali ke Lab</button>
+          <button id="btn-quiz-retry" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Ulangi (5 Soal Baru)</button>
+        `;
+        document.getElementById("btn-quiz-done-close").addEventListener("click", () => elQuizModal.classList.add("hidden"));
+        document.getElementById("btn-quiz-retry").addEventListener("click", startQuiz);
+        return;
+      }
+
+      const q = questions[idx];
+      const chosen = answers[idx] ? answers[idx].choice : null;
+      const lvlCls = q.level === "Dasar"
+        ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+        : q.level === "Menengah"
+        ? "bg-blue-50 border-blue-200 text-[#0E3F82]"
+        : "bg-rose-50 border-rose-200 text-rose-700";
+
+      const optsHtml = q.options.map((opt, oi) => {
+        let cls = "border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-800";
+        let tag = "";
+        if (locked) {
+          if (oi === q.answer) {
+            cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+            tag = `<span class="ml-auto text-[10px] font-extrabold text-emerald-700 uppercase shrink-0">Kunci</span>`;
+          } else if (oi === chosen) {
+            cls = "border-rose-400 bg-rose-50 text-rose-900";
+            tag = `<span class="ml-auto text-[10px] font-extrabold text-rose-700 uppercase shrink-0">Pilihanmu</span>`;
+          } else {
+            cls = "border-slate-200 bg-slate-50 text-slate-400";
+          }
+        }
+        return `
+          <button type="button" data-oi="${oi}" ${locked ? "disabled" : ""} class="quiz-opt touch-tap w-full text-left rounded-2xl border-2 px-3.5 py-2.5 text-xs sm:text-sm flex items-center gap-2.5 transition-colors ${cls}">
+            <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-mono font-bold text-xs inline-flex items-center justify-center shrink-0">${QUIZ_LETTERS[oi]}</span>
+            <span class="flex-1 leading-snug">${opt}</span>
+            ${tag}
+          </button>
+        `;
+      }).join("");
+
+      const feedbackHtml = locked ? `
+        <div class="rounded-2xl border p-3.5 text-xs sm:text-[13px] leading-relaxed ${chosen === q.answer ? 'border-emerald-200 bg-emerald-50 text-emerald-950' : 'border-amber-300 bg-amber-50 text-amber-950'}">
+          <div class="font-extrabold mb-1">${chosen === q.answer ? 'Jawaban Benar!' : 'Kurang Tepat — Lihat Kunci Jawaban'}</div>
+          <div><strong>Kunci:</strong> ${QUIZ_LETTERS[q.answer]}. ${q.options[q.answer]}</div>
+          <div class="mt-1 text-slate-700">${q.explain}</div>
+        </div>
+      ` : "";
+
+      elQuizBody.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="rounded-lg bg-[#0E3F82] text-white px-2.5 py-0.5 text-[11px] font-extrabold font-mono">Soal ${idx + 1}/${questions.length}</span>
+            <span class="rounded-lg border px-2 py-0.5 text-[10px] font-extrabold uppercase ${lvlCls}">${q.level}</span>
+            <span class="rounded-lg bg-slate-100 text-slate-600 px-2 py-0.5 text-[10px] font-bold">${q.topic}</span>
+          </div>
+          <span class="font-mono text-[11px] text-slate-400">Benar: ${answers.filter(a => a.correct).length}</span>
+        </div>
+        <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+          <div class="h-full bg-[#0E3F82] transition-all" style="width:${((idx + (locked ? 1 : 0)) / questions.length) * 100}%"></div>
+        </div>
+        <p class="font-display font-bold text-sm sm:text-base text-wan-ink leading-snug">${q.q}</p>
+        <div class="space-y-2">${optsHtml}</div>
+        ${feedbackHtml}
+      `;
+
+      elQuizFooter.innerHTML = `
+        <button id="btn-quiz-reroll" type="button" class="touch-tap h-9 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 text-xs font-bold">Acak Ulang</button>
+        <button id="btn-quiz-next" type="button" ${locked ? "" : "disabled"} class="touch-tap h-9 px-4 rounded-xl text-xs font-bold ${locked ? 'bg-[#0E3F82] hover:bg-[#0A2F66] text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+          ${idx === questions.length - 1 ? "Lihat Skor Akhir" : "Soal Berikutnya"}
+        </button>
+      `;
+
+      elQuizBody.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (quizSession.locked) return;
+          const choice = Number(btn.dataset.oi);
+          const correct = choice === q.answer;
+          quizSession.answers[idx] = { choice, correct };
+          quizSession.locked = true;
+          if (correct) { playTone(660, 0.09, "triangle", 0.05); }
+          else { playTone(260, 0.14, "sine", 0.05); }
+          renderQuiz();
+        });
+      });
+      document.getElementById("btn-quiz-reroll").addEventListener("click", startQuiz);
+      document.getElementById("btn-quiz-next").addEventListener("click", () => {
+        if (!quizSession.locked) return;
+        quizSession.idx++;
+        quizSession.locked = false;
+        if (quizSession.idx >= quizSession.questions.length) {
+          const ok = quizSession.answers.filter(a => a.correct).length;
+          if (ok >= 4) { spawnConfetti(); playWinChime(); }
+        }
+        renderQuiz();
+      });
+    }
+
+    document.getElementById("tab-quiz").addEventListener("click", startQuiz);
+    document.getElementById("btn-close-quiz").addEventListener("click", () => elQuizModal.classList.add("hidden"));
+    elQuizModal.addEventListener("click", e => { if (e.target === elQuizModal) elQuizModal.classList.add("hidden"); });
 
     document.getElementById("btn-sound").addEventListener("click", () => {
       soundOn = !soundOn;

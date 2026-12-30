@@ -165,9 +165,15 @@
   const MISSIONS = [
     {
       id: 1,
-      badge: 'Misi 1',
-      title: 'Nyalakan Satu Lampu!',
-      instruction: 'Hubungkan kabel dari baterai ke bohlam agar menyala terang!',
+      badge: 'Misi 1/8',
+      level: 'Dasar',
+      title: 'Lampu Kamar yang Padam',
+      instruction: 'Rancang jalur listrik lengkap agar setidaknya 1 bohlam bisa menyala!',
+      hints: [
+        'Pastikan ada sumber energi listrik dan bohlam di papan kerja.',
+        'Hubungkan kabel membentuk lingkaran tertutup dari satu kutub baterai ke bohlam lalu kembali ke kutub lainnya.'
+      ],
+      explain: 'Arus listrik hanya mengalir pada rangkaian tertutup (loop lengkap). Jika ada satu celah atau hanya satu kutub terhubung, bohlam tetap padam.',
       check: (app) => {
         const bulbs = app.components.filter(c => c.type === 'bulb' && (c.litState === 'lit' || c.litState === 'bright'));
         return bulbs.length >= 1;
@@ -175,9 +181,15 @@
     },
     {
       id: 2,
-      badge: 'Misi 2',
-      title: 'Kendalikan dengan Saklar',
-      instruction: 'Pasang saklar di jalur kabel lampu, lalu nyalakan saklar (ON) agar lampu menyala!',
+      badge: 'Misi 2/8',
+      level: 'Dasar',
+      title: 'Saklar Pintar Hemat Energi',
+      instruction: 'Buat rangkaian lampu yang bisa dinyalakan dan dimatikan dengan aman tanpa melepas kabel baterai, lalu nyalakan!',
+      hints: [
+        'Cari komponen di kotak alat yang berfungsi memutus dan menyambungkan arus.',
+        'Pasang Saklar di dalam jalur lampu, lalu ketuk tuasnya ke posisi ON.'
+      ],
+      explain: 'Saklar berperan sebagai pintu kendali arus: saat terbuka (OFF) rangkaian terputus aman, saat tertutup (ON) listrik kembali mengalir menyalakan lampu.',
       check: (app) => {
         const switchActive = app.components.some(c => c.type === 'switch' && c.isConducting && c.state === 'closed');
         const bulbLit = app.components.some(c => c.type === 'bulb' && c.litState !== 'off');
@@ -186,9 +198,15 @@
     },
     {
       id: 3,
-      badge: 'Misi 3',
-      title: 'Rangkaian Seri (2 Lampu)',
-      instruction: 'Pasang 2 lampu bersambung (seri) dalam 1 jalur. Perhatikan nyalanya menjadi redup!',
+      badge: 'Misi 3/8',
+      level: 'Menengah',
+      title: 'Dua Lampu Berbagi Tenaga',
+      instruction: 'Susun 2 bohlam dalam 1 jalur tunggal tanpa cabang. Amati mengapa keduanya menyala redup!',
+      hints: [
+        'Pasang dua bohlam berurutan (seri) dalam satu lingkaran bersama baterai 1.5V.',
+        'Jika kedua lampu masih terlalu terang, pastikan keduanya tidak bercabang paralel.'
+      ],
+      explain: 'Pada rangkaian seri, tegangan baterai dibagi ke kedua bohlam sehingga masing-masing menerima tegangan lebih kecil dan menyala lebih redup.',
       check: (app) => {
         const dimBulbs = app.components.filter(c => c.type === 'bulb' && c.litState === 'dim');
         return dimBulbs.length >= 2;
@@ -196,9 +214,15 @@
     },
     {
       id: 4,
-      badge: 'Misi 4',
-      title: 'Detektif Konduktor Listrik',
-      instruction: 'Pasang Paku Besi atau Koin Logam ke dalam rangkaian hingga lampu menyala!',
+      badge: 'Misi 4/8',
+      level: 'Menengah',
+      title: 'Detektif Konduktor vs Isolator',
+      instruction: 'Uji benda sehari-hari di kotak alat dengan menyisipkannya ke rangkaian. Buktikan benda mana yang bisa menyalakan lampu!',
+      hints: [
+        'Coba bandingkan Penghapus Karet, Penggaris, Paku Besi, dan Koin Logam di tengah jalur kabel.',
+        'Benda logam (konduktor) dapat menghantarkan listrik; karet dan plastik (isolator) menghambat arus.'
+      ],
+      explain: 'Hanya benda konduktor (seperti paku besi atau koin logam) yang memiliki muatan bebas untuk mengalirkan listrik hingga bohlam menyala. Karet dan plastik adalah isolator.',
       check: (app) => {
         const condActive = app.components.some(c => (c.type === 'nail' || c.type === 'coin') && c.isConducting);
         const bulbLit = app.components.some(c => c.type === 'bulb' && c.litState !== 'off');
@@ -207,18 +231,63 @@
     },
     {
       id: 5,
-      badge: 'Misi 5',
-      title: 'Putar Baling-Baling Dinamo!',
-      instruction: 'Hubungkan kabel dari sumber listrik ke Dinamo Motor hingga baling-balingnya berputar kencang!',
+      badge: 'Misi 5/8',
+      level: 'Menengah',
+      title: 'Kipas Mini dari Listrik',
+      instruction: 'Buktikan bahwa energi listrik bisa diubah menjadi energi gerak berputar di papan kerjamu!',
+      hints: [
+        'Cari komponen bermotor dengan baling-baling di kotak alat.',
+        'Hubungkan Dinamo Motor ke sumber listrik dalam rangkaian tertutup hingga berputar.'
+      ],
+      explain: 'Dinamo motor DC mengubah energi listrik dari sumber tegangan menjadi energi gerak putaran pada poros dan baling-balingnya.',
       check: (app) => {
         return app.components.some(c => c.type === 'dinamo' && c.isConducting);
       }
     },
     {
       id: 6,
-      badge: 'Misi 6',
-      title: 'Energi Hijau Panel Surya!',
-      instruction: 'Nyalakan lampu atau putar dinamo menggunakan Panel Surya sebagai sumber listrik terbarukan!',
+      badge: 'Misi 6/8',
+      level: 'Mahir',
+      title: 'Dua Lampu Tetap Terang',
+      instruction: 'Rancang rangkaian agar 2 bohlam sekaligus menyala normal/terang (tidak redup)! Bandingkan susunannya dengan Misi 3.',
+      hints: [
+        'Kalau disusun seri dalam 1 jalur, kedua lampu akan berbagi tegangan dan redup.',
+        'Buat jalur bercabang (paralel) sehingga tiap bohlam terhubung langsung ke dua kutub baterai.'
+      ],
+      explain: 'Pada rangkaian paralel, setiap bohlam memiliki cabangnya sendiri sehingga masing-masing mendapat tegangan penuh dan tetap menyala terang.',
+      check: (app) => {
+        const litBulbs = app.components.filter(c => c.type === 'bulb' && (c.litState === 'lit' || c.litState === 'bright'));
+        return litBulbs.length >= 2;
+      }
+    },
+    {
+      id: 7,
+      badge: 'Misi 7/8',
+      level: 'Mahir',
+      title: 'Pengendali Arus Aman',
+      instruction: 'Agar arus listrik tidak terlalu besar, sisipkan komponen penghambat arus ke dalam rangkaian bohlam yang sedang menyala!',
+      hints: [
+        'Cari komponen bergaris warna-warni yang berfungsi menghambat arus (Resistor).',
+        'Hubungkan Resistor secara seri dalam jalur bohlam agar keduanya dialiri arus.'
+      ],
+      explain: 'Resistor membatasi besar arus listrik yang mengalir agar komponen sensitif tidak cepat rusak atau panas akibat arus berlebih.',
+      check: (app) => {
+        const resActive = app.components.some(c => c.type === 'resistor' && c.isConducting);
+        const bulbLit = app.components.some(c => c.type === 'bulb' && c.litState !== 'off');
+        return resActive && bulbLit;
+      }
+    },
+    {
+      id: 8,
+      badge: 'Misi 8/8',
+      level: 'Mahir',
+      title: 'Energi Bersih Tanpa Asap',
+      instruction: 'Nyalakan lampu atau putar dinamo menggunakan sumber listrik terbarukan dari energi cahaya!',
+      hints: [
+        'Ganti sumber listrik baterai dengan komponen penangkap cahaya di kotak alat.',
+        'Hubungkan Panel Surya dalam rangkaian tertutup bersama Bohlam atau Dinamo.'
+      ],
+      explain: 'Panel surya mengubah energi cahaya menjadi energi listrik bersih yang dapat diperbarui, ramah lingkungan tanpa asap pembakaran.',
       check: (app) => {
         const solarActive = app.components.some(c => c.type === 'solar' && c.isConducting);
         const loadActive = app.components.some(c => (c.type === 'bulb' && c.litState !== 'off') || (c.type === 'dinamo' && c.isConducting));
@@ -241,7 +310,9 @@
       this.circuitVoltage = 1.5;
       this.currentMode = 'sandbox';
       this.currentMissionIdx = 0;
+      this.missionHintStep = 0;
       this.missionCompleted = {};
+      this.quizSession = { questions: [], idx: 0, answers: [], locked: false };
 
       // DOM Elements
       this.workbench = document.getElementById('workbench');
@@ -906,6 +977,12 @@
       });
 
       const modalSuccess = document.getElementById('modal-success');
+      const btnCloseMissionModal = document.getElementById('btn-close-mission-modal');
+      if (btnCloseMissionModal) {
+        btnCloseMissionModal.addEventListener('click', () => {
+          if (modalSuccess) modalSuccess.classList.add('hidden');
+        });
+      }
       document.getElementById('btn-next-mission-modal').addEventListener('click', () => {
         if (modalSuccess) modalSuccess.classList.add('hidden');
         this.nextMission();
@@ -913,6 +990,30 @@
       if (modalSuccess) {
         modalSuccess.addEventListener('click', (e) => {
           if (e.target === modalSuccess) modalSuccess.classList.add('hidden');
+        });
+      }
+
+      const btnMissionHint = document.getElementById('btn-mission-hint');
+      if (btnMissionHint) {
+        btnMissionHint.addEventListener('click', () => {
+          const mission = MISSIONS[this.currentMissionIdx];
+          if (mission && this.missionHintStep < mission.hints.length) {
+            this.missionHintStep++;
+            this.sound.playClick();
+          }
+          this.updateMissionUI();
+        });
+      }
+
+      // Interactive Quiz Modal (5 random questions from 50-question bank)
+      const tabQuiz = document.getElementById('tab-quiz');
+      const modalQuiz = document.getElementById('modal-quiz');
+      const btnCloseQuiz = document.getElementById('btn-close-quiz');
+      if (tabQuiz) tabQuiz.addEventListener('click', () => this.startQuiz());
+      if (btnCloseQuiz && modalQuiz) btnCloseQuiz.addEventListener('click', () => modalQuiz.classList.add('hidden'));
+      if (modalQuiz) {
+        modalQuiz.addEventListener('click', (e) => {
+          if (e.target === modalQuiz) modalQuiz.classList.add('hidden');
         });
       }
 
@@ -945,6 +1046,7 @@
       document.getElementById('btn-prev-mission').addEventListener('click', () => {
         if (this.currentMissionIdx > 0) {
           this.currentMissionIdx--;
+          this.missionHintStep = 0;
           this.updateMissionUI();
           this.showToast(`Memulai ${MISSIONS[this.currentMissionIdx].badge}! 🚀`, 'normal');
         }
@@ -3537,13 +3639,38 @@
       const mission = MISSIONS[this.currentMissionIdx];
       if (!mission) return;
       document.getElementById('mission-badge').textContent = mission.badge;
+      const lvlEl = document.getElementById('mission-level');
+      if (lvlEl) {
+        lvlEl.textContent = mission.level || 'Dasar';
+        lvlEl.className = 'mission-level level-' + (mission.level || 'dasar').toLowerCase();
+      }
       document.getElementById('mission-text').textContent = `${mission.title}: ${mission.instruction}`;
+      const hintBox = document.getElementById('mission-hint-box');
+      const hintBtn = document.getElementById('btn-mission-hint');
+      if (hintBox && hintBtn) {
+        if (this.missionHintStep <= 0) {
+          hintBox.classList.add('hidden');
+          hintBox.innerHTML = '';
+          hintBtn.innerHTML = '💡 <span class="mission-nav-full">Petunjuk</span><span class="mission-nav-short">Hint</span>';
+        } else {
+          hintBox.classList.remove('hidden');
+          hintBox.innerHTML = mission.hints
+            .slice(0, this.missionHintStep)
+            .map((h, i) => `<div><strong>Petunjuk ${i + 1}:</strong> ${h}</div>`)
+            .join('');
+          hintBtn.innerHTML = this.missionHintStep < mission.hints.length
+            ? '💡 <span class="mission-nav-full">Petunjuk Lagi</span><span class="mission-nav-short">Lagi</span>'
+            : '💡 <span class="mission-nav-full">Lengkap</span><span class="mission-nav-short">Max</span>';
+        }
+      }
       this.checkMissions();
+      this.updateToastPosition();
     }
 
     nextMission() {
       if (this.currentMissionIdx < MISSIONS.length - 1) {
         this.currentMissionIdx++;
+        this.missionHintStep = 0;
         this.updateMissionUI();
         this.showToast(`Memulai ${MISSIONS[this.currentMissionIdx].badge}! 🚀`, 'normal');
       } else {
@@ -3563,8 +3690,163 @@
         const modalSuccess = document.getElementById('modal-success');
         document.getElementById('celebrate-title').textContent = `${mission.badge} Berhasil! 🎉`;
         document.getElementById('celebrate-desc').textContent = `Hebat! Kamu berhasil menyelesaikan: "${mission.title}".`;
+        const explainEl = document.getElementById('celebrate-explain');
+        if (explainEl) {
+          explainEl.innerHTML = `<strong>Penjelasan Konsep:</strong> ${mission.explain || ''}`;
+        }
         modalSuccess.classList.remove('hidden');
       }
+    }
+
+    startQuiz() {
+      const bank = Array.isArray(window.QUIZ_BANK_LISTRIK) ? window.QUIZ_BANK_LISTRIK : [];
+      const countEl = document.getElementById('quiz-bank-count');
+      if (countEl) countEl.textContent = String(bank.length);
+      const copy = bank.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      this.quizSession = {
+        questions: copy.slice(0, Math.min(5, copy.length)),
+        idx: 0,
+        answers: [],
+        locked: false
+      };
+      const modal = document.getElementById('modal-quiz');
+      if (modal) modal.classList.remove('hidden');
+      this.renderQuiz();
+    }
+
+    renderQuiz() {
+      const body = document.getElementById('quiz-body');
+      const footer = document.getElementById('quiz-footer');
+      const modal = document.getElementById('modal-quiz');
+      if (!body || !footer) return;
+      const letters = ['A', 'B', 'C', 'D'];
+      const { questions, idx, answers, locked } = this.quizSession;
+
+      if (!questions.length) {
+        body.innerHTML = '<p style="text-align:center;color:#475569;">Bank soal belum dimuat.</p>';
+        footer.innerHTML = '';
+        return;
+      }
+
+      if (idx >= questions.length) {
+        const correctCount = answers.filter(a => a.correct).length;
+        const pct = Math.round((correctCount / questions.length) * 100);
+        const msg = correctCount === 5
+          ? 'Luar biasa! Pemahaman rangkaian listrikmu sangat kuat!'
+          : correctCount >= 3
+          ? 'Bagus sekali! Simak pembahasan di bawah agar makin paham.'
+          : 'Ayo coba lagi! Baca pembahasan tiap soal lalu uji kembali di papan kerja.';
+        const reviewHtml = questions.map((q, i) => {
+          const a = answers[i];
+          return `
+            <div class="quiz-review-item ${a.correct ? 'is-right' : 'is-wrong'}">
+              <div class="quiz-review-head">
+                <span>${i + 1}. ${q.q}</span>
+                <strong>${a.correct ? 'Benar' : 'Salah'}</strong>
+              </div>
+              <div class="quiz-review-key"><strong>Kunci Jawaban:</strong> ${letters[q.answer]}. ${q.options[q.answer]}</div>
+              <div class="quiz-review-exp">${q.explain}</div>
+            </div>
+          `;
+        }).join('');
+        body.innerHTML = `
+          <div class="quiz-score-box">
+            <div class="quiz-score-label">SKOR AKHIR</div>
+            <div class="quiz-score-val">${correctCount}/${questions.length} <span>(${pct}%)</span></div>
+            <p>${msg}</p>
+          </div>
+          <div class="quiz-review-list">${reviewHtml}</div>
+        `;
+        footer.innerHTML = `
+          <button type="button" id="btn-quiz-done-close" class="btn-modal-secondary">Kembali ke Lab</button>
+          <button type="button" id="btn-quiz-retry" class="btn-modal-action">Ulangi (5 Soal Baru)</button>
+        `;
+        document.getElementById('btn-quiz-done-close').addEventListener('click', () => modal && modal.classList.add('hidden'));
+        document.getElementById('btn-quiz-retry').addEventListener('click', () => this.startQuiz());
+        if (correctCount >= 4) this.sound.playFanfare();
+        return;
+      }
+
+      const q = questions[idx];
+      const chosen = answers[idx] ? answers[idx].choice : null;
+      const lvlCls = (q.level || 'Dasar').toLowerCase();
+      const optsHtml = q.options.map((opt, oi) => {
+        let stateCls = '';
+        let tag = '';
+        if (locked) {
+          if (oi === q.answer) {
+            stateCls = 'is-key';
+            tag = '<span class="quiz-opt-tag">Kunci</span>';
+          } else if (oi === chosen) {
+            stateCls = 'is-wrong';
+            tag = '<span class="quiz-opt-tag">Pilihanmu</span>';
+          } else {
+            stateCls = 'is-dim';
+          }
+        }
+        return `
+          <button type="button" class="quiz-opt ${stateCls}" data-oi="${oi}" ${locked ? 'disabled' : ''}>
+            <span class="quiz-opt-letter">${letters[oi]}</span>
+            <span class="quiz-opt-text">${opt}</span>
+            ${tag}
+          </button>
+        `;
+      }).join('');
+
+      const feedbackHtml = locked ? `
+        <div class="quiz-feedback ${chosen === q.answer ? 'is-right' : 'is-wrong'}">
+          <div class="quiz-feedback-title">${chosen === q.answer ? 'Jawaban Benar!' : 'Kurang Tepat — Lihat Kunci Jawaban'}</div>
+          <div><strong>Kunci:</strong> ${letters[q.answer]}. ${q.options[q.answer]}</div>
+          <div class="quiz-feedback-exp">${q.explain}</div>
+        </div>
+      ` : '';
+
+      body.innerHTML = `
+        <div class="quiz-meta-row">
+          <div class="quiz-badges">
+            <span class="quiz-num-badge">Soal ${idx + 1}/${questions.length}</span>
+            <span class="mission-level level-${lvlCls}">${q.level}</span>
+            <span class="quiz-topic-badge">${q.topic}</span>
+          </div>
+          <span class="quiz-right-count">Benar: ${answers.filter(a => a.correct).length}</span>
+        </div>
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" style="width:${((idx + (locked ? 1 : 0)) / questions.length) * 100}%"></div>
+        </div>
+        <p class="quiz-question">${q.q}</p>
+        <div class="quiz-options">${optsHtml}</div>
+        ${feedbackHtml}
+      `;
+
+      footer.innerHTML = `
+        <button type="button" id="btn-quiz-reroll" class="btn-modal-secondary">Acak Ulang</button>
+        <button type="button" id="btn-quiz-next" class="btn-modal-action" ${locked ? '' : 'disabled'}>
+          ${idx === questions.length - 1 ? 'Lihat Skor Akhir' : 'Soal Berikutnya'}
+        </button>
+      `;
+
+      body.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (this.quizSession.locked) return;
+          const choice = Number(btn.dataset.oi);
+          const correct = choice === q.answer;
+          this.quizSession.answers[idx] = { choice, correct };
+          this.quizSession.locked = true;
+          this.sound.playClick();
+          this.renderQuiz();
+        });
+      });
+      document.getElementById('btn-quiz-reroll').addEventListener('click', () => this.startQuiz());
+      document.getElementById('btn-quiz-next').addEventListener('click', () => {
+        if (!this.quizSession.locked) return;
+        this.quizSession.idx++;
+        this.quizSession.locked = false;
+        this.renderQuiz();
+      });
     }
 
     updateToastPosition() {
