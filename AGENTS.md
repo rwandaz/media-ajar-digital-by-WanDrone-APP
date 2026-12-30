@@ -94,6 +94,10 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 18. **Rasio Aspek Objek Wajib Konsisten Saat Diputar & Dipindahkan (Anti-Distorsi):**
     - Setiap kanvas simulasi, SVG, maupun objek interaktif yang **diputar, digeser, di-zoom, atau ditampilkan di ukuran layar berbeda (HP/tablet/desktop)** **WAJIB memakai skala seragam (`scaleX === scaleY`)** — mis. `Math.min(w / W, h / H)` terpusat pada `canvas`, `aspect-[...]` proporsional, atau `preserveAspectRatio="xMidYMid meet"` pada SVG.
     - **Dilarang** meregangkan sumbu X dan Y dengan faktor berbeda (`w/W` vs `h/H`) atau memakai `preserveAspectRatio="none"` yang membuat lingkaran menjadi oval, bintang penyok, atau cermin/prisma/lensa berubah panjang saat diputar.
+19. **Standar Objek Realistis & Sorotan Seleksi (Ekstraksi dari `Rangkaian Listrik/`):**
+    - **Bentuk Objek Menyerupai Benda Asli:** setiap komponen atau benda di kanvas simulasi maupun kotak alat **WAJIB digambar dengan detail fisik yang mudah dikenali siswa sebagai benda nyata** (mis. gradasi logam/kaca, kilau pantulan, ulir/bingkai/pegangan, tekstur sederhana — **bukan** sekadar garis polos, kotak polos, atau lingkaran datar).
+    - **Sorotan Benda yang Dipilih (*Selection Glow*):** setiap objek yang sedang dipilih/aktif **WAJIB disorot jelas dan bercahaya** menggunakan standar **`Rangkaian Listrik/`** — halo biru terang (`drop-shadow(0 0 6px #0284c7)` + `rgba(56, 189, 248, 0.65)` atau garis tepi putus-putus/emas `#F59E0B`), disertai label nama objek terpilih dan kontrol aksi cepat (putar/hapus/ganti).
+    - **Umpan Balik Interaksi Fisik:** tampilkan indikasi visual langsung saat objek disentuh, digeser, disambungkan, atau berhasil aktif (mis. kursor `grab`/`grabbing`, *snap halo* hijau `#22c55e` saat terhubung valid, serta bayangan lembut yang memisahkan objek dari papan kerja).
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -114,4 +118,5 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan seluruh ikon, alat, dan objek visual memakai inline SVG dual-tone konsisten khas WanDrone APP (tanpa emoji OS).
 - [ ] Pastikan media ajar mengajarkan konsep secara bertahap dari yang termudah lewat visualisasi aplikasi (panel konsep singkat + alur belajar `Dasar` → `Menengah` → `Mahir`).
 - [ ] Pastikan seluruh kanvas & objek visual memakai skala seragam (`scaleX === scaleY`) sehingga rasio objek selalu konsisten saat diputar, dipindahkan, maupun di layar HP/desktop.
+- [ ] Pastikan objek simulasi menyerupai benda asli (detail fisik/gradasi/kilau) dan memiliki sorotan jelas (`#0284c7`/`#38BDF8` glow + indikator nama/aksi) saat dipilih, mengikuti standar `Rangkaian Listrik/`.
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.

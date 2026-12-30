@@ -69,6 +69,13 @@
       box-shadow: 0 2px 8px rgba(14, 63, 130, 0.32); cursor: pointer;
     }
     .safe-pb { padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+    /* Sorotan seleksi bercahaya ala Rangkaian Listrik */
+    .frac-cell.cell-pop {
+      box-shadow: 0 0 8px rgba(2, 132, 199, 0.32);
+    }
+    .factor-btn[class*="bg-[#0E3F82]"] {
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45), 0 0 12px rgba(2, 132, 199, 0.3);
+    }
     @media (prefers-reduced-motion: reduce) {
       .wan-boot-bar-fill, .animate-pop-in, .cell-pop { animation: none !important; }
     }

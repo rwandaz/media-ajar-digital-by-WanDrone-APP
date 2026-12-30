@@ -652,42 +652,113 @@
         lctx.save();
         if (o.type === "mirror") {
           lctx.strokeStyle = sel ? "#FBBF24" : "#38BDF8";
-          lctx.lineWidth = sel ? 9 : 7;
-          lctx.lineCap = "round";
-          lctx.beginPath(); lctx.moveTo(ep.x1, ep.y1); lctx.lineTo(ep.x2, ep.y2); lctx.stroke();
-          lctx.strokeStyle = "#E0F2FE"; lctx.lineWidth = 3;
-          lctx.beginPath(); lctx.moveTo(ep.x1, ep.y1); lctx.lineTo(ep.x2, ep.y2); lctx.stroke();
+      // Draw optics (realistis + sorotan seleksi bercahaya ala Rangkaian Listrik)
+      for (const o of optics) {
+        const ep = getEndpoints(o);
+        const sel = o.id === selectedOpticId;
+        lctx.save();
+        if (sel) {
+          lctx.save();
+          lctx.translate(o.x, o.y);
+          lctx.strokeStyle = "rgba(56, 189, 248, 0.85)";
+          lctx.shadowColor = "#0284C7";
+          lctx.shadowBlur = 14;
+          lctx.lineWidth = 2.2;
+          lctx.setLineDash([6, 4]);
+          lctx.beginPath(); lctx.arc(0, 0, o.type === "prism" ? 54 : 58, 0, Math.PI * 2); lctx.stroke();
+          lctx.setLineDash([]);
+          lctx.restore();
+          lctx.shadowColor = "#0284C7";
+          lctx.shadowBlur = 16;
+        }
+        const hw = (o.len || 100) / 2;
+        if (o.type === "mirror") {
+          lctx.translate(o.x, o.y); lctx.rotate((o.angleDeg * Math.PI) / 180);
+          // Rangka belakang cermin gelap
+          lctx.fillStyle = "#334155";
+          lctx.beginPath(); lctx.roundRect(-hw - 3, 1, hw * 2 + 6, 9, 3); lctx.fill();
+          // Garis arsir belakang cermin
+          lctx.strokeStyle = "rgba(148,163,184,0.45)"; lctx.lineWidth = 1.4;
+          for (let gx = -hw + 4; gx < hw; gx += 10) {
+            lctx.beginPath(); lctx.moveTo(gx, 9); lctx.lineTo(gx + 5, 2); lctx.stroke();
+          }
+          // Permukaan kaca reflektif gradasi
+          const mg = lctx.createLinearGradient(-hw, -5, hw, 1);
+          mg.addColorStop(0, "#7DD3FC"); mg.addColorStop(0.45, "#F0F9FF"); mg.addColorStop(1, "#38BDF8");
+          lctx.fillStyle = mg;
+          lctx.beginPath(); lctx.roundRect(-hw, -4, hw * 2, 6, 2.5); lctx.fill();
+          lctx.strokeStyle = sel ? "#FBBF24" : "#0284C7"; lctx.lineWidth = 1.6;
+          lctx.stroke();
         } else if (o.type === "prism") {
           lctx.translate(o.x, o.y); lctx.rotate((o.angleDeg * Math.PI) / 180);
-          lctx.fillStyle = "rgba(186, 230, 253, 0.28)";
+          const pg = lctx.createLinearGradient(-34, 30, 34, -36);
+          pg.addColorStop(0, "rgba(56, 189, 248, 0.34)");
+          pg.addColorStop(0.5, "rgba(240, 249, 255, 0.45)");
+          pg.addColorStop(1, "rgba(167, 139, 250, 0.32)");
+          lctx.fillStyle = pg;
           lctx.strokeStyle = sel ? "#FBBF24" : "#BAE6FD";
-          lctx.lineWidth = 2.8;
-          lctx.beginPath(); lctx.moveTo(0, -42); lctx.lineTo(38, 32); lctx.lineTo(-38, 32); lctx.closePath(); lctx.fill(); lctx.stroke();
+          lctx.lineWidth = 3;
+          lctx.beginPath(); lctx.moveTo(0, -44); lctx.lineTo(40, 32); lctx.lineTo(-40, 32); lctx.closePath(); lctx.fill(); lctx.stroke();
+          // Kilau kaca dalam prisma
+          lctx.strokeStyle = "rgba(255,255,255,0.65)"; lctx.lineWidth = 2;
+          lctx.beginPath(); lctx.moveTo(-4, -30); lctx.lineTo(-24, 18); lctx.stroke();
         } else if (o.type === "lens") {
           lctx.translate(o.x, o.y); lctx.rotate((o.angleDeg * Math.PI) / 180);
-          lctx.fillStyle = "rgba(52, 211, 153, 0.28)";
+          // Lensa cembung kaca realistis (bikonveks)
+          const lg = lctx.createRadialGradient(0, -4, 4, 0, 0, 52);
+          lg.addColorStop(0, "rgba(236, 253, 245, 0.6)");
+          lg.addColorStop(1, "rgba(16, 185, 129, 0.28)");
+          lctx.fillStyle = lg;
           lctx.strokeStyle = sel ? "#FBBF24" : "#6EE7B7";
-          lctx.lineWidth = 2.8;
-          lctx.beginPath(); lctx.ellipse(0, 0, 48, 13, 0, 0, Math.PI * 2); lctx.fill(); lctx.stroke();
+          lctx.lineWidth = 2.6;
+          lctx.beginPath();
+          lctx.moveTo(-48, 0);
+          lctx.quadraticCurveTo(0, -28, 48, 0);
+          lctx.quadraticCurveTo(0, 28, -48, 0);
+          lctx.closePath(); lctx.fill(); lctx.stroke();
+          lctx.strokeStyle = "rgba(255,255,255,0.7)"; lctx.lineWidth = 1.6;
+          lctx.beginPath(); lctx.quadraticCurveTo(-8, -14, 22, -6); lctx.stroke();
         } else if (o.type === "blocker") {
-          lctx.strokeStyle = sel ? "#FBBF24" : "#64748B";
-          lctx.lineWidth = 14; lctx.lineCap = "round";
-          lctx.beginPath(); lctx.moveTo(ep.x1, ep.y1); lctx.lineTo(ep.x2, ep.y2); lctx.stroke();
+          lctx.translate(o.x, o.y); lctx.rotate((o.angleDeg * Math.PI) / 180);
+          // Balok kayu/karet gelap realistis + baut kuningan
+          const bg = lctx.createLinearGradient(0, -9, 0, 9);
+          bg.addColorStop(0, "#64748B"); bg.addColorStop(0.5, "#334155"); bg.addColorStop(1, "#1E293B");
+          lctx.fillStyle = bg;
+          lctx.strokeStyle = sel ? "#FBBF24" : "#94A3B8";
+          lctx.lineWidth = 2;
+          lctx.beginPath(); lctx.roundRect(-hw, -8, hw * 2, 16, 4); lctx.fill(); lctx.stroke();
+          lctx.fillStyle = "#F59E0B";
+          lctx.beginPath(); lctx.arc(-hw + 10, 0, 2.2, 0, Math.PI * 2); lctx.arc(hw - 10, 0, 2.2, 0, Math.PI * 2); lctx.fill();
         }
         lctx.restore();
       }
 
-      // Draw Laser emitter
+      // Draw Laser emitter (senter/laser silinder metal realistis)
       lctx.save();
       lctx.translate(laser.x, laser.y);
       lctx.rotate((laser.angleDeg * Math.PI) / 180);
-      lctx.fillStyle = "#1E293B";
-      lctx.strokeStyle = "#F59E0B";
-      lctx.lineWidth = 2.4;
-      lctx.beginPath(); lctx.roundRect(-24, -14, 50, 28, 8); lctx.fill(); lctx.stroke();
-      lctx.fillStyle = "#FEF08A";
-      lctx.beginPath(); lctx.arc(26, 0, 6, 0, Math.PI * 2); lctx.fill();
+      lctx.shadowColor = "rgba(15, 23, 42, 0.5)"; lctx.shadowBlur = 10;
+      const fg = lctx.createLinearGradient(0, -14, 0, 14);
+      fg.addColorStop(0, "#475569"); fg.addColorStop(0.4, "#1E293B"); fg.addColorStop(1, "#0F172A");
+      lctx.fillStyle = fg;
+      lctx.strokeStyle = "#F59E0B"; lctx.lineWidth = 2;
+      lctx.beginPath(); lctx.roundRect(-30, -12, 46, 24, 6); lctx.fill(); lctx.stroke();
+      // Grip alur senter
+      lctx.strokeStyle = "rgba(148,163,184,0.35)"; lctx.lineWidth = 1.6;
+      for (let gx = -22; gx <= -6; gx += 5) { lctx.beginPath(); lctx.moveTo(gx, -9); lctx.lineTo(gx, 9); lctx.stroke(); }
+      // Tombol merah senter
+      lctx.fillStyle = "#EF4444";
+      lctx.beginPath(); lctx.roundRect(-2, -15, 9, 4, 2); lctx.fill();
+      // Kepala corong & lensa cahaya
+      lctx.fillStyle = "#334155";
+      lctx.beginPath(); lctx.moveTo(16, -12); lctx.lineTo(28, -16); lctx.lineTo(28, 16); lctx.lineTo(16, 12); lctx.closePath(); lctx.fill(); lctx.stroke();
+      lctx.fillStyle = "#FEF08A"; lctx.shadowColor = "#FACC15"; lctx.shadowBlur = 14;
+      lctx.beginPath(); lctx.ellipse(28, 0, 4, 11, 0, 0, Math.PI * 2); lctx.fill();
       lctx.restore();
+
+      const selObj = optics.find(x => x.id === selectedOpticId);
+      const nameMap = { mirror: "Cermin Datar", prism: "Prisma Kaca", lens: "Lensa Cembung", blocker: "Penghalang Gelap" };
+      document.getElementById("obj-angle-label").textContent = selObj ? `Sudut ${nameMap[selObj.type] || "Objek"}` : "Pilih Objek di Kanvas";
 
       // Update badges
       document.getElementById("light-readout").textContent = `Pantulan: ${lastRayStats.bounces}`;
@@ -721,13 +792,25 @@
       const speedFactor = isVac ? 0 : (soundFreq / 440) * 0.12;
       soundPhase += speedFactor;
 
-      // Speaker icon (left side, cone vibrates with amplitude)
+      // Speaker cabinet realistis (konus bergetar + dust cap + gelombang bunyi keluar)
       const spX = 56, spY = h * 0.5;
       const vib = isVac ? 0 : Math.sin(soundPhase * 2.2) * (soundAmp / 100) * 5;
-      sctx.fillStyle = "#1E293B"; sctx.strokeStyle = "#F59E0B"; sctx.lineWidth = 2.5;
-      sctx.beginPath(); sctx.roundRect(spX - 28, spY - 30, 28, 60, 8); sctx.fill(); sctx.stroke();
+      const cg = sctx.createLinearGradient(spX - 30, spY - 34, spX + 4, spY + 34);
+      cg.addColorStop(0, "#475569"); cg.addColorStop(0.5, "#1E293B"); cg.addColorStop(1, "#0F172A");
+      sctx.fillStyle = cg; sctx.strokeStyle = "#F59E0B"; sctx.lineWidth = 2.4;
+      sctx.beginPath(); sctx.roundRect(spX - 30, spY - 36, 30, 72, 8); sctx.fill(); sctx.stroke();
       sctx.fillStyle = "#334155";
-      sctx.beginPath(); sctx.moveTo(spX, spY - 18); sctx.lineTo(spX + 22 + vib, spY - 34); sctx.lineTo(spX + 22 + vib, spY + 34); sctx.lineTo(spX, spY + 18); sctx.closePath(); sctx.fill(); sctx.stroke();
+      sctx.beginPath(); sctx.moveTo(spX, spY - 20); sctx.lineTo(spX + 24 + vib, spY - 38); sctx.lineTo(spX + 24 + vib, spY + 38); sctx.lineTo(spX, spY + 20); sctx.closePath(); sctx.fill(); sctx.stroke();
+      sctx.fillStyle = "#0F172A";
+      sctx.beginPath(); sctx.ellipse(spX + 20 + vib, spY, 4.5, 13, 0, 0, Math.PI * 2); sctx.fill();
+      if (!isVac && soundAmp > 0) {
+        for (let wv = 0; wv < 3; wv++) {
+          const p = ((soundPhase * 0.25 + wv / 3) % 1);
+          sctx.strokeStyle = `rgba(250, 204, 21, ${(1 - p) * 0.7})`;
+          sctx.lineWidth = 2.4;
+          sctx.beginPath(); sctx.arc(spX + 24, spY, 14 + p * 44, -0.75, 0.75); sctx.stroke();
+        }
+      }
 
       // Medium particles
       if (!isVac) {

@@ -133,6 +133,11 @@
     @media (prefers-reduced-motion: reduce) {
       .wan-boot-splash, .wan-boot-bar-fill, .animate-pop-in { animation: none !important; transition: none !important; }
     }
+    .sub-btn[aria-pressed="true"],
+    #btn-toggle-lid[aria-pressed="true"] {
+      border-color: #0284C7 !important;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.4), 0 0 14px rgba(2, 132, 199, 0.28);
+    }
   </style>
 </head>
 <body class="bg-dot-pattern min-h-screen flex flex-col">
