@@ -89,6 +89,7 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 17. **Mengajarkan Konsep dari yang Termudah Melalui Visualisasi:**
     - Setiap media ajar digital **WAJIB mengajarkan konsep inti secara bertahap mulai dari yang paling mudah dipahami**, sehingga siswa mengerti *mengapa* suatu fenomena terjadi lewat **visualisasi interaktif aplikasi**, bukan langsung melempar istilah rumit atau soal sulit.
     - Sediakan **panduan konsep singkat & visual** (mis. panel **"Konsep Dasar — Mulai dari Sini"** 3 langkah: *ide paling sederhana → amati perubahan visual → coba sendiri di simulasi*) yang mudah dibuka tanpa menutupi area kerja utama.
+    - **Visualisasi wajib dekat dengan benda sehari-hari:** sertakan contoh konkret yang akrab di rumah atau sekolah (mis. es teh berembun, potongan pizza, senter, saklar lampu kamar, spion, gitar, diskon toko, baterai HP) agar konsep terasa nyata dan mudah diingat siswa.
     - Urutan contoh, misi (`Dasar` → `Menengah` → `Mahir`), dan kontrol awal wajib dimulai dari **kasus paling konkret dan mudah berhasil** agar menumbuhkan rasa percaya diri siswa sejak detik pertama.
 
 ## 3. Daftar Dokumen Acuan
