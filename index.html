@@ -238,11 +238,41 @@
       animation: wanFadeDown 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     @media (prefers-reduced-motion: reduce) {
-      .wan-boot-splash, .wan-boot-logo, .wan-boot-bar-fill, .wan-card-in, .wan-reveal, .animate-modal-in {
+      .wan-boot-splash, .wan-boot-logo, .wan-boot-bar-fill, .wan-card-in, .wan-reveal, .animate-modal-in,
+      .guru-bob, .guru-wave, .guru-spark, .guru-spark-delay {
         animation: none !important;
         transition: none !important;
       }
     }
+
+    /* Hilangkan tombol clear (×) bawaan browser agar tidak dobel */
+    input[type="search"]::-webkit-search-decoration,
+    input[type="search"]::-webkit-search-cancel-button,
+    input[type="search"]::-webkit-search-results-button,
+    input[type="search"]::-webkit-search-results-decoration {
+      display: none;
+      -webkit-appearance: none;
+    }
+
+    /* Animasi maskot guru di atas search bar */
+    @keyframes guruBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes guruWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-16deg); }
+      50% { transform: rotate(8deg); }
+      75% { transform: rotate(-12deg); }
+    }
+    @keyframes guruSpark {
+      0%, 100% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .guru-bob { animation: guruBob 3.2s ease-in-out infinite; transform-origin: center bottom; }
+    .guru-wave { animation: guruWave 2.4s ease-in-out infinite; transform-origin: 48px 48px; }
+    .guru-spark { animation: guruSpark 2.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .guru-spark-delay { animation: guruSpark 2.1s ease-in-out 0.9s infinite; transform-box: fill-box; transform-origin: center; }
 
     .wan-select {
       padding: 0.45rem 0.75rem;
@@ -316,18 +346,71 @@
   <!-- Main Content -->
   <main id="top" class="flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-5 space-y-3.5 sm:space-y-4">
 
-    <!-- HERO SEARCH HUB (Polos & Fokus pada Pencarian) -->
-    <section class="wan-reveal hero-surface rounded-2xl border border-blue-900/50 shadow-sm p-3.5 sm:p-4 text-white">
-      <div class="max-w-4xl mx-auto">
-        <div class="relative flex items-center">
+    <!-- HERO SEARCH HUB (Animasi Guru + Search Bar tunggal tanpa duplikasi) -->
+    <section class="wan-reveal hero-surface rounded-2xl border border-blue-900/50 shadow-sm px-4 pt-3 pb-4 sm:px-6 sm:pt-3.5 sm:pb-5 text-white">
+      <div class="max-w-4xl mx-auto flex flex-col items-center">
+        <!-- Animasi SVG Guru (tanpa teks ganda) -->
+        <div class="mb-1.5 select-none" aria-hidden="true">
+          <svg class="w-[152px] h-[68px] sm:w-[168px] sm:h-[74px] overflow-visible" viewBox="0 0 180 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bintang / percikan kecil -->
+            <path class="guru-spark" d="M26 20L28 14L30 20L36 22L30 24L28 30L26 24L20 22L26 20Z" fill="#FBBF24"/>
+            <path class="guru-spark-delay" d="M150 18L151.6 13.5L153.2 18L157.8 19.6L153.2 21.2L151.6 25.8L150 21.2L145.4 19.6L150 18Z" fill="#93C5FD"/>
+            <circle class="guru-spark-delay" cx="38" cy="48" r="2.6" fill="#FDE68A" opacity="0.85"/>
+            <circle class="guru-spark" cx="144" cy="50" r="2.4" fill="#6EE7B7" opacity="0.9"/>
+
+            <!-- Papan tulis mini di belakang kanan -->
+            <rect x="92" y="16" width="44" height="32" rx="5" fill="#0B336B" stroke="#93C5FD" stroke-width="2" stroke-opacity="0.7"/>
+            <rect x="97" y="21" width="34" height="22" rx="2.5" fill="#0E3F82"/>
+            <path d="M102 28H120M102 33H114M102 38H124" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+            <path d="M119 32L123 36L128 28" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Figur Guru ramah (melambai halus) -->
+            <g class="guru-bob">
+              <!-- Lengan kanan (melambai) -->
+              <g class="guru-wave">
+                <path d="M48 48L36 33" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="34" cy="31" r="4.8" fill="#FBD3A8"/>
+              </g>
+              <!-- Bahu & jas guru -->
+              <path d="M44 74C44 59 53 50 66 50C79 50 88 59 88 74H44Z" fill="#FFFFFF"/>
+              <path d="M58 51L66 64L74 51" fill="#1D4ED8"/>
+              <path d="M64 56L66 72L68 56L66 53L64 56Z" fill="#F59E0B"/>
+              <!-- Lengan kiri memegang buku -->
+              <path d="M84 56L95 52" stroke="#E2E8F0" stroke-width="6.5" stroke-linecap="round"/>
+              <rect x="91" y="44" width="14" height="17" rx="2" transform="rotate(-12 91 44)" fill="#F59E0B"/>
+              <rect x="94" y="46" width="8" height="13" rx="1" transform="rotate(-12 94 46)" fill="#FEF3C7"/>
+              <!-- Leher & Kepala -->
+              <rect x="61.5" y="43" width="9" height="9" rx="4" fill="#F4C293"/>
+              <circle cx="66" cy="31" r="14" fill="#FBD3A8"/>
+              <!-- Rambut rapi -->
+              <path d="M52 29C52 19.5 58 14.5 66 14.5C74 14.5 80 19.5 80 29C78 23.5 72.5 21 66 21C59.5 21 54 23.5 52 29Z" fill="#1E293B"/>
+              <!-- Kacamata & senyum ramah -->
+              <circle cx="61" cy="31" r="3.4" stroke="#0E3F82" stroke-width="1.6"/>
+              <circle cx="71" cy="31" r="3.4" stroke="#0E3F82" stroke-width="1.6"/>
+              <line x1="64.4" y1="31" x2="67.6" y2="31" stroke="#0E3F82" stroke-width="1.6"/>
+              <circle cx="61" cy="31" r="1.2" fill="#0F172A"/>
+              <circle cx="71" cy="31" r="1.2" fill="#0F172A"/>
+              <path d="M62 37.5C63.8 39.8 68.2 39.8 70 37.5" stroke="#9A3412" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="56.5" cy="35" r="2" fill="#FCA5A5" opacity="0.55"/>
+              <circle cx="75.5" cy="35" r="2" fill="#FCA5A5" opacity="0.55"/>
+            </g>
+
+            <!-- Garis tanah halus -->
+            <line x1="28" y1="74" x2="152" y2="74" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="relative flex items-center w-full">
           <label for="search-input" class="sr-only">Cari media ajar digital</label>
           <svg class="w-5 h-5 text-[#0E3F82] absolute left-3.5 sm:left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
           <input
             id="search-input"
-            type="search"
+            type="text"
+            inputmode="search"
             autocomplete="off"
+            spellcheck="false"
             placeholder="Cari media ajar atau materi..."
             class="w-full h-11 sm:h-12 pl-11 sm:pl-12 pr-14 sm:pr-20 rounded-xl bg-white border border-white/80 text-sm sm:text-base font-medium text-wan-ink placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-4 focus:ring-[#F59E0B]/35 focus:border-[#F59E0B] transition"
           />
@@ -1474,21 +1557,20 @@
 
     function renderActiveFiltersBar() {
       const tags = [];
-      if (state.q.trim()) tags.push({ key: "q", label: `Cari: "${state.q.trim()}"` });
       if (state.subject !== "all") tags.push({ key: "subject", label: state.subject });
       if (state.phase !== "all") tags.push({ key: "phase", label: `Fase ${state.phase}` });
       if (state.stage !== "all") tags.push({ key: "stage", label: STAGE_LABELS[state.stage] || state.stage });
 
+      const hasAny = tags.length > 0 || state.q.trim().length > 0;
+      elReset.classList.toggle("hidden", !hasAny);
+      elReset.classList.toggle("inline-flex", hasAny);
+
       if (tags.length === 0) {
         elActiveBar.classList.add("hidden");
         elActiveBar.classList.remove("flex");
-        elReset.classList.add("hidden");
-        elReset.classList.remove("inline-flex");
         return;
       }
 
-      elReset.classList.remove("hidden");
-      elReset.classList.add("inline-flex");
       elActiveBar.classList.remove("hidden");
       elActiveBar.classList.add("flex");
       elActiveBar.innerHTML = tags.map(t => `
