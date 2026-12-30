@@ -81,7 +81,7 @@
     }
   </style>
 </head>
-<body class="font-sans bg-dot-pattern min-h-dvh flex flex-col">
+<body class="font-sans bg-dot-pattern min-h-dvh flex flex-col overflow-x-clip">
 
   <!-- Boot Splash -->
   <div id="wan-boot-splash" class="wan-boot-splash" role="status" aria-live="polite">
@@ -115,15 +115,15 @@
         </div>
       </div>
 
-      <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0 border-t border-slate-100 pt-2 sm:border-t-0 sm:pt-0">
-        <div class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5" role="tablist">
+      <div class="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0 sm:shrink-0 border-t border-slate-100 pt-2 sm:border-t-0 sm:pt-0">
+        <div class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5 min-w-0 max-w-full overflow-x-auto" role="tablist">
           <button id="tab-frac" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap">Pecahan</button>
           <button id="tab-array" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold whitespace-nowrap">Faktor</button>
           <button id="tab-missions" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-amber-800 hover:bg-amber-50 text-[11px] sm:text-xs font-bold whitespace-nowrap">Misi <span id="mission-progress-pill" class="font-mono text-[10px] opacity-85 ml-0.5">0/8</span></button>
           <button id="tab-quiz" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-emerald-700 hover:bg-emerald-50 text-[11px] sm:text-xs font-bold whitespace-nowrap">Kuis <span class="font-mono text-[10px] opacity-80 ml-0.5">5</span></button>
         </div>
 
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="ml-auto sm:ml-0 flex items-center gap-1 sm:gap-1.5 shrink-0">
           <button id="btn-sound" type="button" title="Suara aktif" aria-label="Matikan atau nyalakan suara" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center">
             <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
             <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
@@ -750,6 +750,6 @@
       else { window.addEventListener("load", () => setTimeout(done, delay), { once: true }); setTimeout(done, 1500); }
     })();
   </script>
-  <script src="../materi-modal.js?v=20261231d" data-modul="pecahan"></script>
+  <script src="../materi-modal.js?v=20261231e" data-modul="pecahan"></script>
 </body>
 </html>

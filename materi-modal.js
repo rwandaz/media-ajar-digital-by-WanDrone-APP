@@ -560,12 +560,12 @@
       }
       .wan-materi-close:hover { background: #f1f5f9; }
       .wan-materi-body {
-        padding: 12px 18px; overflow-y: auto; flex: 1; min-height: 0;
-        display: grid; grid-template-columns: 1fr; gap: 12px;
-        width: 100%; box-sizing: border-box; align-content: stretch;
+        padding: 12px 14px; overflow-y: auto; flex: 1; min-height: 0;
+        display: flex; flex-direction: column; gap: 12px;
+        width: 100%; box-sizing: border-box;
       }
       .wan-materi-col-left, .wan-materi-col-right {
-        display: flex; flex-direction: column; gap: 10px; min-height: 0;
+        display: flex; flex-direction: column; gap: 10px; flex-shrink: 0;
       }
       .wan-materi-visual {
         border-radius: 16px; background: #ffffff; border: 1px solid #cbd5e1;
@@ -619,9 +619,13 @@
       .wan-materi-ok:hover { background: #0a2f66; }
       @media (min-width: 980px) {
         .wan-materi-body {
+          padding: 12px 18px;
+          display: grid;
           grid-template-columns: minmax(360px, 43%) 1fr;
           align-items: stretch;
+          align-content: stretch;
         }
+        .wan-materi-col-left, .wan-materi-col-right { min-height: 0; flex-shrink: 1; }
         .wan-materi-visual { flex: 1 1 auto; }
         .wan-materi-grid { grid-template-columns: repeat(2, 1fr); }
       }
@@ -630,9 +634,9 @@
         .wan-materi-ex { font-size: 12.5px; }
         .wan-materi-sec h4 { font-size: 13.5px; }
       }
-      @media (max-width: 440px) {
+      @media (max-width: 639px) {
         .wan-materi-btn-label { display: none; }
-        .wan-materi-btn { padding: 0; width: 36px; }
+        .wan-materi-btn { padding: 0; width: 34px; height: 34px; border-radius: 10px; }
       }
       @media (prefers-reduced-motion: reduce) {
         .wan-m-flow, .wan-m-pulse, .wan-m-vib, .wan-m-drift, .wan-m-float, .wan-m-orbit { animation: none !important; }
