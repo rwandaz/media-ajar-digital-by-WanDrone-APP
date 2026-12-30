@@ -10,10 +10,10 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 
 ## 2. Aturan Emas Konsistensi (Wajib)
 0. **Catat Setiap Aturan Baku:** Setiap kali pemilik proyek menetapkan aturan baku baru di percakapan, agen WAJIB langsung mencatatnya ke `AGENTS.md` ini (dan dokumen `docs/*.md` terkait bila perlu) agar selalu dipatuhi pada sesi berikutnya.
-1. **Portal Terpadu Ringkas & Bebas Tombol Menumpuk:**
+1. **Portal Terpadu Polos, Setara & Bebas Embel-Embel:**
    - Halaman utama (`index.html`) adalah **Portal Terpadu** **tanpa bilah samping (sidebar)** baik di desktop maupun ponsel.
-   - Elemen paling menonjol adalah **Hero Search Bar ringkas** (dengan pintasan keyboard `/`, tombol bersihkan pencarian, dan 1 baris saran kata kunci populer tanpa tumpukan pil status berulang) diikuti **1 Panel Filter terpadu** (chip **Mata Pelajaran** tanpa scrollbar terlihat di HP, dropdown **Fase A/B/C**, dropdown gabungan **Status & Gelombang**, **Urutkan** di desktop, tombol **Reset**, serta toggle **Kartu / Daftar**).
-   - **Dilarang menggandakan kontrol yang sama** di header, hero, filter, dan footer — kartu media pertama harus tetap terlihat langsung di layar ponsel maupun desktop.
+   - Elemen paling menonjol adalah **Search Bar polos** (dengan pintasan keyboard `/` dan tombol bersihkan pencarian, tanpa paragraf pengantar panjang atau daftar kata kunci berulang) diikuti **1 Panel Filter terpadu** (chip **Mata Pelajaran** tanpa scrollbar terlihat di HP, dropdown **Fase A/B/C**, dropdown gabungan **Status & Gelombang**, **Urutkan** di desktop, tombol **Reset**, serta toggle **Kartu / Daftar**).
+   - **Kesetaraan Visual Antar Modul (Tanpa Istimewakan Satu Modul):** **SEMUA** kartu modul wajib memiliki desain identik — bingkai netral (`border-slate-200/90`), latar putih, garis atas & kotak ikon mengikuti warna mata pelajaran, serta **1 tombol aksi seragam** per kartu (`Buka Simulasi` untuk yang aktif, `Detail` untuk yang belum). **Dilarang** memberi border/ring/gradien khusus atau tautan pintasan permanen di header/footer untuk satu modul tertentu.
    - Gunakan tata letak terpusat proporsional **`max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8`** sejajar antara header, konten, dan footer.
 2. **Tombol Wajib Kembali ke Portal (`← Portal`) di Setiap Media Ajar:**
    - **SETIAP** modul/aplikasi media ajar digital (baik yang sudah ada seperti `Rangkaian Listrik/` maupun seluruh 38 media ajar berikutnya) **WAJIB** memiliki tombol kembali ke portal utama di sisi **kiri header** yang mengarah ke jalur relatif **`../`** (sehingga bekerja di `belajar.wandrone.web.id`, `*.pages.dev`, maupun `localhost`).
