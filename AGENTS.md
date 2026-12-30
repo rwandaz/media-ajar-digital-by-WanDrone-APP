@@ -21,7 +21,8 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
    - Tautan kartu dari portal menuju modul aktif membuka di **tab yang sama** (`href="FolderModul/"`, bukan `target="_blank"`) agar perpindahan Portal ↔ Simulasi terasa sebagai satu aplikasi utuh.
 3. **Standar Tag Status & Tag Gelombang (Jelas & Jujur):**
    - Hanya modul yang **benar-benar sudah aktif & dapat dijalankan** yang memakai status **`Tersedia`** (emerald `#059669`, dengan tombol **`Buka Simulasi`**).
-   - Seluruh modul lain yang belum selesai dibuat **WAJIB** memakai tag status seragam **`Segera Hadir`**, didampingi tag prioritas **`Gelombang 1`** (amber), **`Gelombang 2`** (biru), atau **`Gelombang 3`** (abu/netral) pada 1 baris metadata kartu (`Fase` · `Gelombang` · `Kode CP` tanpa nomor `#01` yang menyebabkan wrap), kolom tabel daftar, dan modal detail.
+   - Seluruh modul lain yang belum selesai dibuat **WAJIB** memakai tag status seragam **`Segera Hadir`**, didampingi tag prioritas **`Gelombang 1`** (amber), **`Gelombang 2`** (biru), atau **`Gelombang 3`** (abu/netral) pada 1 baris metadata kartu (`Fase` · `Gelombang`), kolom tabel daftar, dan modal detail.
+   - **Dilarang menampilkan kode CP teknis** (seperti `CP-B-IPAS-01`, `kka.json — 1.1`, dll.) di UI publik kartu, tabel, maupun modal detail; gunakan nama **`Elemen`** dan bunyi CP yang ramah guru/siswa (kode CP cukup disimpan sebagai arsip internal di `docs/KATALOG_MEDIA_AJAR.md`).
    - **Dilarang** menampilkan tag `BARU` maupun menghilangkan status `Segera Hadir` pada modul yang belum aktif.
 4. **Tema Visual Resmi (Adaptasi SiMenulis Kemendikdasmen — Selaras `e-raport-wandrone`):**
    - Garis aksen gradasi **4px** di atas header (`#0F4593 → #1D4ED8 → #F59E0B`).
