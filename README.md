@@ -17,10 +17,11 @@ Portal pembelajaran interaktif SD lintas **9 mata pelajaran Kurikulum Merdeka (F
 ---
 
 ## Status Media Ajar (39 Katalog)
-- **Tersedia (2):**
+- **Tersedia (3):**
   - [Simulasi Rangkaian Listrik](https://belajar.wandrone.web.id/Rangkaian%20Listrik/) *(IPAS · Fase B–C)*
   - [Lab Pemanas & Pendingin Wujud Zat](https://belajar.wandrone.web.id/Perubahan%20Wujud%20Zat/) *(IPAS · Fase B)*
-- **Segera Hadir (37):** Rencana pengembangan lintas IPAS, Matematika, Bahasa Indonesia, Pendidikan Pancasila, Seni Rupa, Seni Musik, Seni Tari, Seni Teater, dan Koding & KA. Daftar lengkap beserta prompt pengembangan tersedia di [docs/KATALOG_MEDIA_AJAR.md](./docs/KATALOG_MEDIA_AJAR.md).
+  - [Rantai Mesin Perubahan Energi](https://belajar.wandrone.web.id/Perubahan%20Energi/) *(IPAS · Fase B)*
+- **Segera Hadir (36):** Rencana pengembangan lintas IPAS, Matematika, Bahasa Indonesia, Pendidikan Pancasila, Seni Rupa, Seni Musik, Seni Tari, Seni Teater, dan Koding & KA. Daftar lengkap beserta prompt pengembangan tersedia di [docs/KATALOG_MEDIA_AJAR.md](./docs/KATALOG_MEDIA_AJAR.md).
 
 ---
 
@@ -40,7 +41,11 @@ media-ajar-digital-by-WanDrone-APP/
 │   ├── style.css
 │   └── script.js
 ├── Perubahan Wujud Zat/        # Modul aktif: Lab Pemanas & Pendingin Wujud Zat (Tersedia)
-│   └── index.html
+│   ├── index.html
+│   └── quiz-data.js
+├── Perubahan Energi/           # Modul aktif: Rantai Mesin Perubahan Energi (Tersedia)
+│   ├── index.html
+│   └── quiz-data.js
 ├── WEB/                        # Tema XML Blogger & panduan embed lama
 └── hapus/                      # Arsip berkas lama
 ```

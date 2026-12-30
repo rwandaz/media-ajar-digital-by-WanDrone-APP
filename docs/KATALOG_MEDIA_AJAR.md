@@ -57,7 +57,7 @@ Buatkan satu file index.html lengkap (HTML/CSS/JS, Tailwind CSS CDN, font Fredok
 
 ### #02 — Rantai Mesin Perubahan Energi
 
-- **Status:** Segera Hadir (Gelombang 1)
+- **Status:** Tersedia ([Buka Simulasi](../Perubahan%20Energi/))
 - **Fase:** Fase B
 - **Elemen CP:** Pemahaman IPAS
 - **Kode CP:** `CP-B-IPAS-01`

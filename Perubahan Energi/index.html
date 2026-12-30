@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Rantai Mesin Perubahan Energi — Media Ajar Digital by WanDrone APP</title>
+  <meta name="description" content="Simulasi interaktif perubahan bentuk energi SD Fase B: rangkai sumber, alat pengubah, dan hasil kerja, amati aliran energi berwarna, kerjakan 8 misi menantang, dan kuis 5/50 soal acak." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            sans: ['"Inter"', "system-ui", "sans-serif"],
+            mono: ['"JetBrains Mono"', "monospace"],
+          },
+          colors: {
+            km: { blue: "#0E3F82", royal: "#0F4593", navy: "#0A2F66", bright: "#1D4ED8", amber: "#F59E0B" },
+            wan: { ink: "#0F172A", slate: "#475569", mist: "#F8FAFC", line: "#E2E8F0" },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bg-dot-pattern {
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .wan-card-shadow {
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
+    }
+    .touch-tap {
+      touch-action: manipulation;
+    }
+    /* Boot splash seragam WanDrone APP */
+    .wan-boot-splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      background: linear-gradient(135deg, #0F4593 0%, #0E3F82 55%, #0A2F66 100%);
+      transition: opacity 0.36s ease, visibility 0.36s ease;
+    }
+    .wan-boot-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .wan-boot-logo {
+      width: 72px; height: 72px; border-radius: 20px; background: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 14px 36px rgba(10, 47, 102, 0.35);
+    }
+    .wan-boot-bar { width: 168px; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden; }
+    .wan-boot-bar-fill { height: 100%; width: 42%; border-radius: 999px; background: linear-gradient(90deg, #FBBF24, #F59E0B); animation: wanSlide 1.15s infinite ease-in-out; }
+    @keyframes wanSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+    @keyframes popIn { 0% { opacity: 0; transform: scale(0.96) translateY(6px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    .animate-pop-in { animation: popIn 0.22s ease-out both; }
+    .energy-slider {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 10px; border-radius: 999px; outline: none;
+      background: linear-gradient(90deg, #93C5FD 0%, #0E3F82 50%, #F59E0B 100%);
+    }
+    .energy-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: #FFFFFF; border: 3px solid #0E3F82;
+      box-shadow: 0 2px 8px rgba(14, 63, 130, 0.35); cursor: pointer;
+    }
+    .energy-slider::-moz-range-thumb {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: #FFFFFF; border: 3px solid #0E3F82;
+      box-shadow: 0 2px 8px rgba(14, 63, 130, 0.35); cursor: pointer;
+    }
+    .slot-active {
+      border-color: #0E3F82 !important;
+      box-shadow: 0 0 0 3px rgba(14, 63, 130, 0.14);
+    }
+    .safe-pb { padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+    @media (prefers-reduced-motion: reduce) {
+      .wan-boot-bar-fill, .animate-pop-in { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="font-sans bg-dot-pattern min-h-dvh flex flex-col">
+
+  <!-- Boot Splash -->
+  <div id="wan-boot-splash" class="wan-boot-splash" role="status" aria-live="polite">
+    <div class="wan-boot-logo">
+      <img src="../favicon.svg" alt="WanDrone APP" style="width:48px;height:48px;object-fit:contain;" />
+    </div>
+    <div class="text-center">
+      <div class="font-display font-extrabold text-xl text-white">Rantai Perubahan Energi</div>
+      <div class="text-[11px] font-extrabold tracking-[0.12em] uppercase text-[#FBBF24] mt-1">by WanDrone APP</div>
+    </div>
+    <div class="wan-boot-bar"><div class="wan-boot-bar-fill"></div></div>
+  </div>
+
+  <!-- Garis Aksen Gradasi 4px Wajib -->
+  <div class="h-1 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B] shrink-0 sticky top-0 z-50"></div>
+
+  <!-- Header -->
+  <header class="sticky top-1 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm shrink-0">
+    <div class="max-w-[1440px] mx-auto w-full px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+      <!-- Kiri: Tombol Wajib Portal + Judul -->
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 w-full sm:w-auto sm:flex-1">
+        <a href="../" class="touch-tap inline-flex items-center justify-center gap-1 h-9 px-2.5 sm:px-3.5 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shrink-0 shadow-sm transition-colors" title="Kembali ke Portal Media Ajar Digital" aria-label="Kembali ke Portal Media Ajar Digital">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Portal</span>
+        </a>
+        <div class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 hidden sm:flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" fill="#F59E0B" fill-opacity="0.28"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h1 class="font-display font-extrabold text-sm sm:text-base text-wan-ink leading-tight truncate">
+            Rantai Mesin Perubahan Energi
+          </h1>
+          <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+            <span class="text-[#0E3F82] font-bold">IPAS · Fase B</span>
+            <span>·</span>
+            <span>by WanDrone APP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanan: Mode Switch + Utilitas -->
+      <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0 border-t border-slate-100 pt-2 sm:border-t-0 sm:pt-0">
+        <div class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5" role="tablist" aria-label="Mode belajar">
+          <button id="tab-sandbox" type="button" role="tab" aria-selected="true" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold shadow-sm transition-colors whitespace-nowrap">
+            Lab Bebas
+          </button>
+          <button id="tab-missions" type="button" role="tab" aria-selected="false" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap">
+            Misi <span id="mission-progress-pill" class="font-mono text-[10px] opacity-85 ml-0.5">0/8</span>
+          </button>
+          <button id="tab-quiz" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-emerald-700 hover:bg-emerald-50 text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap">
+            Kuis <span class="font-mono text-[10px] opacity-80 ml-0.5">5</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="btn-sound" type="button" title="Suara aktif" aria-label="Matikan atau nyalakan suara" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center shrink-0 transition-colors">
+            <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+          </button>
+          <button id="btn-reset" type="button" title="Reset rantai" aria-label="Reset rantai" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center shrink-0 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button id="btn-help" type="button" title="Petunjuk" aria-label="Petunjuk" class="touch-tap h-9 w-9 rounded-full border border-amber-300 bg-amber-100 hover:bg-amber-200 text-amber-900 inline-flex items-center justify-center shrink-0 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Tantangan Misi (muncul hanya di mode Misi) -->
+  <div id="mission-bar" class="hidden bg-amber-50 border-b border-amber-300 shrink-0">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-col gap-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-1 shrink-0">
+            <span id="mission-badge" class="inline-flex items-center rounded-lg bg-amber-500 text-white px-2.5 py-1 text-[11px] font-extrabold font-mono">Misi 1/8</span>
+            <span id="mission-level" class="inline-flex items-center rounded-lg bg-white border border-amber-300 text-amber-900 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide">Dasar</span>
+          </div>
+          <div class="min-w-0">
+            <div id="mission-title" class="font-display font-bold text-xs sm:text-sm text-amber-950 leading-tight"></div>
+            <div id="mission-desc" class="text-[11px] sm:text-xs text-amber-900/90 mt-0.5"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center flex-wrap justify-end">
+          <span id="mission-done-tag" class="hidden items-center gap-1 rounded-full bg-emerald-600 text-white px-2.5 py-1 text-[11px] font-bold">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
+            Selesai
+          </span>
+          <button id="btn-mission-hint" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 text-[#0E3F82] text-xs font-bold">Petunjuk</button>
+          <button id="btn-prev-mission" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-amber-950 text-xs font-bold">Lalu</button>
+          <button id="btn-next-mission" type="button" class="touch-tap h-8 px-2.5 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Lanjut</button>
+        </div>
+      </div>
+      <div id="mission-hint-box" class="hidden rounded-xl border border-sky-200 bg-sky-50/90 px-3 py-2 text-[11px] sm:text-xs text-[#0A2F66] leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-5 safe-pb space-y-4">
+
+    <!-- Panel Atas: Papan Rantai Mesin + Kanvas Aliran Energi 60 FPS -->
+    <section class="bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden">
+      <!-- Status Bar -->
+      <div class="px-3.5 sm:px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0 flex-wrap">
+          <span id="status-badge" class="inline-flex items-center gap-1.5 rounded-full bg-slate-200 text-slate-700 px-3 py-0.5 text-[11px] font-extrabold">Siap Dirangkai</span>
+          <span id="chain-formula" class="font-mono text-xs sm:text-sm font-bold text-[#0E3F82] truncate">Pilih Sumber → Pengubah → Hasil</span>
+        </div>
+        <button id="btn-clear-chain" type="button" class="touch-tap h-8 px-3 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 text-slate-600 text-xs font-bold transition-colors shrink-0">
+          Kosongkan
+        </button>
+      </div>
+
+      <!-- Kanvas Animasi Rantai Energi -->
+      <div class="relative w-full h-[180px] sm:h-[220px] bg-gradient-to-b from-[#0A2F66] via-[#0E3F82] to-[#0F4593] overflow-hidden">
+        <canvas id="energy-canvas" class="block w-full h-full"></canvas>
+        <canvas id="confetti-canvas" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+
+        <!-- 3 Slot Rantai Interaktif di atas kanvas -->
+        <div class="absolute inset-0 flex items-center justify-between px-3 sm:px-10 lg:px-16 pointer-events-none">
+          <button type="button" id="slot-btn-source" data-slot="source" class="pointer-events-auto touch-tap w-[92px] sm:w-[144px] h-[108px] sm:h-[132px] rounded-2xl border-2 border-dashed border-sky-300/70 bg-white/95 hover:bg-white shadow-lg flex flex-col items-center justify-center p-2 text-center transition-all">
+            <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-sky-700">1. Sumber</span>
+            <div id="slot-view-source" class="mt-1 flex flex-col items-center justify-center flex-1"></div>
+          </button>
+
+          <button type="button" id="slot-btn-converter" data-slot="converter" class="pointer-events-auto touch-tap w-[92px] sm:w-[144px] h-[108px] sm:h-[132px] rounded-2xl border-2 border-dashed border-amber-300/80 bg-white/95 hover:bg-white shadow-lg flex flex-col items-center justify-center p-2 text-center transition-all">
+            <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-amber-700">2. Pengubah</span>
+            <div id="slot-view-converter" class="mt-1 flex flex-col items-center justify-center flex-1"></div>
+          </button>
+
+          <button type="button" id="slot-btn-output" data-slot="output" class="pointer-events-auto touch-tap w-[92px] sm:w-[144px] h-[108px] sm:h-[132px] rounded-2xl border-2 border-dashed border-emerald-300/80 bg-white/95 hover:bg-white shadow-lg flex flex-col items-center justify-center p-2 text-center transition-all">
+            <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">3. Hasil</span>
+            <div id="slot-view-output" class="mt-1 flex flex-col items-center justify-center flex-1"></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kontrol Intensitas & Pesan Penjelasan -->
+      <div class="p-3.5 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center border-t border-slate-200/80">
+        <div class="lg:col-span-5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="intensity-slider" id="intensity-label" class="text-xs font-extrabold text-wan-ink">Kekuatan Energi Sumber</label>
+            <span id="intensity-val" class="font-mono font-extrabold text-sm text-[#0E3F82] tabular-nums">70%</span>
+          </div>
+          <input id="intensity-slider" type="range" min="0" max="100" step="5" value="70" class="energy-slider" />
+          <div class="flex items-center justify-between text-[10px] font-semibold text-slate-400">
+            <span>Mati (0%)</span>
+            <span>Sedang (50%)</span>
+            <span>Kuat (100%)</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div id="explain-box" class="rounded-2xl border border-blue-100 bg-blue-50/70 px-3.5 py-2.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+            Ketuk kartu <strong>Sumber</strong>, <strong>Pengubah</strong>, dan <strong>Hasil</strong> di bawah untuk merangkai mesin energi pertamamu!
+          </div>
+        </div>
+      </div>
+
+      <!-- Legenda Warna Bola Energi -->
+      <div class="px-3.5 sm:px-5 py-2.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-semibold text-slate-600">
+        <span class="font-extrabold text-slate-500 uppercase text-[10px] tracking-wider">Bentuk Energi:</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-yellow-400 ring-1 ring-yellow-600/30"></span>Cahaya</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>Listrik</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Gerak</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Panas</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>Bunyi</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>Kimia</span>
+      </div>
+    </section>
+
+    <!-- Kotak Alat 3 Kelompok -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 sm:gap-4">
+      <!-- 1. Sumber Energi -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 wan-card-shadow p-3.5 sm:p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-extrabold text-xs uppercase tracking-wider text-sky-700">1. Sumber Energi</h2>
+          <span class="text-[10px] font-semibold text-slate-400">6 pilihan</span>
+        </div>
+        <div id="grid-source" class="grid grid-cols-3 sm:grid-cols-3 gap-2"></div>
+      </div>
+
+      <!-- 2. Alat Pengubah -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 wan-card-shadow p-3.5 sm:p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-extrabold text-xs uppercase tracking-wider text-amber-700">2. Alat Pengubah</h2>
+          <span class="text-[10px] font-semibold text-slate-400">5 pilihan</span>
+        </div>
+        <div id="grid-converter" class="grid grid-cols-3 sm:grid-cols-3 gap-2"></div>
+      </div>
+
+      <!-- 3. Hasil Kerja -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 wan-card-shadow p-3.5 sm:p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-extrabold text-xs uppercase tracking-wider text-emerald-700">3. Hasil Kerja</h2>
+          <span class="text-[10px] font-semibold text-slate-400">5 pilihan</span>
+        </div>
+        <div id="grid-output" class="grid grid-cols-3 sm:grid-cols-3 gap-2"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Bantuan -->
+  <div id="help-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/45 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg max-h-[90dvh] flex flex-col overflow-hidden animate-pop-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B]"></div>
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-base text-wan-ink">Petunjuk Simulasi Energi</h3>
+        <button id="btn-close-help" type="button" class="h-8 w-8 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center" aria-label="Tutup">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-2.5 text-xs text-slate-600 leading-relaxed">
+        <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3"><strong class="text-[#0E3F82]">1. Rangkai 3 Langkah:</strong> pilih <strong>Sumber Energi</strong>, <strong>Alat Pengubah</strong>, lalu <strong>Hasil Kerja</strong>. Ketuk slot di atas jika ingin mengganti.</div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3"><strong class="text-wan-ink">2. Amati Bola Energi:</strong> warna bola berubah sesuai bentuk energi (cahaya, listrik, gerak, panas, bunyi, kimia).</div>
+        <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-3"><strong class="text-sky-900">3. Atur Kekuatan:</strong> geser slider dari <span class="font-mono">0%</span> sampai <span class="font-mono">100%</span> untuk melihat perubahan kecepatan aliran energi.</div>
+        <div class="rounded-xl bg-amber-50/70 border border-amber-300 p-3"><strong class="text-amber-950">4. Selesaikan 8 Misi:</strong> buka tab <strong>Misi</strong> untuk tantangan bertahap. Gunakan tombol <strong>Petunjuk</strong> bila butuh bantuan.</div>
+        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3"><strong class="text-emerald-900">5. Kuis 5 Soal Acak:</strong> tekan <strong>Kuis</strong> untuk mengerjakan 5 soal acak dari bank 50 soal lengkap dengan kunci jawaban &amp; pembahasan.</div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button id="btn-help-ok" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Misi Selesai -->
+  <div id="mission-success-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/50 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden animate-pop-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#059669] via-[#10B981] to-[#F59E0B]"></div>
+      <div class="p-5 text-center space-y-3">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-extrabold text-emerald-700 uppercase tracking-wide">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
+          Misi Berhasil!
+        </div>
+        <h3 id="ms-title" class="font-display font-extrabold text-lg text-wan-ink leading-snug"></h3>
+        <div class="rounded-2xl border border-blue-100 bg-blue-50/70 p-3.5 text-left">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#0E3F82] mb-1">Penjelasan Konsep</div>
+          <p id="ms-explain" class="text-xs sm:text-[13px] text-slate-700 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button id="btn-ms-close" type="button" class="touch-tap h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Amati Lagi</button>
+        <button id="btn-ms-next" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Lanjut Misi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kuis Interaktif (5 Soal Acak dari Bank 50 Soal) -->
+  <div id="quiz-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[92dvh] flex flex-col overflow-hidden animate-pop-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B]"></div>
+      <div class="px-4 sm:px-5 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 id="quiz-modal-title" class="font-display font-extrabold text-sm sm:text-base text-wan-ink truncate">Kuis Perubahan Energi</h3>
+          <p class="text-[11px] text-slate-500 font-medium">5 soal acak dari bank <span id="quiz-bank-count" class="font-mono font-bold text-[#0E3F82]">50</span> soal</p>
+        </div>
+        <button id="btn-close-quiz" type="button" class="h-8 w-8 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center shrink-0" aria-label="Tutup Kuis">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="quiz-body" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1"></div>
+      <div id="quiz-footer" class="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2 shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] max-w-[92vw] px-4 py-2.5 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-xl flex items-center gap-2 animate-pop-in">
+    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
+    <span id="toast-text"></span>
+  </div>
+
+  <script src="quiz-data.js"></script>
+  <script>
+    // ========================================================================
+    // DATA ENERGI & KOMPONEN (IPAS SD FASE B)
+    // ========================================================================
+    const ENERGY_COLOR = {
+      Cahaya: "#FACC15",
+      Listrik: "#3B82F6",
+      Gerak: "#10B981",
+      Panas: "#F43F5E",
+      Bunyi: "#8B5CF6",
+      Kimia: "#F97316",
+    };
+
+    const SOURCES = [
+      {
+        id: "matahari", name: "Matahari", energy: "Cahaya", sliderLabel: "Terik Cahaya Matahari",
+        icon: `<circle cx="12" cy="12" r="4.5" fill="#FACC15" fill-opacity="0.45" stroke="#CA8A04" stroke-width="1.9"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" stroke="#EAB308" stroke-width="1.9" stroke-linecap="round"/>`
+      },
+      {
+        id: "angin", name: "Angin", energy: "Gerak", sliderLabel: "Kecepatan Tiupan Angin",
+        icon: `<path d="M4 9h11.5a2.5 2.5 0 1 0-2.4-3.2M4 13h14a2.5 2.5 0 1 1-2.4 3.2M4 17h7" stroke="#0D9488" stroke-width="2" stroke-linecap="round"/>`
+      },
+      {
+        id: "air", name: "Air Mengalir", energy: "Gerak", sliderLabel: "Derasnya Aliran Air",
+        icon: `<path d="M12 3s6.5 6.8 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 9.8 12 3 12 3Z" fill="#0EA5E9" fill-opacity="0.22" stroke="#0284C7" stroke-width="1.9"/><path d="M9.5 14.5c.8 1.2 2.2 1.8 3.6 1.2" stroke="#0284C7" stroke-width="1.6" stroke-linecap="round"/>`
+      },
+      {
+        id: "sepeda", name: "Bersepeda", energy: "Gerak", sliderLabel: "Kecepatan Kayuhan",
+        icon: `<circle cx="7" cy="16" r="3.2" fill="#10B981" fill-opacity="0.18" stroke="#059669" stroke-width="1.8"/><circle cx="17" cy="16" r="3.2" fill="#10B981" fill-opacity="0.18" stroke="#059669" stroke-width="1.8"/><path d="M7 16l4-6h4l2 6M11 10l2 6M13.5 7.5a1.2 1.2 0 1 1 2.4 0" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
+      },
+      {
+        id: "baterai", name: "Baterai", energy: "Kimia", sliderLabel: "Kekuatan Baterai",
+        icon: `<rect x="4" y="8" width="14" height="8" rx="2" fill="#F97316" fill-opacity="0.22" stroke="#EA580C" stroke-width="1.9"/><path d="M18 10.5h2v3h-2M8 12h4M10 10v4" stroke="#EA580C" stroke-width="1.8" stroke-linecap="round"/>`
+      },
+      {
+        id: "api", name: "Api Gas", energy: "Kimia", sliderLabel: "Besarnya Api",
+        icon: `<path d="M12 3c2.8 3 5.5 6 5.5 10a5.5 5.5 0 0 1-11 0c0-2.5 1.3-4.7 2.8-6.4.4 1.6 1.5 2.4 2.4 2.4C12.2 6.8 11.7 4.7 12 3Z" fill="#F43F5E" fill-opacity="0.28" stroke="#E11D48" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="14.5" r="2" fill="#FBBF24" stroke="none"/>`
+      },
+    ];
+
+    const CONVERTERS = [
+      {
+        id: "panelsurya", name: "Panel Surya", accepts: ["matahari"], output: "Listrik",
+        icon: `<rect x="3" y="6" width="18" height="10" rx="2" fill="#0E3F82" fill-opacity="0.18" stroke="#0E3F82" stroke-width="1.8"/><path d="M3 11h18M9 6v10M15 6v10M12 16v4M8.5 20h7" stroke="#0E3F82" stroke-width="1.6" stroke-linecap="round"/>`
+      },
+      {
+        id: "kincir", name: "Kincir Angin", accepts: ["angin"], output: "Listrik",
+        icon: `<path d="M12 12v8.5M9 20.5h6" stroke="#0E3F82" stroke-width="1.8" stroke-linecap="round"/><path d="M12 12L7.5 6.5M12 12l6.8-1.2M12 12l-1.5 6.2" stroke="#0D9488" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="#F59E0B"/>`
+      },
+      {
+        id: "turbin", name: "Turbin Air", accepts: ["air"], output: "Listrik",
+        icon: `<circle cx="12" cy="12" r="6.5" fill="#0EA5E9" fill-opacity="0.18" stroke="#0284C7" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#0284C7" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="#F59E0B"/>`
+      },
+      {
+        id: "dinamo", name: "Dinamo", accepts: ["sepeda"], output: "Listrik",
+        icon: `<rect x="5" y="7" width="11" height="10" rx="2.5" fill="#3B82F6" fill-opacity="0.2" stroke="#1D4ED8" stroke-width="1.8"/><path d="M16 10h3.5v4H16M9.5 12h3M11 10.5l-1.5 1.5 1.5 1.5" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="9.5" r="1" fill="#F59E0B"/>`
+      },
+      {
+        id: "kabel", name: "Kabel Langsung", accepts: ["baterai"], output: "Listrik",
+        icon: `<path d="M3 15c4-8 6 4 10-4s4 4 8-2" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/><circle cx="4" cy="14" r="2" fill="#F59E0B"/><circle cx="20" cy="9" r="2" fill="#F59E0B"/>`
+      },
+      {
+        id: "tungku", name: "Pemanas Api", accepts: ["api"], output: "Panas",
+        icon: `<path d="M5 14h14l-1.5 5h-11L5 14Z" fill="#FB923C" fill-opacity="0.25" stroke="#EA580C" stroke-width="1.8"/><path d="M9 11c0-2 1.2-3 1.2-4.5M12 10.5c0-2 1.2-3 1.2-4.5M15 11c0-2 1.2-3 1.2-4.5" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round"/>`
+      },
+    ];
+
+    const OUTPUTS = [
+      {
+        id: "bohlam", name: "Bohlam", accepts: ["Listrik"], result: "Cahaya + Panas", primary: "Cahaya",
+        icon: `<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.1 1.3 1.2 2.1h4.6c.1-.8.5-1.6 1.2-2.1A6 6 0 0 0 12 3Z" fill="#FACC15" fill-opacity="0.32" stroke="#CA8A04" stroke-width="1.8" stroke-linejoin="round"/>`
+      },
+      {
+        id: "kipas", name: "Kipas", accepts: ["Listrik"], result: "Gerak", primary: "Gerak",
+        icon: `<circle cx="12" cy="12" r="2" fill="#0E3F82"/><path d="M12 10C10.5 6.5 12 3.5 14.5 4.2c1.6.5 1.6 3.5-2.5 5.8ZM14 12c3.5-1.5 6.5 0 5.8 2.5-.5 1.6-3.5 1.6-5.8-2.5ZM12 14c1.5 3.5 0 6.5-2.5 5.8-1.6-.5-1.6-3.5 2.5-5.8ZM10 12c-3.5 1.5-6.5 0-5.8-2.5.5-1.6 3.5-1.6 5.8 2.5Z" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-width="1.5"/>`
+      },
+      {
+        id: "setrika", name: "Setrika", accepts: ["Listrik"], result: "Panas", primary: "Panas",
+        icon: `<path d="M5 17h14l-1.5-5.5a3 3 0 0 0-2.9-2.2H9L5 17Z" fill="#F43F5E" fill-opacity="0.2" stroke="#E11D48" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.3V7a2 2 0 0 1 2-2h4.5" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>`
+      },
+      {
+        id: "radio", name: "Radio", accepts: ["Listrik"], result: "Bunyi", primary: "Bunyi",
+        icon: `<rect x="4" y="8" width="16" height="11" rx="2.5" fill="#8B5CF6" fill-opacity="0.2" stroke="#6D28D9" stroke-width="1.8"/><circle cx="9.5" cy="13.5" r="2.6" stroke="#6D28D9" stroke-width="1.6"/><path d="M15 11.5h2.5M15 14.5h2.5M7 8l9-3.5" stroke="#6D28D9" stroke-width="1.7" stroke-linecap="round"/>`
+      },
+      {
+        id: "pemanggang", name: "Pemanggang", accepts: ["Listrik", "Panas"], result: "Panas", primary: "Panas",
+        icon: `<rect x="4" y="9" width="16" height="10" rx="2.5" fill="#FB923C" fill-opacity="0.24" stroke="#EA580C" stroke-width="1.8"/><path d="M8 9V6.5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2V9M8 14h8" stroke="#EA580C" stroke-width="1.7" stroke-linecap="round"/>`
+      },
+    ];
+
+    const MISSIONS = [
+      {
+        id: 1, level: "Dasar", title: "Lampu Taman Tanpa PLN",
+        desc: "Di siang hari, cahaya alam berlimpah. Rangkai mesin agar energi cahaya berubah menjadi listrik lalu menyalakan lampu!",
+        hints: ["Pilih sumber yang menghasilkan cahaya di siang hari.", "Gunakan Panel Surya sebagai alat pengubah, lalu hubungkan ke Bohlam."],
+        explain: "Matahari memberi cahaya → Panel Surya mengubah cahaya menjadi listrik → Bohlam mengubah listrik menjadi cahaya dan sedikit panas.",
+        check: c => c.source === "matahari" && c.converter === "panelsurya" && c.output === "bohlam" && c.intensity > 0
+      },
+      {
+        id: 2, level: "Dasar", title: "Angin Jadi Sejuk",
+        desc: "Di halaman sekolah, angin bertiup kencang. Manfaatkan angin untuk memutar baling-baling kipas!",
+        hints: ["Pilih sumber energi berupa udara yang bergerak.", "Pasang Kincir Angin lalu hubungkan ke Kipas."],
+        explain: "Angin memiliki energi gerak → Kincir Angin mengubahnya menjadi listrik → Kipas mengubah listrik kembali menjadi energi gerak.",
+        check: c => c.source === "angin" && c.converter === "kincir" && c.output === "kipas" && c.intensity > 0
+      },
+      {
+        id: 3, level: "Dasar", title: "Musik Tanpa Colokan",
+        desc: "Malam hari tidak ada matahari dan tidak ada angin. Rangkai cara agar radio tetap bisa berbunyi!",
+        hints: ["Cari sumber energi kecil yang menyimpan energi kimia.", "Pilih Baterai → Kabel Langsung → Radio."],
+        explain: "Baterai menyimpan energi kimia. Saat terhubung lewat kabel, energi kimia berubah menjadi listrik lalu menjadi bunyi di radio.",
+        check: c => c.source === "baterai" && c.converter === "kabel" && c.output === "radio" && c.intensity > 0
+      },
+      {
+        id: 4, level: "Menengah", title: "Listrik dari Sungai Desa",
+        desc: "Warga desa tinggal dekat sungai yang deras. Bangun rangkaian tenaga air untuk menyalakan Bohlam atau Kipas!",
+        hints: ["Pilih sumber Air Mengalir sebagai tenaga awal.", "Air mengalir paling cocok memutar Turbin Air, lalu sambungkan ke Bohlam atau Kipas."],
+        explain: "Air mengalir membawa energi gerak → Turbin Air mengubah gerak menjadi listrik → menyalakan lampu atau memutar kipas tanpa asap.",
+        check: c => c.source === "air" && c.converter === "turbin" && (c.output === "bohlam" || c.output === "kipas") && c.intensity > 0
+      },
+      {
+        id: 5, level: "Menengah", title: "Olahraga Sambil Terang",
+        desc: "Bagaimana cara menyalakan Bohlam hanya dengan tenaga kayuhan kaki manusia?",
+        hints: ["Pilih sumber Bersepeda untuk menghasilkan gerak.", "Alat pengubah putaran pada sepeda adalah Dinamo, lalu sambungkan ke Bohlam."],
+        explain: "Makanan memberi tenaga bagi tubuh untuk mengayuh sepeda (gerak) → Dinamo mengubah gerak menjadi listrik → Bohlam menyala!",
+        check: c => c.source === "sepeda" && c.converter === "dinamo" && c.output === "bohlam" && c.intensity > 0
+      },
+      {
+        id: 6, level: "Menengah", title: "Sarapan Roti Hangat Bersih",
+        desc: "Panggang roti tanpa asap api dengan memanfaatkan energi alam yang ramah lingkungan!",
+        hints: ["Gunakan salah satu sumber alam (Matahari, Angin, atau Air Mengalir).", "Pasangkan dengan alat pengubah yang cocok, lalu pilih Pemanggang."],
+        explain: "Listrik bersih dari matahari, angin, atau air dapat langsung diubah oleh pemanggang menjadi energi panas untuk sarapan sehat.",
+        check: c => ["matahari", "angin", "air"].includes(c.source) && c.valid && c.output === "pemanggang" && c.intensity > 0
+      },
+      {
+        id: 7, level: "Mahir", title: "Baju Rapi Tanpa Asap",
+        desc: "Pilih sumber dan pengubah listrik yang cocok agar Setrika dapat panas dengan kekuatan minimal 60%!",
+        hints: ["Setrika hanya menerima energi listrik.", "Rangkai kombinasi valid yang menghasilkan listrik, sambungkan ke Setrika, lalu naikkan slider ke ≥ 60%."],
+        explain: "Semakin kuat sumber energi listriknya, semakin cepat dan optimal perubahan listrik menjadi panas pada setrika.",
+        check: c => c.valid && c.output === "setrika" && c.intensity >= 60
+      },
+      {
+        id: 8, level: "Mahir", title: "Masak Cepat dengan Panas",
+        desc: "Rangkai jalur langsung perubahan energi kimia (api) menjadi energi panas untuk Pemanggang dengan api besar (≥ 80%)!",
+        hints: ["Pilih Api Gas sebagai sumber energi kimia.", "Hubungkan Api Gas → Pemanas Api → Pemanggang, lalu geser kekuatan ke ≥ 80%."],
+        explain: "Api gas mengubah energi kimia langsung menjadi panas tanpa perlu diubah jadi listrik dulu. Makin besar api, makin besar panas yang dihasilkan.",
+        check: c => c.source === "api" && c.converter === "tungku" && c.output === "pemanggang" && c.intensity >= 80
+      },
+    ];
+
+    // ========================================================================
+    // STATE
+    // ========================================================================
+    let chain = { source: "matahari", converter: "panelsurya", output: "bohlam" };
+    let intensity = 70;
+    let mode = "sandbox";
+    let missionIdx = 0;
+    let hintStep = 0;
+    const completedMissions = new Set();
+    let soundOn = true;
+    let audioCtx = null;
+
+    function playTone(freq = 520, dur = 0.08, type = "sine", vol = 0.04) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function playWinChime() {
+      [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.14, "triangle", 0.05), i * 85));
+    }
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = text;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    // ========================================================================
+    // VALIDASI RANTAI ENERGI
+    // ========================================================================
+    function evaluateChain() {
+      const s = SOURCES.find(x => x.id === chain.source);
+      const c = CONVERTERS.find(x => x.id === chain.converter);
+      const o = OUTPUTS.find(x => x.id === chain.output);
+      if (!s || !c || !o) {
+        return { valid: false, status: "Belum Lengkap", reason: "Pilih ketiga bagian (Sumber, Pengubah, dan Hasil) agar energi bisa mengalir." };
+      }
+      if (!c.accepts.includes(s.id)) {
+        return {
+          valid: false,
+          status: "Pengubah Tidak Cocok",
+          reason: `<strong>${s.name}</strong> (${s.energy}) tidak cocok dengan <strong>${c.name}</strong>. Coba pilih alat pengubah yang memang bekerja dengan ${s.energy.toLowerCase()}!`
+        };
+      }
+      if (!o.accepts.includes(c.output)) {
+        return {
+          valid: false,
+          status: "Hasil Tidak Cocok",
+          reason: `<strong>${c.name}</strong> menghasilkan energi <strong>${c.output}</strong>, sedangkan <strong>${o.name}</strong> membutuhkan <strong>${o.accepts.join(" atau ")}</strong>.`
+        };
+      }
+      if (intensity <= 0) {
+        return {
+          valid: false,
+          isZero: true,
+          s, c, o,
+          status: "Energi 0% (Mati)",
+          reason: `Rangkaian sudah tepat! Geser <strong>${s.sliderLabel}</strong> ke kanan agar energi mulai mengalir.`
+        };
+      }
+      return {
+        valid: true, s, c, o,
+        formula: `${s.energy} → ${c.output} → ${o.result}`,
+        status: "Rantai Aktif",
+        reason: `<strong>${s.name}</strong> menghasilkan energi <strong>${s.energy}</strong>, diubah oleh <strong>${c.name}</strong> menjadi <strong>${c.output}</strong>, lalu digunakan <strong>${o.name}</strong> menjadi <strong>${o.result}</strong>.`
+      };
+    }
+
+    // ========================================================================
+    // RENDER UI
+    // ========================================================================
+    function renderGrid(elId, items, group) {
+      const el = document.getElementById(elId);
+      el.innerHTML = items.map(item => {
+        const selected = chain[group] === item.id;
+        return `
+          <button type="button" data-group="${group}" data-id="${item.id}" class="part-btn touch-tap rounded-xl border p-2 flex flex-col items-center justify-center gap-1 text-center transition-all ${selected ? 'border-[#0E3F82] bg-blue-50 ring-2 ring-[#0E3F82]/20' : 'border-slate-200 bg-slate-50/70 hover:bg-blue-50/60 hover:border-blue-300'}">
+            <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none">${item.icon}</svg>
+            <span class="text-[10px] sm:text-[11px] font-bold text-slate-800 leading-tight">${item.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderSlot(slotId, item, placeholder) {
+      const el = document.getElementById(slotId);
+      if (!item) {
+        el.innerHTML = `<span class="text-[11px] font-semibold text-slate-400">${placeholder}</span>`;
+        return;
+      }
+      el.innerHTML = `
+        <svg class="w-9 h-9 sm:w-11 sm:h-11 shrink-0" viewBox="0 0 24 24" fill="none">${item.icon}</svg>
+        <span class="text-[10px] sm:text-xs font-extrabold text-wan-ink leading-tight mt-0.5">${item.name}</span>
+      `;
+    }
+
+    function renderAll() {
+      renderGrid("grid-source", SOURCES, "source");
+      renderGrid("grid-converter", CONVERTERS, "converter");
+      renderGrid("grid-output", OUTPUTS, "output");
+
+      const s = SOURCES.find(x => x.id === chain.source);
+      const c = CONVERTERS.find(x => x.id === chain.converter);
+      const o = OUTPUTS.find(x => x.id === chain.output);
+      renderSlot("slot-view-source", s, "Pilih Sumber");
+      renderSlot("slot-view-converter", c, "Pilih Pengubah");
+      renderSlot("slot-view-output", o, "Pilih Hasil");
+
+      document.getElementById("intensity-label").textContent = s ? s.sliderLabel : "Kekuatan Energi Sumber";
+      document.getElementById("intensity-val").textContent = `${intensity}%`;
+
+      const ev = evaluateChain();
+      const badge = document.getElementById("status-badge");
+      const formula = document.getElementById("chain-formula");
+      const explain = document.getElementById("explain-box");
+
+      if (ev.valid) {
+        badge.className = "inline-flex items-center gap-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 px-3 py-0.5 text-[11px] font-extrabold";
+        badge.textContent = ev.status;
+        formula.textContent = ev.formula;
+        explain.className = "rounded-2xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs sm:text-[13px] text-emerald-950 leading-relaxed";
+        explain.innerHTML = ev.reason;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 px-3 py-0.5 text-[11px] font-extrabold";
+        badge.textContent = ev.status;
+        formula.textContent = s && c && o ? `${s.name} → ${c.name} → ${o.name}` : "Pilih Sumber → Pengubah → Hasil";
+        explain.className = "rounded-2xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs sm:text-[13px] text-amber-950 leading-relaxed";
+        explain.innerHTML = ev.reason;
+      }
+
+      checkMission();
+    }
+
+    function renderMissionUI() {
+      document.getElementById("mission-progress-pill").textContent = `${completedMissions.size}/${MISSIONS.length}`;
+      const isMission = mode === "missions";
+      document.getElementById("mission-bar").classList.toggle("hidden", !isMission);
+      document.getElementById("tab-sandbox").className = !isMission
+        ? "touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold shadow-sm transition-colors whitespace-nowrap"
+        : "touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap";
+      document.getElementById("tab-missions").className = isMission
+        ? "touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold shadow-sm transition-colors whitespace-nowrap"
+        : "touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap";
+
+      const m = MISSIONS[missionIdx];
+      document.getElementById("mission-badge").textContent = `Misi ${m.id}/${MISSIONS.length}`;
+      const lvlEl = document.getElementById("mission-level");
+      lvlEl.textContent = m.level;
+      lvlEl.className = "inline-flex items-center rounded-lg px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide border " + (
+        m.level === "Dasar" ? "bg-emerald-50 border-emerald-200 text-emerald-700" :
+        m.level === "Menengah" ? "bg-blue-50 border-blue-200 text-[#0E3F82]" :
+        "bg-rose-50 border-rose-200 text-rose-700"
+      );
+      document.getElementById("mission-title").textContent = m.title;
+      document.getElementById("mission-desc").textContent = m.desc;
+
+      const hintBox = document.getElementById("mission-hint-box");
+      const hintBtn = document.getElementById("btn-mission-hint");
+      if (hintStep <= 0) {
+        hintBox.classList.add("hidden");
+        hintBox.innerHTML = "";
+        hintBtn.textContent = "Petunjuk";
+      } else {
+        hintBox.classList.remove("hidden");
+        hintBox.innerHTML = m.hints.slice(0, hintStep).map((h, i) => `<div><strong>Petunjuk ${i + 1}:</strong> ${h}</div>`).join("");
+        hintBtn.textContent = hintStep < m.hints.length ? "Petunjuk Lagi" : "Petunjuk Lengkap";
+      }
+
+      const doneEl = document.getElementById("mission-done-tag");
+      const isDone = completedMissions.has(m.id);
+      doneEl.classList.toggle("hidden", !isDone);
+      doneEl.classList.toggle("inline-flex", isDone);
+    }
+
+    function checkMission() {
+      if (mode !== "missions") return;
+      const m = MISSIONS[missionIdx];
+      const ev = evaluateChain();
+      if (!completedMissions.has(m.id) && m.check({ ...chain, intensity, valid: ev.valid })) {
+        completedMissions.add(m.id);
+        renderMissionUI();
+        spawnConfetti();
+        playWinChime();
+        document.getElementById("ms-title").textContent = `Misi ${m.id}: ${m.title}`;
+        document.getElementById("ms-explain").textContent = m.explain;
+        document.getElementById("btn-ms-next").textContent = missionIdx < MISSIONS.length - 1 ? "Lanjut Misi" : "Tutup & Ulangi";
+        document.getElementById("mission-success-modal").classList.remove("hidden");
+      }
+    }
+
+    // ========================================================================
+    // KANVAS ANIMASI ALIRAN BOLA ENERGI (60 FPS)
+    // ========================================================================
+    const canvas = document.getElementById("energy-canvas");
+    const ctx = canvas.getContext("2d");
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const cctx = confettiCanvas.getContext("2d");
+    let particles = [];
+    let confetti = [];
+    let tAnim = 0;
+
+    function resizeCanvases() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      confettiCanvas.width = canvas.width;
+      confettiCanvas.height = canvas.height;
+      cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvases);
+    resizeCanvases();
+
+    function spawnConfetti() {
+      const rect = confettiCanvas.getBoundingClientRect();
+      const cols = ["#F59E0B", "#10B981", "#38BDF8", "#F43F5E", "#A78BFA", "#FACC15"];
+      for (let i = 0; i < 45; i++) {
+        confetti.push({
+          x: rect.width / 2 + (Math.random() - 0.5) * 140,
+          y: rect.height * 0.4,
+          vx: (Math.random() - 0.5) * 6.5,
+          vy: -Math.random() * 5.2 - 1.5,
+          r: Math.random() * 4 + 3,
+          c: cols[i % cols.length],
+          life: 90,
+        });
+      }
+    }
+
+    function draw() {
+      const w = canvas.getBoundingClientRect().width;
+      const h = canvas.getBoundingClientRect().height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Grid halus latar kanvas
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      const pad = w < 640 ? 58 : 112;
+      const x1 = pad, x2 = w / 2, x3 = w - pad;
+      const cy = h / 2;
+
+      // Pipa jalur energi
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = w < 640 ? 12 : 16;
+      ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(x3, cy); ctx.stroke();
+      ctx.strokeStyle = "rgba(15,23,42,0.25)";
+      ctx.lineWidth = w < 640 ? 6 : 8;
+      ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(x3, cy); ctx.stroke();
+
+      const ev = evaluateChain();
+      if (ev.valid) {
+        const speed = 0.004 + (intensity / 100) * 0.011;
+        tAnim = (tAnim + speed) % 1;
+
+        const c1 = ENERGY_COLOR[ev.s.energy] || "#FACC15";
+        const c2 = ENERGY_COLOR[ev.c.output] || "#3B82F6";
+
+        // Bola energi mengalir segmen 1 (Sumber -> Pengubah)
+        for (let i = 0; i < 6; i++) {
+          const p = (tAnim + i / 6) % 1;
+          const bx = x1 + (x2 - x1) * p;
+          ctx.beginPath();
+          ctx.fillStyle = c1;
+          ctx.shadowColor = c1;
+          ctx.shadowBlur = 10;
+          ctx.arc(bx, cy, w < 640 ? 5 : 6.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Bola energi mengalir segmen 2 (Pengubah -> Hasil)
+        for (let i = 0; i < 6; i++) {
+          const p = (tAnim + i / 6) % 1;
+          const bx = x2 + (x3 - x2) * p;
+          ctx.beginPath();
+          ctx.fillStyle = c2;
+          ctx.shadowColor = c2;
+          ctx.shadowBlur = 10;
+          ctx.arc(bx, cy, w < 640 ? 5 : 6.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+
+        // Aura hasil di kanan
+        const outColor = ENERGY_COLOR[ev.o.primary] || "#FACC15";
+        const pulse = 56 + Math.sin(performance.now() * 0.008) * (4 + intensity * 0.08);
+        const grad = ctx.createRadialGradient(x3, cy, 8, x3, cy, pulse);
+        grad.addColorStop(0, outColor + "99");
+        grad.addColorStop(1, outColor + "00");
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(x3, cy, pulse, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Confetti update
+      cctx.clearRect(0, 0, w, h);
+      confetti = confetti.filter(p => p.life > 0);
+      for (const p of confetti) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life--;
+        cctx.globalAlpha = Math.max(0, p.life / 90);
+        cctx.fillStyle = p.c;
+        cctx.beginPath(); cctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cctx.fill();
+      }
+      cctx.globalAlpha = 1;
+
+      requestAnimationFrame(draw);
+    }
+
+    // ========================================================================
+    // EVENT HANDLERS
+    // ========================================================================
+    document.body.addEventListener("click", e => {
+      const btn = e.target.closest(".part-btn");
+      if (!btn) return;
+      chain[btn.dataset.group] = btn.dataset.id;
+      playTone(btn.dataset.group === "source" ? 440 : btn.dataset.group === "converter" ? 540 : 660, 0.07, "triangle", 0.045);
+      renderAll();
+    });
+
+    document.getElementById("intensity-slider").addEventListener("input", e => {
+      intensity = Number(e.target.value);
+      renderAll();
+    });
+
+    document.getElementById("btn-clear-chain").addEventListener("click", () => {
+      chain = { source: null, converter: null, output: null };
+      playTone(320, 0.07, "sine", 0.04);
+      renderAll();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      chain = { source: "matahari", converter: "panelsurya", output: "bohlam" };
+      intensity = 70;
+      document.getElementById("intensity-slider").value = "70";
+      playTone(460, 0.07, "sine", 0.04);
+      renderAll();
+    });
+
+    document.getElementById("btn-sound").addEventListener("click", () => {
+      soundOn = !soundOn;
+      document.getElementById("icon-sound-on").classList.toggle("hidden", !soundOn);
+      document.getElementById("icon-sound-off").classList.toggle("hidden", soundOn);
+      if (soundOn) playTone(560, 0.06, "sine", 0.04);
+    });
+
+    document.getElementById("tab-sandbox").addEventListener("click", () => { mode = "sandbox"; renderMissionUI(); });
+    document.getElementById("tab-missions").addEventListener("click", () => { mode = "missions"; renderMissionUI(); checkMission(); });
+    document.getElementById("btn-mission-hint").addEventListener("click", () => {
+      const m = MISSIONS[missionIdx];
+      if (hintStep < m.hints.length) { hintStep++; playTone(520, 0.06, "triangle", 0.04); }
+      renderMissionUI();
+    });
+    document.getElementById("btn-prev-mission").addEventListener("click", () => {
+      missionIdx = (missionIdx - 1 + MISSIONS.length) % MISSIONS.length; hintStep = 0; renderMissionUI();
+    });
+    document.getElementById("btn-next-mission").addEventListener("click", () => {
+      missionIdx = (missionIdx + 1) % MISSIONS.length; hintStep = 0; renderMissionUI();
+    });
+
+    const elMsModal = document.getElementById("mission-success-modal");
+    document.getElementById("btn-ms-close").addEventListener("click", () => elMsModal.classList.add("hidden"));
+    document.getElementById("btn-ms-next").addEventListener("click", () => {
+      elMsModal.classList.add("hidden");
+      missionIdx = missionIdx < MISSIONS.length - 1 ? missionIdx + 1 : 0;
+      hintStep = 0; renderMissionUI();
+    });
+    elMsModal.addEventListener("click", e => { if (e.target === elMsModal) elMsModal.classList.add("hidden"); });
+
+    const elHelp = document.getElementById("help-modal");
+    document.getElementById("btn-help").addEventListener("click", () => elHelp.classList.remove("hidden"));
+    document.getElementById("btn-close-help").addEventListener("click", () => elHelp.classList.add("hidden"));
+    document.getElementById("btn-help-ok").addEventListener("click", () => elHelp.classList.add("hidden"));
+    elHelp.addEventListener("click", e => { if (e.target === elHelp) elHelp.classList.add("hidden"); });
+
+    // ========================================================================
+    // KUIS INTERAKTIF (5 SOAL ACAK DARI BANK 50 SOAL)
+    // ========================================================================
+    const QUIZ_LETTERS = ["A", "B", "C", "D"];
+    let quizSession = { questions: [], idx: 0, answers: [], locked: false };
+    const elQuizModal = document.getElementById("quiz-modal");
+    const elQuizBody = document.getElementById("quiz-body");
+    const elQuizFooter = document.getElementById("quiz-footer");
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      const bank = Array.isArray(window.QUIZ_BANK_ENERGI) ? window.QUIZ_BANK_ENERGI : [];
+      document.getElementById("quiz-bank-count").textContent = String(bank.length);
+      quizSession = { questions: shuffleArray(bank).slice(0, Math.min(5, bank.length)), idx: 0, answers: [], locked: false };
+      elQuizModal.classList.remove("hidden");
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const { questions, idx, answers, locked } = quizSession;
+      if (!questions.length) {
+        elQuizBody.innerHTML = `<p class="text-sm text-slate-600 text-center py-6">Bank soal belum dimuat.</p>`;
+        elQuizFooter.innerHTML = "";
+        return;
+      }
+
+      if (idx >= questions.length) {
+        const correctCount = answers.filter(a => a.correct).length;
+        const pct = Math.round((correctCount / questions.length) * 100);
+        const msg = correctCount === 5
+          ? "Hebat sekali! Kamu sangat paham tentang perubahan bentuk energi!"
+          : correctCount >= 3
+          ? "Bagus! Simak pembahasan di bawah supaya makin mantap."
+          : "Ayo coba lagi! Baca pembahasannya lalu uji kembali di papan rantai energi.";
+        elQuizBody.innerHTML = `
+          <div class="text-center space-y-1.5 py-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#0E3F82]">Skor Akhir</div>
+            <div class="font-mono font-extrabold text-4xl text-wan-ink tabular-nums">${correctCount}/${questions.length} <span class="text-lg text-emerald-600">(${pct}%)</span></div>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">${msg}</p>
+          </div>
+          <div class="space-y-2">${questions.map((q, i) => {
+            const a = answers[i];
+            return `
+              <div class="rounded-2xl border p-3 text-xs space-y-1 ${a.correct ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/40'}">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="font-bold text-slate-800">${i + 1}. ${q.q}</span>
+                  <span class="shrink-0 font-extrabold ${a.correct ? 'text-emerald-700' : 'text-rose-700'}">${a.correct ? 'Benar' : 'Salah'}</span>
+                </div>
+                <div class="text-emerald-800"><strong>Kunci Jawaban:</strong> ${QUIZ_LETTERS[q.answer]}. ${q.options[q.answer]}</div>
+                <div class="text-slate-600 leading-relaxed">${q.explain}</div>
+              </div>
+            `;
+          }).join("")}</div>
+        `;
+        elQuizFooter.innerHTML = `
+          <button id="btn-quiz-done-close" type="button" class="touch-tap h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Kembali ke Lab</button>
+          <button id="btn-quiz-retry" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Ulangi (5 Soal Baru)</button>
+        `;
+        document.getElementById("btn-quiz-done-close").addEventListener("click", () => elQuizModal.classList.add("hidden"));
+        document.getElementById("btn-quiz-retry").addEventListener("click", startQuiz);
+        return;
+      }
+
+      const q = questions[idx];
+      const chosen = answers[idx] ? answers[idx].choice : null;
+      const lvlCls = q.level === "Dasar"
+        ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+        : q.level === "Menengah"
+        ? "bg-blue-50 border-blue-200 text-[#0E3F82]"
+        : "bg-rose-50 border-rose-200 text-rose-700";
+
+      elQuizBody.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="rounded-lg bg-[#0E3F82] text-white px-2.5 py-0.5 text-[11px] font-extrabold font-mono">Soal ${idx + 1}/${questions.length}</span>
+            <span class="rounded-lg border px-2 py-0.5 text-[10px] font-extrabold uppercase ${lvlCls}">${q.level}</span>
+            <span class="rounded-lg bg-slate-100 text-slate-600 px-2 py-0.5 text-[10px] font-bold">${q.topic}</span>
+          </div>
+          <span class="font-mono text-[11px] text-slate-400">Benar: ${answers.filter(a => a.correct).length}</span>
+        </div>
+        <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+          <div class="h-full bg-[#0E3F82] transition-all" style="width:${((idx + (locked ? 1 : 0)) / questions.length) * 100}%"></div>
+        </div>
+        <p class="font-display font-bold text-sm sm:text-base text-wan-ink leading-snug">${q.q}</p>
+        <div class="space-y-2">${q.options.map((opt, oi) => {
+          let cls = "border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-800";
+          let tag = "";
+          if (locked) {
+            if (oi === q.answer) { cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold"; tag = `<span class="ml-auto text-[10px] font-extrabold text-emerald-700 uppercase shrink-0">Kunci</span>`; }
+            else if (oi === chosen) { cls = "border-rose-400 bg-rose-50 text-rose-900"; tag = `<span class="ml-auto text-[10px] font-extrabold text-rose-700 uppercase shrink-0">Pilihanmu</span>`; }
+            else { cls = "border-slate-200 bg-slate-50 text-slate-400"; }
+          }
+          return `
+            <button type="button" data-oi="${oi}" ${locked ? "disabled" : ""} class="quiz-opt touch-tap w-full text-left rounded-2xl border-2 px-3.5 py-2.5 text-xs sm:text-sm flex items-center gap-2.5 transition-colors ${cls}">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-mono font-bold text-xs inline-flex items-center justify-center shrink-0">${QUIZ_LETTERS[oi]}</span>
+              <span class="flex-1 leading-snug">${opt}</span>${tag}
+            </button>`;
+        }).join("")}</div>
+        ${locked ? `
+          <div class="rounded-2xl border p-3.5 text-xs sm:text-[13px] leading-relaxed ${chosen === q.answer ? 'border-emerald-200 bg-emerald-50 text-emerald-950' : 'border-amber-300 bg-amber-50 text-amber-950'}">
+            <div class="font-extrabold mb-1">${chosen === q.answer ? 'Jawaban Benar!' : 'Kurang Tepat — Lihat Kunci Jawaban'}</div>
+            <div><strong>Kunci:</strong> ${QUIZ_LETTERS[q.answer]}. ${q.options[q.answer]}</div>
+            <div class="mt-1 text-slate-700">${q.explain}</div>
+          </div>` : ""}
+      `;
+
+      elQuizFooter.innerHTML = `
+        <button id="btn-quiz-reroll" type="button" class="touch-tap h-9 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 text-xs font-bold">Acak Ulang</button>
+        <button id="btn-quiz-next" type="button" ${locked ? "" : "disabled"} class="touch-tap h-9 px-4 rounded-xl text-xs font-bold ${locked ? 'bg-[#0E3F82] hover:bg-[#0A2F66] text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+          ${idx === questions.length - 1 ? "Lihat Skor Akhir" : "Soal Berikutnya"}
+        </button>
+      `;
+
+      elQuizBody.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (quizSession.locked) return;
+          const choice = Number(btn.dataset.oi);
+          const correct = choice === q.answer;
+          quizSession.answers[idx] = { choice, correct };
+          quizSession.locked = true;
+          playTone(correct ? 660 : 260, correct ? 0.09 : 0.14, correct ? "triangle" : "sine", 0.05);
+          renderQuiz();
+        });
+      });
+      document.getElementById("btn-quiz-reroll").addEventListener("click", startQuiz);
+      document.getElementById("btn-quiz-next").addEventListener("click", () => {
+        if (!quizSession.locked) return;
+        quizSession.idx++; quizSession.locked = false;
+        if (quizSession.idx >= quizSession.questions.length && quizSession.answers.filter(a => a.correct).length >= 4) {
+          spawnConfetti(); playWinChime();
+        }
+        renderQuiz();
+      });
+    }
+
+    document.getElementById("tab-quiz").addEventListener("click", startQuiz);
+    document.getElementById("btn-close-quiz").addEventListener("click", () => elQuizModal.classList.add("hidden"));
+    elQuizModal.addEventListener("click", e => { if (e.target === elQuizModal) elQuizModal.classList.add("hidden"); });
+
+    // Init
+    renderAll();
+    renderMissionUI();
+    requestAnimationFrame(draw);
+
+    (function hideSplash() {
+      const splash = document.getElementById("wan-boot-splash");
+      if (!splash) return;
+      const done = () => { splash.classList.add("is-hidden"); setTimeout(() => splash.remove(), 360); };
+      const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480;
+      if (document.readyState === "complete") setTimeout(done, delay);
+      else { window.addEventListener("load", () => setTimeout(done, delay), { once: true }); setTimeout(done, 1500); }
+    })();
+  </script>
+</body>
+</html>
