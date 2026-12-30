@@ -180,28 +180,340 @@
 
   const DIAGRAMS = {
     listrik: {
-      caption: "Aliran elektron terus bergerak selama rangkaian tertutup.",
-      svg: `<svg viewBox="0 0 360 110" class="wan-m-svg"><rect x="44" y="24" width="272" height="62" rx="14" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="9 6" class="wan-m-flow"/><rect x="26" y="40" width="38" height="30" rx="5" fill="#1E293B" stroke="#F59E0B" stroke-width="2.5"/><text x="45" y="59" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="800">+</text><circle cx="180" cy="24" r="16" fill="#FEF08A" stroke="#CA8A04" stroke-width="2.5" class="wan-m-pulse"/><text x="180" y="28" text-anchor="middle" fill="#78350F" font-size="9" font-weight="800">Lampu</text><rect x="150" y="76" width="60" height="18" rx="9" fill="#10B981"/><text x="180" y="88" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">ON</text></svg>`
+      caption: "Aliran elektron terus bergerak dari kutub (−) ke (+) selama saklar ON dan rangkaian tertutup tanpa celah.",
+      svg: `<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid meet" class="wan-m-svg">
+        <defs>
+          <linearGradient id="wmBatBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#334155"/><stop offset="45%" stop-color="#1E293B"/><stop offset="100%" stop-color="#0F172A"/>
+          </linearGradient>
+          <linearGradient id="wmBatGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FDE68A"/><stop offset="50%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/>
+          </linearGradient>
+          <radialGradient id="wmBulbGlow" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#FEF9C3" stop-opacity="0.95"/><stop offset="55%" stop-color="#FACC15" stop-opacity="0.5"/><stop offset="100%" stop-color="#FACC15" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect x="6" y="6" width="668" height="198" rx="16" fill="#0B1E42"/>
+        <rect x="128" y="62" width="424" height="104" rx="22" fill="none" stroke="#1E3A8A" stroke-width="10"/>
+        <rect x="128" y="62" width="424" height="104" rx="22" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="10 10" class="wan-m-flow"/>
+        <!-- Baterai 1.5V realistis -->
+        <g transform="translate(86,68)">
+          <rect x="16" y="-8" width="24" height="10" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+          <rect x="0" y="0" width="56" height="86" rx="8" fill="url(#wmBatBody)" stroke="#475569" stroke-width="2"/>
+          <rect x="0" y="0" width="56" height="24" rx="6" fill="url(#wmBatGold)"/>
+          <text x="28" y="17" text-anchor="middle" fill="#451A03" font-size="15" font-weight="900">+</text>
+          <text x="28" y="54" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="800">1,5V</text>
+          <text x="28" y="77" text-anchor="middle" fill="#94A3B8" font-size="16" font-weight="900">−</text>
+        </g>
+        <!-- Bohlam kaca realistis dengan sinar -->
+        <g transform="translate(340,62)">
+          <circle cx="0" cy="-16" r="46" fill="url(#wmBulbGlow)" class="wan-m-pulse"/>
+          <g stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" class="wan-m-pulse">
+            <line x1="0" y1="-54" x2="0" y2="-44"/><line x1="-34" y1="-42" x2="-26" y2="-34"/>
+            <line x1="34" y1="-42" x2="26" y2="-34"/><line x1="-42" y1="-16" x2="-32" y2="-16"/><line x1="42" y1="-16" x2="32" y2="-16"/>
+          </g>
+          <path d="M-20,-16 A20,20 0 1,1 20,-16 C20,-4 12,2 10,10 L-10,10 C-12,2 -20,-4 -20,-16 Z" fill="#FEF08A" stroke="#CA8A04" stroke-width="2.2"/>
+          <path d="M-6,-8 L-3,-20 L0,-12 L3,-20 L6,-8" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="-11" y="9" width="22" height="14" rx="3" fill="#94A3B8" stroke="#475569" stroke-width="1.5"/>
+          <line x1="-10" y1="14" x2="10" y2="14" stroke="#475569" stroke-width="1.5"/><line x1="-10" y1="19" x2="10" y2="19" stroke="#475569" stroke-width="1.5"/>
+        </g>
+        <!-- Saklar Tertutup (ON) -->
+        <g transform="translate(340,166)">
+          <rect x="-46" y="-12" width="92" height="24" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="2"/>
+          <circle cx="-26" cy="0" r="5" fill="#F59E0B"/><circle cx="26" cy="0" r="5" fill="#F59E0B"/>
+          <line x1="-26" y1="0" x2="26" y2="0" stroke="#34D399" stroke-width="4" stroke-linecap="round"/>
+          <text x="0" y="29" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="800">Saklar Tertutup (ON)</text>
+        </g>
+        <!-- Label edukatif -->
+        <text x="114" y="182" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="800">Baterai</text>
+        <text x="340" y="106" text-anchor="middle" fill="#FEF08A" font-size="11" font-weight="800">Bohlam Menyala</text>
+        <text x="560" y="118" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="800">Kabel</text>
+        <text x="560" y="133" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="700">(Konduktor)</text>
+        <text x="234" y="52" text-anchor="middle" fill="#7DD3FC" font-size="10" font-weight="700">Aliran Elektron →</text>
+        <text x="448" y="52" text-anchor="middle" fill="#7DD3FC" font-size="10" font-weight="700">→ Mengalir Penuh</text>
+      </svg>`
     },
     wujud: {
-      caption: "Panas membuat partikel bergerak makin cepat & berjauhan.",
-      svg: `<svg viewBox="0 0 360 110" class="wan-m-svg"><rect x="16" y="18" width="94" height="72" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/><text x="63" y="103" text-anchor="middle" fill="#0E3F82" font-size="11" font-weight="800">Padat</text><g class="wan-m-vib"><circle cx="42" cy="42" r="6" fill="#0284C7"/><circle cx="63" cy="42" r="6" fill="#0284C7"/><circle cx="84" cy="42" r="6" fill="#0284C7"/><circle cx="42" cy="64" r="6" fill="#0284C7"/><circle cx="63" cy="64" r="6" fill="#0284C7"/><circle cx="84" cy="64" r="6" fill="#0284C7"/></g><rect x="133" y="18" width="94" height="72" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/><text x="180" y="103" text-anchor="middle" fill="#0E3F82" font-size="11" font-weight="800">Cair</text><g class="wan-m-drift"><circle cx="155" cy="60" r="6" fill="#1D4ED8"/><circle cx="180" cy="70" r="6" fill="#1D4ED8"/><circle cx="204" cy="56" r="6" fill="#1D4ED8"/><circle cx="168" cy="44" r="6" fill="#1D4ED8"/><circle cx="195" cy="40" r="6" fill="#1D4ED8"/></g><rect x="250" y="18" width="94" height="72" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/><text x="297" y="103" text-anchor="middle" fill="#92400E" font-size="11" font-weight="800">Gas</text><g class="wan-m-float"><circle cx="272" cy="36" r="5.5" fill="#F59E0B"/><circle cx="318" cy="44" r="5.5" fill="#F59E0B"/><circle cx="288" cy="68" r="5.5" fill="#F59E0B"/><circle cx="326" cy="72" r="5.5" fill="#F59E0B"/></g></svg>`
+      caption: "Saat menerima panas, jarak antarpartikel melebar: es batu mencair (0°C) lalu air menguap menjadi gas (100°C).",
+      svg: `<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid meet" class="wan-m-svg">
+        <defs>
+          <linearGradient id="wmGlass" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.7"/><stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.35"/><stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.7"/>
+          </linearGradient>
+          <linearGradient id="wmWater" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0369A1"/>
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="668" height="198" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+        <line x1="36" y1="168" x2="644" y2="168" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+        <!-- Wadah 1: Padat (Es Batu) -->
+        <g transform="translate(115,62)">
+          <rect x="-48" y="0" width="96" height="104" rx="10" fill="url(#wmGlass)" stroke="#64748B" stroke-width="2.2"/>
+          <g class="wan-m-vib">
+            <rect x="-34" y="62" width="28" height="28" rx="5" fill="#7DD3FC" stroke="#0284C7" stroke-width="2"/>
+            <rect x="-4" y="64" width="28" height="28" rx="5" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+            <rect x="-19" y="37" width="28" height="28" rx="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+          </g>
+          <text x="0" y="130" text-anchor="middle" fill="#0E3F82" font-size="13" font-weight="800">PADAT (0°C)</text>
+          <text x="0" y="144" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700">Partikel sangat rapat</text>
+        </g>
+        <!-- Panah Mencair -->
+        <g transform="translate(228,108)">
+          <path d="M-34,0 L28,0 M18,-9 L30,0 L18,9" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="-2" y="-14" text-anchor="middle" fill="#B45309" font-size="11" font-weight="800">+ Panas</text>
+          <text x="-2" y="20" text-anchor="middle" fill="#0E3F82" font-size="11" font-weight="800">Mencair</text>
+        </g>
+        <!-- Wadah 2: Cair (Air) -->
+        <g transform="translate(340,62)">
+          <rect x="-48" y="0" width="96" height="104" rx="10" fill="url(#wmGlass)" stroke="#64748B" stroke-width="2.2"/>
+          <path d="M-45,48 Q-22,42 0,48 T45,48 L45,98 Q45,102 40,102 L-40,102 Q-45,102 -45,98 Z" fill="url(#wmWater)" opacity="0.88"/>
+          <g class="wan-m-drift" fill="#E0F2FE">
+            <circle cx="-22" cy="70" r="5"/><circle cx="0" cy="84" r="5"/><circle cx="20" cy="68" r="5"/><circle cx="-10" cy="60" r="4.5"/><circle cx="14" cy="86" r="4.5"/>
+          </g>
+          <text x="0" y="130" text-anchor="middle" fill="#0E3F82" font-size="13" font-weight="800">CAIR (25°C)</text>
+          <text x="0" y="144" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700">Agak renggang, mengalir</text>
+        </g>
+        <!-- Panah Menguap -->
+        <g transform="translate(452,108)">
+          <path d="M-34,0 L28,0 M18,-9 L30,0 L18,9" fill="none" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="-2" y="-14" text-anchor="middle" fill="#B91C1C" font-size="11" font-weight="800">+ Panas</text>
+          <text x="-2" y="20" text-anchor="middle" fill="#0E3F82" font-size="11" font-weight="800">Menguap</text>
+        </g>
+        <!-- Wadah 3: Gas (Uap Air + Api) -->
+        <g transform="translate(565,62)">
+          <rect x="-48" y="0" width="96" height="104" rx="10" fill="url(#wmGlass)" stroke="#64748B" stroke-width="2.2"/>
+          <path d="M-45,78 L45,78 L45,98 Q45,102 40,102 L-40,102 Q-45,102 -45,98 Z" fill="url(#wmWater)" opacity="0.82"/>
+          <g class="wan-m-float" fill="none" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round">
+            <path d="M-24,62 C-30,44 -14,34 -22,12"/><path d="M0,58 C8,38 -8,28 2,6"/><path d="M24,62 C16,44 32,32 22,10"/>
+          </g>
+          <g class="wan-m-pulse">
+            <path d="M-16,105 C-16,96 -4,94 0,88 C4,94 16,96 16,105 Z" fill="#F97316"/>
+            <path d="M-8,105 C-8,99 -2,98 0,94 C2,98 8,99 8,105 Z" fill="#FDE047"/>
+          </g>
+          <text x="0" y="130" text-anchor="middle" fill="#B91C1C" font-size="13" font-weight="800">GAS (100°C)</text>
+          <text x="0" y="144" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700">Berjauhan &amp; bebas terbang</text>
+        </g>
+      </svg>`
     },
     energi: {
-      caption: "Energi tidak hilang, melainkan berubah bentuk dari satu tahap ke tahap lain.",
-      svg: `<svg viewBox="0 0 360 110" class="wan-m-svg"><line x1="78" y1="54" x2="282" y2="54" stroke="#38BDF8" stroke-width="6" stroke-dasharray="10 7" class="wan-m-flow"/><circle cx="62" cy="54" r="24" fill="#FEF08A" stroke="#CA8A04" stroke-width="2.5" class="wan-m-pulse"/><text x="62" y="58" text-anchor="middle" fill="#78350F" font-size="10" font-weight="800">Cahaya</text><rect x="144" y="30" width="72" height="48" rx="12" fill="#EFF6FF" stroke="#0E3F82" stroke-width="2.5"/><text x="180" y="58" text-anchor="middle" fill="#0E3F82" font-size="10" font-weight="800">Listrik</text><circle cx="298" cy="54" r="24" fill="#D1FAE5" stroke="#059669" stroke-width="2.5" class="wan-m-pulse"/><text x="298" y="58" text-anchor="middle" fill="#064E3B" font-size="10" font-weight="800">Gerak</text></svg>`
+      caption: "Energi cahaya matahari ditangkap panel surya menjadi listrik, lalu memutar kipas angin menjadi energi gerak.",
+      svg: `<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid meet" class="wan-m-svg">
+        <defs>
+          <linearGradient id="wmSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#F8FAFC"/>
+          </linearGradient>
+          <radialGradient id="wmSun" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FEF08A"/><stop offset="70%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect x="6" y="6" width="668" height="198" rx="16" fill="url(#wmSky)" stroke="#BAE6FD" stroke-width="1.5"/>
+        <!-- Sinar matahari menuju panel surya -->
+        <g stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="8 7" class="wan-m-flow" opacity="0.85">
+          <line x1="142" y1="78" x2="262" y2="108"/><line x1="138" y1="96" x2="258" y2="126"/>
+        </g>
+        <!-- Kabel listrik dari panel surya ke kipas -->
+        <path d="M396,120 L512,120" stroke="#0E3F82" stroke-width="8" stroke-linecap="round"/>
+        <path d="M396,120 L512,120" stroke="#38BDF8" stroke-width="3.5" stroke-dasharray="9 8" class="wan-m-flow"/>
+        <!-- Matahari -->
+        <g transform="translate(106,86)">
+          <circle cx="0" cy="0" r="56" fill="url(#wmSun)" class="wan-m-pulse"/>
+          <g class="wan-m-orbit" style="transform-origin:0 0;animation-duration:18s" stroke="#EAB308" stroke-width="3" stroke-linecap="round">
+            <line x1="0" y1="-48" x2="0" y2="-36"/><line x1="0" y1="36" x2="0" y2="48"/>
+            <line x1="-48" y1="0" x2="-36" y2="0"/><line x1="36" y1="0" x2="48" y2="0"/>
+            <line x1="-34" y1="-34" x2="-26" y2="-26"/><line x1="26" y1="26" x2="34" y2="34"/>
+            <line x1="-34" y1="34" x2="-26" y2="26"/><line x1="26" y1="-26" x2="34" y2="-34"/>
+          </g>
+          <circle cx="0" cy="0" r="28" fill="#FACC15" stroke="#D97706" stroke-width="2.5"/>
+        </g>
+        <!-- Panel Surya realistis miring -->
+        <g transform="translate(332,122)">
+          <rect x="-6" y="16" width="12" height="34" fill="#475569"/>
+          <rect x="-26" y="46" width="52" height="8" rx="4" fill="#334155"/>
+          <g transform="skewX(-18)">
+            <rect x="-56" y="-34" width="112" height="58" rx="6" fill="#0F4593" stroke="#0A2F66" stroke-width="3"/>
+            <g stroke="#60A5FA" stroke-width="1.6" opacity="0.85">
+              <line x1="-56" y1="-15" x2="56" y2="-15"/><line x1="-56" y1="5" x2="56" y2="5"/>
+              <line x1="-28" y1="-34" x2="-28" y2="24"/><line x1="0" y1="-34" x2="0" y2="24"/><line x1="28" y1="-34" x2="28" y2="24"/>
+            </g>
+          </g>
+        </g>
+        <!-- Kipas angin realistis berputar -->
+        <g transform="translate(556,104)">
+          <rect x="-6" y="34" width="12" height="32" fill="#475569"/>
+          <rect x="-26" y="62" width="52" height="8" rx="4" fill="#0E3F82"/>
+          <circle cx="0" cy="0" r="42" fill="#FFFFFF" fill-opacity="0.7" stroke="#0E3F82" stroke-width="3"/>
+          <g class="wan-m-orbit" style="transform-origin:0 0;animation-duration:2.2s">
+            <path d="M0,0 C-14,-20 8,-34 14,-22 C18,-14 10,-4 0,0 Z" fill="#10B981"/>
+            <path d="M0,0 C20,-14 34,8 22,14 C14,18 4,10 0,0 Z" fill="#0D9488"/>
+            <path d="M0,0 C14,20 -8,34 -14,22 C-18,14 -10,4 0,0 Z" fill="#10B981"/>
+            <path d="M0,0 C-20,14 -34,-8 -22,-14 C-14,-18 -4,-10 0,0 Z" fill="#0D9488"/>
+          </g>
+          <circle cx="0" cy="0" r="7" fill="#F59E0B" stroke="#0E3F82" stroke-width="2"/>
+          <g class="wan-m-drift" stroke="#0EA5E9" stroke-width="2.6" stroke-linecap="round">
+            <line x1="50" y1="-12" x2="72" y2="-12"/><line x1="54" y1="0" x2="78" y2="0"/><line x1="50" y1="12" x2="70" y2="12"/>
+          </g>
+        </g>
+        <!-- Badge label bawah -->
+        <rect x="64" y="168" width="84" height="22" rx="11" fill="#FEF3C7" stroke="#F59E0B"/>
+        <text x="106" y="183" text-anchor="middle" fill="#92400E" font-size="11" font-weight="800">1. CAHAYA</text>
+        <rect x="288" y="168" width="88" height="22" rx="11" fill="#DBEAFE" stroke="#1D4ED8"/>
+        <text x="332" y="183" text-anchor="middle" fill="#0E3F82" font-size="11" font-weight="800">2. LISTRIK</text>
+        <rect x="514" y="168" width="84" height="22" rx="11" fill="#D1FAE5" stroke="#059669"/>
+        <text x="556" y="183" text-anchor="middle" fill="#064E3B" font-size="11" font-weight="800">3. GERAK</text>
+      </svg>`
     },
     optik: {
-      caption: "Cahaya putih terurai menjadi warna pelangi saat melewati prisma kaca.",
-      svg: `<svg viewBox="0 0 360 110" class="wan-m-svg"><line x1="26" y1="58" x2="152" y2="58" stroke="#FEF08A" stroke-width="5" stroke-dasharray="8 4" class="wan-m-flow"/><polygon points="180,18 224,90 136,90" fill="rgba(56,189,248,0.22)" stroke="#0284C7" stroke-width="2.5"/><line x1="205" y1="54" x2="334" y2="28" stroke="#EF4444" stroke-width="3"/><line x1="205" y1="57" x2="334" y2="44" stroke="#F97316" stroke-width="3"/><line x1="205" y1="60" x2="334" y2="60" stroke="#FACC15" stroke-width="3"/><line x1="205" y1="63" x2="334" y2="76" stroke="#10B981" stroke-width="3"/><line x1="205" y1="66" x2="334" y2="92" stroke="#3B82F6" stroke-width="3"/></svg>`
+      caption: "Cahaya senter yang merambat lurus diurai oleh prisma kaca menjadi warna pelangi (MeJiKuHiBiNiU).",
+      svg: `<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid meet" class="wan-m-svg">
+        <defs>
+          <linearGradient id="wmPrism" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.72"/><stop offset="50%" stop-color="#BAE6FD" stop-opacity="0.35"/><stop offset="100%" stop-color="#DDD6FE" stop-opacity="0.65"/>
+          </linearGradient>
+          <linearGradient id="wmTorch" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#64748B"/><stop offset="50%" stop-color="#334155"/><stop offset="100%" stop-color="#0F172A"/>
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="668" height="198" rx="16" fill="#071530"/>
+        <!-- Senter realistis -->
+        <g transform="translate(88,108)">
+          <rect x="-46" y="-14" width="60" height="28" rx="6" fill="url(#wmTorch)" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="-12" y="-18" width="12" height="5" rx="2" fill="#EF4444"/>
+          <path d="M14,-14 L30,-22 L30,22 L14,14 Z" fill="#475569" stroke="#CBD5E1" stroke-width="1.5"/>
+          <ellipse cx="30" cy="0" rx="4" ry="18" fill="#FEF08A"/>
+          <text x="-12" y="38" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="800">Senter Putih</text>
+        </g>
+        <!-- Berkas cahaya putih masuk -->
+        <line x1="122" y1="108" x2="296" y2="108" stroke="#FFFFFF" stroke-width="8" opacity="0.3"/>
+        <line x1="122" y1="108" x2="296" y2="108" stroke="#FEF9C3" stroke-width="4" stroke-dasharray="10 6" class="wan-m-flow"/>
+        <!-- Spektrum pelangi keluar -->
+        <g stroke-width="4.5" stroke-linecap="round">
+          <line x1="364" y1="96" x2="564" y2="40" stroke="#EF4444"/>
+          <line x1="368" y1="101" x2="564" y2="62" stroke="#F97316"/>
+          <line x1="371" y1="106" x2="564" y2="84" stroke="#FACC15"/>
+          <line x1="374" y1="111" x2="564" y2="106" stroke="#22C55E"/>
+          <line x1="376" y1="116" x2="564" y2="128" stroke="#38BDF8"/>
+          <line x1="378" y1="121" x2="564" y2="150" stroke="#6366F1"/>
+          <line x1="380" y1="126" x2="564" y2="172" stroke="#A855F7"/>
+        </g>
+        <!-- Prisma kaca realistis -->
+        <polygon points="334,36 410,166 258,166" fill="url(#wmPrism)" stroke="#BAE6FD" stroke-width="3"/>
+        <line x1="322" y1="62" x2="282" y2="144" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+        <text x="334" y="188" text-anchor="middle" fill="#BAE6FD" font-size="11" font-weight="800">Prisma Kaca</text>
+        <!-- Label warna spektrum -->
+        <text x="576" y="44" fill="#FCA5A5" font-size="11" font-weight="800">Merah</text>
+        <text x="576" y="66" fill="#FDBA74" font-size="11" font-weight="800">Jingga</text>
+        <text x="576" y="88" fill="#FDE047" font-size="11" font-weight="800">Kuning</text>
+        <text x="576" y="110" fill="#86EFAC" font-size="11" font-weight="800">Hijau</text>
+        <text x="576" y="132" fill="#7DD3FC" font-size="11" font-weight="800">Biru</text>
+        <text x="576" y="154" fill="#A5B4FC" font-size="11" font-weight="800">Nila</text>
+        <text x="576" y="176" fill="#D8B4FE" font-size="11" font-weight="800">Ungu</text>
+      </svg>`
     },
     pecahan: {
-      caption: "Pecahan 1/2, 2/4, dan 4/8 menempati panjang yang sama persis (50%).",
-      svg: `<svg viewBox="0 0 360 110" class="wan-m-svg"><rect x="44" y="16" width="136" height="20" rx="5" fill="#0E3F82"/><rect x="180" y="16" width="136" height="20" rx="5" fill="#E2E8F0"/><text x="112" y="30" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">1/2</text><rect x="44" y="44" width="68" height="20" rx="5" fill="#2563EB"/><rect x="112" y="44" width="68" height="20" rx="5" fill="#3B82F6"/><rect x="180" y="44" width="136" height="20" rx="5" fill="#E2E8F0"/><text x="112" y="58" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">2/4</text><rect x="44" y="72" width="136" height="20" rx="5" fill="#10B981"/><rect x="180" y="72" width="136" height="20" rx="5" fill="#E2E8F0"/><text x="112" y="86" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">50% = 0,50</text><line x1="180" y1="8" x2="180" y2="100" stroke="#F59E0B" stroke-width="3" stroke-dasharray="4 3" class="wan-m-pulse"/></svg>`
+      caption: "Pecahan 1/2, 2/4, dan 4/8 menempati panjang yang sama persis, setara 50 petak dari 100 (50% = 0,50).",
+      svg: `<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid meet" class="wan-m-svg">
+        <rect x="6" y="6" width="668" height="198" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+        <!-- Pita Pecahan Kiri -->
+        <g transform="translate(36,28)">
+          <text x="0" y="-4" fill="#0E3F82" font-size="11" font-weight="800">Pita Pecahan Senilai (Garis Sejajar 50%)</text>
+          <!-- 1/2 -->
+          <rect x="0" y="12" width="160" height="28" rx="6" fill="#0E3F82"/>
+          <rect x="164" y="12" width="156" height="28" rx="6" fill="#E2E8F0"/>
+          <text x="80" y="30" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">1/2</text>
+          <!-- 2/4 -->
+          <rect x="0" y="50" width="78" height="28" rx="6" fill="#2563EB"/>
+          <rect x="82" y="50" width="78" height="28" rx="6" fill="#3B82F6"/>
+          <rect x="164" y="50" width="76" height="28" rx="6" fill="#E2E8F0"/>
+          <rect x="244" y="50" width="76" height="28" rx="6" fill="#E2E8F0"/>
+          <text x="39" y="68" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">1/4</text>
+          <text x="121" y="68" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">1/4</text>
+          <!-- 4/8 -->
+          <rect x="0" y="88" width="38" height="28" rx="5" fill="#0D9488"/>
+          <rect x="41" y="88" width="38" height="28" rx="5" fill="#14B8A6"/>
+          <rect x="82" y="88" width="38" height="28" rx="5" fill="#0D9488"/>
+          <rect x="123" y="88" width="37" height="28" rx="5" fill="#14B8A6"/>
+          <rect x="164" y="88" width="156" height="28" rx="5" fill="#E2E8F0"/>
+          <text x="80" y="106" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">4/8</text>
+          <!-- Garis sejajar emas -->
+          <line x1="162" y1="4" x2="162" y2="128" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="5 3" class="wan-m-pulse"/>
+          <text x="162" y="148" text-anchor="middle" fill="#B45309" font-size="11" font-weight="800">1/2 = 2/4 = 4/8 = 0,50 = 50%</text>
+        </g>
+        <!-- Panah penghubung -->
+        <path d="M376,94 L412,94 M402,86 L412,94 L402,102" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Kotak 100 (Setengah Terisi) -->
+        <g transform="translate(428,36)">
+          <rect x="0" y="0" width="96" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+          <rect x="4" y="4" width="88" height="44" rx="4" fill="#0E3F82"/>
+          <g stroke="#FFFFFF" stroke-width="1.2" opacity="0.6">
+            <line x1="4" y1="22" x2="92" y2="22"/><line x1="4" y1="40" x2="92" y2="40"/>
+            <line x1="22" y1="4" x2="22" y2="92"/><line x1="40" y1="4" x2="40" y2="92"/><line x1="58" y1="4" x2="58" y2="92"/><line x1="76" y1="4" x2="76" y2="92"/>
+          </g>
+          <text x="48" y="116" text-anchor="middle" fill="#0E3F82" font-size="11" font-weight="800">50/100</text>
+          <text x="48" y="130" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700">(0,50)</text>
+        </g>
+        <!-- Lingkaran (Pie 50%) -->
+        <g transform="translate(594,84)">
+          <circle cx="0" cy="0" r="46" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="2"/>
+          <path d="M0,-46 A46,46 0 0,1 0,46 Z" fill="#10B981" class="wan-m-pulse"/>
+          <circle cx="0" cy="0" r="18" fill="#FFFFFF"/>
+          <text x="0" y="5" text-anchor="middle" fill="#064E3B" font-size="12" font-weight="900">50%</text>
+          <text x="0" y="68" text-anchor="middle" fill="#064E3B" font-size="11" font-weight="800">Setengah</text>
+        </g>
+      </svg>`
     },
     planet: {
-      caption: "Bumi mengelilingi Matahari (revolusi) sambil berputar pada porosnya (rotasi).",
-      svg: `<svg viewBox="0 0 360 110" class="wan-m-svg"><ellipse cx="180" cy="55" rx="126" ry="38" fill="none" stroke="rgba(148,163,184,0.45)" stroke-width="2" stroke-dasharray="5 5"/><circle cx="180" cy="55" r="22" fill="#FACC15" stroke="#F59E0B" stroke-width="3" class="wan-m-pulse"/><g class="wan-m-orbit"><circle cx="298" cy="55" r="11" fill="#38BDF8" stroke="#0E3F82" stroke-width="2"/><circle cx="316" cy="49" r="4" fill="#CBD5E1"/></g></svg>`
+      caption: "Bumi berotasi pada poros miring 23,5° (siang–malam) sambil mengelilingi Matahari, ditemani Bulan yang mengorbit Bumi.",
+      svg: `<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid meet" class="wan-m-svg">
+        <defs>
+          <radialGradient id="wmSunBig" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FEF9C3"/><stop offset="45%" stop-color="#FACC15"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="wmEarthG" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0C4A6E"/>
+          </radialGradient>
+        </defs>
+        <rect x="6" y="6" width="668" height="198" rx="16" fill="#050D26"/>
+        <!-- Bintang latar -->
+        <g fill="#FFFFFF" opacity="0.7">
+          <circle cx="190" cy="34" r="1.4"/><circle cx="268" cy="70" r="1"/><circle cx="312" cy="170" r="1.5"/>
+          <circle cx="520" cy="32" r="1.2"/><circle cx="622" cy="64" r="1.6"/><circle cx="610" cy="168" r="1.2"/><circle cx="215" cy="160" r="1"/>
+        </g>
+        <!-- Matahari di kiri -->
+        <g transform="translate(86,105)">
+          <circle cx="0" cy="0" r="90" fill="url(#wmSunBig)" class="wan-m-pulse"/>
+          <circle cx="0" cy="0" r="46" fill="#FACC15" stroke="#F59E0B" stroke-width="3"/>
+          <text x="0" y="72" text-anchor="middle" fill="#FDE047" font-size="11" font-weight="800">Matahari</text>
+        </g>
+        <!-- Sinar Matahari -->
+        <g stroke="#FEF08A" stroke-width="2" stroke-dasharray="6 8" opacity="0.55" class="wan-m-flow">
+          <line x1="148" y1="74" x2="352" y2="74"/><line x1="154" y1="105" x2="346" y2="105"/><line x1="148" y1="136" x2="352" y2="136"/>
+        </g>
+        <!-- Orbit Bulan mengelilingi Bumi -->
+        <circle cx="408" cy="105" r="76" fill="none" stroke="rgba(148,163,184,0.4)" stroke-width="1.8" stroke-dasharray="5 5"/>
+        <!-- Bumi miring 23.5 derajat + Siang/Malam -->
+        <g transform="translate(408,105)">
+          <g transform="rotate(23.5)">
+            <line x1="0" y1="-58" x2="0" y2="58" stroke="#FDE047" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="0" cy="0" r="38" fill="url(#wmEarthG)" stroke="#7DD3FC" stroke-width="1.5"/>
+            <path d="M-18,-10 Q-8,-22 4,-12 Q10,-4 -4,4 Q-16,10 -18,-10 Z" fill="#22C55E" opacity="0.82"/>
+            <path d="M8,10 Q20,8 22,20 Q12,28 4,20 Z" fill="#16A34A" opacity="0.78"/>
+          </g>
+          <path d="M0,-38 A38,38 0 0,1 0,38 Z" fill="rgba(2,6,23,0.62)"/>
+          <circle cx="-18" cy="4" r="4.5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5"/>
+          <text x="-52" y="8" text-anchor="end" fill="#FDE68A" font-size="10" font-weight="800">Siang</text>
+          <text x="48" y="8" text-anchor="start" fill="#94A3B8" font-size="10" font-weight="800">Malam</text>
+          <text x="0" y="-66" text-anchor="middle" fill="#7DD3FC" font-size="10" font-weight="800">Poros Miring 23,5°</text>
+          <text x="0" y="66" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">Bumi (24 jam)</text>
+        </g>
+        <!-- Bulan mengorbit -->
+        <g class="wan-m-orbit" style="transform-origin:408px 105px;animation-duration:9s">
+          <circle cx="484" cy="105" r="14" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+          <circle cx="480" cy="100" r="3" fill="#94A3B8" opacity="0.7"/>
+          <circle cx="489" cy="110" r="2.2" fill="#94A3B8" opacity="0.6"/>
+        </g>
+        <text x="580" y="102" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="800">Bulan</text>
+        <text x="580" y="117" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="700">(Orbit ~29,5 hari)</text>
+      </svg>`
     }
   };
 
@@ -254,7 +566,7 @@
         border-radius: 18px; background: #ffffff; border: 1px solid #cbd5e1;
         padding: 14px; text-align: center; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
       }
-      .wan-m-svg { width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto; }
+      .wan-m-svg { width: 100%; max-width: 780px; height: auto; display: block; margin: 0 auto; }
       .wan-m-cap { font-size: 12px; font-weight: 700; color: #475569; margin-top: 8px; }
       @keyframes wanMFlow { to { stroke-dashoffset: -30; } }
       @keyframes wanMPulse { 0%, 100% { transform: scale(1); opacity: 0.92; } 50% { transform: scale(1.06); opacity: 1; } }
