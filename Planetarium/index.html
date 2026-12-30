@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Planetarium & Simulator Rotasi–Revolusi — Media Ajar Digital by WanDrone APP</title>
+  <meta name="description" content="Planetarium interaktif SD Fase C: 8 planet mengorbit Matahari, rotasi & revolusi Bumi miring 23,5° dengan pin Indonesia, fase Bulan & deteksi gerhana, 8 misi bertahap, dan kuis 5/50 soal acak." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            sans: ['"Inter"', "system-ui", "sans-serif"],
+            mono: ['"JetBrains Mono"', "monospace"],
+          },
+          colors: {
+            km: { blue: "#0E3F82", royal: "#0F4593", navy: "#0A2F66", bright: "#1D4ED8", amber: "#F59E0B" },
+            wan: { ink: "#0F172A", slate: "#475569", mist: "#F8FAFC", line: "#E2E8F0" },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body { max-width: 100%; overflow-x: hidden; background: #F8FAFC; color: #0F172A; -webkit-tap-highlight-color: transparent; }
+    .bg-dot-pattern { background-image: radial-gradient(#CBD5E1 1px, transparent 1px); background-size: 24px 24px; }
+    .wan-card-shadow { box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05); }
+    .touch-tap { touch-action: manipulation; }
+    .wan-boot-splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      background: linear-gradient(135deg, #0F4593 0%, #0E3F82 55%, #0A2F66 100%);
+      transition: opacity 0.36s ease, visibility 0.36s ease;
+    }
+    .wan-boot-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .wan-boot-logo {
+      width: 72px; height: 72px; border-radius: 20px; background: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 14px 36px rgba(10, 47, 102, 0.35);
+    }
+    .wan-boot-bar { width: 168px; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden; }
+    .wan-boot-bar-fill { height: 100%; width: 42%; border-radius: 999px; background: linear-gradient(90deg, #FBBF24, #F59E0B); animation: wanSlide 1.15s infinite ease-in-out; }
+    @keyframes wanSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+    @keyframes popIn { 0% { opacity: 0; transform: scale(0.96) translateY(6px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    .animate-pop-in { animation: popIn 0.22s ease-out both; }
+    .space-slider {
+      touch-action: none;
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 9px; border-radius: 999px; outline: none;
+      background: linear-gradient(90deg, #93C5FD 0%, #0E3F82 55%, #F59E0B 100%);
+    }
+    .space-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #FFFFFF; border: 3px solid #0E3F82;
+      box-shadow: 0 2px 8px rgba(14, 63, 130, 0.32); cursor: pointer;
+    }
+    .space-slider::-moz-range-thumb {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #FFFFFF; border: 3px solid #0E3F82;
+      box-shadow: 0 2px 8px rgba(14, 63, 130, 0.32); cursor: pointer;
+    }
+    .safe-pb { padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+    @media (prefers-reduced-motion: reduce) {
+      .wan-boot-bar-fill, .animate-pop-in { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="font-sans bg-dot-pattern min-h-dvh flex flex-col">
+
+  <div id="wan-boot-splash" class="wan-boot-splash" role="status" aria-live="polite">
+    <div class="wan-boot-logo"><img src="../favicon.svg" alt="WanDrone APP" style="width:48px;height:48px;object-fit:contain;" /></div>
+    <div class="text-center">
+      <div class="font-display font-extrabold text-xl text-white">Planetarium &amp; Gerak Bumi</div>
+      <div class="text-[11px] font-extrabold tracking-[0.12em] uppercase text-[#FBBF24] mt-1">by WanDrone APP</div>
+    </div>
+    <div class="wan-boot-bar"><div class="wan-boot-bar-fill"></div></div>
+  </div>
+
+  <div class="h-1 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B] shrink-0 sticky top-0 z-50"></div>
+
+  <header class="sticky top-1 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm shrink-0">
+    <div class="max-w-[1440px] mx-auto w-full px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 w-full sm:w-auto sm:flex-1">
+        <a href="../" class="touch-tap inline-flex items-center justify-center gap-1 h-9 px-2.5 sm:px-3.5 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shrink-0 shadow-sm transition-colors" aria-label="Kembali ke Portal Media Ajar Digital">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Portal</span>
+        </a>
+        <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 hidden sm:flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" fill="#38BDF8" fill-opacity="0.22"/><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(-18 12 12)" stroke="#F59E0B" stroke-width="1.8"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h1 class="font-display font-extrabold text-sm sm:text-base text-wan-ink leading-tight truncate">Planetarium &amp; Rotasi–Revolusi</h1>
+          <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+            <span class="text-[#0E3F82] font-bold">IPAS · Fase C</span><span>·</span><span>by WanDrone APP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0 border-t border-slate-100 pt-2 sm:border-t-0 sm:pt-0">
+        <div class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5 overflow-x-auto max-w-full" role="tablist">
+          <button id="tab-solar" type="button" class="touch-tap h-8 px-2 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap">Tata Surya</button>
+          <button id="tab-earth" type="button" class="touch-tap h-8 px-2 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold whitespace-nowrap">Gerak Bumi</button>
+          <button id="tab-moon" type="button" class="touch-tap h-8 px-2 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold whitespace-nowrap">Bulan</button>
+          <button id="tab-missions" type="button" class="touch-tap h-8 px-2 sm:px-2.5 rounded-lg text-amber-800 hover:bg-amber-50 text-[11px] sm:text-xs font-bold whitespace-nowrap">Misi <span id="mission-progress-pill" class="font-mono text-[10px] opacity-85 ml-0.5">0/8</span></button>
+          <button id="tab-quiz" type="button" class="touch-tap h-8 px-2 sm:px-2.5 rounded-lg text-emerald-700 hover:bg-emerald-50 text-[11px] sm:text-xs font-bold whitespace-nowrap">Kuis <span class="font-mono text-[10px] opacity-80 ml-0.5">5</span></button>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-sound" type="button" title="Suara aktif" aria-label="Matikan atau nyalakan suara" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center">
+            <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+          </button>
+          <button id="btn-help" type="button" title="Petunjuk" aria-label="Petunjuk" class="touch-tap h-9 w-9 rounded-full border border-amber-300 bg-amber-100 hover:bg-amber-200 text-amber-900 inline-flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="mission-bar" class="hidden bg-amber-50 border-b border-amber-300 shrink-0">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-col gap-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-1 shrink-0">
+            <span id="mission-badge" class="inline-flex items-center rounded-lg bg-amber-500 text-white px-2.5 py-1 text-[11px] font-extrabold font-mono">Misi 1/8</span>
+            <span id="mission-level" class="inline-flex items-center rounded-lg bg-white border border-amber-300 text-amber-900 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide">Dasar</span>
+          </div>
+          <div class="min-w-0">
+            <div id="mission-title" class="font-display font-bold text-xs sm:text-sm text-amber-950 leading-tight"></div>
+            <div id="mission-desc" class="text-[11px] sm:text-xs text-amber-900/90 mt-0.5"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center flex-wrap justify-end">
+          <span id="mission-done-tag" class="hidden items-center gap-1 rounded-full bg-emerald-600 text-white px-2.5 py-1 text-[11px] font-bold">Selesai</span>
+          <button id="btn-mission-hint" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 text-[#0E3F82] text-xs font-bold">Petunjuk</button>
+          <button id="btn-prev-mission" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-amber-950 text-xs font-bold">Lalu</button>
+          <button id="btn-next-mission" type="button" class="touch-tap h-8 px-2.5 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Lanjut</button>
+        </div>
+      </div>
+      <div id="mission-hint-box" class="hidden rounded-xl border border-sky-200 bg-sky-50/90 px-3 py-2 text-[11px] sm:text-xs text-[#0A2F66] leading-relaxed"></div>
+    </div>
+  </div>
+
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-5 safe-pb">
+    <!-- TAB 1: TATA SURYA -->
+    <section id="panel-solar" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden">
+        <div class="px-3.5 sm:px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-[#0E3F82]">Klik planet mana saja untuk menyorot &amp; membaca faktanya</span>
+          <div class="flex items-center gap-2">
+            <button id="btn-play-solar" type="button" class="touch-tap h-8 px-3 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Jeda</button>
+            <span id="solar-speed-val" class="font-mono text-xs font-bold text-slate-600 tabular-nums">1,0×</span>
+          </div>
+        </div>
+        <div class="relative w-full h-[320px] sm:h-[420px] bg-[#040B1F] touch-none">
+          <canvas id="solar-canvas" class="block w-full h-full cursor-pointer"></canvas>
+        </div>
+        <div class="px-4 py-3 border-t border-slate-200/80 flex items-center gap-3">
+          <span class="text-xs font-bold text-slate-700 shrink-0">Kecepatan Orbit</span>
+          <input id="solar-speed" type="range" min="0" max="3" step="0.1" value="1" class="space-slider flex-1" />
+        </div>
+      </div>
+
+      <aside id="planet-card" class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow p-4 space-y-3"></aside>
+    </section>
+
+    <!-- TAB 2: ROTASI & REVOLUSI BUMI -->
+    <section id="panel-earth" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden">
+        <div class="px-3.5 sm:px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <span id="earth-status" class="inline-flex items-center rounded-full bg-blue-50 border border-blue-200 text-[#0E3F82] px-3 py-0.5 text-[11px] font-extrabold">Indonesia: Siang (12.00 WIB)</span>
+          <span id="season-status" class="font-mono text-xs font-bold text-amber-700">Bulan: Juni</span>
+        </div>
+        <div class="relative w-full h-[320px] sm:h-[390px] bg-[#050D26]">
+          <canvas id="earth-canvas" class="block w-full h-full"></canvas>
+        </div>
+        <div class="p-4 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold"><span>Rotasi (Jam Indonesia)</span><span id="hour-val" class="font-mono text-[#0E3F82]">12.00 WIB</span></div>
+            <input id="hour-slider" type="range" min="0" max="24" step="0.5" value="12" class="space-slider" />
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold"><span>Revolusi (Bulan dalam Tahun)</span><span id="month-val" class="font-mono text-[#0E3F82]">Juni</span></div>
+            <input id="month-slider" type="range" min="1" max="12" step="1" value="6" class="space-slider" />
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow p-4 space-y-2.5 text-xs leading-relaxed">
+        <h2 class="font-display font-extrabold text-sm text-wan-ink">Data Gerak Bumi</h2>
+        <div id="earth-readout" class="space-y-2"></div>
+      </aside>
+    </section>
+
+    <!-- TAB 3: FASE BULAN & GERHANA -->
+    <section id="panel-moon" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden">
+        <div class="px-3.5 sm:px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <span id="moon-phase-name" class="inline-flex items-center rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 px-3 py-0.5 text-[11px] font-extrabold">Bulan Purnama</span>
+          <span id="eclipse-badge" class="hidden inline-flex items-center rounded-full bg-rose-100 border border-rose-300 text-rose-800 px-3 py-0.5 text-[11px] font-extrabold">Gerhana Terdeteksi!</span>
+        </div>
+        <div class="relative w-full h-[320px] sm:h-[380px] bg-[#050D26]">
+          <canvas id="moon-canvas" class="block w-full h-full"></canvas>
+        </div>
+        <div class="p-4 border-t border-slate-200/80 space-y-1.5">
+          <div class="flex justify-between text-xs font-bold"><span>Posisi Orbit Bulan (0° = Baru, 180° = Purnama)</span><span id="moon-angle-val" class="font-mono text-[#0E3F82]">180°</span></div>
+          <input id="moon-slider" type="range" min="0" max="360" step="5" value="180" class="space-slider" />
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button type="button" data-ang="0" class="moon-preset touch-tap h-7 px-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 text-[11px] font-bold">Gerhana Matahari (0°)</button>
+            <button type="button" data-ang="90" class="moon-preset touch-tap h-7 px-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 text-[11px] font-bold">Kuartal Awal (90°)</button>
+            <button type="button" data-ang="180" class="moon-preset touch-tap h-7 px-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 text-[11px] font-bold">Gerhana Bulan (180°)</button>
+            <button type="button" data-ang="270" class="moon-preset touch-tap h-7 px-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 text-[11px] font-bold">Kuartal Akhir (270°)</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow p-4 space-y-3 text-center">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Tampilan Bulan dari Bumi</div>
+        <canvas id="moon-view-canvas" width="160" height="160" class="mx-auto rounded-full bg-[#040B1F] border-2 border-slate-200 shadow-inner"></canvas>
+        <p id="moon-explain" class="text-xs text-slate-600 leading-relaxed text-left"></p>
+      </aside>
+    </section>
+  </main>
+
+  <canvas id="confetti-canvas" class="pointer-events-none fixed inset-0 w-full h-full z-[65]"></canvas>
+
+  <!-- Modal Bantuan -->
+  <div id="help-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/45 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg overflow-hidden animate-pop-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B]"></div>
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-base text-wan-ink">Petunjuk Planetarium</h3>
+        <button id="btn-close-help" type="button" class="h-8 w-8 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center" aria-label="Tutup">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-2.5 text-xs text-slate-600 leading-relaxed">
+        <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3"><strong class="text-[#0E3F82]">1. Tata Surya:</strong> ketuk planet untuk menyorot &amp; membuka kartu faktanya. Gunakan tombol Jeda/Lanjut &amp; slider kecepatan.</div>
+        <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-3"><strong class="text-sky-900">2. Gerak Bumi:</strong> atur Jam (rotasi 24 jam) untuk mengamati siang–malam pin Indonesia, dan Bulan (revolusi 1 tahun) untuk musim Utara–Selatan.</div>
+        <div class="rounded-xl bg-indigo-50/70 border border-indigo-200 p-3"><strong class="text-indigo-900">3. Bulan &amp; Gerhana:</strong> geser sudut orbit Bulan untuk melihat fase Bulan dari Bumi &amp; posisi gerhana Matahari/Bulan.</div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px]"><strong>Contoh sehari-hari:</strong> Pergantian siang–malam (rotasi), kalender Masehi 365 hari (revolusi Bumi), dan kalender Hijriah ~29,5 hari (fase Bulan).</div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button id="btn-help-ok" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Misi Selesai -->
+  <div id="mission-success-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/50 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden animate-pop-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#059669] via-[#10B981] to-[#F59E0B]"></div>
+      <div class="p-5 text-center space-y-3">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-extrabold text-emerald-700 uppercase tracking-wide">Misi Berhasil!</div>
+        <h3 id="ms-title" class="font-display font-extrabold text-lg text-wan-ink leading-snug"></h3>
+        <div class="rounded-2xl border border-blue-100 bg-blue-50/70 p-3.5 text-left">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#0E3F82] mb-1">Penjelasan Konsep</div>
+          <p id="ms-explain" class="text-xs sm:text-[13px] text-slate-700 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button id="btn-ms-close" type="button" class="touch-tap h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Amati Lagi</button>
+        <button id="btn-ms-next" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Lanjut Misi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kuis 5/50 -->
+  <div id="quiz-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[92dvh] flex flex-col overflow-hidden animate-pop-in">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B]"></div>
+      <div class="px-4 sm:px-5 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 id="quiz-modal-title" class="font-display font-extrabold text-sm sm:text-base text-wan-ink truncate">Kuis Planetarium &amp; Gerak Bumi</h3>
+          <p class="text-[11px] text-slate-500 font-medium">5 soal acak dari bank <span id="quiz-bank-count" class="font-mono font-bold text-[#0E3F82]">50</span> soal</p>
+        </div>
+        <button id="btn-close-quiz" type="button" class="h-8 w-8 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center shrink-0" aria-label="Tutup Kuis">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="quiz-body" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1"></div>
+      <div id="quiz-footer" class="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2 shrink-0"></div>
+    </div>
+  </div>
+
+  <script src="quiz-data.js"></script>
+  <script>
+    // SFX Web Audio API
+    let soundOn = true, audioCtx = null;
+    function playTone(freq = 520, dur = 0.075, type = "sine", vol = 0.042) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+    function playTab() { playTone(500, 0.05, "triangle", 0.032); }
+    function playHint() { playTone(587, 0.07, "sine", 0.042); setTimeout(() => playTone(880, 0.09, "triangle", 0.038), 60); }
+    function playQuizRight() { playTone(659, 0.08, "triangle", 0.05); setTimeout(() => playTone(987, 0.12, "triangle", 0.045), 70); }
+    function playQuizWrong() { playTone(290, 0.11, "sine", 0.045); setTimeout(() => playTone(220, 0.15, "sine", 0.04), 90); }
+    function playWinChime() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.14, "triangle", 0.05), i * 85)); }
+    window.addEventListener("pointerdown", () => { if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); }, { once: true });
+
+    // Data 8 Planet
+    const PLANETS = [
+      { id: "merkurius", name: "Merkurius", order: 1, r: 6, orbit: 58, speed: 1.6, color: "#94A3B8", color2: "#475569", rot: "58,6 hari", rev: "88 hari", fact: "Planet terkecil dan terdekat dengan Matahari. Suhu siang sangat panas dan malam sangat dingin." },
+      { id: "venus", name: "Venus", order: 2, r: 8.5, orbit: 82, speed: 1.18, color: "#FCD34D", color2: "#B45309", rot: "243 hari (mundur)", rev: "225 hari", fact: "Planet terpanas di Tata Surya karena atmosfer CO₂ tebal memerangkap panas Matahari." },
+      { id: "bumi", name: "Bumi", order: 3, r: 9.5, orbit: 110, speed: 0.95, color: "#38BDF8", color2: "#0369A1", rot: "24 jam", rev: "365¼ hari", fact: "Satu-satunya planet yang diketahui memiliki kehidupan, air cair melimpah, dan atmosfer beroksigen." },
+      { id: "mars", name: "Mars", order: 4, r: 7.5, orbit: 138, speed: 0.78, color: "#F87171", color2: "#991B1B", rot: "24,6 jam", rev: "687 hari", fact: "Dijuluki Planet Merah karena debu oksida besi di permukaannya." },
+      { id: "jupiter", name: "Jupiter", order: 5, r: 17, orbit: 176, speed: 0.45, color: "#FDBA74", color2: "#9A3412", rot: "9,9 jam", rev: "11,9 tahun", fact: "Planet gas raksasa terbesar di Tata Surya dengan Bintik Merah Besar." },
+      { id: "saturnus", name: "Saturnus", order: 6, r: 14.5, orbit: 218, speed: 0.34, color: "#FDE68A", color2: "#A16207", rot: "10,7 jam", rev: "29,5 tahun", ring: true, fact: "Memiliki sistem cincin es dan debu paling besar dan terang." },
+      { id: "uranus", name: "Uranus", order: 7, r: 11, orbit: 256, speed: 0.25, color: "#67E8F9", color2: "#0E7490", rot: "17,2 jam", rev: "84 tahun", fact: "Sumbu rotasinya miring hampir rebah (~98°), tampak seperti menggelinding di orbit." },
+      { id: "neptunus", name: "Neptunus", order: 8, r: 10.5, orbit: 288, speed: 0.19, color: "#60A5FA", color2: "#1E3A8A", rot: "16,1 jam", rev: "165 tahun", fact: "Planet terjauh dari Matahari dengan angin super kencang berwarna biru tua." },
+    ];
+    const MONTHS = ["", "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const STARS = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + 0.4, a: Math.random() * 0.65 + 0.25 }));
+
+    let activeTab = "solar";
+    let missionMode = false, missionIdx = 0, hintStep = 0;
+    const completedMissions = new Set();
+    let solarPlaying = true, solarSpeed = 1, solarTime = 1.4, selectedPlanetId = "bumi";
+    let earthHour = 12, earthMonth = 6;
+    let moonAngle = 180;
+    let planetHits = [];
+    let confetti = [];
+
+    const MISSIONS = [
+      { id: 1, tab: "solar", level: "Dasar", title: "Temukan Planet Bercincin", desc: "Di Tata Surya, klik planet yang terkenal memiliki cincin es paling besar!", hints: ["Planet ini berada di urutan ke-6 dari Matahari.", "Klik Saturnus pada orbitnya."], explain: "Saturnus adalah planet gas urutan ke-6 yang dikelilingi cincin es dan batuan paling terang.", check: () => activeTab === "solar" && selectedPlanetId === "saturnus" },
+      { id: 2, tab: "solar", level: "Dasar", title: "Temukan Planet Terbesar", desc: "Klik planet raksasa terbesar di Tata Surya dan baca kartu faktanya!", hints: ["Planet ini tepat di luar sabuk asteroid (urutan ke-5).", "Klik Jupiter."], explain: "Jupiter memiliki diameter jauh lebih besar dibandingkan semua planet lainnya.", check: () => activeTab === "solar" && selectedPlanetId === "jupiter" },
+      { id: 3, tab: "solar", level: "Menengah", title: "Planet Terpanas Meski Bukan Terdekat", desc: "Temukan planet yang paling panas akibat efek rumah kaca atmosfernya yang tebal!", hints: ["Bukan Merkurius; pilih planet urutan ke-2 dari Matahari.", "Klik Venus."], explain: "Atmosfer CO₂ yang sangat tebal pada Venus memerangkap panas Matahari lebih kuat dari Merkurius.", check: () => activeTab === "solar" && selectedPlanetId === "venus" },
+      { id: 4, tab: "earth", level: "Dasar", title: "Ubah Indonesia Menjadi Tengah Malam", desc: "Di tab Gerak Bumi, putar rotasi Bumi hingga pin Indonesia berada di sisi malam (~00.00 atau 24.00 WIB)!", hints: ["Geser slider Rotasi (Jam Indonesia) ke ujung kiri (≤ 1) atau ujung kanan (≥ 23)."], explain: "Rotasi Bumi selama 24 jam membuat Indonesia bergantian menghadap Matahari (siang) dan membelakanginya (malam).", check: () => activeTab === "earth" && (earthHour <= 1 || earthHour >= 23) },
+      { id: 5, tab: "earth", level: "Menengah", title: "Musim Panas di Belahan Utara", desc: "Atur posisi revolusi Bumi ke sekitar bulan Juni agar belahan Bumi utara miring menghadap Matahari!", hints: ["Geser slider Revolusi ke bulan Juni (6)."], explain: "Poros Bumi yang miring 23,5° menyebabkan belahan utara paling banyak menerima cahaya Matahari sekitar bulan Juni.", check: () => activeTab === "earth" && earthMonth === 6 },
+      { id: 6, tab: "moon", level: "Dasar", title: "Picu Gerhana Matahari!", desc: "Di tab Bulan, geser Bulan tepat berada di antara Matahari dan Bumi (0° atau 360°)!", hints: ["Gerhana matahari terjadi pada fase Bulan Baru.", "Atur sudut orbit Bulan di sekitar 0° atau 360°."], explain: "Saat Matahari — Bulan — Bumi segaris, Bulan menutupi sinar Matahari menuju sebagian permukaan Bumi.", check: () => activeTab === "moon" && (moonAngle <= 10 || moonAngle >= 350) },
+      { id: 7, tab: "moon", level: "Menengah", title: "Picu Gerhana Bulan!", desc: "Posisikan Bumi tepat di antara Matahari dan Bulan agar bayangan Bumi menutupi Bulan!", hints: ["Gerhana bulan terjadi saat fase Purnama.", "Atur sudut orbit Bulan mendekati 180°."], explain: "Saat Matahari — Bumi — Bulan segaris, bayangan Bumi jatuh ke Bulan sehingga terjadi gerhana bulan.", check: () => activeTab === "moon" && Math.abs(moonAngle - 180) <= 10 },
+      { id: 8, tab: "moon", level: "Mahir", title: "Temukan Fase Kuartal (Separuh)", desc: "Atur posisi orbit Bulan hingga tepat separuh bagiannya terlihat terang dari Bumi (90° atau 270°)!", hints: ["Posisi ini membentuk sudut siku-siku antara Matahari, Bumi, dan Bulan.", "Geser slider ke 90° atau 270°."], explain: "Pada sudut 90° dan 270°, separuh permukaan Bulan yang menghadap Bumi tersinari Matahari (Bulan Kuartal).", check: () => activeTab === "moon" && (Math.abs(moonAngle - 90) <= 5 || Math.abs(moonAngle - 270) <= 5) },
+    ];
+
+    function renderPlanetCard() {
+      const p = PLANETS.find(x => x.id === selectedPlanetId) || PLANETS[2];
+      document.getElementById("planet-card").innerHTML = `
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl shrink-0 border-2 border-[#38BDF8] shadow-[0_0_12px_rgba(56,189,248,0.45)] flex items-center justify-center" style="background:radial-gradient(circle at 35% 30%, ${p.color}, ${p.color2});"></div>
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#0E3F82]">Urutan ke-${p.order} dari Matahari</div>
+            <h2 class="font-display font-extrabold text-lg text-wan-ink leading-tight">${p.name}</h2>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5"><div class="text-[10px] font-bold text-slate-500">Kala Rotasi</div><div class="font-mono font-extrabold text-[#0E3F82]">${p.rot}</div></div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5"><div class="text-[10px] font-bold text-slate-500">Kala Revolusi</div><div class="font-mono font-extrabold text-[#0E3F82]">${p.rev}</div></div>
+        </div>
+        <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">${p.fact}</p>
+        <div class="flex flex-wrap gap-1.5 pt-1">${PLANETS.map(pl => `<button type="button" data-pid="${pl.id}" class="planet-chip touch-tap px-2.5 py-1 rounded-xl border text-[11px] font-bold ${pl.id === p.id ? 'bg-[#0E3F82] text-white border-[#0E3F82] shadow-[0_0_10px_rgba(2,132,199,0.4)]' : 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50'}">${pl.name}</button>`).join("")}</div>
+      `;
+      document.querySelectorAll(".planet-chip").forEach(b => b.addEventListener("click", () => {
+        selectedPlanetId = b.dataset.pid; playTone(560, 0.06, "triangle", 0.04); renderPlanetCard();
+      }));
+    }
+
+    // Canvas Helpers (Uniform Scale scaleX === scaleY)
+    function fit(cv) {
+      const r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return { w: 0, h: 0, dpr: 1 };
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+      return { w: r.width, h: r.height, dpr };
+    }
+    function drawStars(ctx, w, h) {
+      ctx.fillStyle = "#FFFFFF";
+      for (const s of STARS) { ctx.globalAlpha = s.a; ctx.beginPath(); ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2); ctx.fill(); }
+      ctx.globalAlpha = 1;
+    }
+
+    const sCanvas = document.getElementById("solar-canvas"), sctx = sCanvas.getContext("2d");
+    function drawSolar() {
+      const { w, h, dpr } = fit(sCanvas); if (!w) return;
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sctx.clearRect(0, 0, w, h);
+      drawStars(sctx, w, h);
+      const scale = Math.min(w / 650, h / 640);
+      const cx = w / 2, cy = h / 2;
+      if (solarPlaying) solarTime += 0.012 * solarSpeed;
+
+      // Glowing Sun
+      const sunR = 32 * scale;
+      const sg = sctx.createRadialGradient(cx, cy, sunR * 0.2, cx, cy, sunR * 1.9);
+      sg.addColorStop(0, "#FEF08A"); sg.addColorStop(0.45, "#F59E0B"); sg.addColorStop(1, "rgba(245,158,11,0)");
+      sctx.fillStyle = sg; sctx.beginPath(); sctx.arc(cx, cy, sunR * 1.9, 0, Math.PI * 2); sctx.fill();
+      sctx.fillStyle = "#FACC15"; sctx.beginPath(); sctx.arc(cx, cy, sunR * 0.78, 0, Math.PI * 2); sctx.fill();
+
+      planetHits = [];
+      for (const p of PLANETS) {
+        const orb = p.orbit * scale;
+        sctx.strokeStyle = p.id === selectedPlanetId ? "rgba(56,189,248,0.65)" : "rgba(148,163,184,0.2)";
+        sctx.lineWidth = p.id === selectedPlanetId ? 1.8 : 1;
+        sctx.beginPath(); sctx.arc(cx, cy, orb, 0, Math.PI * 2); sctx.stroke();
+
+        const ang = solarTime * p.speed + p.order * 0.9;
+        const px = cx + Math.cos(ang) * orb, py = cy + Math.sin(ang) * orb;
+        const pr = Math.max(5.5, p.r * scale * 1.15);
+        planetHits.push({ id: p.id, x: px, y: py, r: Math.max(18, pr + 10) });
+
+        if (p.id === selectedPlanetId) {
+          sctx.save();
+          sctx.strokeStyle = "#38BDF8"; sctx.shadowColor = "#0284C7"; sctx.shadowBlur = 12;
+          sctx.lineWidth = 2; sctx.setLineDash([4, 3]);
+          sctx.beginPath(); sctx.arc(px, py, pr + 8, 0, Math.PI * 2); sctx.stroke();
+          sctx.restore();
+        }
+        if (p.ring) {
+          sctx.save(); sctx.translate(px, py); sctx.rotate(-0.32);
+          sctx.strokeStyle = "rgba(253, 230, 138, 0.85)"; sctx.lineWidth = Math.max(2, pr * 0.25);
+          sctx.beginPath(); sctx.ellipse(0, 0, pr * 1.85, pr * 0.55, 0, 0, Math.PI * 2); sctx.stroke();
+          sctx.restore();
+        }
+        const pg = sctx.createRadialGradient(px - pr * 0.3, py - pr * 0.3, pr * 0.1, px, py, pr);
+        pg.addColorStop(0, p.color); pg.addColorStop(1, p.color2);
+        sctx.fillStyle = pg; sctx.beginPath(); sctx.arc(px, py, pr, 0, Math.PI * 2); sctx.fill();
+      }
+    }
+    sCanvas.addEventListener("pointerdown", e => {
+      const r = sCanvas.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      for (const h of planetHits) {
+        if (Math.hypot(x - h.x, y - h.y) <= h.r) {
+          selectedPlanetId = h.id; playTone(600, 0.06, "triangle", 0.045); renderPlanetCard(); return;
+        }
+      }
+    });
+
+    const eCanvas = document.getElementById("earth-canvas"), ectx = eCanvas.getContext("2d");
+    function drawEarth() {
+      const { w, h, dpr } = fit(eCanvas); if (!w) return;
+      ectx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ectx.clearRect(0, 0, w, h); drawStars(ectx, w, h);
+
+      // Sun rays from left
+      const sunGrad = ectx.createRadialGradient(0, h / 2, 10, 0, h / 2, w * 0.45);
+      sunGrad.addColorStop(0, "rgba(250,204,21,0.55)"); sunGrad.addColorStop(1, "rgba(250,204,21,0)");
+      ectx.fillStyle = sunGrad; ectx.fillRect(0, 0, w, h);
+
+      const cx = w * 0.56, cy = h * 0.5;
+      const r = Math.min(w, h) * 0.28;
+      // Earth axis 23.5 deg tilted toward sun in June, away in December
+      const tiltRad = Math.cos(((earthMonth - 6) / 12) * Math.PI * 2) * (23.5 * Math.PI / 180);
+      ectx.save(); ectx.translate(cx, cy); ectx.rotate(tiltRad);
+      // Axis line
+      ectx.strokeStyle = "rgba(250,204,21,0.7)"; ectx.lineWidth = 2; ectx.setLineDash([5, 4]);
+      ectx.beginPath(); ectx.moveTo(0, -r * 1.38); ectx.lineTo(0, r * 1.38); ectx.stroke(); ectx.setLineDash([]);
+      // Earth globe
+      const eg = ectx.createRadialGradient(-r * 0.3, -r * 0.25, r * 0.1, 0, 0, r);
+      eg.addColorStop(0, "#38BDF8"); eg.addColorStop(1, "#0C4A6E");
+      ectx.fillStyle = eg; ectx.beginPath(); ectx.arc(0, 0, r, 0, Math.PI * 2); ectx.fill();
+      // Stylized green land patches
+      ectx.fillStyle = "#22C55E"; ectx.globalAlpha = 0.72;
+      ectx.beginPath(); ectx.ellipse(-r * 0.18, -r * 0.12, r * 0.24, r * 0.15, 0.4, 0, Math.PI * 2); ectx.fill();
+      ectx.beginPath(); ectx.ellipse(r * 0.22, r * 0.18, r * 0.2, r * 0.12, -0.3, 0, Math.PI * 2); ectx.fill();
+      ectx.globalAlpha = 1;
+      ectx.restore();
+
+      // Night shadow half (right side always away from Sun on left)
+      ectx.save(); ectx.beginPath(); ectx.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2); ectx.fillStyle = "rgba(2, 6, 23, 0.62)"; ectx.fill(); ectx.restore();
+
+      // Pin Indonesia moving around equator by earthHour (12 = left facing Sun, 0/24 = right night)
+      const hAng = Math.PI + ((earthHour - 12) / 24) * Math.PI * 2;
+      const pinX = cx + Math.cos(hAng) * (r * 0.92), pinY = cy + Math.sin(hAng) * (r * 0.18);
+      ectx.fillStyle = "#F59E0B"; ectx.strokeStyle = "#FFFFFF"; ectx.lineWidth = 2;
+      ectx.beginPath(); ectx.arc(pinX, pinY, 7, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
+      ectx.fillStyle = "#FEF08A"; ectx.font = 'bold 11px "Plus Jakarta Sans", sans-serif'; ectx.textAlign = "center";
+      ectx.fillText("Indonesia", pinX, pinY - 12);
+
+      const isDay = earthHour >= 6 && earthHour <= 18;
+      const hrStr = `${String(Math.floor(earthHour)).padStart(2, "0")}.${earthHour % 1 ? "30" : "00"} WIB`;
+      document.getElementById("earth-status").textContent = `Indonesia: ${isDay ? "Siang" : "Malam"} (${hrStr})`;
+      document.getElementById("hour-val").textContent = hrStr;
+      document.getElementById("month-val").textContent = MONTHS[earthMonth];
+      document.getElementById("season-status").textContent = `Bulan: ${MONTHS[earthMonth]}`;
+      const northSeason = [12, 1, 2].includes(earthMonth) ? "Dingin" : [3, 4, 5].includes(earthMonth) ? "Semi" : [6, 7, 8].includes(earthMonth) ? "Panas" : "Gugur";
+      const southSeason = northSeason === "Panas" ? "Dingin" : northSeason === "Dingin" ? "Panas" : northSeason === "Semi" ? "Gugur" : "Semi";
+      document.getElementById("earth-readout").innerHTML = `
+        <div class="rounded-xl bg-blue-50 border border-blue-200 p-2.5"><strong>Waktu Indonesia:</strong> ${hrStr} (${isDay ? "Menghadap Matahari" : "Membelakangi Matahari"})</div>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5"><strong>Musim Utara:</strong> ${northSeason} · <strong>Selatan:</strong> ${southSeason}</div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5"><strong>Indonesia (Khatulistiwa):</strong> hanya 2 musim utama (hujan &amp; kemarau) karena sinar Matahari merata sepanjang tahun.</div>
+      `;
+    }
+
+    const mCanvas = document.getElementById("moon-canvas"), mctx = mCanvas.getContext("2d");
+    const mvCanvas = document.getElementById("moon-view-canvas"), mvctx = mvCanvas.getContext("2d");
+    function drawMoon() {
+      const { w, h, dpr } = fit(mCanvas); if (!w) return;
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      mctx.clearRect(0, 0, w, h); drawStars(mctx, w, h);
+
+      // Sun light glow from left
+      const sg = mctx.createRadialGradient(0, h / 2, 10, 0, h / 2, w * 0.42);
+      sg.addColorStop(0, "rgba(250,204,21,0.52)"); sg.addColorStop(1, "rgba(250,204,21,0)");
+      mctx.fillStyle = sg; mctx.fillRect(0, 0, w, h);
+
+      const cx = w * 0.56, cy = h * 0.5;
+      const orbR = Math.min(w * 0.34, h * 0.38);
+      mctx.strokeStyle = "rgba(148,163,184,0.32)"; mctx.setLineDash([4, 4]);
+      mctx.beginPath(); mctx.arc(cx, cy, orbR, 0, Math.PI * 2); mctx.stroke(); mctx.setLineDash([]);
+
+      // Earth shadow cone to the right
+      mctx.fillStyle = "rgba(15, 23, 42, 0.55)";
+      mctx.beginPath(); mctx.moveTo(cx, cy - 22); mctx.lineTo(w, cy - 10); mctx.lineTo(w, cy + 10); mctx.lineTo(cx, cy + 22); mctx.closePath(); mctx.fill();
+
+      // Earth
+      const eg = mctx.createRadialGradient(cx - 8, cy - 8, 3, cx, cy, 24);
+      eg.addColorStop(0, "#38BDF8"); eg.addColorStop(1, "#0C4A6E");
+      mctx.fillStyle = eg; mctx.beginPath(); mctx.arc(cx, cy, 24, 0, Math.PI * 2); mctx.fill();
+
+      // Moon (0 deg = left between Sun & Earth)
+      const rad = Math.PI + (moonAngle * Math.PI) / 180;
+      const mx = cx + Math.cos(rad) * orbR, my = cy + Math.sin(rad) * orbR;
+      const solarEc = moonAngle <= 10 || moonAngle >= 350;
+      const lunarEc = Math.abs(moonAngle - 180) <= 10;
+
+      mctx.fillStyle = lunarEc ? "#DC2626" : "#E2E8F0";
+      mctx.shadowColor = solarEc ? "#F59E0B" : lunarEc ? "#EF4444" : "#BAE6FD";
+      mctx.shadowBlur = solarEc || lunarEc ? 16 : 8;
+      mctx.beginPath(); mctx.arc(mx, my, 12, 0, Math.PI * 2); mctx.fill(); mctx.shadowBlur = 0;
+
+      // Moon phase preview from Earth
+      mvctx.clearRect(0, 0, 160, 160);
+      mvctx.fillStyle = lunarEc ? "#7F1D1D" : "#E2E8F0";
+      mvctx.beginPath(); mvctx.arc(80, 80, 56, 0, Math.PI * 2); mvctx.fill();
+      const illum = (1 - Math.cos((moonAngle * Math.PI) / 180)) / 2;
+      if (illum < 0.98) {
+        mvctx.fillStyle = "#0F172A";
+        mvctx.beginPath();
+        mvctx.arc(80, 80, 56, Math.PI * 0.5, Math.PI * 1.5, moonAngle > 180);
+        mvctx.ellipse(80, 80, Math.abs(56 * Math.cos((moonAngle * Math.PI) / 180)), 56, 0, Math.PI * 1.5, Math.PI * 0.5, illum > 0.5);
+        mvctx.fill();
+      }
+
+      const phase = solarEc ? "Bulan Baru (Gerhana Matahari)" : lunarEc ? "Purnama (Gerhana Bulan)" :
+        moonAngle < 80 ? "Bulan Sabit Awal" : moonAngle <= 100 ? "Kuartal Awal (Separuh)" :
+        moonAngle < 170 ? "Cembung Awal" : moonAngle < 260 ? "Cembung Akhir" :
+        moonAngle <= 280 ? "Kuartal Akhir (Separuh)" : "Bulan Sabit Akhir";
+      document.getElementById("moon-phase-name").textContent = phase;
+      document.getElementById("moon-angle-val").textContent = `${moonAngle}°`;
+      const eb = document.getElementById("eclipse-badge");
+      eb.classList.toggle("hidden", !(solarEc || lunarEc));
+      eb.classList.toggle("inline-flex", solarEc || lunarEc);
+      eb.textContent = solarEc ? "Gerhana Matahari!" : lunarEc ? "Gerhana Bulan!" : "";
+      document.getElementById("moon-explain").textContent = solarEc
+        ? "Bulan berada tepat di antara Matahari dan Bumi sehingga menghalangi sinar Matahari ke sebagian Bumi."
+        : lunarEc
+        ? "Bumi berada di antara Matahari dan Bulan sehingga bayangan Bumi menutupi Bulan dan tampak kemerahan."
+        : `Sekitar ${Math.round(illum * 100)}% permukaan Bulan yang menghadap Bumi tampak terkena sinar Matahari.`;
+    }
+
+    // Confetti
+    const cCanvas = document.getElementById("confetti-canvas"), cctx = cCanvas.getContext("2d");
+    function spawnConfetti() {
+      for (let i = 0; i < 45; i++) {
+        confetti.push({ x: window.innerWidth / 2 + (Math.random() - 0.5) * 180, y: window.innerHeight * 0.3, vx: (Math.random() - 0.5) * 7, vy: -Math.random() * 5 - 1.5, r: Math.random() * 4 + 3, c: ["#F59E0B", "#10B981", "#38BDF8", "#F43F5E", "#A78BFA"][i % 5], life: 90 });
+      }
+    }
+    function loop() {
+      if (activeTab === "solar") drawSolar();
+      else if (activeTab === "earth") drawEarth();
+      else drawMoon();
+      if (missionMode) checkMission();
+      const w = window.innerWidth, h = window.innerHeight;
+      if (cCanvas.width !== w || cCanvas.height !== h) { cCanvas.width = w; cCanvas.height = h; }
+      cctx.clearRect(0, 0, w, h);
+      confetti = confetti.filter(p => p.life > 0);
+      for (const p of confetti) { p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life--; cctx.globalAlpha = Math.max(0, p.life / 90); cctx.fillStyle = p.c; cctx.beginPath(); cctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cctx.fill(); }
+      cctx.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ["solar", "earth", "moon"].forEach(k => {
+        document.getElementById(`panel-${k}`).classList.toggle("hidden", k !== tab);
+        document.getElementById(`tab-${k}`).className = k === tab
+          ? "touch-tap h-8 px-2 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap"
+          : "touch-tap h-8 px-2 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold whitespace-nowrap";
+      });
+      playTab();
+    }
+
+    function renderMissionUI() {
+      document.getElementById("mission-progress-pill").textContent = `${completedMissions.size}/${MISSIONS.length}`;
+      document.getElementById("mission-bar").classList.toggle("hidden", !missionMode);
+      const m = MISSIONS[missionIdx];
+      document.getElementById("mission-badge").textContent = `Misi ${m.id}/${MISSIONS.length}`;
+      const lvl = document.getElementById("mission-level"); lvl.textContent = m.level;
+      lvl.className = "inline-flex items-center rounded-lg px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide border " + (m.level === "Dasar" ? "bg-emerald-50 border-emerald-200 text-emerald-700" : m.level === "Menengah" ? "bg-blue-50 border-blue-200 text-[#0E3F82]" : "bg-rose-50 border-rose-200 text-rose-700");
+      document.getElementById("mission-title").textContent = m.title;
+      document.getElementById("mission-desc").textContent = m.desc;
+      const hb = document.getElementById("mission-hint-box");
+      if (hintStep <= 0) { hb.classList.add("hidden"); hb.innerHTML = ""; document.getElementById("btn-mission-hint").textContent = "Petunjuk"; }
+      else { hb.classList.remove("hidden"); hb.innerHTML = m.hints.slice(0, hintStep).map((h, i) => `<div><strong>Petunjuk ${i + 1}:</strong> ${h}</div>`).join(""); document.getElementById("btn-mission-hint").textContent = hintStep < m.hints.length ? "Petunjuk Lagi" : "Lengkap"; }
+      const done = completedMissions.has(m.id);
+      document.getElementById("mission-done-tag").classList.toggle("hidden", !done);
+      document.getElementById("mission-done-tag").classList.toggle("inline-flex", done);
+    }
+    function checkMission() {
+      const m = MISSIONS[missionIdx];
+      if (!completedMissions.has(m.id) && m.check()) {
+        completedMissions.add(m.id); renderMissionUI(); spawnConfetti(); playWinChime();
+        document.getElementById("ms-title").textContent = `Misi ${m.id}: ${m.title}`;
+        document.getElementById("ms-explain").textContent = m.explain;
+        document.getElementById("btn-ms-next").textContent = missionIdx < MISSIONS.length - 1 ? "Lanjut Misi" : "Tutup & Ulangi";
+        document.getElementById("mission-success-modal").classList.remove("hidden");
+      }
+    }
+
+    // Event Listeners
+    document.getElementById("tab-solar").addEventListener("click", () => switchTab("solar"));
+    document.getElementById("tab-earth").addEventListener("click", () => switchTab("earth"));
+    document.getElementById("tab-moon").addEventListener("click", () => switchTab("moon"));
+    document.getElementById("tab-missions").addEventListener("click", () => { missionMode = !missionMode; if (missionMode) switchTab(MISSIONS[missionIdx].tab); renderMissionUI(); });
+    document.getElementById("btn-mission-hint").addEventListener("click", () => { const m = MISSIONS[missionIdx]; if (hintStep < m.hints.length) { hintStep++; playHint(); } else playTab(); renderMissionUI(); });
+    document.getElementById("btn-prev-mission").addEventListener("click", () => { missionIdx = (missionIdx - 1 + MISSIONS.length) % MISSIONS.length; hintStep = 0; switchTab(MISSIONS[missionIdx].tab); renderMissionUI(); });
+    document.getElementById("btn-next-mission").addEventListener("click", () => { missionIdx = (missionIdx + 1) % MISSIONS.length; hintStep = 0; switchTab(MISSIONS[missionIdx].tab); renderMissionUI(); });
+    document.getElementById("btn-ms-close").addEventListener("click", () => document.getElementById("mission-success-modal").classList.add("hidden"));
+    document.getElementById("btn-ms-next").addEventListener("click", () => { document.getElementById("mission-success-modal").classList.add("hidden"); missionIdx = missionIdx < MISSIONS.length - 1 ? missionIdx + 1 : 0; hintStep = 0; switchTab(MISSIONS[missionIdx].tab); renderMissionUI(); });
+
+    document.getElementById("btn-play-solar").addEventListener("click", e => { solarPlaying = !solarPlaying; e.target.textContent = solarPlaying ? "Jeda" : "Mulai"; playTab(); });
+    document.getElementById("solar-speed").addEventListener("input", e => { solarSpeed = Number(e.target.value); document.getElementById("solar-speed-val").textContent = `${solarSpeed.toFixed(1).replace(".", ",")}×`; });
+    document.getElementById("hour-slider").addEventListener("input", e => { earthHour = Number(e.target.value); });
+    document.getElementById("month-slider").addEventListener("input", e => { earthMonth = Number(e.target.value); });
+    document.getElementById("moon-slider").addEventListener("input", e => { moonAngle = Number(e.target.value); });
+    document.querySelectorAll(".moon-preset").forEach(b => b.addEventListener("click", () => { moonAngle = Number(b.dataset.ang); document.getElementById("moon-slider").value = String(moonAngle); playTone(560, 0.06, "triangle", 0.04); }));
+    document.getElementById("btn-sound").addEventListener("click", () => { soundOn = !soundOn; document.getElementById("icon-sound-on").classList.toggle("hidden", !soundOn); document.getElementById("icon-sound-off").classList.toggle("hidden", soundOn); if (soundOn) playTone(560, 0.06, "sine", 0.04); });
+    const elHelp = document.getElementById("help-modal");
+    document.getElementById("btn-help").addEventListener("click", () => elHelp.classList.remove("hidden"));
+    document.getElementById("btn-close-help").addEventListener("click", () => elHelp.classList.add("hidden"));
+    document.getElementById("btn-help-ok").addEventListener("click", () => elHelp.classList.add("hidden"));
+    elHelp.addEventListener("click", e => { if (e.target === elHelp) elHelp.classList.add("hidden"); });
+
+    // Kuis 5/50
+    const QUIZ_LETTERS = ["A", "B", "C", "D"];
+    let quizSession = { questions: [], idx: 0, answers: [], locked: false };
+    const elQuizModal = document.getElementById("quiz-modal"), elQuizBody = document.getElementById("quiz-body"), elQuizFooter = document.getElementById("quiz-footer");
+    function shuffleArray(a) { const c = a.slice(); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
+    function startQuiz() {
+      const bank = Array.isArray(window.QUIZ_BANK_PLANET) ? window.QUIZ_BANK_PLANET : [];
+      document.getElementById("quiz-bank-count").textContent = String(bank.length);
+      quizSession = { questions: shuffleArray(bank).slice(0, Math.min(5, bank.length)), idx: 0, answers: [], locked: false };
+      elQuizModal.classList.remove("hidden"); renderQuiz();
+    }
+    function renderQuiz() {
+      const { questions, idx, answers, locked } = quizSession;
+      if (!questions.length) { elQuizBody.innerHTML = `<p class="text-sm text-slate-600 text-center py-6">Bank soal belum dimuat.</p>`; return; }
+      if (idx >= questions.length) {
+        const ok = answers.filter(a => a.correct).length, pct = Math.round((ok / questions.length) * 100);
+        elQuizBody.innerHTML = `
+          <div class="text-center space-y-1.5 py-2"><div class="text-xs font-extrabold uppercase tracking-wider text-[#0E3F82]">Skor Akhir</div><div class="font-mono font-extrabold text-4xl text-wan-ink tabular-nums">${ok}/${questions.length} <span class="text-lg text-emerald-600">(${pct}%)</span></div><p class="text-xs sm:text-sm text-slate-600">${ok === 5 ? "Luar biasa! Pengetahuan tata suryamu sangat mantap!" : ok >= 3 ? "Bagus! Pelajari kembali pembahasan di bawah." : "Ayo coba lagi setelah menjelajahi planetarium."}</p></div>
+          <div class="space-y-2">${questions.map((q, i) => `<div class="rounded-2xl border p-3 text-xs space-y-1 ${answers[i].correct ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/40'}"><div class="flex items-start justify-between gap-2"><span class="font-bold text-slate-800">${i + 1}. ${q.q}</span><span class="shrink-0 font-extrabold ${answers[i].correct ? 'text-emerald-700' : 'text-rose-700'}">${answers[i].correct ? 'Benar' : 'Salah'}</span></div><div class="text-emerald-800"><strong>Kunci:</strong> ${QUIZ_LETTERS[q.answer]}. ${q.options[q.answer]}</div><div class="text-slate-600 leading-relaxed">${q.explain}</div></div>`).join("")}</div>`;
+        elQuizFooter.innerHTML = `<button id="btn-quiz-done-close" type="button" class="touch-tap h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Kembali</button><button id="btn-quiz-retry" type="button" class="touch-tap h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Ulangi (5 Soal Baru)</button>`;
+        document.getElementById("btn-quiz-done-close").addEventListener("click", () => elQuizModal.classList.add("hidden"));
+        document.getElementById("btn-quiz-retry").addEventListener("click", startQuiz); return;
+      }
+      const q = questions[idx], chosen = answers[idx] ? answers[idx].choice : null;
+      const lvlCls = q.level === "Dasar" ? "bg-emerald-50 border-emerald-200 text-emerald-700" : q.level === "Menengah" ? "bg-blue-50 border-blue-200 text-[#0E3F82]" : "bg-rose-50 border-rose-200 text-rose-700";
+      elQuizBody.innerHTML = `
+        <div class="flex items-center justify-between gap-2"><div class="flex items-center gap-1.5 flex-wrap"><span class="rounded-lg bg-[#0E3F82] text-white px-2.5 py-0.5 text-[11px] font-extrabold font-mono">Soal ${idx + 1}/${questions.length}</span><span class="rounded-lg border px-2 py-0.5 text-[10px] font-extrabold uppercase ${lvlCls}">${q.level}</span><span class="rounded-lg bg-slate-100 text-slate-600 px-2 py-0.5 text-[10px] font-bold">${q.topic}</span></div><span class="font-mono text-[11px] text-slate-400">Benar: ${answers.filter(a => a.correct).length}</span></div>
+        <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-[#0E3F82]" style="width:${((idx + (locked ? 1 : 0)) / questions.length) * 100}%"></div></div>
+        <p class="font-display font-bold text-sm sm:text-base text-wan-ink leading-snug">${q.q}</p>
+        <div class="space-y-2">${q.options.map((opt, oi) => {
+          let cls = "border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-800", tag = "";
+          if (locked) { if (oi === q.answer) { cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold"; tag = `<span class="ml-auto text-[10px] font-extrabold text-emerald-700 uppercase shrink-0">Kunci</span>`; } else if (oi === chosen) { cls = "border-rose-400 bg-rose-50 text-rose-900"; tag = `<span class="ml-auto text-[10px] font-extrabold text-rose-700 uppercase shrink-0">Pilihanmu</span>`; } else cls = "border-slate-200 bg-slate-50 text-slate-400"; }
+          return `<button type="button" data-oi="${oi}" ${locked ? "disabled" : ""} class="quiz-opt touch-tap w-full text-left rounded-2xl border-2 px-3.5 py-2.5 text-xs sm:text-sm flex items-center gap-2.5 ${cls}"><span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-mono font-bold text-xs inline-flex items-center justify-center shrink-0">${QUIZ_LETTERS[oi]}</span><span class="flex-1 leading-snug">${opt}</span>${tag}</button>`;
+        }).join("")}</div>
+        ${locked ? `<div class="rounded-2xl border p-3.5 text-xs sm:text-[13px] leading-relaxed ${chosen === q.answer ? 'border-emerald-200 bg-emerald-50 text-emerald-950' : 'border-amber-300 bg-amber-50 text-amber-950'}"><div class="font-extrabold mb-1">${chosen === q.answer ? 'Jawaban Benar!' : 'Kurang Tepat — Lihat Kunci Jawaban'}</div><div><strong>Kunci:</strong> ${QUIZ_LETTERS[q.answer]}. ${q.options[q.answer]}</div><div class="mt-1 text-slate-700">${q.explain}</div></div>` : ""}`;
+      elQuizFooter.innerHTML = `<button id="btn-quiz-reroll" type="button" class="touch-tap h-9 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 text-xs font-bold">Acak Ulang</button><button id="btn-quiz-next" type="button" ${locked ? "" : "disabled"} class="touch-tap h-9 px-4 rounded-xl text-xs font-bold ${locked ? 'bg-[#0E3F82] hover:bg-[#0A2F66] text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">${idx === questions.length - 1 ? "Lihat Skor Akhir" : "Soal Berikutnya"}</button>`;
+      elQuizBody.querySelectorAll(".quiz-opt").forEach(btn => btn.addEventListener("click", () => { if (quizSession.locked) return; const choice = Number(btn.dataset.oi), correct = choice === q.answer; quizSession.answers[idx] = { choice, correct }; quizSession.locked = true; if (correct) playQuizRight(); else playQuizWrong(); renderQuiz(); }));
+      document.getElementById("btn-quiz-reroll").addEventListener("click", startQuiz);
+      document.getElementById("btn-quiz-next").addEventListener("click", () => { if (!quizSession.locked) return; quizSession.idx++; quizSession.locked = false; if (quizSession.idx >= quizSession.questions.length && quizSession.answers.filter(a => a.correct).length >= 4) { spawnConfetti(); playWinChime(); } renderQuiz(); });
+    }
+    document.getElementById("tab-quiz").addEventListener("click", startQuiz);
+    document.getElementById("btn-close-quiz").addEventListener("click", () => elQuizModal.classList.add("hidden"));
+    elQuizModal.addEventListener("click", e => { if (e.target === elQuizModal) elQuizModal.classList.add("hidden"); });
+
+    renderPlanetCard(); renderMissionUI(); requestAnimationFrame(loop);
+    (function hideSplash() {
+      const splash = document.getElementById("wan-boot-splash"); if (!splash) return;
+      const done = () => { splash.classList.add("is-hidden"); setTimeout(() => splash.remove(), 360); };
+      const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480;
+      if (document.readyState === "complete") setTimeout(done, delay);
+      else { window.addEventListener("load", () => setTimeout(done, delay), { once: true }); setTimeout(done, 1500); }
+    })();
+  </script>
+</body>
+</html>

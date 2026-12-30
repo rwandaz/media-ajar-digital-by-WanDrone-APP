@@ -171,7 +171,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 
 ### #08 — Planetarium & Simulator Rotasi–Revolusi
 
-- **Status:** Segera Hadir (Gelombang 2)
+- **Status:** Tersedia ([Buka Simulasi](../Planetarium/))
 - **Fase:** Fase C
 - **Elemen CP:** Pemahaman IPAS
 - **Kode CP:** `CP-C-IPAS-01`
