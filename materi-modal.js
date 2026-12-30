@@ -533,14 +533,15 @@
       .wan-materi-btn:hover { background: #dbeafe; }
       .wan-materi-btn:active { transform: scale(0.97); }
       .wan-materi-backdrop {
-        position: fixed; inset: 0; z-index: 9000;
-        display: flex; align-items: stretch; justify-content: stretch; padding: 0;
+        position: fixed !important; inset: 0 !important; z-index: 99999 !important;
+        width: 100vw !important; height: 100dvh !important;
+        display: flex; align-items: stretch; justify-content: stretch; padding: 0 !important;
         background: #f8fafc;
       }
-      .wan-materi-backdrop.is-hidden { display: none; }
+      .wan-materi-backdrop.is-hidden { display: none !important; }
       .wan-materi-card {
-        width: 100vw; height: 100dvh; max-width: none; max-height: none;
-        background: #f8fafc; border-radius: 0; border: none;
+        width: 100vw !important; height: 100dvh !important; max-width: none !important; max-height: none !important;
+        background: #f8fafc; border-radius: 0 !important; border: none !important;
         display: flex; flex-direction: column; overflow: hidden;
         font-family: "Inter", system-ui, sans-serif; color: #0f172a;
       }
