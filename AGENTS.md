@@ -73,6 +73,10 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - Setiap media ajar digital **WAJIB menghadirkan simulasi yang animatif dan interaktif secara nyata** (mis. `canvas` 60 FPS, SVG beranimasi dinamis, transisi fisik real-time, pergerakan partikel/aliran/objek yang bereaksi langsung saat pengguna mengubah input, menggeser slider, menyambungkan komponen, atau menekan kontrol).
     - **Dilarang** membuat media ajar yang hanya berupa gambar statis, poster digital, teks pasif, atau kartu klik yang tidak memicu perubahan visual/gerak bermakna.
     - Setiap aksi siswa (mengubah suhu, menambah gaya, merangkai komponen, mengubah pecahan, dsb.) **wajib menghasilkan umpan balik visual/animasi langsung** yang membantu siswa memahami konsep sebab-akibat secara intuitif (tetap menghormati `prefers-reduced-motion: reduce`).
+14. **Efek Suara (SFX) Interaktif Lengkap di Setiap Media Ajar:**
+    - Setiap media ajar digital **WAJIB memiliki efek suara (SFX) interaktif lengkap** berbasis **Web Audio API** mandiri (tanpa ketergantungan file MP3 eksternal agar ringan dan selalu berfungsi).
+    - Sediakan bunyi yang lembut, ramah telinga anak, dan berbeda untuk setiap interaksi penting: klik/pilih alat & tombol, sambungan berhasil vs tidak cocok/error, reaksi perubahan simulasi (transisi proses/suhu/gerak/aliran), pembukaan petunjuk (*hint*), jawaban kuis benar/salah, serta fanfare perayaan saat misi/kuis selesai.
+    - **Wajib** menyediakan tombol **toggle nyalakan/matikan suara (`Suara`)** yang mudah dijangkau di header dan menghormati kebijakan autoplay browser (mengaktifkan `AudioContext` pada interaksi pertama pengguna).
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -88,4 +92,5 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan setiap modul aktif memiliki Kuis Interaktif berisi 5 soal acak dari bank minimal 50 soal unik lengkap dengan kunci jawaban & pembahasan.
 - [ ] Pastikan seluruh misi dan soal kuis sesuai dengan Fase (A/B/C), rentang kelas, bahasa, dan tingkat berpikir siswa sasaran.
 - [ ] Pastikan media ajar menampilkan simulasi animatif dan interaktif yang bereaksi real-time terhadap input siswa (bukan hanya gambar statis).
+- [ ] Pastikan setiap modul aktif memiliki SFX interaktif lengkap (Web Audio API) beserta tombol toggle suara di header.
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.

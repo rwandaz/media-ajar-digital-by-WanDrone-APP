@@ -56,6 +56,7 @@ Setiap aplikasi simulasi yang ditambahkan ke repositori ini **WAJIB** mengikuti 
 7. **Soal Latihan / Kuis Interaktif Wajib:** setiap modul wajib menyediakan kuis interaktif mandiri yang mengambil **5 soal acak (tanpa duplikasi)** dari **bank minimal 50 soal unik** di dalam modul; setiap soal yang dijawab menampilkan **kunci jawaban + pembahasan singkat**, serta skor akhir dan tombol ulangi (acak ulang 5 soal).
 8. **Kesesuaian Fase & Tingkat Berpikir:** bahasa, panjang teks, istilah, serta tingkat kesulitan misi dan soal kuis (`Dasar` / `Menengah` / `Mahir`) wajib disesuaikan dengan **Fase & kelas sasaran** (Fase A: konkret & sederhana; Fase B: sebab-akibat & penerapan ringan; Fase C: multi-langkah, analisis, dan pemecahan masalah).
 9. **Animatif & Interaktif Nyata:** setiap modul wajib menampilkan simulasi yang hidup dan bereaksi real-time terhadap input siswa (mis. kanvas animasi, aliran, gerak partikel/benda, atau transformasi visual dinamis) — bukan gambar statis atau teks pasif (tetap menghormati `prefers-reduced-motion: reduce`).
+10. **SFX Interaktif Lengkap:** setiap modul wajib menyertakan efek suara interaktif berbasis **Web Audio API** (klik/pilih, valid vs tidak cocok/error, reaksi simulasi, *hint*, jawaban kuis benar/salah, dan perayaan misi/skor) lengkap dengan tombol **toggle suara** di header.
 
 ## 5. Aturan Bahasa & Tag Status
 - Gunakan hanya **`Tersedia`** (untuk modul live) dan **`Segera Hadir`** (untuk modul rencana) sebagai tag status, dilengkapi tag prioritas **`Gelombang 1` / `Gelombang 2` / `Gelombang 3`**.

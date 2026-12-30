@@ -139,6 +139,63 @@
         osc.stop(start + dur);
       });
     }
+
+    playHint() {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      [587.33, 880].forEach((freq, idx) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = idx === 0 ? 'sine' : 'triangle';
+        const start = this.ctx.currentTime + idx * 0.065;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.14, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.12);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.13);
+      });
+    }
+
+    playQuizRight() {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      [659.25, 987.77].forEach((freq, idx) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        const start = this.ctx.currentTime + idx * 0.07;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.16, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.14);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.15);
+      });
+    }
+
+    playQuizWrong() {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      [290, 220].forEach((freq, idx) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        const start = this.ctx.currentTime + idx * 0.09;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.16, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.15);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.16);
+      });
+    }
   }
 
   // ==========================================================================
@@ -999,7 +1056,7 @@
           const mission = MISSIONS[this.currentMissionIdx];
           if (mission && this.missionHintStep < mission.hints.length) {
             this.missionHintStep++;
-            this.sound.playClick();
+            this.sound.playHint();
           }
           this.updateMissionUI();
         });
@@ -3836,7 +3893,8 @@
           const correct = choice === q.answer;
           this.quizSession.answers[idx] = { choice, correct };
           this.quizSession.locked = true;
-          this.sound.playClick();
+          if (correct) this.sound.playQuizRight();
+          else this.sound.playQuizWrong();
           this.renderQuiz();
         });
       });

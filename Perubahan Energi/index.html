@@ -555,6 +555,7 @@
       if (!soundOn) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
         const o = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         o.type = type; o.frequency.value = freq;
@@ -564,6 +565,38 @@
         o.start(); o.stop(audioCtx.currentTime + dur);
       } catch (_) {}
     }
+
+    function playValidSnap() {
+      playTone(523, 0.07, "triangle", 0.045);
+      setTimeout(() => playTone(784, 0.09, "triangle", 0.04), 55);
+    }
+    function playMismatch() {
+      playTone(230, 0.11, "sawtooth", 0.03);
+      setTimeout(() => playTone(185, 0.14, "sine", 0.035), 80);
+    }
+    function playHint() {
+      playTone(587, 0.07, "sine", 0.04);
+      setTimeout(() => playTone(880, 0.09, "triangle", 0.035), 60);
+    }
+    function playQuizRight() {
+      playTone(659, 0.08, "triangle", 0.05);
+      setTimeout(() => playTone(987, 0.12, "triangle", 0.045), 70);
+    }
+    function playQuizWrong() {
+      playTone(290, 0.11, "sine", 0.045);
+      setTimeout(() => playTone(220, 0.15, "sine", 0.04), 90);
+    }
+    function playTab() { playTone(490, 0.05, "triangle", 0.03); }
+    let lastSliderSfx = 0;
+    function playSliderTick(val) {
+      const now = performance.now();
+      if (now - lastSliderSfx < 90) return;
+      lastSliderSfx = now;
+      playTone(280 + val * 3.8, 0.04, "sine", 0.022);
+    }
+    window.addEventListener("pointerdown", () => {
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }, { once: true });
 
     function playWinChime() {
       [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.14, "triangle", 0.05), i * 85));
@@ -900,12 +933,20 @@
       const btn = e.target.closest(".part-btn");
       if (!btn) return;
       chain[btn.dataset.group] = btn.dataset.id;
-      playTone(btn.dataset.group === "source" ? 440 : btn.dataset.group === "converter" ? 540 : 660, 0.07, "triangle", 0.045);
       renderAll();
+      const ev = evaluateChain();
+      if (chain.source && chain.converter && chain.output) {
+        if (ev.valid) playValidSnap();
+        else if (!ev.isZero) playMismatch();
+        else playTone(420, 0.06, "sine", 0.035);
+      } else {
+        playTone(btn.dataset.group === "source" ? 440 : btn.dataset.group === "converter" ? 540 : 660, 0.07, "triangle", 0.04);
+      }
     });
 
     document.getElementById("intensity-slider").addEventListener("input", e => {
       intensity = Number(e.target.value);
+      playSliderTick(intensity);
       renderAll();
     });
 
@@ -930,18 +971,19 @@
       if (soundOn) playTone(560, 0.06, "sine", 0.04);
     });
 
-    document.getElementById("tab-sandbox").addEventListener("click", () => { mode = "sandbox"; renderMissionUI(); });
-    document.getElementById("tab-missions").addEventListener("click", () => { mode = "missions"; renderMissionUI(); checkMission(); });
+    document.getElementById("tab-sandbox").addEventListener("click", () => { mode = "sandbox"; playTab(); renderMissionUI(); });
+    document.getElementById("tab-missions").addEventListener("click", () => { mode = "missions"; playTab(); renderMissionUI(); checkMission(); });
     document.getElementById("btn-mission-hint").addEventListener("click", () => {
       const m = MISSIONS[missionIdx];
-      if (hintStep < m.hints.length) { hintStep++; playTone(520, 0.06, "triangle", 0.04); }
+      if (hintStep < m.hints.length) { hintStep++; playHint(); }
+      else playTab();
       renderMissionUI();
     });
     document.getElementById("btn-prev-mission").addEventListener("click", () => {
-      missionIdx = (missionIdx - 1 + MISSIONS.length) % MISSIONS.length; hintStep = 0; renderMissionUI();
+      missionIdx = (missionIdx - 1 + MISSIONS.length) % MISSIONS.length; hintStep = 0; playTab(); renderMissionUI();
     });
     document.getElementById("btn-next-mission").addEventListener("click", () => {
-      missionIdx = (missionIdx + 1) % MISSIONS.length; hintStep = 0; renderMissionUI();
+      missionIdx = (missionIdx + 1) % MISSIONS.length; hintStep = 0; playTab(); renderMissionUI();
     });
 
     const elMsModal = document.getElementById("mission-success-modal");
@@ -1087,7 +1129,8 @@
           const correct = choice === q.answer;
           quizSession.answers[idx] = { choice, correct };
           quizSession.locked = true;
-          playTone(correct ? 660 : 260, correct ? 0.09 : 0.14, correct ? "triangle" : "sine", 0.05);
+          if (correct) playQuizRight();
+          else playQuizWrong();
           renderQuiz();
         });
       });
