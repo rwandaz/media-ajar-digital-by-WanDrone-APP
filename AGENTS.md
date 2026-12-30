@@ -106,7 +106,11 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - Struktur wajib di dalam `Materi`: **(1) Visual Animatif Konsep**, **(2) Tujuan Belajar**, **(3) Ringkasan Materi Inti bertahap** (bahasa deskriptif sesuai Fase A/B/C), **(4) Contoh di Sekitar Kita**, dan **(5) Kesimpulan** yang jelas & mudah diingat.
 21. **Tampilan Pas ke Layar & Tombol Layar Penuh (`Fullscreen`):**
     - Setiap media ajar digital **WAJIB tampil pas dan lega memenuhi layar (`min-h-dvh`)** baik di desktop maupun ponsel (standar **`Rangkaian Listrik/`**), tanpa overflow horizontal maupun margin/padding berlebihan yang menyempitkan simulasi.
-    - **WAJIB** menyediakan tombol **Layar Penuh (`Fullscreen`)** di header (terpasang seragam lewat `../materi-modal.js` atau tombol `#btn-fullscreen` bawaan) dengan ikon SVG WanDrone expand/exit yang bekerja mulus melalui Fullscreen API browser.
+    - **WAJIB** menyediakan tombol **Layar Penuh (`Fullscreen`)** langsung di markup HTML header portal utama **maupun** setiap modul (`#btn-fullscreen`), dengan ikon SVG WanDrone expand/exit, dukungan `requestFullscreen` + `webkitRequestFullscreen`, dan **dilarang** menyembunyikan tombol berdasarkan `document.fullscreenEnabled`.
+22. **Audit Kualitas, Kelancaran Tombol, CP/TP & Cache-Busting Sebelum Rilis:**
+    - **Audit Ganda (Developer + Guru SD):** sebelum dirilis, setiap modul wajib diperiksa secara teknis (bebas bug/error, tanpa ID duplikat, kanvas hemat baterai & `dpr`-safe) dan pedagogis (benar-benar mewakili **CP & TP sasaran** dengan pendekatan **Pembelajaran Mendalam**: *berkesadaran, bermakna, menggembirakan*).
+    - **Semua Tombol Wajib Berfungsi & Halus:** setiap `<button>` wajib terikat handler yang valid, memberi umpan balik tekan halus (`transition` + `active: scale(0.96)`), dan semua modal wajib bisa ditutup lewat tombol tutup `×`, klik area luar (*backdrop*), maupun tombol keyboard **`Escape`**.
+    - **Cache-Busting Aset Bersama:** setiap kali memperbarui file JS/CSS bersama (seperti `../materi-modal.js`, `style.css`, `script.js`), **WAJIB menaikkan query versi (`?v=YYYYMMDDx`)** pada tag `<script>`/`<link>` di seluruh HTML terkait agar browser dan CDN Cloudflare Pages langsung menyajikan versi terbaru.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -130,4 +134,6 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan objek simulasi menyerupai benda asli (detail fisik/gradasi/kilau) dan memiliki sorotan jelas (`#0284c7`/`#38BDF8` glow + indikator nama/aksi) saat dipilih, mengikuti standar `Rangkaian Listrik/`.
 - [ ] Pastikan setiap modul aktif memiliki tombol & modal **`Materi`** lengkap satu layar penuh dengan diagram SVG animatif dan **bahasa deskriptif sekali baca paham** (`Tujuan Belajar` → `Materi Inti` → `Contoh di Sekitar Kita` → **`Kesimpulan`**) melalui `../materi-modal.js`.
 - [ ] Pastikan setiap modul tampil pas dan lega ke layar (`min-h-dvh`) di desktop & HP serta memiliki tombol **Fullscreen** di header.
+- [ ] Pastikan seluruh tombol berfungsi & halus (0 ID duplikat, 0 unbound button, modal tutup lewat `×`/backdrop/`Escape`) dan sudah diaudit kesesuaian CP/TP-nya.
+- [ ] Pastikan query *cache-buster* (`?v=...`) dinaikkan saat mengubah file JS/CSS bersama (`materi-modal.js`, `style.css`, `script.js`).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
