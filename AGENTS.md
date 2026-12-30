@@ -98,6 +98,10 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - **Bentuk Objek Menyerupai Benda Asli:** setiap komponen atau benda di kanvas simulasi maupun kotak alat **WAJIB digambar dengan detail fisik yang mudah dikenali siswa sebagai benda nyata** (mis. gradasi logam/kaca, kilau pantulan, ulir/bingkai/pegangan, tekstur sederhana — **bukan** sekadar garis polos, kotak polos, atau lingkaran datar).
     - **Sorotan Benda yang Dipilih (*Selection Glow*):** setiap objek yang sedang dipilih/aktif **WAJIB disorot jelas dan bercahaya** menggunakan standar **`Rangkaian Listrik/`** — halo biru terang (`drop-shadow(0 0 6px #0284c7)` + `rgba(56, 189, 248, 0.65)` atau garis tepi putus-putus/emas `#F59E0B`), disertai label nama objek terpilih dan kontrol aksi cepat (putar/hapus/ganti).
     - **Umpan Balik Interaksi Fisik:** tampilkan indikasi visual langsung saat objek disentuh, digeser, disambungkan, atau berhasil aktif (mis. kursor `grab`/`grabbing`, *snap halo* hijau `#22c55e` saat terhubung valid, serta bayangan lembut yang memisahkan objek dari papan kerja).
+20. **Materi Lengkap Hingga Kesimpulan di Setiap Media Ajar (Sumber Belajar Utuh):**
+    - Setiap media ajar digital **WAJIB menyediakan fitur `Materi` lengkap** hingga **`Kesimpulan`** — bukan hanya alat praktik/simulasi, tetapi juga **sumber belajar mandiri yang utuh** bagi murid.
+    - Akses materi wajib konsisten dan bersih: sediakan tombol **`Materi`** di header (memakai modal seragam `../materi-modal.js`, **bukan** banner panjang yang menutupi kanvas simulasi).
+    - Struktur wajib di dalam `Materi`: **(1) Tujuan Belajar**, **(2) Ringkasan Materi Inti bertahap** (bahasa sesuai Fase A/B/C), **(3) Contoh di Sekitar Kita**, dan **(4) Kesimpulan** yang jelas & mudah diingat.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -119,4 +123,5 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan media ajar mengajarkan konsep secara bertahap dari yang termudah lewat visualisasi aplikasi (panel konsep singkat + alur belajar `Dasar` → `Menengah` → `Mahir`).
 - [ ] Pastikan seluruh kanvas & objek visual memakai skala seragam (`scaleX === scaleY`) sehingga rasio objek selalu konsisten saat diputar, dipindahkan, maupun di layar HP/desktop.
 - [ ] Pastikan objek simulasi menyerupai benda asli (detail fisik/gradasi/kilau) dan memiliki sorotan jelas (`#0284c7`/`#38BDF8` glow + indikator nama/aksi) saat dipilih, mengikuti standar `Rangkaian Listrik/`.
+- [ ] Pastikan setiap modul aktif memiliki tombol & modal **`Materi`** lengkap (`Tujuan Belajar` → `Materi Inti` sesuai fase → `Contoh di Sekitar Kita` → **`Kesimpulan`**) melalui `../materi-modal.js`.
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
