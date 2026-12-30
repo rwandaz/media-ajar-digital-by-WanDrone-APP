@@ -69,6 +69,10 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
       - **Fase C (Kelas 5–6 SD):** pemecahan masalah multi-langkah, analisis data/grafik/pengukuran, diagnosis penyebab masalah, serta membandingkan strategi atau solusi alternatif (penerapan, analisis, hingga evaluasi sederhana).
     - **Dilarang** membuat soal/misi yang terlalu abstrak atau melampaui perkembangan usia kelas sasaran, maupun sebaliknya terlalu mudah/kekanak-kanakan untuk fase yang lebih tinggi.
     - Bahasa, istilah ilmiah, panjang teks soal, dan tingkat kesulitan `Dasar` / `Menengah` / `Mahir` wajib mencerminkan rentang kemampuan fase tersebut (bukan menyamaratakan standar antar fase).
+13. **Animatif & Interaktif Nyata (Dilarang Hanya Gambar Statis):**
+    - Setiap media ajar digital **WAJIB menghadirkan simulasi yang animatif dan interaktif secara nyata** (mis. `canvas` 60 FPS, SVG beranimasi dinamis, transisi fisik real-time, pergerakan partikel/aliran/objek yang bereaksi langsung saat pengguna mengubah input, menggeser slider, menyambungkan komponen, atau menekan kontrol).
+    - **Dilarang** membuat media ajar yang hanya berupa gambar statis, poster digital, teks pasif, atau kartu klik yang tidak memicu perubahan visual/gerak bermakna.
+    - Setiap aksi siswa (mengubah suhu, menambah gaya, merangkai komponen, mengubah pecahan, dsb.) **wajib menghasilkan umpan balik visual/animasi langsung** yang membantu siswa memahami konsep sebab-akibat secara intuitif (tetap menghormati `prefers-reduced-motion: reduce`).
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -83,4 +87,5 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan setiap modul aktif memiliki game/tantangan yang menantang, bertahap, dan memicu anak berpikir dengan umpan balik konseptual.
 - [ ] Pastikan setiap modul aktif memiliki Kuis Interaktif berisi 5 soal acak dari bank minimal 50 soal unik lengkap dengan kunci jawaban & pembahasan.
 - [ ] Pastikan seluruh misi dan soal kuis sesuai dengan Fase (A/B/C), rentang kelas, bahasa, dan tingkat berpikir siswa sasaran.
+- [ ] Pastikan media ajar menampilkan simulasi animatif dan interaktif yang bereaksi real-time terhadap input siswa (bukan hanya gambar statis).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
