@@ -10,17 +10,18 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 
 ## 2. Aturan Emas Konsistensi (Wajib)
 0. **Catat Setiap Aturan Baku:** Setiap kali pemilik proyek menetapkan aturan baku baru di percakapan, agen WAJIB langsung mencatatnya ke `AGENTS.md` ini (dan dokumen `docs/*.md` terkait bila perlu) agar selalu dipatuhi pada sesi berikutnya.
-1. **Portal Terpadu Berfokus Pencarian & Filter:**
+1. **Portal Terpadu Ringkas & Bebas Tombol Menumpuk:**
    - Halaman utama (`index.html`) adalah **Portal Terpadu** **tanpa bilah samping (sidebar)** baik di desktop maupun ponsel.
-   - Elemen paling menonjol adalah **Hero Search Bar** (dengan pintasan keyboard `/`, tombol bersihkan pencarian, dan saran kata kunci) diikuti **Panel Filter** (chip **Mata Pelajaran**, dropdown **Fase A/B/C**, **Prioritas**, **Status**, **Urutkan**, tombol **Reset**, serta toggle **Tampilan Kartu / Daftar Tabel**).
-   - Gunakan tata letak terpusat proporsional **`max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8`** sejajar antara header, konten, dan footer.
+   - Elemen paling menonjol adalah **Hero Search Bar ringkas** (dengan pintasan keyboard `/`, tombol bersihkan pencarian, dan 1 baris saran kata kunci populer tanpa tumpukan pil status berulang) diikuti **1 Panel Filter terpadu** (chip **Mata Pelajaran** tanpa scrollbar terlihat di HP, dropdown **Fase A/B/C**, dropdown gabungan **Status & Gelombang**, **Urutkan** di desktop, tombol **Reset**, serta toggle **Kartu / Daftar**).
+   - **Dilarang menggandakan kontrol yang sama** di header, hero, filter, dan footer — kartu media pertama harus tetap terlihat langsung di layar ponsel maupun desktop.
+   - Gunakan tata letak terpusat proporsional **`max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8`** sejajar antara header, konten, dan footer.
 2. **Tombol Wajib Kembali ke Portal (`← Portal`) di Setiap Media Ajar:**
    - **SETIAP** modul/aplikasi media ajar digital (baik yang sudah ada seperti `Rangkaian Listrik/` maupun seluruh 38 media ajar berikutnya) **WAJIB** memiliki tombol kembali ke portal utama di sisi **kiri header** yang mengarah ke jalur relatif **`../`** (sehingga bekerja di `belajar.wandrone.web.id`, `*.pages.dev`, maupun `localhost`).
    - Gaya standar tombol: **Biru Kemendikdasmen `#0E3F82`** teks putih (`hover:bg-[#0A2F66]`), radius `rounded-xl` (`10–12px`), ikon panah/rumah jelas + label singkat **`Portal`** (boleh ringkas ikon-saja pada layar ponsel sangat sempit `< 420px`).
    - Tautan kartu dari portal menuju modul aktif membuka di **tab yang sama** (`href="FolderModul/"`, bukan `target="_blank"`) agar perpindahan Portal ↔ Simulasi terasa sebagai satu aplikasi utuh.
 3. **Standar Tag Status & Tag Gelombang (Jelas & Jujur):**
    - Hanya modul yang **benar-benar sudah aktif & dapat dijalankan** yang memakai status **`Tersedia`** (emerald `#059669`, dengan tombol **`Buka Simulasi`**).
-   - Seluruh modul lain yang belum selesai dibuat **WAJIB** memakai tag status seragam **`Segera Hadir`**, didampingi tag prioritas **`Gelombang 1`** (amber), **`Gelombang 2`** (biru), atau **`Gelombang 3`** (abu/netral) pada baris metadata kartu, kolom tabel daftar, modal detail, serta pintasan hero.
+   - Seluruh modul lain yang belum selesai dibuat **WAJIB** memakai tag status seragam **`Segera Hadir`**, didampingi tag prioritas **`Gelombang 1`** (amber), **`Gelombang 2`** (biru), atau **`Gelombang 3`** (abu/netral) pada 1 baris metadata kartu (`Fase` · `Gelombang` · `Kode CP` tanpa nomor `#01` yang menyebabkan wrap), kolom tabel daftar, dan modal detail.
    - **Dilarang** menampilkan tag `BARU` maupun menghilangkan status `Segera Hadir` pada modul yang belum aktif.
 4. **Tema Visual Resmi (Adaptasi SiMenulis Kemendikdasmen — Selaras `e-raport-wandrone`):**
    - Garis aksen gradasi **4px** di atas header (`#0F4593 → #1D4ED8 → #F59E0B`).

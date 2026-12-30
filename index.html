@@ -104,10 +104,11 @@
     }
 
     /* Clean scrollbar matching e-raport-wandrone */
-    .chip-scroll::-webkit-scrollbar { height: 5px; }
-    .chip-scroll::-webkit-scrollbar-track { background: transparent; }
-    .chip-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
-    .chip-scroll::-webkit-scrollbar-thumb:hover { background: #0e3f82; }
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
 
     .modal-backdrop {
       background: rgba(10, 47, 102, 0.45);
@@ -178,25 +179,13 @@
             </span>
           </div>
           <div class="flex items-center gap-1.5 text-[11px] text-wan-slate font-medium mt-0.5 truncate">
-            <span class="truncate">Portal Interaktif Guru Kelas SD</span>
-            <span class="hidden md:inline">•</span>
-            <span class="hidden md:inline text-[#0E3F82] font-semibold">Kurikulum Merdeka · Fase A–C</span>
+            <span class="truncate">Portal Interaktif SD · Kurikulum Merdeka</span>
           </div>
         </div>
       </a>
 
-      <!-- Right Header Utilities -->
+      <!-- Right Header Utility -->
       <div class="flex items-center gap-2 shrink-0">
-        <a
-          href="Rangkaian%20Listrik/"
-          class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-blue-50 border border-blue-200 hover:bg-blue-100 text-[#0E3F82] text-xs font-bold transition-colors"
-          title="Buka simulasi yang sudah aktif"
-        >
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Rangkaian Listrik</span>
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-        </a>
-
         <button
           id="btn-open-help"
           type="button"
@@ -211,38 +200,33 @@
   </header>
 
   <!-- Main Content -->
-  <main id="top" class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4">
+  <main id="top" class="flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-5 space-y-3.5 sm:space-y-4">
 
-    <!-- HERO SEARCH HUB (Fokus Utama Portal Terpadu) -->
-    <section class="hero-surface rounded-3xl border border-blue-900/50 shadow-[0_12px_36px_-12px_rgba(10,47,102,0.35)] px-4 py-6 sm:px-8 sm:py-8 text-white">
-      <div class="max-w-4xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-3 py-1 text-[11px] font-semibold text-blue-100 mb-3">
-          <span class="w-2 h-2 rounded-full bg-[#FBBF24]"></span>
-          <span>belajar.wandrone.web.id · Dasar CP BSKAP No. 046/H/KR/2025</span>
-        </div>
-
-        <h2 class="font-display font-extrabold text-xl sm:text-3xl lg:text-[34px] text-white leading-tight tracking-tight">
-          Temukan Media Ajar Digital Interaktif
+    <!-- HERO SEARCH HUB (Ringkas & Fokus pada Pencarian) -->
+    <section class="hero-surface rounded-2xl sm:rounded-3xl border border-blue-900/50 shadow-[0_10px_30px_-12px_rgba(10,47,102,0.32)] px-4 py-5 sm:px-8 sm:py-6 text-white">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="font-display font-extrabold text-lg sm:text-2xl lg:text-[30px] text-white leading-tight tracking-tight">
+          Cari Media Ajar Digital
         </h2>
-        <p class="text-xs sm:text-sm text-blue-100/90 mt-2 max-w-2xl mx-auto leading-relaxed">
-          Satu portal terpadu simulasi &amp; lab virtual SD lintas <strong class="text-white">9 mata pelajaran</strong>. Ketik topik, materi, atau kode CP untuk langsung menemukan media yang dibutuhkan.
+        <p class="text-xs sm:text-sm text-blue-100/90 mt-1 max-w-xl mx-auto">
+          Simulasi interaktif SD lintas 9 mata pelajaran (Fase A–C).
         </p>
 
         <!-- Primary Search Bar -->
-        <div class="mt-5 sm:mt-6 relative max-w-3xl mx-auto">
+        <div class="mt-3.5 sm:mt-4 relative">
           <label for="search-input" class="sr-only">Cari media ajar digital</label>
           <div class="relative flex items-center">
-            <svg class="w-5 h-5 text-[#0E3F82] absolute left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-5 h-5 text-[#0E3F82] absolute left-3.5 sm:left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
             </svg>
             <input
               id="search-input"
               type="search"
               autocomplete="off"
-              placeholder="Cari judul, materi, mapel, atau kode CP (contoh: listrik, pecahan, tata surya, AI)..."
-              class="w-full h-12 sm:h-14 pl-12 pr-20 sm:pr-24 rounded-2xl bg-white border-2 border-white/80 text-sm sm:text-base font-medium text-wan-ink placeholder:text-slate-400 shadow-lg focus:outline-none focus:ring-4 focus:ring-[#F59E0B]/40 focus:border-[#F59E0B] transition"
+              placeholder="Cari judul, materi, atau kode CP..."
+              class="w-full h-11 sm:h-12 pl-11 sm:pl-12 pr-14 sm:pr-20 rounded-2xl bg-white border-2 border-white/80 text-sm sm:text-base font-medium text-wan-ink placeholder:text-slate-400 shadow-lg focus:outline-none focus:ring-4 focus:ring-[#F59E0B]/40 focus:border-[#F59E0B] transition"
             />
-            <div class="absolute right-3 flex items-center gap-1.5">
+            <div class="absolute right-2.5 sm:right-3 flex items-center gap-1.5">
               <button
                 id="btn-clear-search"
                 type="button"
@@ -256,69 +240,37 @@
           </div>
         </div>
 
-        <!-- Quick Status & Gelombang Shortcuts (Compact 1-click chips inside hero) -->
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
-          <button type="button" data-quick="all" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white text-[#0E3F82] font-bold shadow-sm transition">
-            <span>Semua</span>
-            <span class="font-mono text-[11px] opacity-80" id="q-count-all">39</span>
-          </button>
-          <button type="button" data-quick="live" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span>Tersedia</span>
-            <span class="font-mono text-[11px] text-emerald-200" id="q-count-live">1</span>
-          </button>
-          <button type="button" data-quick="g1" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition">
-            <span class="w-2 h-2 rounded-full bg-[#FBBF24]"></span>
-            <span>Gelombang 1</span>
-            <span class="font-mono text-[11px] text-amber-200" id="q-count-g1">4</span>
-          </button>
-          <button type="button" data-quick="g2" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition">
-            <span class="w-2 h-2 rounded-full bg-sky-300"></span>
-            <span>Gelombang 2</span>
-            <span class="font-mono text-[11px] text-sky-200" id="q-count-g2">4</span>
-          </button>
-          <button type="button" data-quick="g3" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition">
-            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-            <span>Gelombang 3</span>
-            <span class="font-mono text-[11px] text-blue-100" id="q-count-g3">30</span>
-          </button>
-        </div>
-
-        <!-- Suggested Search Keywords -->
-        <div class="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-[11px] text-blue-200">
-          <span class="opacity-80">Populer:</span>
-          <button type="button" data-keyword="listrik" class="kw-btn underline decoration-white/40 hover:decoration-[#FBBF24] hover:text-white transition">listrik</button>
-          <span class="opacity-40">•</span>
-          <button type="button" data-keyword="pecahan" class="kw-btn underline decoration-white/40 hover:decoration-[#FBBF24] hover:text-white transition">pecahan</button>
-          <span class="opacity-40">•</span>
-          <button type="button" data-keyword="wujud zat" class="kw-btn underline decoration-white/40 hover:decoration-[#FBBF24] hover:text-white transition">wujud zat</button>
-          <span class="opacity-40">•</span>
-          <button type="button" data-keyword="tata surya" class="kw-btn underline decoration-white/40 hover:decoration-[#FBBF24] hover:text-white transition">tata surya</button>
-          <span class="opacity-40">•</span>
-          <button type="button" data-keyword="pola lantai" class="kw-btn underline decoration-white/40 hover:decoration-[#FBBF24] hover:text-white transition">pola lantai</button>
-          <span class="opacity-40">•</span>
-          <button type="button" data-keyword="AI" class="kw-btn underline decoration-white/40 hover:decoration-[#FBBF24] hover:text-white transition">AI</button>
+        <!-- Suggested Keywords (1 baris ramping tanpa menumpuk) -->
+        <div class="no-scrollbar mt-2.5 flex items-center sm:justify-center gap-2 overflow-x-auto text-[11px] text-blue-200 whitespace-nowrap pb-0.5">
+          <span class="opacity-75 shrink-0">Populer:</span>
+          <button type="button" data-keyword="listrik" class="kw-btn shrink-0 underline decoration-white/35 hover:decoration-[#FBBF24] hover:text-white transition">listrik</button>
+          <span class="opacity-35 shrink-0">·</span>
+          <button type="button" data-keyword="pecahan" class="kw-btn shrink-0 underline decoration-white/35 hover:decoration-[#FBBF24] hover:text-white transition">pecahan</button>
+          <span class="opacity-35 shrink-0">·</span>
+          <button type="button" data-keyword="wujud zat" class="kw-btn shrink-0 underline decoration-white/35 hover:decoration-[#FBBF24] hover:text-white transition">wujud zat</button>
+          <span class="opacity-35 shrink-0">·</span>
+          <button type="button" data-keyword="tata surya" class="kw-btn shrink-0 underline decoration-white/35 hover:decoration-[#FBBF24] hover:text-white transition">tata surya</button>
+          <span class="opacity-35 shrink-0">·</span>
+          <button type="button" data-keyword="pola lantai" class="kw-btn shrink-0 underline decoration-white/35 hover:decoration-[#FBBF24] hover:text-white transition">pola lantai</button>
+          <span class="opacity-35 shrink-0">·</span>
+          <button type="button" data-keyword="AI" class="kw-btn shrink-0 underline decoration-white/35 hover:decoration-[#FBBF24] hover:text-white transition">AI</button>
         </div>
       </div>
     </section>
 
-    <!-- FILTER & CONTROL PANEL (Utama & Mudah Dijangkau) -->
-    <section aria-label="Filter media ajar" class="bg-white rounded-2xl border border-slate-200/80 wan-card-shadow p-3.5 sm:p-4 space-y-3">
-      <!-- Baris 1: Chip Mata Pelajaran (horizontal scroll di HP, rapi di desktop) -->
-      <div class="flex items-center gap-2">
-        <span class="hidden md:inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-500 shrink-0 mr-1">
-          <svg class="w-3.5 h-3.5 text-[#0E3F82]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-          Mapel
-        </span>
-        <div id="subject-chips" class="chip-scroll flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap flex-1 min-w-0"></div>
+    <!-- FILTER & CONTROL PANEL (1 Panel Ringkas, Tanpa Duplikasi) -->
+    <section aria-label="Filter media ajar" class="bg-white rounded-2xl border border-slate-200/80 wan-card-shadow p-3 sm:p-4 space-y-2.5 sm:space-y-3">
+      <!-- Baris 1: Chip Mata Pelajaran (1 baris scroll halus di HP, rapi di desktop) -->
+      <div class="flex items-center gap-2 min-w-0">
+        <div id="subject-chips" class="no-scrollbar flex items-center gap-1.5 overflow-x-auto lg:flex-wrap flex-1 min-w-0"></div>
       </div>
 
       <!-- Divider tipis -->
       <div class="border-t border-slate-100"></div>
 
-      <!-- Baris 2: Filter Fase, Prioritas, Status, Urutkan, View Mode, Reset -->
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 flex-1 min-w-0">
+      <!-- Baris 2: 2 Dropdown Inti + Urut (desktop) + Counter Ringkas + Reset + View Switcher -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 min-w-0">
           <!-- Fase -->
           <div class="min-w-0">
             <label for="filter-phase" class="sr-only">Filter Fase</label>
@@ -330,32 +282,23 @@
             </select>
           </div>
 
-          <!-- Prioritas -->
+          <!-- Status & Gelombang (Digabung agar tidak dobel) -->
           <div class="min-w-0">
-            <label for="filter-priority" class="sr-only">Filter Prioritas</label>
-            <select id="filter-priority" class="wan-select w-full sm:w-auto rounded-xl border border-slate-300 bg-white text-xs font-semibold text-wan-ink focus:outline-none focus:border-[#0E3F82] focus:ring-2 focus:ring-[#0E3F82]/15 cursor-pointer">
-              <option value="all">Semua Prioritas</option>
-              <option value="Live">Sudah Tersedia</option>
-              <option value="Gelombang 1">Gelombang 1</option>
-              <option value="Gelombang 2">Gelombang 2</option>
-              <option value="Gelombang 3">Gelombang 3</option>
-            </select>
-          </div>
-
-          <!-- Status -->
-          <div class="min-w-0">
-            <label for="filter-status" class="sr-only">Filter Status</label>
-            <select id="filter-status" class="wan-select w-full sm:w-auto rounded-xl border border-slate-300 bg-white text-xs font-semibold text-wan-ink focus:outline-none focus:border-[#0E3F82] focus:ring-2 focus:ring-[#0E3F82]/15 cursor-pointer">
+            <label for="filter-stage" class="sr-only">Filter Status &amp; Gelombang</label>
+            <select id="filter-stage" class="wan-select w-full sm:w-auto rounded-xl border border-slate-300 bg-white text-xs font-semibold text-wan-ink focus:outline-none focus:border-[#0E3F82] focus:ring-2 focus:ring-[#0E3F82]/15 cursor-pointer">
               <option value="all">Semua Status</option>
-              <option value="live">Tersedia / Live</option>
-              <option value="soon">Segera Hadir</option>
+              <option value="live">Tersedia (1)</option>
+              <option value="soon">Segera Hadir (38)</option>
+              <option value="g1">Gelombang 1 (4)</option>
+              <option value="g2">Gelombang 2 (4)</option>
+              <option value="g3">Gelombang 3 (30)</option>
             </select>
           </div>
 
-          <!-- Sort -->
-          <div class="min-w-0">
+          <!-- Sort (tampil rapi di sm+ agar mobile tidak bertumpuk) -->
+          <div class="hidden sm:block min-w-0">
             <label for="filter-sort" class="sr-only">Urutkan</label>
-            <select id="filter-sort" class="wan-select w-full sm:w-auto rounded-xl border border-slate-300 bg-white text-xs font-semibold text-wan-ink focus:outline-none focus:border-[#0E3F82] focus:ring-2 focus:ring-[#0E3F82]/15 cursor-pointer">
+            <select id="filter-sort" class="wan-select w-auto rounded-xl border border-slate-300 bg-white text-xs font-semibold text-wan-ink focus:outline-none focus:border-[#0E3F82] focus:ring-2 focus:ring-[#0E3F82]/15 cursor-pointer">
               <option value="priority">Urut: Prioritas</option>
               <option value="title">Urut: Judul (A–Z)</option>
               <option value="subject">Urut: Mapel</option>
@@ -364,46 +307,48 @@
           </div>
         </div>
 
-        <!-- Kanan: Counter + Reset + View Switcher -->
-        <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-1 lg:pt-0">
-          <div class="text-xs font-medium text-wan-slate">
-            Menampilkan <strong id="result-count" class="font-mono tabular-nums text-[#0E3F82]">39</strong> dari <span class="font-mono tabular-nums" id="total-count">39</span> media
+        <!-- Kanan: Counter ringkas (tidak pernah wrap di HP!) + Reset + View Switcher -->
+        <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+          <div class="text-xs font-medium text-wan-slate whitespace-nowrap">
+            <strong id="result-count" class="font-mono tabular-nums text-[#0E3F82]">39</strong><span class="hidden sm:inline"> dari <span class="font-mono tabular-nums" id="total-count">39</span></span> media
           </div>
 
-          <button
-            id="btn-reset-filters"
-            type="button"
-            class="hidden h-9 px-3 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition-colors items-center gap-1"
-          >
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-            Reset
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              id="btn-reset-filters"
+              type="button"
+              class="hidden h-8 px-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition-colors items-center gap-1 whitespace-nowrap"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              Reset
+            </button>
 
-          <div class="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5" role="group" aria-label="Mode tampilan">
-            <button
-              id="btn-view-grid"
-              type="button"
-              title="Tampilan Kartu"
-              aria-label="Tampilan Kartu"
-              class="h-8 w-8 rounded-lg inline-flex items-center justify-center bg-[#0E3F82] text-white shadow-sm transition-colors"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-            </button>
-            <button
-              id="btn-view-list"
-              type="button"
-              title="Tampilan Daftar"
-              aria-label="Tampilan Daftar"
-              class="h-8 w-8 rounded-lg inline-flex items-center justify-center text-slate-500 hover:text-[#0E3F82] transition-colors"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
-            </button>
+            <div class="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5 shrink-0" role="group" aria-label="Mode tampilan">
+              <button
+                id="btn-view-grid"
+                type="button"
+                title="Tampilan Kartu"
+                aria-label="Tampilan Kartu"
+                class="h-7 w-7 sm:h-8 sm:w-8 rounded-lg inline-flex items-center justify-center bg-[#0E3F82] text-white shadow-sm transition-colors"
+              >
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              </button>
+              <button
+                id="btn-view-list"
+                type="button"
+                title="Tampilan Daftar"
+                aria-label="Tampilan Daftar"
+                class="h-7 w-7 sm:h-8 sm:w-8 rounded-lg inline-flex items-center justify-center text-slate-500 hover:text-[#0E3F82] transition-colors"
+              >
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Active Filter Tag Bar (muncul hanya saat ada filter aktif) -->
-      <div id="active-filters-bar" class="hidden flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100"></div>
+      <div id="active-filters-bar" class="hidden flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100"></div>
     </section>
 
     <!-- CATALOG GRID / LIST RESULTS -->
@@ -445,49 +390,6 @@
           class="mt-4 inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shadow-sm transition-colors"
         >
           Tampilkan Semua Media
-        </button>
-      </div>
-    </section>
-
-    <!-- Ringkasan Ekosistem & Petunjuk Singkat (Bottom Strip) -->
-    <section class="bg-white rounded-2xl border border-slate-200/80 wan-card-shadow p-4 sm:p-5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
-        <div>
-          <h3 class="font-display font-extrabold text-sm sm:text-base text-wan-ink">Tahapan Pengembangan Media</h3>
-          <p class="text-xs text-wan-slate mt-0.5">Seluruh simulasi berjalan langsung di browser HP &amp; PC — tanpa instalasi dan tanpa login.</p>
-        </div>
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-[11px] font-bold text-[#0E3F82] self-start sm:self-auto">
-          1 Tersedia · 38 Segera Hadir
-        </span>
-      </div>
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mt-3.5">
-        <button type="button" data-quick="live" class="stage-btn text-left rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-50 p-3 transition-colors">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wide text-emerald-800">Tersedia</span>
-            <span class="font-mono text-sm font-extrabold text-emerald-700">1</span>
-          </div>
-          <div class="text-xs text-emerald-900/80 mt-1">Siap dipakai langsung di kelas</div>
-        </button>
-        <button type="button" data-quick="g1" class="stage-btn text-left rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-50 p-3 transition-colors">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wide text-amber-900">Gelombang 1</span>
-            <span class="font-mono text-sm font-extrabold text-amber-800">4</span>
-          </div>
-          <div class="text-xs text-amber-900/80 mt-1">Prioritas IPAS &amp; Matematika</div>
-        </button>
-        <button type="button" data-quick="g2" class="stage-btn text-left rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-50 p-3 transition-colors">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wide text-[#0E3F82]">Gelombang 2</span>
-            <span class="font-mono text-sm font-extrabold text-[#0E3F82]">4</span>
-          </div>
-          <div class="text-xs text-slate-600 mt-1">Planetarium, Tari, Koding &amp; AI</div>
-        </button>
-        <button type="button" data-quick="g3" class="stage-btn text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 p-3 transition-colors">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wide text-slate-700">Gelombang 3</span>
-            <span class="font-mono text-sm font-extrabold text-slate-700">30</span>
-          </div>
-          <div class="text-xs text-slate-500 mt-1">Pelengkap 9 mapel SD (A–C)</div>
         </button>
       </div>
     </section>
@@ -1300,10 +1202,17 @@
       q: "",
       subject: "all",
       phase: "all",
-      priority: "all",
-      status: "all",
+      stage: "all",
       sort: "priority",
       view: "grid",
+    };
+
+    const STAGE_LABELS = {
+      live: "Tersedia",
+      soon: "Segera Hadir",
+      g1: "Gelombang 1",
+      g2: "Gelombang 2",
+      g3: "Gelombang 3",
     };
 
     const PRIORITY_RANK = {
@@ -1318,8 +1227,7 @@
     const elClearSearch = document.getElementById("btn-clear-search");
     const elSubjectChips = document.getElementById("subject-chips");
     const elPhase = document.getElementById("filter-phase");
-    const elPriority = document.getElementById("filter-priority");
-    const elStatus = document.getElementById("filter-status");
+    const elStage = document.getElementById("filter-stage");
     const elSort = document.getElementById("filter-sort");
     const elReset = document.getElementById("btn-reset-filters");
     const elActiveBar = document.getElementById("active-filters-bar");
@@ -1345,18 +1253,22 @@
         .replace(/'/g, "&#39;");
     }
 
-    // Update static counts
+    // Update static counts inside unified dropdown & counter
     function initCounts() {
       const total = CATALOG.length;
       const live = CATALOG.filter(i => i.status === "live").length;
+      const soon = total - live;
       const g1 = CATALOG.filter(i => i.priority === "Gelombang 1").length;
       const g2 = CATALOG.filter(i => i.priority === "Gelombang 2").length;
       const g3 = CATALOG.filter(i => i.priority === "Gelombang 3").length;
-      document.getElementById("q-count-all").textContent = total;
-      document.getElementById("q-count-live").textContent = live;
-      document.getElementById("q-count-g1").textContent = g1;
-      document.getElementById("q-count-g2").textContent = g2;
-      document.getElementById("q-count-g3").textContent = g3;
+      elStage.innerHTML = `
+        <option value="all">Semua Status</option>
+        <option value="live">Tersedia (${live})</option>
+        <option value="soon">Segera Hadir (${soon})</option>
+        <option value="g1">Gelombang 1 (${g1})</option>
+        <option value="g2">Gelombang 2 (${g2})</option>
+        <option value="g3">Gelombang 3 (${g3})</option>
+      `;
       elTotalCount.textContent = total;
     }
 
@@ -1373,15 +1285,15 @@
           : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50 hover:border-blue-200 hover:text-[#0E3F82]";
         return `
           <button type="button" data-subject="${escapeHtml(key)}"
-            class="subject-chip shrink-0 inline-flex items-center gap-1.5 h-8 px-2.5 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap ${cls}">
+            class="subject-chip shrink-0 inline-flex items-center gap-1 h-8 px-2.5 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap ${cls}">
             ${icon ? `<span class="text-sm leading-none">${icon}</span>` : ""}
             <span>${escapeHtml(label)}</span>
-            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-md ${active ? "bg-white/20 text-white" : "bg-white text-slate-500 border border-slate-200/80"}">${count}</span>
+            <span class="font-mono text-[10px] px-1 py-0.5 rounded-md ${active ? "bg-white/20 text-white" : "bg-white text-slate-500 border border-slate-200/80"}">${count}</span>
           </button>
         `;
       };
 
-      const chips = [makeChip("all", "Semua", "📚", CATALOG.length)];
+      const chips = [makeChip("all", "Semua", "", CATALOG.length)];
       SUBJECT_ORDER.forEach(subj => {
         const meta = SUBJECT_META[subj] || { icon: "📘" };
         const short = subj === "Pendidikan Pancasila" ? "Pancasila" : subj === "Bahasa Indonesia" ? "B. Indonesia" : subj;
@@ -1390,31 +1302,16 @@
       elSubjectChips.innerHTML = chips.join("");
     }
 
-    function syncQuickPills() {
-      document.querySelectorAll(".quick-pill").forEach(btn => {
-        const qk = btn.dataset.quick;
-        const isActive =
-          (qk === "all" && state.status === "all" && state.priority === "all") ||
-          (qk === "live" && state.status === "live" && state.priority === "all") ||
-          (qk === "g1" && state.priority === "Gelombang 1") ||
-          (qk === "g2" && state.priority === "Gelombang 2") ||
-          (qk === "g3" && state.priority === "Gelombang 3");
-
-        if (isActive) {
-          btn.className = "quick-pill inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white text-[#0E3F82] font-bold shadow-sm transition";
-        } else {
-          btn.className = "quick-pill inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition";
-        }
-      });
-    }
-
     function getFilteredItems() {
       const q = state.q.trim().toLowerCase();
       const filtered = CATALOG.filter(item => {
         if (state.subject !== "all" && item.subject !== state.subject) return false;
         if (state.phase !== "all" && !item.phases.includes(state.phase)) return false;
-        if (state.priority !== "all" && item.priority !== state.priority) return false;
-        if (state.status !== "all" && item.status !== state.status) return false;
+        if (state.stage === "live" && item.status !== "live") return false;
+        if (state.stage === "soon" && item.status !== "soon") return false;
+        if (state.stage === "g1" && item.priority !== "Gelombang 1") return false;
+        if (state.stage === "g2" && item.priority !== "Gelombang 2") return false;
+        if (state.stage === "g3" && item.priority !== "Gelombang 3") return false;
         if (q) {
           const hay = [
             item.title,
@@ -1475,10 +1372,9 @@
     function renderActiveFiltersBar() {
       const tags = [];
       if (state.q.trim()) tags.push({ key: "q", label: `Cari: "${state.q.trim()}"` });
-      if (state.subject !== "all") tags.push({ key: "subject", label: `Mapel: ${state.subject}` });
+      if (state.subject !== "all") tags.push({ key: "subject", label: state.subject });
       if (state.phase !== "all") tags.push({ key: "phase", label: `Fase ${state.phase}` });
-      if (state.priority !== "all") tags.push({ key: "priority", label: state.priority });
-      if (state.status !== "all") tags.push({ key: "status", label: state.status === "live" ? "Tersedia" : "Segera Hadir" });
+      if (state.stage !== "all") tags.push({ key: "stage", label: STAGE_LABELS[state.stage] || state.stage });
 
       if (tags.length === 0) {
         elActiveBar.classList.add("hidden");
@@ -1492,26 +1388,22 @@
       elReset.classList.add("inline-flex");
       elActiveBar.classList.remove("hidden");
       elActiveBar.classList.add("flex");
-      elActiveBar.innerHTML =
-        `<span class="text-[11px] font-semibold text-slate-500 mr-1">Filter aktif:</span>` +
-        tags.map(t => `
-          <button type="button" data-remove="${t.key}" class="remove-tag inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-blue-50 border border-blue-200 text-[#0E3F82] text-[11px] font-bold hover:bg-blue-100 transition-colors">
-            <span>${escapeHtml(t.label)}</span>
-            <span aria-hidden="true">×</span>
-          </button>
-        `).join("");
+      elActiveBar.innerHTML = tags.map(t => `
+        <button type="button" data-remove="${t.key}" class="remove-tag inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-blue-50 border border-blue-200 text-[#0E3F82] text-[11px] font-bold hover:bg-blue-100 transition-colors">
+          <span>${escapeHtml(t.label)}</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      `).join("");
     }
 
     function render() {
       elClearSearch.classList.toggle("hidden", state.q.length === 0);
       elClearSearch.classList.toggle("inline-flex", state.q.length > 0);
       elPhase.value = state.phase;
-      elPriority.value = state.priority;
-      elStatus.value = state.status;
+      elStage.value = state.stage;
       elSort.value = state.sort;
 
       renderSubjectChips();
-      syncQuickPills();
       renderActiveFiltersBar();
 
       const items = getFilteredItems();
@@ -1520,11 +1412,11 @@
       // View switcher styles
       const isGrid = state.view === "grid";
       elViewGrid.className = isGrid
-        ? "h-8 w-8 rounded-lg inline-flex items-center justify-center bg-[#0E3F82] text-white shadow-sm transition-colors"
-        : "h-8 w-8 rounded-lg inline-flex items-center justify-center text-slate-500 hover:text-[#0E3F82] transition-colors";
+        ? "h-7 w-7 sm:h-8 sm:w-8 rounded-lg inline-flex items-center justify-center bg-[#0E3F82] text-white shadow-sm transition-colors"
+        : "h-7 w-7 sm:h-8 sm:w-8 rounded-lg inline-flex items-center justify-center text-slate-500 hover:text-[#0E3F82] transition-colors";
       elViewList.className = !isGrid
-        ? "h-8 w-8 rounded-lg inline-flex items-center justify-center bg-[#0E3F82] text-white shadow-sm transition-colors"
-        : "h-8 w-8 rounded-lg inline-flex items-center justify-center text-slate-500 hover:text-[#0E3F82] transition-colors";
+        ? "h-7 w-7 sm:h-8 sm:w-8 rounded-lg inline-flex items-center justify-center bg-[#0E3F82] text-white shadow-sm transition-colors"
+        : "h-7 w-7 sm:h-8 sm:w-8 rounded-lg inline-flex items-center justify-center text-slate-500 hover:text-[#0E3F82] transition-colors";
 
       if (items.length === 0) {
         elGrid.classList.add("hidden");
@@ -1568,20 +1460,19 @@
                 </div>
 
                 <!-- Description -->
-                <p class="text-xs text-wan-slate leading-relaxed mt-3 line-clamp-3 flex-1">
+                <p class="text-xs text-wan-slate leading-relaxed mt-2.5 line-clamp-2 flex-1">
                   ${escapeHtml(item.description)}
                 </p>
 
-                <!-- Meta badges -->
-                <div class="flex flex-wrap items-center gap-1.5 mt-3 pt-3 border-t border-slate-100">
-                  <span class="inline-flex items-center rounded-md bg-blue-50 border border-blue-200/80 px-2 py-0.5 text-[10px] font-bold text-[#0E3F82]">
+                <!-- Meta row (1 baris rapi di desktop & HP tanpa wrap) -->
+                <div class="flex items-center gap-1.5 mt-3 pt-2.5 border-t border-slate-100 overflow-hidden">
+                  <span class="inline-flex items-center shrink-0 rounded-md bg-blue-50 border border-blue-200/80 px-1.5 py-0.5 text-[10px] font-bold text-[#0E3F82] whitespace-nowrap">
                     ${escapeHtml(item.phase)}
                   </span>
                   ${waveBadgeHtml(item)}
-                  <span class="inline-flex items-center rounded-md bg-slate-50 border border-slate-200 px-2 py-0.5 text-[10px] font-mono font-medium text-slate-600 truncate max-w-[130px]" title="${escapeHtml(item.cpCode)}">
+                  <span class="ml-auto text-[10px] font-mono font-medium text-slate-400 truncate" title="${escapeHtml(item.cpCode)}">
                     ${escapeHtml(item.cpCode)}
                   </span>
-                  ${item.no > 0 ? `<span class="ml-auto text-[10px] font-mono font-semibold text-slate-400">#${String(item.no).padStart(2, "0")}</span>` : `<span class="ml-auto text-[10px] font-mono font-bold text-emerald-700">LIVE</span>`}
                 </div>
 
                 <!-- Actions -->
@@ -1589,7 +1480,7 @@
                   ${isLive ? `
                     <a href="${escapeHtml(item.url)}" class="flex-1 h-9 px-3 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors">
                       <span>Buka Simulasi</span>
-                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
                     <button type="button" data-detail="${item.no}"
                       class="btn-detail h-9 px-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-200 text-slate-700 hover:text-[#0E3F82] text-xs font-bold transition-colors">
@@ -1597,8 +1488,8 @@
                     </button>
                   ` : `
                     <button type="button" data-detail="${item.no}"
-                      class="btn-detail w-full h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 text-slate-700 hover:text-[#0E3F82] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
-                      <span>Lihat Detail &amp; CP</span>
+                      class="btn-detail w-full h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 text-slate-700 hover:text-[#0E3F82] text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors">
+                      <span>Lihat Detail</span>
                       <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
                     </button>
                   `}
@@ -1702,32 +1593,16 @@
       state.q = "";
       state.subject = "all";
       state.phase = "all";
-      state.priority = "all";
-      state.status = "all";
+      state.stage = "all";
       elSearch.value = "";
       render();
-    }
-
-    function applyQuick(qk, scrollToList = false) {
-      state.priority = "all";
-      state.status = "all";
-      if (qk === "live") state.status = "live";
-      else if (qk === "soon") state.status = "soon";
-      else if (qk === "g1") state.priority = "Gelombang 1";
-      else if (qk === "g2") state.priority = "Gelombang 2";
-      else if (qk === "g3") state.priority = "Gelombang 3";
-      render();
-      if (scrollToList) {
-        document.getElementById("subject-chips").scrollIntoView({ behavior: "smooth", block: "center" });
-      }
     }
 
     // Event Listeners
     elSearch.addEventListener("input", () => { state.q = elSearch.value; render(); });
     elClearSearch.addEventListener("click", () => { state.q = ""; elSearch.value = ""; elSearch.focus(); render(); });
     elPhase.addEventListener("change", () => { state.phase = elPhase.value; render(); });
-    elPriority.addEventListener("change", () => { state.priority = elPriority.value; render(); });
-    elStatus.addEventListener("change", () => { state.status = elStatus.value; render(); });
+    elStage.addEventListener("change", () => { state.stage = elStage.value; render(); });
     elSort.addEventListener("change", () => { state.sort = elSort.value; render(); });
     elReset.addEventListener("click", resetAllFilters);
     document.getElementById("btn-empty-reset").addEventListener("click", resetAllFilters);
@@ -1752,9 +1627,6 @@
     });
 
     document.addEventListener("click", (e) => {
-      const quickBtn = e.target.closest(".quick-pill, .stage-btn");
-      if (quickBtn) { applyQuick(quickBtn.dataset.quick, quickBtn.classList.contains("stage-btn")); return; }
-
       const kwBtn = e.target.closest(".kw-btn");
       if (kwBtn) {
         state.q = kwBtn.dataset.keyword;
