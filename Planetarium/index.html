@@ -355,7 +355,7 @@
       const p = PLANETS.find(x => x.id === selectedPlanetId) || PLANETS[2];
       document.getElementById("planet-card").innerHTML = `
         <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-2xl shrink-0 border-2 border-[#38BDF8] shadow-[0_0_12px_rgba(56,189,248,0.45)] flex items-center justify-center" style="background:radial-gradient(circle at 35% 30%, ${p.color}, ${p.color2});"></div>
+          <div class="w-12 h-12 rounded-full shrink-0 border-2 border-[#38BDF8] shadow-[0_0_12px_rgba(56,189,248,0.45)] flex items-center justify-center" style="background:radial-gradient(circle at 35% 30%, ${p.color}, ${p.color2});"></div>
           <div>
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#0E3F82]">Urutan ke-${p.order} dari Matahari</div>
             <h2 class="font-display font-extrabold text-lg text-wan-ink leading-tight">${p.name}</h2>
@@ -394,7 +394,7 @@
       sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       sctx.clearRect(0, 0, w, h);
       drawStars(sctx, w, h);
-      const scale = Math.min(w / 650, h / 640);
+      const scale = Math.min(w / 690, h / 690);
       const cx = w / 2, cy = h / 2;
       if (solarPlaying) solarTime += 0.012 * solarSpeed;
 
@@ -730,6 +730,6 @@
       else { window.addEventListener("load", () => setTimeout(done, delay), { once: true }); setTimeout(done, 1500); }
     })();
   </script>
-  <script src="../materi-modal.js?v=20261231c" data-modul="planet"></script>
+  <script src="../materi-modal.js?v=20261231d" data-modul="planet"></script>
 </body>
 </html>

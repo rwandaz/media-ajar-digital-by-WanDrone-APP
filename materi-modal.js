@@ -433,6 +433,7 @@
           <rect x="82" y="88" width="38" height="28" rx="5" fill="#0D9488"/>
           <rect x="123" y="88" width="37" height="28" rx="5" fill="#14B8A6"/>
           <rect x="164" y="88" width="156" height="28" rx="5" fill="#E2E8F0"/>
+          <rect x="57" y="93" width="46" height="18" rx="9" fill="#0F172A" opacity="0.68"/>
           <text x="80" y="106" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">4/8</text>
           <!-- Garis sejajar emas -->
           <line x1="162" y1="4" x2="162" y2="128" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="5 3" class="wan-m-pulse"/>
@@ -500,8 +501,8 @@
           </g>
           <path d="M0,-38 A38,38 0 0,1 0,38 Z" fill="rgba(2,6,23,0.62)"/>
           <circle cx="-18" cy="4" r="4.5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5"/>
-          <text x="-52" y="8" text-anchor="end" fill="#FDE68A" font-size="10" font-weight="800">Siang</text>
-          <text x="48" y="8" text-anchor="start" fill="#94A3B8" font-size="10" font-weight="800">Malam</text>
+          <text x="-86" y="8" text-anchor="end" fill="#FDE68A" font-size="10.5" font-weight="800">Siang</text>
+          <text x="50" y="8" text-anchor="start" fill="#94A3B8" font-size="10.5" font-weight="800">Malam</text>
           <text x="0" y="-66" text-anchor="middle" fill="#7DD3FC" font-size="10" font-weight="800">Poros Miring 23,5°</text>
           <text x="0" y="66" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">Bumi (24 jam)</text>
         </g>
@@ -571,7 +572,7 @@
         padding: 12px; text-align: center; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
         display: flex; flex-direction: column; justify-content: center; align-items: center;
       }
-      .wan-m-svg { width: 100%; max-width: 100%; height: auto; max-height: 270px; display: block; margin: 0 auto; }
+      .wan-m-svg { width: 100%; max-width: 100%; height: auto; max-height: 310px; display: block; margin: 0 auto; }
       .wan-m-cap { font-size: 11.5px; font-weight: 700; color: #475569; margin-top: 6px; line-height: 1.4; }
       @keyframes wanMFlow { to { stroke-dashoffset: -30; } }
       @keyframes wanMPulse { 0%, 100% { transform: scale(1); opacity: 0.92; } 50% { transform: scale(1.06); opacity: 1; } }
