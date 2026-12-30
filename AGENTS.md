@@ -18,9 +18,10 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
    - **SETIAP** modul/aplikasi media ajar digital (baik yang sudah ada seperti `Rangkaian Listrik/` maupun seluruh 38 media ajar berikutnya) **WAJIB** memiliki tombol kembali ke portal utama di sisi **kiri header** yang mengarah ke jalur relatif **`../`** (sehingga bekerja di `belajar.wandrone.web.id`, `*.pages.dev`, maupun `localhost`).
    - Gaya standar tombol: **Biru Kemendikdasmen `#0E3F82`** teks putih (`hover:bg-[#0A2F66]`), radius `rounded-xl` (`10–12px`), ikon panah/rumah jelas + label singkat **`Portal`** (boleh ringkas ikon-saja pada layar ponsel sangat sempit `< 420px`).
    - Tautan kartu dari portal menuju modul aktif membuka di **tab yang sama** (`href="FolderModul/"`, bukan `target="_blank"`) agar perpindahan Portal ↔ Simulasi terasa sebagai satu aplikasi utuh.
-3. **Standar Tag & Status Media (Jujur & Jelas):**
+3. **Standar Tag Status & Tag Gelombang (Jelas & Jujur):**
    - Hanya modul yang **benar-benar sudah aktif & dapat dijalankan** yang memakai status **`Tersedia`** (emerald `#059669`, dengan tombol **`Buka Simulasi`**).
-   - Seluruh modul lain yang belum selesai dibuat **WAJIB** memakai tag/status seragam **`Segera Hadir`** — **dilarang** menampilkan tag `BARU` maupun mengganti tag status kartu/tabel dengan label internal seperti `Gelombang 1`/`Gelombang 2`. Informasi gelombang rencana pengembangan cukup dipakai pada filter **Prioritas**, ringkasan tahapan, atau metadata di dalam modal detail.
+   - Seluruh modul lain yang belum selesai dibuat **WAJIB** memakai tag status seragam **`Segera Hadir`**, didampingi tag prioritas **`Gelombang 1`** (amber), **`Gelombang 2`** (biru), atau **`Gelombang 3`** (abu/netral) pada baris metadata kartu, kolom tabel daftar, modal detail, serta pintasan hero.
+   - **Dilarang** menampilkan tag `BARU` maupun menghilangkan status `Segera Hadir` pada modul yang belum aktif.
 4. **Tema Visual Resmi (Adaptasi SiMenulis Kemendikdasmen — Selaras `e-raport-wandrone`):**
    - Garis aksen gradasi **4px** di atas header (`#0F4593 → #1D4ED8 → #F59E0B`).
    - Palet inti: Biru Kemendikdasmen **`#0E3F82`**, Biru Royal **`#0F4593`**, Navy **`#0A2F66`**, Biru Terang **`#1D4ED8`**, Aksen Amber **`#F59E0B`**, Status Tersedia Emerald **`#059669`**, Soft Blue **`#EFF6FF`**, Border **`#E2E8F0`** / **`#CBD5E1`**.

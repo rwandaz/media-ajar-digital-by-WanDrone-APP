@@ -256,21 +256,31 @@
           </div>
         </div>
 
-        <!-- Quick Status Shortcuts (Compact 1-click chips inside hero) -->
+        <!-- Quick Status & Gelombang Shortcuts (Compact 1-click chips inside hero) -->
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
-          <button type="button" data-quick="all" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white text-[#0E3F82] font-bold shadow-sm transition">
+          <button type="button" data-quick="all" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white text-[#0E3F82] font-bold shadow-sm transition">
             <span>Semua</span>
             <span class="font-mono text-[11px] opacity-80" id="q-count-all">39</span>
           </button>
-          <button type="button" data-quick="live" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition">
+          <button type="button" data-quick="live" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span>Tersedia</span>
             <span class="font-mono text-[11px] text-emerald-200" id="q-count-live">1</span>
           </button>
-          <button type="button" data-quick="soon" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition">
+          <button type="button" data-quick="g1" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition">
+            <span class="w-2 h-2 rounded-full bg-[#FBBF24]"></span>
+            <span>Gelombang 1</span>
+            <span class="font-mono text-[11px] text-amber-200" id="q-count-g1">4</span>
+          </button>
+          <button type="button" data-quick="g2" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition">
+            <span class="w-2 h-2 rounded-full bg-sky-300"></span>
+            <span>Gelombang 2</span>
+            <span class="font-mono text-[11px] text-sky-200" id="q-count-g2">4</span>
+          </button>
+          <button type="button" data-quick="g3" class="quick-pill inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition">
             <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-            <span>Segera Hadir</span>
-            <span class="font-mono text-[11px] text-blue-100" id="q-count-soon">38</span>
+            <span>Gelombang 3</span>
+            <span class="font-mono text-[11px] text-blue-100" id="q-count-g3">30</span>
           </button>
         </div>
 
@@ -410,6 +420,7 @@
                 <th class="py-3 px-4 whitespace-nowrap">Mata Pelajaran</th>
                 <th class="py-3 px-4 whitespace-nowrap">Fase</th>
                 <th class="py-3 px-4 whitespace-nowrap">Kode CP</th>
+                <th class="py-3 px-4 whitespace-nowrap">Gelombang</th>
                 <th class="py-3 px-4 whitespace-nowrap">Status</th>
                 <th class="py-3 px-4 text-right whitespace-nowrap">Aksi</th>
               </tr>
@@ -1338,10 +1349,14 @@
     function initCounts() {
       const total = CATALOG.length;
       const live = CATALOG.filter(i => i.status === "live").length;
-      const soon = total - live;
+      const g1 = CATALOG.filter(i => i.priority === "Gelombang 1").length;
+      const g2 = CATALOG.filter(i => i.priority === "Gelombang 2").length;
+      const g3 = CATALOG.filter(i => i.priority === "Gelombang 3").length;
       document.getElementById("q-count-all").textContent = total;
       document.getElementById("q-count-live").textContent = live;
-      document.getElementById("q-count-soon").textContent = soon;
+      document.getElementById("q-count-g1").textContent = g1;
+      document.getElementById("q-count-g2").textContent = g2;
+      document.getElementById("q-count-g3").textContent = g3;
       elTotalCount.textContent = total;
     }
 
@@ -1381,12 +1396,14 @@
         const isActive =
           (qk === "all" && state.status === "all" && state.priority === "all") ||
           (qk === "live" && state.status === "live" && state.priority === "all") ||
-          (qk === "soon" && state.status === "soon" && state.priority === "all");
+          (qk === "g1" && state.priority === "Gelombang 1") ||
+          (qk === "g2" && state.priority === "Gelombang 2") ||
+          (qk === "g3" && state.priority === "Gelombang 3");
 
         if (isActive) {
-          btn.className = "quick-pill inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white text-[#0E3F82] font-bold shadow-sm transition";
+          btn.className = "quick-pill inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white text-[#0E3F82] font-bold shadow-sm transition";
         } else {
-          btn.className = "quick-pill inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition";
+          btn.className = "quick-pill inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold transition";
         }
       });
     }
@@ -1442,6 +1459,17 @@
         return `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-800 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Tersedia</span>`;
       }
       return `<span class="inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-2 py-0.5 text-[10px] font-semibold text-slate-600 whitespace-nowrap">Segera Hadir</span>`;
+    }
+
+    function waveBadgeHtml(item) {
+      if (item.status === "live") return "";
+      if (item.priority === "Gelombang 1") {
+        return `<span class="inline-flex items-center rounded-md bg-amber-50 border border-amber-300 px-2 py-0.5 text-[10px] font-bold text-amber-900 whitespace-nowrap">Gelombang 1</span>`;
+      }
+      if (item.priority === "Gelombang 2") {
+        return `<span class="inline-flex items-center rounded-md bg-blue-50 border border-blue-200 px-2 py-0.5 text-[10px] font-bold text-[#0E3F82] whitespace-nowrap">Gelombang 2</span>`;
+      }
+      return `<span class="inline-flex items-center rounded-md bg-slate-100 border border-slate-200 px-2 py-0.5 text-[10px] font-semibold text-slate-600 whitespace-nowrap">Gelombang 3</span>`;
     }
 
     function renderActiveFiltersBar() {
@@ -1515,7 +1543,9 @@
           const isLive = item.status === "live";
           const cardBorder = isLive
             ? "border-emerald-300 ring-1 ring-emerald-200/70 bg-gradient-to-b from-white via-white to-emerald-50/35"
-            : "border-slate-200/90 bg-white";
+            : item.priority === "Gelombang 1"
+              ? "border-amber-300/90 bg-white"
+              : "border-slate-200/90 bg-white";
 
           return `
             <article class="wan-card-hover rounded-2xl border ${cardBorder} wan-card-shadow overflow-hidden flex flex-col h-full">
@@ -1547,7 +1577,8 @@
                   <span class="inline-flex items-center rounded-md bg-blue-50 border border-blue-200/80 px-2 py-0.5 text-[10px] font-bold text-[#0E3F82]">
                     ${escapeHtml(item.phase)}
                   </span>
-                  <span class="inline-flex items-center rounded-md bg-slate-50 border border-slate-200 px-2 py-0.5 text-[10px] font-mono font-medium text-slate-600 truncate max-w-[155px]" title="${escapeHtml(item.cpCode)}">
+                  ${waveBadgeHtml(item)}
+                  <span class="inline-flex items-center rounded-md bg-slate-50 border border-slate-200 px-2 py-0.5 text-[10px] font-mono font-medium text-slate-600 truncate max-w-[130px]" title="${escapeHtml(item.cpCode)}">
                     ${escapeHtml(item.cpCode)}
                   </span>
                   ${item.no > 0 ? `<span class="ml-auto text-[10px] font-mono font-semibold text-slate-400">#${String(item.no).padStart(2, "0")}</span>` : `<span class="ml-auto text-[10px] font-mono font-bold text-emerald-700">LIVE</span>`}
@@ -1601,6 +1632,7 @@
                 <span class="inline-flex items-center rounded-md bg-blue-50 border border-blue-200 px-2 py-0.5 text-[11px] font-bold text-[#0E3F82]">${escapeHtml(item.phase)}</span>
               </td>
               <td class="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-slate-600">${escapeHtml(item.cpCode)}</td>
+              <td class="py-3 px-4 whitespace-nowrap">${isLive ? `<span class="text-[11px] font-semibold text-emerald-700">—</span>` : waveBadgeHtml(item)}</td>
               <td class="py-3 px-4 whitespace-nowrap">${statusBadgeHtml(item)}</td>
               <td class="py-3 px-4 text-right whitespace-nowrap">
                 <div class="inline-flex items-center gap-1.5">
@@ -1635,6 +1667,7 @@
       document.getElementById("modal-badges").innerHTML = `
         <span class="inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-bold ${meta.chipBg} ${meta.chipText} ${meta.chipBorder}">${escapeHtml(item.subject)}</span>
         <span class="inline-flex items-center rounded-md bg-blue-50 border border-blue-200 px-2 py-0.5 text-[10px] font-bold text-[#0E3F82]">${escapeHtml(item.phase)}</span>
+        ${waveBadgeHtml(item)}
         ${statusBadgeHtml(item)}
       `;
       document.getElementById("modal-title").textContent = item.title;

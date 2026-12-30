@@ -32,12 +32,12 @@ Panduan visual dan tata letak resmi agar halaman portal utama maupun seluruh mod
 ## 3. Arsitektur Shell Portal (Tanpa Sidebar)
 1. **Top Accent Bar:** garis tipis `4px` penuh dengan gradasi `linear-gradient(90deg, #0F4593, #1D4ED8, #F59E0B)`.
 2. **Header Atas Putih Sticky:** `bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm`, berisi logo **`favicon.svg`**, judul **`Media Ajar Digital`** + sublabel **`by WanDrone APP`**, tautan cepat ke modul aktif, dan tombol bantuan lingkaran kuning **`?`**.
-3. **Hero Search Hub:** kartu gradasi biru gelap (`#0F4593 → #0E3F82 → #0A2F66`) dengan **Search Bar besar** di tengah, pintasan filter status (`Semua`, `Tersedia`, `Segera Hadir`), dan saran kata kunci populer.
+3. **Hero Search Hub:** kartu gradasi biru gelap (`#0F4593 → #0E3F82 → #0A2F66`) dengan **Search Bar besar** di tengah, pintasan filter (`Semua`, `Tersedia`, `Gelombang 1`, `Gelombang 2`, `Gelombang 3`), dan saran kata kunci populer.
 4. **Panel Filter Terpadu:** baris chip **Mata Pelajaran** (9 mapel dengan angka jumlah live) + baris kontrol **Fase**, **Prioritas**, **Status**, **Urutkan**, tombol **Reset**, dan switcher **Kartu / Daftar Tabel**.
 5. **Grid Kartu / Tabel Katalog:**
    - Desktop `xl`: `grid-cols-4`; `lg`: `grid-cols-3`; tablet `sm`: `grid-cols-2`; HP: `grid-cols-1`.
    - Kartu modul **`Tersedia`** selalu berada di urutan teratas secara bawaan (accent strip hijau-biru + tombol primer **`Buka Simulasi`**).
-   - Seluruh modul lain memakai tag status seragam **`Segera Hadir`** dan tombol **`Lihat Detail & CP`**.
+   - Seluruh modul lain memakai tag status seragam **`Segera Hadir`**, didampingi tag **`Gelombang 1`** (amber) / **`Gelombang 2`** (biru) / **`Gelombang 3`** (slate), dan tombol **`Lihat Detail & CP`**.
 6. **Modal Detail & Bantuan:** menampilkan deskripsi lengkap, acuan Elemen CP, Kode CP, Bunyi CP resmi, dan status ketersediaan (tanpa mengekspos prompt developer di UI publik).
 
 ## 4. Kontrak Wajib Setiap Modul Media Ajar (`FolderModul/`)
@@ -53,6 +53,6 @@ Setiap aplikasi simulasi yang ditambahkan ke repositori ini **WAJIB** mengikuti 
 5. **Registrasi di Portal:** setelah modul selesai diuji, ubah `status: "live"` dan isi `url: "NamaFolder/"` di `index.html`, lalu perbarui status di `docs/KATALOG_MEDIA_AJAR.md`.
 
 ## 5. Aturan Bahasa & Tag Status
-- Gunakan hanya **`Tersedia`** (untuk modul live) dan **`Segera Hadir`** (untuk modul rencana).
-- Dilarang memakai tag **`BARU`** atau label internal pengembang (`PREVIEW`, `Gelombang 1/2/3` sebagai tag status kartu).
+- Gunakan hanya **`Tersedia`** (untuk modul live) dan **`Segera Hadir`** (untuk modul rencana) sebagai tag status, dilengkapi tag prioritas **`Gelombang 1` / `Gelombang 2` / `Gelombang 3`**.
+- Dilarang memakai tag **`BARU`** atau label internal pengembang (`PREVIEW`).
 - Gunakan Bahasa Indonesia yang jelas, ramah guru & siswa SD.
