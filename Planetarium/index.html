@@ -375,7 +375,8 @@
       const r = cv.getBoundingClientRect();
       if (!r.width || !r.height) return { w: 0, h: 0, dpr: 1 };
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+      const nw = Math.round(r.width * dpr), nh = Math.round(r.height * dpr);
+      if (cv.width !== nw || cv.height !== nh) { cv.width = nw; cv.height = nh; }
       return { w: r.width, h: r.height, dpr };
     }
     function drawStars(ctx, w, h) {
@@ -490,8 +491,13 @@
       document.getElementById("season-status").textContent = `Bulan: ${MONTHS[earthMonth]}`;
       const northSeason = [12, 1, 2].includes(earthMonth) ? "Dingin" : [3, 4, 5].includes(earthMonth) ? "Semi" : [6, 7, 8].includes(earthMonth) ? "Panas" : "Gugur";
       const southSeason = northSeason === "Panas" ? "Dingin" : northSeason === "Dingin" ? "Panas" : northSeason === "Semi" ? "Gugur" : "Semi";
+      const wib = Math.floor(earthHour) % 24;
+      const wita = (wib + 1) % 24;
+      const wit = (wib + 2) % 24;
+      const fmt = (h) => `${String(h).padStart(2, "0")}.${earthHour % 1 ? "30" : "00"}`;
       document.getElementById("earth-readout").innerHTML = `
         <div class="rounded-xl bg-blue-50 border border-blue-200 p-2.5"><strong>Waktu Indonesia:</strong> ${hrStr} (${isDay ? "Menghadap Matahari" : "Membelakangi Matahari"})</div>
+        <div class="rounded-xl bg-sky-50 border border-sky-200 p-2.5 font-mono text-[11px]"><strong>Zona Waktu:</strong> WIB ${fmt(wib)} · WITA ${fmt(wita)} · WIT ${fmt(wit)}</div>
         <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5"><strong>Musim Utara:</strong> ${northSeason} · <strong>Selatan:</strong> ${southSeason}</div>
         <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5"><strong>Indonesia (Khatulistiwa):</strong> hanya 2 musim utama (hujan &amp; kemarau) karena sinar Matahari merata sepanjang tahun.</div>
       `;
@@ -528,6 +534,18 @@
       const mx = cx + Math.cos(rad) * orbR, my = cy + Math.sin(rad) * orbR;
       const solarEc = moonAngle <= 10 || moonAngle >= 350;
       const lunarEc = Math.abs(moonAngle - 180) <= 10;
+
+      // Kerucut bayangan umbra Bulan ke Bumi saat Gerhana Matahari
+      if (solarEc) {
+        mctx.fillStyle = "rgba(2, 6, 23, 0.72)";
+        mctx.beginPath();
+        mctx.moveTo(mx, my - 11);
+        mctx.lineTo(cx, cy - 5);
+        mctx.lineTo(cx, cy + 5);
+        mctx.lineTo(mx, my + 11);
+        mctx.closePath();
+        mctx.fill();
+      }
 
       mctx.fillStyle = lunarEc ? "#DC2626" : "#E2E8F0";
       mctx.shadowColor = solarEc ? "#F59E0B" : lunarEc ? "#EF4444" : "#BAE6FD";
@@ -690,6 +708,13 @@
     document.getElementById("tab-quiz").addEventListener("click", startQuiz);
     document.getElementById("btn-close-quiz").addEventListener("click", () => elQuizModal.classList.add("hidden"));
     elQuizModal.addEventListener("click", e => { if (e.target === elQuizModal) elQuizModal.classList.add("hidden"); });
+
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      ["help-modal", "mission-success-modal", "quiz-modal"].forEach(id => {
+        const el = document.getElementById(id); if (el) el.classList.add("hidden");
+      });
+    });
 
     renderPlanetCard(); renderMissionUI(); requestAnimationFrame(loop);
     (function hideSplash() {

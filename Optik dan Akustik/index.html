@@ -558,10 +558,10 @@
 
     function fitCanvas(cv) {
       const r = cv.getBoundingClientRect();
-      if (!r.width || !r.height) return { w: 0, h: 0 };
+      if (!r.width || !r.height) return { w: 0, h: 0, dpr: 1 };
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = Math.round(r.width * dpr);
-      cv.height = Math.round(r.height * dpr);
+      const nw = Math.round(r.width * dpr), nh = Math.round(r.height * dpr);
+      if (cv.width !== nw || cv.height !== nh) { cv.width = nw; cv.height = nh; }
       return { w: r.width, h: r.height, dpr };
     }
 
@@ -951,7 +951,14 @@
       const m = MISSIONS[missionIdx];
       if (!completedMissions.has(m.id) && m.check()) {
         completedMissions.add(m.id);
-        renderMissionUI();
+        document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      ["help-modal", "mission-success-modal", "quiz-modal"].forEach(id => {
+        const el = document.getElementById(id); if (el) el.classList.add("hidden");
+      });
+    });
+
+    renderMissionUI();
         spawnConfetti();
         playWinChime();
         document.getElementById("ms-title").textContent = `Misi ${m.id}: ${m.title}`;
