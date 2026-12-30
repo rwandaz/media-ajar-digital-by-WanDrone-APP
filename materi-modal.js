@@ -311,6 +311,38 @@
     backdrop.querySelector(".wan-materi-ok").addEventListener("click", close);
     backdrop.addEventListener("click", e => { if (e.target === backdrop) close(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+
+    // Tombol Fullscreen seragam di header (Aturan Emas no. 21)
+    if (!document.getElementById("btn-fullscreen") && document.fullscreenEnabled !== false) {
+      const fsBtn = document.createElement("button");
+      fsBtn.type = "button";
+      fsBtn.id = "btn-fullscreen";
+      fsBtn.className = "wan-materi-btn";
+      fsBtn.style.padding = "0";
+      fsBtn.style.width = "36px";
+      fsBtn.style.background = "#ffffff";
+      fsBtn.style.borderColor = "#e2e8f0";
+      fsBtn.style.color = "#334155";
+      fsBtn.title = "Layar Penuh";
+      fsBtn.setAttribute("aria-label", "Masuk atau keluar layar penuh");
+      const icoExpand = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>`;
+      const icoExit = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>`;
+      fsBtn.innerHTML = icoExpand;
+      const syncFs = () => {
+        const isFs = Boolean(document.fullscreenElement);
+        fsBtn.innerHTML = isFs ? icoExit : icoExpand;
+        fsBtn.title = isFs ? "Keluar Layar Penuh" : "Layar Penuh";
+      };
+      fsBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+      document.addEventListener("fullscreenchange", syncFs);
+      helpBtn.parentNode.insertBefore(fsBtn, helpBtn.nextSibling);
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

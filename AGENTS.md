@@ -102,6 +102,9 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - Setiap media ajar digital **WAJIB menyediakan fitur `Materi` lengkap** hingga **`Kesimpulan`** — bukan hanya alat praktik/simulasi, tetapi juga **sumber belajar mandiri yang utuh** bagi murid.
     - Akses materi wajib konsisten dan bersih: sediakan tombol **`Materi`** di header (memakai modal seragam `../materi-modal.js`, **bukan** banner panjang yang menutupi kanvas simulasi).
     - Struktur wajib di dalam `Materi`: **(1) Tujuan Belajar**, **(2) Ringkasan Materi Inti bertahap** (bahasa sesuai Fase A/B/C), **(3) Contoh di Sekitar Kita**, dan **(4) Kesimpulan** yang jelas & mudah diingat.
+21. **Tampilan Pas ke Layar & Tombol Layar Penuh (`Fullscreen`):**
+    - Setiap media ajar digital **WAJIB tampil pas dan lega memenuhi layar (`min-h-dvh`)** baik di desktop maupun ponsel (standar **`Rangkaian Listrik/`**), tanpa overflow horizontal maupun margin/padding berlebihan yang menyempitkan simulasi.
+    - **WAJIB** menyediakan tombol **Layar Penuh (`Fullscreen`)** di header (terpasang seragam lewat `../materi-modal.js` atau tombol `#btn-fullscreen` bawaan) dengan ikon SVG WanDrone expand/exit yang bekerja mulus melalui Fullscreen API browser.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -124,4 +127,5 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan seluruh kanvas & objek visual memakai skala seragam (`scaleX === scaleY`) sehingga rasio objek selalu konsisten saat diputar, dipindahkan, maupun di layar HP/desktop.
 - [ ] Pastikan objek simulasi menyerupai benda asli (detail fisik/gradasi/kilau) dan memiliki sorotan jelas (`#0284c7`/`#38BDF8` glow + indikator nama/aksi) saat dipilih, mengikuti standar `Rangkaian Listrik/`.
 - [ ] Pastikan setiap modul aktif memiliki tombol & modal **`Materi`** lengkap (`Tujuan Belajar` → `Materi Inti` sesuai fase → `Contoh di Sekitar Kita` → **`Kesimpulan`**) melalui `../materi-modal.js`.
+- [ ] Pastikan setiap modul tampil pas dan lega ke layar (`min-h-dvh`) di desktop & HP serta memiliki tombol **Fullscreen** di header.
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
