@@ -547,28 +547,32 @@
       }
       .wan-materi-bar { height: 5px; background: linear-gradient(90deg, #0f4593, #1d4ed8, #f59e0b); flex-shrink: 0; }
       .wan-materi-head {
-        padding: 12px 20px; border-bottom: 1px solid #e2e8f0; background: #ffffff;
-        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 10px 18px; border-bottom: 1px solid #e2e8f0; background: #ffffff;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
       }
-      .wan-materi-title { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 17px; font-weight: 800; margin: 0; color: #0f172a; }
-      .wan-materi-meta { font-size: 11px; font-weight: 700; color: #0e3f82; margin-top: 2px; }
+      .wan-materi-title { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 16.5px; font-weight: 800; margin: 0; color: #0f172a; }
+      .wan-materi-meta { font-size: 11px; font-weight: 700; color: #0e3f82; margin-top: 1px; }
       .wan-materi-close {
-        width: 36px; height: 36px; border-radius: 10px; border: 1px solid #cbd5e1;
+        width: 34px; height: 34px; border-radius: 10px; border: 1px solid #cbd5e1;
         background: #fff; color: #334155; cursor: pointer; display: inline-flex;
         align-items: center; justify-content: center; flex-shrink: 0;
       }
       .wan-materi-close:hover { background: #f1f5f9; }
       .wan-materi-body {
-        padding: 18px 20px 28px; overflow-y: auto; flex: 1;
-        display: flex; flex-direction: column; gap: 14px;
-        width: 100%; max-width: 1080px; margin: 0 auto; box-sizing: border-box;
+        padding: 12px 18px; overflow-y: auto; flex: 1; min-height: 0;
+        display: grid; grid-template-columns: 1fr; gap: 12px;
+        width: 100%; box-sizing: border-box; align-content: stretch;
+      }
+      .wan-materi-col-left, .wan-materi-col-right {
+        display: flex; flex-direction: column; gap: 10px; min-height: 0;
       }
       .wan-materi-visual {
-        border-radius: 18px; background: #ffffff; border: 1px solid #cbd5e1;
-        padding: 14px; text-align: center; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+        border-radius: 16px; background: #ffffff; border: 1px solid #cbd5e1;
+        padding: 12px; text-align: center; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        display: flex; flex-direction: column; justify-content: center; align-items: center;
       }
-      .wan-m-svg { width: 100%; max-width: 780px; height: auto; display: block; margin: 0 auto; }
-      .wan-m-cap { font-size: 12px; font-weight: 700; color: #475569; margin-top: 8px; }
+      .wan-m-svg { width: 100%; max-width: 100%; height: auto; max-height: 270px; display: block; margin: 0 auto; }
+      .wan-m-cap { font-size: 11.5px; font-weight: 700; color: #475569; margin-top: 6px; line-height: 1.4; }
       @keyframes wanMFlow { to { stroke-dashoffset: -30; } }
       @keyframes wanMPulse { 0%, 100% { transform: scale(1); opacity: 0.92; } 50% { transform: scale(1.06); opacity: 1; } }
       @keyframes wanMVib { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(1.2px, -0.8px); } 75% { transform: translate(-1.2px, 0.8px); } }
@@ -582,35 +586,49 @@
       .wan-m-float { animation: wanMFloat 1.5s ease-in-out infinite; }
       .wan-m-orbit { transform-origin: 180px 55px; animation: wanMOrbit 6s linear infinite; }
       .wan-materi-grid {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; flex: 1;
       }
       .wan-materi-goal {
         border-radius: 14px; background: #eff6ff; border: 1px solid #bfdbfe;
-        padding: 12px 15px; font-size: 13px; line-height: 1.55; color: #0a2f66;
+        padding: 10px 14px; font-size: 12.5px; line-height: 1.5; color: #0a2f66;
       }
       .wan-materi-sec {
         border-radius: 14px; background: #ffffff; border: 1px solid #e2e8f0;
-        padding: 13px 15px; font-size: 13px; line-height: 1.6; color: #334155;
+        padding: 11px 14px; font-size: 12.5px; line-height: 1.55; color: #334155;
+        display: flex; flex-direction: column; justify-content: flex-start;
       }
-      .wan-materi-sec h4 { margin: 0 0 4px; font-size: 13.5px; font-weight: 800; color: #0f172a; }
+      .wan-materi-sec h4 { margin: 0 0 4px; font-size: 13px; font-weight: 800; color: #0f172a; }
       .wan-materi-ex {
         border-radius: 14px; background: #fffbeb; border: 1px solid #fcd34d;
-        padding: 12px 15px; font-size: 12.5px; line-height: 1.55; color: #78350f;
+        padding: 10px 14px; font-size: 12px; line-height: 1.48; color: #78350f;
       }
       .wan-materi-ex ul { margin: 4px 0 0 18px; padding: 0; }
       .wan-materi-conc {
         border-radius: 14px; background: #ecfdf5; border: 2px solid #10b981;
-        padding: 13px 16px; font-size: 13px; line-height: 1.6; color: #064e3b;
+        padding: 11px 14px; font-size: 12.5px; line-height: 1.52; color: #064e3b;
       }
       .wan-materi-foot {
-        padding: 12px 20px; border-top: 1px solid #e2e8f0; background: #ffffff;
-        display: flex; justify-content: flex-end;
+        padding: 9px 18px; border-top: 1px solid #e2e8f0; background: #ffffff;
+        display: flex; justify-content: flex-end; flex-shrink: 0;
       }
       .wan-materi-ok {
-        height: 38px; padding: 0 22px; border-radius: 12px; border: none;
-        background: #0e3f82; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer;
+        height: 36px; padding: 0 22px; border-radius: 12px; border: none;
+        background: #0e3f82; color: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer;
       }
       .wan-materi-ok:hover { background: #0a2f66; }
+      @media (min-width: 980px) {
+        .wan-materi-body {
+          grid-template-columns: minmax(360px, 43%) 1fr;
+          align-items: stretch;
+        }
+        .wan-materi-visual { flex: 1 1 auto; }
+        .wan-materi-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (min-width: 1360px) {
+        .wan-materi-sec, .wan-materi-goal, .wan-materi-conc { font-size: 13px; line-height: 1.58; }
+        .wan-materi-ex { font-size: 12.5px; }
+        .wan-materi-sec h4 { font-size: 13.5px; }
+      }
       @media (max-width: 440px) {
         .wan-materi-btn-label { display: none; }
         .wan-materi-btn { padding: 0; width: 36px; }
@@ -659,13 +677,17 @@
           </button>
         </div>
         <div class="wan-materi-body">
-          ${DIAGRAMS[key] ? `<div class="wan-materi-visual">${DIAGRAMS[key].svg}<div class="wan-m-cap">${DIAGRAMS[key].caption}</div></div>` : ""}
-          <div class="wan-materi-goal"><strong>Tujuan Belajar:</strong> ${data.goal}</div>
-          <div class="wan-materi-grid">
-            ${data.sections.map(s => `<div class="wan-materi-sec"><h4>${s.heading}</h4><div>${s.body}</div></div>`).join("")}
+          <div class="wan-materi-col-left">
+            ${DIAGRAMS[key] ? `<div class="wan-materi-visual">${DIAGRAMS[key].svg}<div class="wan-m-cap">${DIAGRAMS[key].caption}</div></div>` : ""}
+            <div class="wan-materi-goal"><strong>Tujuan Belajar:</strong> ${data.goal}</div>
+            <div class="wan-materi-ex"><strong>Contoh di Sekitar Kita:</strong><ul>${data.examples.map(x => `<li>${x}</li>`).join("")}</ul></div>
           </div>
-          <div class="wan-materi-ex"><strong>Contoh di Sekitar Kita:</strong><ul>${data.examples.map(x => `<li>${x}</li>`).join("")}</ul></div>
-          <div class="wan-materi-conc"><strong>Kesimpulan:</strong> ${data.conclusion}</div>
+          <div class="wan-materi-col-right">
+            <div class="wan-materi-grid">
+              ${data.sections.map(s => `<div class="wan-materi-sec"><h4>${s.heading}</h4><div>${s.body}</div></div>`).join("")}
+            </div>
+            <div class="wan-materi-conc"><strong>Kesimpulan:</strong> ${data.conclusion}</div>
+          </div>
         </div>
         <div class="wan-materi-foot">
           <button type="button" class="wan-materi-ok">Selesai Membaca</button>
