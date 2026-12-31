@@ -204,6 +204,35 @@
         "Resep minuman / panduan merakit LEGO — contoh algoritma sehari-hari yang harus diikuti secara berurutan agar berhasil."
       ],
       conclusion: "Empat pilar <strong>Berpikir Komputasional</strong> — <em>dekomposisi</em> (memecah masalah), <em>pengenalan pola</em> (Ulangi), <em>abstraksi</em> (fokus pada inti peta), dan <em>algoritma</em> (urutan blok logis) — membantu kamu menyusun solusi yang aman, tepat, dan efisien untuk robot maupun masalah sehari-hari."
+    },
+    tari: {
+      title: "Materi: Panggung Koreografi & Pola Lantai",
+      meta: "Seni Tari · Fase A–C (Kelas 1–6 SD)",
+      goal: "Setelah membaca materi dan mencoba Panggung Koreografi Digital, kamu memahami 4 unsur utama tari (gerak, ruang, tenaga, waktu), ragam pola lantai tradisi, level gerak, arah hadap, serta penggunaan properti dalam hitungan 1–8.",
+      sections: [
+        {
+          heading: "1. Empat Unsur Utama Tari",
+          body: "Seni tari dibangun oleh empat unsur yang saling terikat: <strong>Gerak</strong> (bahasa tubuh penari), <strong>Ruang</strong> (luas panggung, jarak, dan pola lantai), <strong>Tenaga</strong> (kuat–lemah dan tegas–halus), serta <strong>Waktu</strong> (tempo pelan–sedang–cepat mengikuti hitungan 1–8)."
+        },
+        {
+          heading: "2. Ragam Pola Lantai Panggung",
+          body: "<strong>Pola lantai</strong> adalah garis atau formasi yang dibentuk para penari saat dilihat dari atas panggung: garis lurus (<em>Horizontal</em>, <em>Vertikal</em>, <em>Diagonal</em>, <em>Huruf V</em>, <em>Zig-Zag</em>) memberi kesan tegas dan rapi, sedangkan garis lengkung (<em>Lingkaran</em>) terasa luwes, akrab, dan menyatukan."
+        },
+        {
+          heading: "3. Level Gerak & Arah Hadap",
+          body: "Ada tiga <strong>level gerak</strong>: <em>Rendah</em> (duduk/jongkok, mis. Tari Saman), <em>Sedang</em> (berdiri normal), dan <em>Tinggi</em> (berjinjit/melompat). Menggabungkan level serta mengatur <strong>8 arah hadap</strong> secara kompak membuat seluruh penari terlihat jelas dan dinamis dari kursi penonton."
+        },
+        {
+          heading: "4. Properti Tari & Transisi Hitungan 1–8",
+          body: "<strong>Properti tari</strong> seperti <em>Selendang</em>, <em>Kipas</em>, <em>Piring</em>, dan <em>Payung</em> memperkuat karakter dan cerita tari tradisi Indonesia. Atur perpindahan <strong>Formasi 1 → 2 → 3</strong> mengikuti garis transisi yang mulus dalam <strong>8 ketukan</strong> agar penari tidak saling bertabrakan."
+        }
+      ],
+      examples: [
+        "Tari Saman (Aceh) — menggunakan pola lantai Horizontal rapat dan dominan level Rendah (duduk berlutut).",
+        "Tari Kecak (Bali) — terkenal dengan pola Lingkaran besar yang menciptakan kesan akrab dan magis.",
+        "Tari Piring & Tari Payung (Sumatra Barat) — menonjolkan properti khas untuk mendukung cerita dan keindahan gerak."
+      ],
+      conclusion: "Tari kelompok yang memukau lahir dari keseimbangan <strong>gerak, ruang, tenaga, dan waktu</strong>. Dengan memadukan pola lantai bervariasi, level bertingkat, arah hadap kompak, properti tradisi, dan transisi teratur dalam hitungan 1–8, pertunjukan menjadi harmonis dan bercerita."
     }
   };
 
@@ -594,6 +623,21 @@
           <rect x="108" y="42" width="48" height="48" rx="7" fill="#334155"/>
           <text x="132" y="70" text-anchor="middle" fill="#E2E8F0" font-size="9.5" font-weight="700">BLOK</text>
         </g>
+      </svg>`
+    },
+    tari: {
+      caption: "Pola lantai Huruf V di atas panggung kayu dengan jalur transisi, level gerak, dan properti selendang.",
+      svg: `<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid meet" class="wan-m-svg">
+        <rect x="6" y="6" width="668" height="198" rx="16" fill="#1e293b" stroke="#0891b2" stroke-width="1.8"/>
+        <rect x="24" y="22" width="632" height="166" rx="12" fill="#78350f"/>
+        <path d="M120 70 L230 105 L340 142 L450 105 L560 70" fill="none" stroke="#bae6fd" stroke-width="3.5" stroke-dasharray="8 6" class="wan-m-flow"/>
+        <g fill="#0284c7" stroke="#ffffff" stroke-width="2.5" class="wan-m-pulse">
+          <circle cx="120" cy="70" r="18"/><circle cx="230" cy="105" r="18"/><circle cx="340" cy="142" r="20" fill="#f59e0b"/><circle cx="450" cy="105" r="18"/><circle cx="560" cy="70" r="18"/>
+        </g>
+        <g fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">
+          <text x="120" y="75">1</text><text x="230" y="110">2</text><text x="340" y="147">3</text><text x="450" y="110">4</text><text x="560" y="75">5</text>
+        </g>
+        <text x="340" y="180" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="800">AREA PENONTON (POLA HURUF V · HITUNGAN 1–8)</text>
       </svg>`
     }
   };
@@ -1086,6 +1130,55 @@
           <rect x="242" y="54" width="84" height="84" rx="10" fill="#334155" filter="url(#wm-sh)"/>
           <text x="284" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#fef08a">DINDING</text>
           <text x="284" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cbd5e1">Berhenti aman</text>
+        </svg>`
+      }
+    ],
+    tari: [
+      {
+        cap: "4 unsur utama seni tari: Gerak, Ruang, Tenaga, dan Waktu (tempo)",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="14" width="162" height="78" rx="12" fill="#ecfeff" stroke="#22d3ee" class="wan-m-pulse"/><text x="93" y="48" text-anchor="middle" font-size="13" font-weight="800" fill="#0e7490">GERAK</text><text x="93" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#155e75">Bahasa tubuh penari</text>
+          <rect x="186" y="14" width="162" height="78" rx="12" fill="#eff6ff" stroke="#60a5fa"/><text x="267" y="48" text-anchor="middle" font-size="13" font-weight="800" fill="#0e3f82">RUANG</text><text x="267" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">Panggung &amp; pola lantai</text>
+          <rect x="12" y="106" width="162" height="78" rx="12" fill="#fffbeb" stroke="#fbbf24"/><text x="93" y="140" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">TENAGA</text><text x="93" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Kuat – lembut gerak</text>
+          <rect x="186" y="106" width="162" height="78" rx="12" fill="#ecfdf5" stroke="#34d399"/><text x="267" y="140" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">WAKTU</text><text x="267" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">Tempo ketukan 1–8</text>
+        </svg>`
+      },
+      {
+        cap: "Pola lantai garis lurus (Horizontal/V/Diagonal) vs lengkung (Lingkaran)",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="14" width="336" height="172" rx="14" fill="#78350f"/>
+          <path d="M40 58 H150" stroke="#bae6fd" stroke-width="3" stroke-dasharray="6 5" class="wan-m-flow"/>
+          <circle cx="48" cy="58" r="9" fill="#0284c7" stroke="#fff" stroke-width="1.8"/><circle cx="95" cy="58" r="9" fill="#0284c7" stroke="#fff" stroke-width="1.8"/><circle cx="142" cy="58" r="9" fill="#0284c7" stroke="#fff" stroke-width="1.8"/>
+          <text x="95" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#fef3c7">Horizontal</text>
+          <path d="M210 50 L265 92 L320 50" fill="none" stroke="#fef08a" stroke-width="3" stroke-dasharray="6 5" class="wan-m-flow"/>
+          <circle cx="210" cy="50" r="9" fill="#f59e0b" stroke="#fff" stroke-width="1.8"/><circle cx="265" cy="92" r="9" fill="#f59e0b" stroke="#fff" stroke-width="1.8"/><circle cx="320" cy="50" r="9" fill="#f59e0b" stroke="#fff" stroke-width="1.8"/>
+          <text x="265" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#fef3c7">Huruf V</text>
+          <circle cx="180" cy="144" r="28" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-dasharray="6 5" class="wan-m-flow"/>
+          <circle cx="180" cy="116" r="7" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><circle cx="208" cy="144" r="7" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><circle cx="180" cy="172" r="7" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><circle cx="152" cy="144" r="7" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+          <text x="265" y="150" text-anchor="middle" font-size="10" font-weight="800" fill="#5eead4">Lingkaran</text>
+        </svg>`
+      },
+      {
+        cap: "Kombinasi level gerak Rendah, Sedang, dan Tinggi membuat panggung berlapis",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="14" width="336" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+          <line x1="28" y1="156" x2="332" y2="156" stroke="#334155" stroke-width="3"/>
+          <g class="wan-m-pulse">
+            <rect x="52" y="114" width="60" height="42" rx="10" fill="#0d9488"/><text x="82" y="139" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Rendah</text>
+            <rect x="150" y="82" width="60" height="74" rx="10" fill="#0284c7"/><text x="180" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Sedang</text>
+            <rect x="248" y="42" width="60" height="114" rx="10" fill="#0e3f82"/><text x="278" y="102" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Tinggi</text>
+          </g>
+        </svg>`
+      },
+      {
+        cap: "Properti tari tradisi (Selendang, Kipas, Piring, Payung) & hitungan 1–8",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="14" width="336" height="172" rx="14" fill="#fffbeb" stroke="#fcd34d"/>
+          <g transform="translate(56,88)" class="wan-m-float"><path d="M-22 8 Q-6 -20 12 4 T32 -10" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Selendang</text></g>
+          <g transform="translate(138,88)" class="wan-m-pulse"><path d="M0 16 L-24 -12 A28 28 0 0 1 24 -12 Z" fill="#e11d48" stroke="#fef08a" stroke-width="2"/><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">Kipas</text></g>
+          <g transform="translate(222,88)" class="wan-m-drift"><circle r="22" fill="#ffffff" stroke="#0284c7" stroke-width="3.5"/><circle r="12" fill="none" stroke="#38bdf8" stroke-width="1.5"/><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">Piring</text></g>
+          <g transform="translate(302,88)" class="wan-m-pulse"><circle r="22" fill="#0891b2" stroke="#e0f2fe" stroke-width="2.5"/><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#0e7490">Payung</text></g>
+          <text x="180" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">Transisi Formasi 1 → 2 → 3 · Ketukan 1–8</text>
         </svg>`
       }
     ]

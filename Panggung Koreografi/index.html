@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Panggung Koreografi &amp; Pola Lantai Digital — Media Ajar Digital by WanDrone APP</title>
+  <meta name="description" content="Simulasi interaktif Seni Tari SD Fase A–C: atur posisi, pola lantai, arah hadap, level gerak, dan properti tari dalam hitungan 1–8." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wan: {
+              primary: "#0E3F82",
+              royal: "#0F4593",
+              navy: "#0A2F66",
+              bright: "#1D4ED8",
+              amber: "#F59E0B",
+              emerald: "#059669",
+              ink: "#0F172A",
+            },
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+            display: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+      background-size: 20px 20px;
+      color: #0f172a;
+    }
+    .touch-tap { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .wan-boot-splash {
+      position: fixed; inset: 0; z-index: 99999;
+      background: linear-gradient(135deg, #0F4593 0%, #0E3F82 55%, #0A2F66 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      transition: opacity 0.36s ease, visibility 0.36s ease;
+    }
+    .wan-boot-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .wan-boot-logo {
+      width: 68px; height: 68px; border-radius: 20px; background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+    .wan-boot-bar { width: 168px; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden; }
+    .wan-boot-bar-fill { height: 100%; width: 42%; border-radius: 999px; background: linear-gradient(90deg, #FBBF24, #F59E0B); animation: wanSlide 1.15s infinite ease-in-out; }
+    @keyframes wanSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (prefers-reduced-motion: reduce) { .wan-boot-bar-fill { animation: none !important; } }
+  </style>
+</head>
+<body class="min-h-dvh flex flex-col overflow-x-clip font-sans antialiased">
+
+  <!-- Boot Splash -->
+  <div id="wan-boot-splash" class="wan-boot-splash" role="status" aria-live="polite">
+    <div class="wan-boot-logo"><img src="../favicon.svg" alt="WanDrone APP" style="width:48px;height:48px;object-fit:contain;" /></div>
+    <div style="text-align:center;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px;color:#fff;">Panggung Koreografi &amp; Pola Lantai</div>
+      <div style="font-size:12px;font-weight:700;color:#FBBF24;margin-top:2px;letter-spacing:0.04em;">by WanDrone APP</div>
+    </div>
+    <div class="wan-boot-bar"><div class="wan-boot-bar-fill"></div></div>
+  </div>
+
+  <!-- Garis Aksen Gradasi 4px -->
+  <div class="h-1 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B] shrink-0 sticky top-0 z-50"></div>
+
+  <!-- Header -->
+  <header class="sticky top-1 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm shrink-0">
+    <div class="max-w-[1440px] mx-auto w-full px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 w-full sm:w-auto sm:flex-1">
+        <a href="../" class="touch-tap inline-flex items-center justify-center gap-1 h-9 px-2.5 sm:px-3.5 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shrink-0 shadow-sm transition-colors active:scale-95" aria-label="Kembali ke Portal Media Ajar Digital">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Portal</span>
+        </a>
+        <!-- 1:1 Dashboard WAN_MEDIA_ICON[34] + SUBJECT_META["Seni Tari"].iconGrad -->
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-sky-600 shadow-[0_6px_14px_-5px_rgba(8,145,178,0.48)] text-white hidden sm:flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.8" r="2.1" fill="#F59E0B" stroke="none"/><path d="M6.5 9.5c2 1.2 4 1.5 5.5 1.5s3.5-.3 5.5-1.5M12 11v4.5M8.5 20.5l3.5-5 3.5 5"/><path d="M4.5 14c1.8-.5 3.2-1.8 4-3.5" stroke="#F59E0B"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h1 class="font-display font-extrabold text-sm sm:text-base text-wan-ink leading-tight truncate">Panggung Koreografi &amp; Pola Lantai</h1>
+          <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+            <span class="text-[#0891B2] font-bold">Seni Tari · Fase A–C</span><span>·</span><span>by WanDrone APP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0 sm:shrink-0 border-t border-slate-100 pt-2 sm:border-t-0 sm:pt-0">
+        <div class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5 min-w-0 max-w-full overflow-x-auto no-scrollbar" role="tablist">
+          <button id="tab-studio" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Panggung</button>
+          <button id="tab-missions" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-amber-800 hover:bg-amber-50 text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Misi <span id="mission-progress-pill" class="font-mono text-[10px] opacity-85 ml-0.5">0/8</span></button>
+          <button id="tab-quiz" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-emerald-700 hover:bg-emerald-50 text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Kuis</button>
+        </div>
+
+        <div class="ml-auto sm:ml-0 flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <button id="btn-sound" type="button" title="Suara aktif" aria-label="Matikan atau nyalakan suara" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center transition-colors active:scale-95">
+            <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+          </button>
+          <button id="btn-reset" type="button" title="Reset panggung" aria-label="Reset panggung" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center transition-colors active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button id="btn-help" type="button" title="Petunjuk" aria-label="Petunjuk" class="touch-tap h-9 w-9 rounded-full border border-amber-300 bg-amber-100 hover:bg-amber-200 text-amber-900 inline-flex items-center justify-center transition-colors active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          </button>
+          <button id="btn-fullscreen" type="button" title="Layar Penuh" aria-label="Masuk atau keluar layar penuh" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center shrink-0 transition-colors active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Misi -->
+  <div id="mission-bar" class="hidden bg-amber-50/95 border-b border-amber-300 shrink-0">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-col gap-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-start sm:items-center gap-2 min-w-0">
+          <span id="mission-level-badge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-300 shrink-0">Dasar</span>
+          <div class="min-w-0">
+            <div id="mission-title" class="font-display font-extrabold text-sm text-slate-900">Misi 1</div>
+            <div id="mission-desc" class="text-xs text-slate-700 leading-snug"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-mission-prev" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-xs font-bold text-amber-900">←</button>
+          <span id="mission-num" class="font-mono text-xs font-extrabold text-amber-900 px-1">1/8</span>
+          <button id="btn-mission-next" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-xs font-bold text-amber-900">→</button>
+          <button id="btn-mission-check" type="button" class="touch-tap h-8 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Periksa</button>
+          <button id="btn-mission-hint" type="button" class="touch-tap h-8 px-3 rounded-lg border border-amber-400 bg-amber-200/80 hover:bg-amber-200 text-xs font-bold text-amber-950">Petunjuk</button>
+        </div>
+      </div>
+      <div id="mission-hint-box" class="hidden rounded-xl bg-white border border-amber-300 px-3 py-2 text-xs text-amber-950 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-col lg:grid lg:grid-cols-12 gap-3 sm:gap-4 min-h-0">
+
+    <!-- Left: Kanvas Panggung -->
+    <section class="lg:col-span-8 flex flex-col gap-2.5 min-w-0">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-4 flex flex-col gap-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-form="0" class="form-btn touch-tap h-8 px-3 rounded-lg bg-[#0E3F82] text-white text-xs font-bold">Formasi 1</button>
+            <button type="button" data-form="1" class="form-btn touch-tap h-8 px-3 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold">Formasi 2</button>
+            <button type="button" data-form="2" class="form-btn touch-tap h-8 px-3 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold">Formasi 3</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="beat-badge" class="font-mono text-xs font-extrabold bg-amber-50 border border-amber-300 text-amber-900 px-2.5 py-1 rounded-lg">Hitungan: 1 / 8</span>
+            <span id="pattern-badge" class="text-xs font-bold text-[#0891B2] bg-cyan-50 border border-cyan-200 px-2.5 py-1 rounded-lg">Huruf V</span>
+          </div>
+        </div>
+
+        <!-- Stage Canvas -->
+        <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-2 border-slate-200 bg-[#1e293b] shadow-inner">
+          <canvas id="stage-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing" style="touch-action: none;"></canvas>
+        </div>
+
+        <!-- Playback & Tempo Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <button id="btn-play" type="button" class="touch-tap h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-sm active:scale-95 transition-all">
+              <svg id="play-ico" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span id="play-label">Putar Koreografi</span>
+            </button>
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-2.5 h-10">
+              <span>Tempo:</span>
+              <select id="sel-tempo" class="bg-transparent font-mono font-bold text-[#0E3F82] focus:outline-none">
+                <option value="slow">Pelan</option>
+                <option value="med" selected>Sedang</option>
+                <option value="fast">Cepat</option>
+              </select>
+            </label>
+          </div>
+          <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer">
+            <input id="chk-trail" type="checkbox" checked class="accent-[#0E3F82] w-4 h-4" />
+            <span>Jalur Transisi</span>
+          </label>
+        </div>
+
+        <div id="feedback-box" class="hidden rounded-xl border px-3 py-2 text-xs leading-relaxed font-medium"></div>
+      </div>
+    </section>
+
+    <!-- Right: Panel Pengaturan Pola & Penari -->
+    <section class="lg:col-span-4 flex flex-col gap-3 min-w-0">
+
+      <!-- Jumlah Penari & Preset Pola Lantai -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-display font-extrabold text-sm text-slate-900">Penari &amp; Pola Lantai</h2>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-dec" type="button" class="touch-tap w-8 h-8 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 font-extrabold text-slate-800">−</button>
+            <span id="dancer-count" class="font-mono text-sm font-extrabold text-[#0E3F82] w-7 text-center">5</span>
+            <button id="btn-inc" type="button" class="touch-tap w-8 h-8 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 font-extrabold text-slate-800">+</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-preset="horizontal" class="preset-btn touch-tap h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-cyan-50 hover:border-cyan-300 text-[11px] font-bold text-slate-700">Horizontal</button>
+          <button type="button" data-preset="vertical" class="preset-btn touch-tap h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-cyan-50 hover:border-cyan-300 text-[11px] font-bold text-slate-700">Vertikal</button>
+          <button type="button" data-preset="diagonal" class="preset-btn touch-tap h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-cyan-50 hover:border-cyan-300 text-[11px] font-bold text-slate-700">Diagonal</button>
+          <button type="button" data-preset="v" class="preset-btn touch-tap h-9 rounded-xl border border-cyan-300 bg-cyan-50 text-[11px] font-bold text-cyan-900">Huruf V</button>
+          <button type="button" data-preset="circle" class="preset-btn touch-tap h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-cyan-50 hover:border-cyan-300 text-[11px] font-bold text-slate-700">Lingkaran</button>
+          <button type="button" data-preset="zigzag" class="preset-btn touch-tap h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-cyan-50 hover:border-cyan-300 text-[11px] font-bold text-slate-700">Zig-Zag</button>
+        </div>
+      </div>
+
+      <!-- Inspector Penari Terpilih -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-4 flex flex-col gap-3 flex-1">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-extrabold text-sm text-slate-900">Penari Terpilih</h2>
+          <span id="sel-dancer-badge" class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-sky-50 border border-sky-200 text-[#0284C7]">Penari #1</span>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="text-[11px] font-bold text-slate-500">Level Gerak</span>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-level="rendah" class="lvl-btn touch-tap h-9 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">Rendah</button>
+            <button type="button" data-level="sedang" class="lvl-btn touch-tap h-9 rounded-xl border border-[#0E3F82] bg-[#0E3F82] text-xs font-bold text-white">Sedang</button>
+            <button type="button" data-level="tinggi" class="lvl-btn touch-tap h-9 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">Tinggi</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="text-[11px] font-bold text-slate-500">Properti Tari</span>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-prop="selendang" class="prop-btn touch-tap h-9 rounded-xl border border-amber-400 bg-amber-50 text-xs font-bold text-amber-900">Selendang</button>
+            <button type="button" data-prop="kipas" class="prop-btn touch-tap h-9 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">Kipas</button>
+            <button type="button" data-prop="piring" class="prop-btn touch-tap h-9 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">Piring</button>
+            <button type="button" data-prop="payung" class="prop-btn touch-tap h-9 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">Payung</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-500">Arah Hadap (8 Arah)</span>
+            <span id="facing-label" class="font-mono text-[11px] font-bold text-[#0E3F82]">Depan (Penonton)</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-dir="0" class="dir-btn touch-tap h-8 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-bold">↑</button>
+            <button type="button" data-dir="45" class="dir-btn touch-tap h-8 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-bold">↗</button>
+            <button type="button" data-dir="90" class="dir-btn touch-tap h-8 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-bold">→</button>
+            <button type="button" data-dir="135" class="dir-btn touch-tap h-8 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-bold">↘</button>
+            <button type="button" data-dir="180" class="dir-btn touch-tap h-8 rounded-lg border border-[#0E3F82] bg-[#0E3F82] text-white text-[11px] font-bold">↓</button>
+            <button type="button" data-dir="225" class="dir-btn touch-tap h-8 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-bold">↙</button>
+            <button type="button" data-dir="270" class="dir-btn touch-tap h-8 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-bold">←</button>
+            <button type="button" data-dir="315" class="dir-btn touch-tap h-8 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-bold">↖</button>
+          </div>
+        </div>
+
+        <button id="btn-apply-all" type="button" class="touch-tap h-9 rounded-xl border border-[#0891B2] bg-cyan-50 hover:bg-cyan-100 text-[#0E7490] text-xs font-bold mt-auto transition-colors">Terapkan Level &amp; Properti ke Semua</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="hidden fixed inset-0 z-[9998] bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-base text-[#0E3F82]">Panduan Panggung Koreografi</h3>
+        <button type="button" data-close="help-modal" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold">×</button>
+      </div>
+      <ol class="list-decimal list-inside text-xs text-slate-700 space-y-2 leading-relaxed">
+        <li>Geser langsung <strong>penari</strong> di atas panggung dengan mouse atau sentuhan HP untuk merancang pola lantai.</li>
+        <li>Gunakan tombol preset (<em>Horizontal, Vertikal, Diagonal, Huruf V, Lingkaran, Zig-Zag</em>) untuk mencoba pola lantai klasik nusantara.</li>
+        <li>Atur <strong>Formasi 1, 2, dan 3</strong>, lalu tekan <strong>Putar Koreografi</strong> untuk melihat perpindahan mulus dalam <strong>hitungan 1–8</strong>.</li>
+        <li>Pilih tiap penari untuk mengubah <strong>Level</strong> (Rendah/Sedang/Tinggi), <strong>Properti</strong> (Selendang/Kipas/Piring/Payung), dan <strong>Arah Hadap</strong>.</li>
+      </ol>
+      <button type="button" data-close="help-modal" class="h-10 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-extrabold mt-1">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- Mission Success Modal -->
+  <div id="mission-success-modal" class="hidden fixed inset-0 z-[9998] bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border-2 border-emerald-300 shadow-2xl max-w-sm w-full p-5 text-center flex flex-col items-center gap-3">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center">
+        <svg class="w-8 h-8 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="#10B981" fill-opacity="0.16"/><path d="m8.5 12.5 2.4 2.4 4.8-5"/></svg>
+      </div>
+      <h3 class="font-display font-extrabold text-lg text-emerald-800">Koreografi Tepat!</h3>
+      <p id="success-text" class="text-xs text-slate-700 leading-relaxed"></p>
+      <div class="flex items-center gap-2 w-full mt-1">
+        <button type="button" data-close="mission-success-modal" class="flex-1 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700">Tutup</button>
+        <button type="button" id="btn-next-after-win" class="flex-1 h-10 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-xs font-extrabold text-white">Misi Berikutnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="quiz-data.js?v=20261231z"></script>
+  <script>
+  (function () {
+    "use strict";
+
+    // === SOUND ENGINE (Web Audio API — Loud & Clean per Rule #14) ===
+    let soundOn = true, audioCtx = null;
+    function getCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function tone(freq, dur = 0.09, type = "triangle", vol = 0.78, delay = 0) {
+      if (!soundOn) return;
+      const ctx = getCtx(); if (!ctx) return;
+      const t = ctx.currentTime + delay;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.min(0.92, vol), t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+    const SFX = {
+      click: () => tone(520, 0.07, "triangle", 0.76),
+      beat: (accent) => tone(accent ? 220 : 165, accent ? 0.16 : 0.1, "triangle", accent ? 0.9 : 0.72),
+      gong: () => { tone(130.8, 0.48, "sine", 0.9); tone(196, 0.36, "triangle", 0.65, 0.02); },
+      hint: () => { tone(587, 0.08, "sine", 0.76); tone(880, 0.12, "triangle", 0.78, 0.07); },
+      win: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.18, "triangle", 0.84, i * 0.09)); },
+      err: () => { tone(240, 0.14, "sawtooth", 0.75); tone(180, 0.2, "sawtooth", 0.7, 0.1); }
+    };
+
+    const DANCER_COLORS = ["#0284c7", "#0d9488", "#d97706", "#e11d48", "#7c3aed", "#059669", "#ea580c", "#1d4ed8"];
+    const DIR_LABELS = { 0: "Belakang", 45: "Serong Kanan Belakang", 90: "Kanan", 135: "Serong Kanan Depan", 180: "Depan (Penonton)", 225: "Serong Kiri Depan", 270: "Kiri", 315: "Serong Kiri Belakang" };
+    const PRESET_NAMES = { horizontal: "Horizontal", vertical: "Vertikal", diagonal: "Diagonal", v: "Huruf V", circle: "Lingkaran", zigzag: "Zig-Zag" };
+
+    function presetCoords(name, count) {
+      const pts = [];
+      for (let i = 0; i < count; i++) {
+        const t = count === 1 ? 0.5 : i / (count - 1);
+        if (name === "horizontal") pts.push({ x: 0.14 + t * 0.72, y: 0.52 });
+        else if (name === "vertical") pts.push({ x: 0.5, y: 0.2 + t * 0.62 });
+        else if (name === "diagonal") pts.push({ x: 0.16 + t * 0.68, y: 0.22 + t * 0.58 });
+        else if (name === "v") {
+          const half = (count - 1) / 2 || 1;
+          const dist = Math.abs(i - half) / half;
+          pts.push({ x: 0.14 + t * 0.72, y: 0.72 - dist * 0.44 });
+        } else if (name === "circle") {
+          const a = -Math.PI / 2 + (i / count) * Math.PI * 2;
+          pts.push({ x: 0.5 + Math.cos(a) * 0.26, y: 0.5 + Math.sin(a) * 0.28 });
+        } else { // zigzag
+          pts.push({ x: 0.14 + t * 0.72, y: i % 2 === 0 ? 0.34 : 0.68 });
+        }
+      }
+      return pts;
+    }
+
+    function makeFormation(preset, count, prop = "selendang", level = "sedang", dir = 180) {
+      const pts = presetCoords(preset, count);
+      return {
+        preset,
+        dancers: pts.map((p, i) => ({ x: p.x, y: p.y, level, prop, dir, color: DANCER_COLORS[i % DANCER_COLORS.length] }))
+      };
+    }
+
+    const MISSIONS = [
+      { level: "Dasar", title: "Barisan Horizontal Rapi", desc: "Bentuk pola lantai Horizontal (sejajar menyamping) pada Formasi 1.", hint: "Klik tombol preset 'Horizontal' atau geser semua penari sejajar mendatar di tengah panggung.", check: (s) => s.formations[0].preset === "horizontal" },
+      { level: "Dasar", title: "Tarian Lingkaran Kompak", desc: "Ubah Formasi 1 menjadi pola Lingkaran dengan minimal 6 penari.", hint: "Tambahkan penari hingga 6 (atau lebih) lalu pilih preset 'Lingkaran'.", check: (s) => s.count >= 6 && s.formations[0].preset === "circle" },
+      { level: "Dasar", title: "Semua Menggunakan Kipas", desc: "Pasang properti 'Kipas' untuk seluruh penari di Formasi 1.", hint: "Pilih 'Kipas' di panel Penari Terpilih, lalu klik 'Terapkan Level & Properti ke Semua'.", check: (s) => s.formations[0].dancers.every(d => d.prop === "kipas") },
+      { level: "Menengah", title: "Formasi Huruf V Hadap Depan", desc: "Gunakan pola Huruf V dan pastikan semua penari menghadap Depan (↓ penonton).", hint: "Klik preset 'Huruf V' lalu atur arah hadap penari ke panah ↓ (180°).", check: (s) => s.formations[0].preset === "v" && s.formations[0].dancers.every(d => d.dir === 180) },
+      { level: "Menengah", title: "Pola Diagonal Tari Tradisi", desc: "Gunakan pola lantai Diagonal dengan minimal 5 penari dan properti 'Selendang'.", hint: "Pilih preset 'Diagonal' dengan minimal 5 penari dan properti Selendang.", check: (s) => s.count >= 5 && s.formations[0].preset === "diagonal" && s.formations[0].dancers.every(d => d.prop === "selendang") },
+      { level: "Menengah", title: "Variasi Level Gerak", desc: "Atur minimal 1 penari di Level Rendah dan minimal 1 penari di Level Tinggi pada Formasi 1.", hint: "Klik penari #1 lalu pilih Level 'Rendah'; klik penari lain lalu pilih Level 'Tinggi'.", check: (s) => s.formations[0].dancers.some(d => d.level === "rendah") && s.formations[0].dancers.some(d => d.level === "tinggi") },
+      { level: "Mahir", title: "Tari Piring Formasi Zig-Zag", desc: "Buat pola Zig-Zag dengan minimal 6 penari memakai properti 'Piring'.", hint: "Tambah penari menjadi ≥6, klik preset 'Zig-Zag', pilih 'Piring', lalu terapkan ke semua.", check: (s) => s.count >= 6 && s.formations[0].preset === "zigzag" && s.formations[0].dancers.every(d => d.prop === "piring") },
+      { level: "Mahir", title: "Koreografi 3 Formasi Berbeda", desc: "Rancang 3 formasi (Formasi 1, 2, dan 3) menggunakan 3 preset pola lantai yang berbeda!", hint: "Misalnya Formasi 1 = Huruf V, Formasi 2 = Lingkaran, Formasi 3 = Diagonal.", check: (s) => new Set(s.formations.map(f => f.preset)).size === 3 }
+    ];
+
+    // === STATE ===
+    let mode = "studio";
+    let missionIdx = 0;
+    let completed = new Set(JSON.parse(localStorage.getItem("wan_tari_done") || "[]"));
+    let count = 5;
+    let activeForm = 0;
+    let selDancer = 0;
+    let formations = [
+      makeFormation("v", count, "selendang", "sedang", 180),
+      makeFormation("circle", count, "selendang", "sedang", 180),
+      makeFormation("diagonal", count, "selendang", "sedang", 180)
+    ];
+    let playing = false;
+    let playStart = 0;
+    let beatNum = 1;
+    let lastBeat = 0;
+    let dragging = -1;
+
+    // === DOM ===
+    const canvas = document.getElementById("stage-canvas");
+    const ctx = canvas.getContext("2d");
+    const elFeedback = document.getElementById("feedback-box");
+
+    function setFeedback(txt, tone = "info") {
+      if (!txt) { elFeedback.classList.add("hidden"); return; }
+      const map = { info: "bg-blue-50 border-blue-200 text-[#0E3F82]", ok: "bg-emerald-50 border-emerald-300 text-emerald-900", warn: "bg-amber-50 border-amber-300 text-amber-950", err: "bg-rose-50 border-rose-300 text-rose-900" };
+      elFeedback.className = `rounded-xl border px-3 py-2 text-xs leading-relaxed font-medium ${map[tone] || map.info}`;
+      elFeedback.textContent = txt;
+    }
+
+    function syncUI() {
+      const f = formations[activeForm];
+      if (selDancer >= count) selDancer = count - 1;
+      const d = f.dancers[selDancer];
+      document.getElementById("dancer-count").textContent = String(count);
+      document.getElementById("sel-dancer-badge").textContent = `Penari #${selDancer + 1}`;
+      document.getElementById("pattern-badge").textContent = PRESET_NAMES[f.preset] || "Kustom";
+      document.getElementById("facing-label").textContent = DIR_LABELS[d.dir] || `${d.dir}°`;
+      document.getElementById("mission-progress-pill").textContent = `${completed.size}/${MISSIONS.length}`;
+
+      document.querySelectorAll(".form-btn").forEach(b => {
+        const on = Number(b.dataset.form) === activeForm;
+        b.className = "form-btn touch-tap h-8 px-3 rounded-lg text-xs font-bold " + (on ? "bg-[#0E3F82] text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200");
+      });
+      document.querySelectorAll(".preset-btn").forEach(b => {
+        const on = b.dataset.preset === f.preset;
+        b.className = "preset-btn touch-tap h-9 rounded-xl border text-[11px] font-bold " + (on ? "border-cyan-400 bg-cyan-50 text-cyan-900" : "border-slate-200 bg-slate-50 hover:bg-cyan-50 text-slate-700");
+      });
+      document.querySelectorAll(".lvl-btn").forEach(b => {
+        const on = b.dataset.level === d.level;
+        b.className = "lvl-btn touch-tap h-9 rounded-xl border text-xs font-bold " + (on ? "border-[#0E3F82] bg-[#0E3F82] text-white" : "border-slate-200 bg-slate-50 text-slate-700");
+      });
+      document.querySelectorAll(".prop-btn").forEach(b => {
+        const on = b.dataset.prop === d.prop;
+        b.className = "prop-btn touch-tap h-9 rounded-xl border text-xs font-bold " + (on ? "border-amber-400 bg-amber-50 text-amber-900" : "border-slate-200 bg-slate-50 text-slate-700");
+      });
+      document.querySelectorAll(".dir-btn").forEach(b => {
+        const on = Number(b.dataset.dir) === d.dir;
+        b.className = "dir-btn touch-tap h-8 rounded-lg border text-[11px] font-bold " + (on ? "border-[#0E3F82] bg-[#0E3F82] text-white" : "border-slate-200 bg-slate-50 text-slate-700");
+      });
+    }
+
+    function applyCount(newCount) {
+      count = Math.max(1, Math.min(8, newCount));
+      formations = formations.map(f => {
+        const pts = presetCoords(f.preset === "custom" ? "horizontal" : f.preset, count);
+        const ref = f.dancers[0] || { prop: "selendang", level: "sedang", dir: 180 };
+        return {
+          preset: f.preset === "custom" ? "horizontal" : f.preset,
+          dancers: pts.map((p, i) => f.dancers[i] ? { ...f.dancers[i], x: p.x, y: p.y } : { x: p.x, y: p.y, level: ref.level, prop: ref.prop, dir: ref.dir, color: DANCER_COLORS[i % DANCER_COLORS.length] })
+        };
+      });
+      syncUI();
+    }
+
+    // === 60 FPS STAGE RENDERER ===
+    let dpr = 1, cw = 800, ch = 500;
+    function resize() {
+      const r = canvas.parentElement.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = Math.max(260, r.width); ch = Math.max(180, r.height);
+      canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function drawProp(prop, animT) {
+      ctx.save();
+      if (prop === "selendang") {
+        const wave = Math.sin(animT * 5) * 4;
+        ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 4.5; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(-12, 2); ctx.quadraticCurveTo(-22, -6 + wave, -28, 6 - wave); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(12, 2); ctx.quadraticCurveTo(22, -6 - wave, 28, 6 + wave); ctx.stroke();
+      } else if (prop === "kipas") {
+        ctx.fillStyle = "#e11d48"; ctx.strokeStyle = "#fef08a"; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(10, -2); ctx.arc(10, -2, 14, -Math.PI * 0.75, -Math.PI * 0.15); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (prop === "piring") {
+        ctx.fillStyle = "#f8fafc"; ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(-14, -8, 6.5, 0, Math.PI * 2); ctx.arc(14, -8, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (prop === "payung") {
+        ctx.fillStyle = "rgba(8,145,178,0.85)"; ctx.strokeStyle = "#e0f2fe"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(0, 0, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function draw(ts) {
+      const animT = (ts || 0) * 0.001;
+      const tempoSel = document.getElementById("sel-tempo").value;
+      const beatMs = tempoSel === "fast" ? 360 : tempoSel === "slow" ? 720 : 520;
+
+      // Interpolate dancers during choreography playback
+      let renderDancers = formations[activeForm].dancers;
+      if (playing) {
+        const elapsed = (ts - playStart);
+        const totalBeats = 8 * 2;
+        const curBeatFloat = (elapsed / beatMs) % totalBeats;
+        const bInt = Math.floor(curBeatFloat) + 1;
+        beatNum = ((bInt - 1) % 8) + 1;
+        if (bInt !== lastBeat) {
+          lastBeat = bInt;
+          document.getElementById("beat-badge").textContent = `Hitungan: ${beatNum} / 8`;
+          if (beatNum === 1) SFX.gong(); else SFX.beat(beatNum === 5);
+        }
+        const seg = Math.floor(curBeatFloat / 8); // 0: F1->F2, 1: F2->F3
+        const p = (curBeatFloat % 8) / 8;
+        const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const fromF = formations[seg].dancers;
+        const toF = formations[seg + 1].dancers;
+        renderDancers = fromF.map((d, i) => ({
+          ...d,
+          x: d.x + (toF[i].x - d.x) * ease,
+          y: d.y + (toF[i].y - d.y) * ease,
+        }));
+        activeForm = seg;
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      // Wooden theater stage
+      const bg = ctx.createLinearGradient(0, 0, 0, ch);
+      bg.addColorStop(0, "#1e293b"); bg.addColorStop(0.14, "#78350f"); bg.addColorStop(0.92, "#92400e"); bg.addColorStop(1, "#451a03");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, cw, ch);
+
+      // Wood plank lines
+      ctx.strokeStyle = "rgba(69,26,3,0.38)"; ctx.lineWidth = 1.2;
+      for (let i = 1; i < 9; i++) { const y = ch * (0.14 + i * 0.09); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke(); }
+
+      // Stage spotlight radial glow
+      const spot = ctx.createRadialGradient(cw / 2, ch * 0.48, 20, cw / 2, ch * 0.5, cw * 0.48);
+      spot.addColorStop(0, "rgba(254,240,138,0.22)"); spot.addColorStop(1, "rgba(15,23,42,0.45)");
+      ctx.fillStyle = spot; ctx.fillRect(0, 0, cw, ch);
+
+      // Audience label
+      ctx.fillStyle = "rgba(254,243,199,0.75)";
+      ctx.font = "800 11px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("AREA PENONTON (DEPAN)", cw / 2, ch - 10);
+
+      // Transition trails
+      if (document.getElementById("chk-trail").checked) {
+        ctx.save();
+        ctx.setLineDash([6, 6]); ctx.lineWidth = 2;
+        for (let i = 0; i < count; i++) {
+          ctx.strokeStyle = "rgba(186,230,253,0.55)";
+          ctx.beginPath();
+          ctx.moveTo(formations[0].dancers[i].x * cw, formations[0].dancers[i].y * ch);
+          ctx.lineTo(formations[1].dancers[i].x * cw, formations[1].dancers[i].y * ch);
+          ctx.lineTo(formations[2].dancers[i].x * cw, formations[2].dancers[i].y * ch);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Draw Dancers
+      renderDancers.forEach((d, i) => {
+        const px = d.x * cw, py = d.y * ch;
+        const scale = d.level === "tinggi" ? 1.16 : d.level === "rendah" ? 0.84 : 1.0;
+        const bob = playing ? Math.sin(animT * 7 + i) * 3 : 0;
+
+        ctx.save();
+        ctx.translate(px, py + bob);
+
+        // Shadow
+        ctx.fillStyle = "rgba(15,23,42,0.38)";
+        ctx.beginPath(); ctx.ellipse(0, 14 * scale, 16 * scale, 7 * scale, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Selection glow ring
+        if (i === selDancer && !playing) {
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+          ctx.shadowColor = "#0284c7"; ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(0, 0, 24 * scale, 0, Math.PI * 2); ctx.stroke();
+          ctx.shadowBlur = 0;
+        }
+
+        // Rotate facing arrow
+        ctx.save();
+        ctx.rotate(((d.dir - 180) * Math.PI) / 180);
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath(); ctx.moveTo(0, 26 * scale); ctx.lineTo(-6 * scale, 16 * scale); ctx.lineTo(6 * scale, 16 * scale); ctx.closePath(); ctx.fill();
+        ctx.scale(scale, scale);
+        drawProp(d.prop, animT + i);
+        ctx.restore();
+
+        // Dancer body circle
+        ctx.fillStyle = d.color; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(0, 0, 15 * scale, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Number badge
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `800 ${Math.round(12 * scale)}px JetBrains Mono, monospace`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(String(i + 1), 0, 0.5);
+
+        ctx.restore();
+      });
+
+      ctx.restore();
+      requestAnimationFrame(draw);
+    }
+
+    // === POINTER DRAG-AND-DROP ===
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+    }
+    canvas.addEventListener("pointerdown", e => {
+      if (playing) return;
+      const p = getPos(e);
+      const list = formations[activeForm].dancers;
+      let hit = -1, best = 0.08;
+      list.forEach((d, i) => {
+        const dist = Math.hypot(d.x - p.x, d.y - p.y);
+        if (dist < best) { best = dist; hit = i; }
+      });
+      if (hit >= 0) {
+        dragging = hit; selDancer = hit;
+        canvas.setPointerCapture(e.pointerId);
+        SFX.click(); syncUI();
+      }
+    });
+    canvas.addEventListener("pointermove", e => {
+      if (dragging < 0) return;
+      const p = getPos(e);
+      const d = formations[activeForm].dancers[dragging];
+      d.x = Math.max(0.08, Math.min(0.92, p.x));
+      d.y = Math.max(0.14, Math.min(0.86, p.y));
+      formations[activeForm].preset = "custom";
+      document.getElementById("pattern-badge").textContent = "Kustom";
+    });
+    const endDrag = () => { dragging = -1; };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    // === CONTROLS ===
+    document.querySelectorAll(".form-btn").forEach(b => b.addEventListener("click", () => { SFX.click(); activeForm = Number(b.dataset.form); syncUI(); }));
+    document.querySelectorAll(".preset-btn").forEach(b => b.addEventListener("click", () => {
+      SFX.click();
+      const pr = b.dataset.preset;
+      const ref = formations[activeForm].dancers[0] || { prop: "selendang", level: "sedang", dir: 180 };
+      formations[activeForm] = makeFormation(pr, count, ref.prop, ref.level, ref.dir);
+      syncUI();
+    }));
+    document.getElementById("btn-inc").addEventListener("click", () => { SFX.click(); applyCount(count + 1); });
+    document.getElementById("btn-dec").addEventListener("click", () => { SFX.click(); applyCount(count - 1); });
+    document.querySelectorAll(".lvl-btn").forEach(b => b.addEventListener("click", () => { SFX.click(); formations[activeForm].dancers[selDancer].level = b.dataset.level; syncUI(); }));
+    document.querySelectorAll(".prop-btn").forEach(b => b.addEventListener("click", () => { SFX.click(); formations[activeForm].dancers[selDancer].prop = b.dataset.prop; syncUI(); }));
+    document.querySelectorAll(".dir-btn").forEach(b => b.addEventListener("click", () => { SFX.click(); formations[activeForm].dancers[selDancer].dir = Number(b.dataset.dir); syncUI(); }));
+    document.getElementById("btn-apply-all").addEventListener("click", () => {
+      SFX.click();
+      const ref = formations[activeForm].dancers[selDancer];
+      formations[activeForm].dancers.forEach(d => { d.level = ref.level; d.prop = ref.prop; d.dir = ref.dir; });
+      setFeedback("Level, properti, dan arah hadap diterapkan ke semua penari!", "ok");
+      syncUI();
+    });
+
+    document.getElementById("btn-play").addEventListener("click", () => {
+      playing = !playing;
+      const lbl = document.getElementById("play-label");
+      if (playing) {
+        playStart = performance.now(); lastBeat = 0; lbl.textContent = "Hentikan"; SFX.gong();
+      } else {
+        lbl.textContent = "Putar Koreografi"; document.getElementById("beat-badge").textContent = "Hitungan: 1 / 8"; SFX.click(); syncUI();
+      }
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      playing = false; document.getElementById("play-label").textContent = "Putar Koreografi";
+      count = 5; activeForm = 0; selDancer = 0;
+      formations = [makeFormation("v", count), makeFormation("circle", count), makeFormation("diagonal", count)];
+      setFeedback(""); SFX.click(); syncUI();
+    });
+
+    // === MISSIONS ===
+    function openMission(i) {
+      missionIdx = (i + MISSIONS.length) % MISSIONS.length;
+      const m = MISSIONS[missionIdx];
+      const badge = document.getElementById("mission-level-badge");
+      badge.textContent = m.level;
+      badge.className = "inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide shrink-0 border " + (
+        m.level === "Dasar" ? "bg-emerald-100 text-emerald-800 border-emerald-300" :
+        m.level === "Menengah" ? "bg-amber-100 text-amber-900 border-amber-300" : "bg-rose-100 text-rose-800 border-rose-300"
+      );
+      document.getElementById("mission-title").textContent = (completed.has(missionIdx) ? "✓ " : "") + m.title;
+      document.getElementById("mission-desc").textContent = m.desc;
+      document.getElementById("mission-num").textContent = `${missionIdx + 1}/${MISSIONS.length}`;
+      const hb = document.getElementById("mission-hint-box"); hb.textContent = "Petunjuk: " + m.hint; hb.classList.add("hidden");
+      setFeedback("");
+    }
+    document.getElementById("tab-studio").addEventListener("click", () => {
+      SFX.click(); mode = "studio";
+      document.getElementById("tab-studio").className = "touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap";
+      document.getElementById("tab-missions").className = "touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-amber-800 hover:bg-amber-50 text-[11px] sm:text-xs font-bold whitespace-nowrap";
+      document.getElementById("mission-bar").classList.add("hidden");
+    });
+    document.getElementById("tab-missions").addEventListener("click", () => {
+      SFX.click(); mode = "mission";
+      document.getElementById("tab-studio").className = "touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold whitespace-nowrap";
+      document.getElementById("tab-missions").className = "touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#D97706] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap";
+      document.getElementById("mission-bar").classList.remove("hidden");
+      openMission(missionIdx);
+    });
+    document.getElementById("btn-mission-prev").addEventListener("click", () => { SFX.click(); openMission(missionIdx - 1); });
+    document.getElementById("btn-mission-next").addEventListener("click", () => { SFX.click(); openMission(missionIdx + 1); });
+    document.getElementById("btn-mission-hint").addEventListener("click", () => { SFX.hint(); document.getElementById("mission-hint-box").classList.toggle("hidden"); });
+    document.getElementById("btn-mission-check").addEventListener("click", () => {
+      const m = MISSIONS[missionIdx];
+      if (m.check({ count, formations })) {
+        SFX.win(); completed.add(missionIdx);
+        localStorage.setItem("wan_tari_done", JSON.stringify([...completed]));
+        document.getElementById("mission-title").textContent = "✓ " + m.title;
+        document.getElementById("success-text").textContent = `Kamu berhasil menuntaskan misi "${m.title}"!`;
+        document.getElementById("mission-success-modal").classList.remove("hidden");
+        syncUI();
+      } else {
+        SFX.err(); setFeedback("Belum memenuhi syarat misi. Cek kembali deskripsi atau klik Petunjuk!", "warn");
+      }
+    });
+    document.getElementById("btn-next-after-win").addEventListener("click", () => {
+      document.getElementById("mission-success-modal").classList.add("hidden");
+      openMission(missionIdx + 1);
+    });
+
+    document.getElementById("btn-sound").addEventListener("click", () => {
+      soundOn = !soundOn;
+      document.getElementById("icon-sound-on").classList.toggle("hidden", !soundOn);
+      document.getElementById("icon-sound-off").classList.toggle("hidden", soundOn);
+      if (soundOn) SFX.click();
+    });
+    document.getElementById("btn-help").addEventListener("click", () => { SFX.click(); document.getElementById("help-modal").classList.remove("hidden"); });
+    document.getElementById("btn-fullscreen").addEventListener("click", () => {
+      SFX.click();
+      const doc = document, el = doc.documentElement;
+      if (!doc.fullscreenElement && !doc.webkitFullscreenElement) (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el);
+      else (doc.exitFullscreen || doc.webkitExitFullscreen || (() => {})).call(doc);
+    });
+    document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => document.getElementById(btn.dataset.close).classList.add("hidden")));
+    ["help-modal", "mission-success-modal"].forEach(id => {
+      const m = document.getElementById(id);
+      m.addEventListener("click", e => { if (e.target === m) m.classList.add("hidden"); });
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      ["help-modal", "mission-success-modal"].forEach(id => document.getElementById(id).classList.add("hidden"));
+    });
+
+    syncUI();
+    requestAnimationFrame(draw);
+    (function hideSplash() {
+      const splash = document.getElementById("wan-boot-splash"); if (!splash) return;
+      const done = () => { splash.classList.add("is-hidden"); setTimeout(() => splash.remove(), 360); };
+      const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480;
+      if (document.readyState === "complete") setTimeout(done, delay);
+      else { window.addEventListener("load", () => setTimeout(done, delay), { once: true }); setTimeout(done, 1500); }
+    })();
+  })();
+  </script>
+  <script src="../materi-modal.js?v=20261231z" data-modul="tari"></script>
+  <script src="../quiz-slide.js?v=20261231z" data-quiz-modul="tari" data-quiz-bank="QUIZ_BANK_TARI"></script>
+</body>
+</html>

@@ -350,6 +350,43 @@
       kw: ["peta", "grid", "7×7", "dekomposisi", "pola", "abstraksi", "komputasional", "lab bebas", "kecepatan"],
       cap: "Berpikir Komputasional di papan 7×7: dekomposisi, pola, abstraksi, & algoritma",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#eff6ff" stroke="#93c5fd"/><g transform="translate(106,26)" filter="url(#wq-sh)">${Array.from({length:5},(_,r)=>Array.from({length:5},(_,c)=>`<rect x="${c*30}" y="${r*30}" width="26" height="26" rx="5" fill="${(r===1&&c===2)||(r===2&&c===2)?"#334155":(r===3&&c===1)?"#38bdf8":(r===0&&c===4)?"#10b981":"#ffffff"}" stroke="#cbd5e1"/>`).join("")).join("")}<path d="M13 133 H73 V73 H133 V13" fill="none" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 5" class="wq-flow"/><circle cx="13" cy="133" r="8" fill="#f59e0b" class="wq-pulse"/></g></svg>`
+    },
+
+    // === PANGGUNG KOREOGRAFI & POLA LANTAI (7) ===
+    tari_unsur: {
+      kw: ["unsur", "gerak", "ruang", "tenaga", "waktu", "volume", "lembut", "tegas", "panggung"],
+      cap: "Empat unsur utama seni tari: Gerak, Ruang, Tenaga, dan Waktu",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="164" height="78" rx="12" fill="#ecfeff" stroke="#22d3ee" class="wq-pulse"/><text x="92" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#0e7490">GERAK</text><text x="92" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#155e75">Bahasa tubuh</text><rect x="186" y="14" width="164" height="78" rx="12" fill="#eff6ff" stroke="#60a5fa"/><text x="268" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#0e3f82">RUANG</text><text x="268" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">Pola lantai</text><rect x="10" y="108" width="164" height="78" rx="12" fill="#fffbeb" stroke="#fbbf24"/><text x="92" y="144" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">TENAGA</text><text x="92" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Kuat – lembut</text><rect x="186" y="108" width="164" height="78" rx="12" fill="#ecfdf5" stroke="#34d399"/><text x="268" y="144" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">WAKTU</text><text x="268" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">Tempo 1–8</text></svg>`
+    },
+    tari_pola: {
+      kw: ["pola lantai", "horizontal", "vertikal", "diagonal", "huruf v", "lingkaran", "zig-zag", "saman", "kecak"],
+      cap: "Ragam pola lantai panggung: Horizontal, Huruf V, Diagonal, Lingkaran, & Zig-Zag",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="16" fill="#78350f"/><path d="M44 64 L112 104 L180 144 L248 104 L316 64" fill="none" stroke="#fef08a" stroke-width="4" stroke-dasharray="8 6" class="wq-flow"/><g fill="#0284c7" stroke="#fff" stroke-width="2.2" class="wq-pulse"><circle cx="44" cy="64" r="13"/><circle cx="112" cy="104" r="13"/><circle cx="180" cy="144" r="15" fill="#f59e0b"/><circle cx="248" cy="104" r="13"/><circle cx="316" cy="64" r="13"/></g><text x="180" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fef3c7">Pola Lantai (Tampak Atas Panggung)</text></svg>`
+    },
+    tari_level: {
+      kw: ["level", "rendah", "sedang", "tinggi", "duduk", "jongkok", "melompat", "berdiri"],
+      cap: "Tingkatan level gerak tari: Rendah, Sedang, dan Tinggi",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="16" fill="#eff6ff" stroke="#93c5fd"/><line x1="26" y1="158" x2="334" y2="158" stroke="#334155" stroke-width="3"/><g class="wq-pulse" filter="url(#wq-sh)"><rect x="48" y="114" width="66" height="44" rx="10" fill="#0d9488"/><text x="81" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Rendah</text><rect x="147" y="80" width="66" height="78" rx="10" fill="#0284c7"/><text x="180" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Sedang</text><rect x="246" y="42" width="66" height="116" rx="10" fill="#0e3f82"/><text x="279" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Tinggi</text></g></svg>`
+    },
+    tari_arah: {
+      kw: ["arah hadap", "hadap", "penonton", "8 arah", "serong", "panah", "kompak", "berhadapan"],
+      cap: "Pengaturan 8 arah hadap penari menjaga kekompakan & interaksi panggung",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="16" fill="#f0fdfa" stroke="#5eead4"/><circle cx="180" cy="100" r="56" fill="none" stroke="#0891b2" stroke-width="3" stroke-dasharray="8 6" class="wq-flow"/><g class="wq-pulse" filter="url(#wq-sh)"><circle cx="180" cy="100" r="22" fill="#0284c7" stroke="#fff" stroke-width="2.5"/><polygon points="180,140 168,122 192,122" fill="#f59e0b"/></g><text x="180" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0e7490">BELAKANG</text><text x="180" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0e7490">DEPAN (PENONTON)</text></svg>`
+    },
+    tari_properti: {
+      kw: ["properti", "selendang", "kipas", "piring", "payung", "pakarena", "sampur", "tradisi"],
+      cap: "Properti tari tradisi Indonesia: Selendang, Kipas, Piring, dan Payung",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="16" fill="#fffbeb" stroke="#fcd34d"/><g transform="translate(56,92)" class="wq-float"><path d="M-22 8 Q-6 -20 12 4 T32 -10" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Selendang</text></g><g transform="translate(138,92)" class="wq-pulse"><path d="M0 16 L-24 -12 A28 28 0 0 1 24 -12 Z" fill="#e11d48" stroke="#fef08a" stroke-width="2"/><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">Kipas</text></g><g transform="translate(222,92)" class="wq-drift"><circle r="22" fill="#fff" stroke="#0284c7" stroke-width="3.5"/><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">Piring</text></g><g transform="translate(302,92)" class="wq-pulse"><circle r="22" fill="#0891b2" stroke="#e0f2fe" stroke-width="2.5"/><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#0e7490">Payung</text></g></svg>`
+    },
+    tari_tempo: {
+      kw: ["hitungan", "tempo", "1–8", "1 sampai 8", "ketukan", "gong", "kendang", "tifa", "pelan", "cepat"],
+      cap: "Hitungan ketukan 1–8 menjaga keserempakan dan perpindahan tempo gerak",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="16" fill="#ecfdf5" stroke="#6ee7b7"/><g transform="translate(34,76)">${[1,2,3,4,5,6,7,8].map((n,i)=>`<rect x="${i*37}" y="0" width="32" height="48" rx="8" fill="${n===1?"#d97706":"#0e3f82"}" class="${n===1?"wq-pulse":""}"/><text x="${i*37+16}" y="30" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">${n}</text>`).join("")}</g><text x="180" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Hitungan 1–8 · Aksen Gong di #1</text></svg>`
+    },
+    tari_transisi: {
+      kw: ["transisi", "formasi", "jalur", "putar koreografi", "terapkan", "penari", "jumlah"],
+      cap: "Transisi halus Formasi 1 → 2 → 3 melalui jalur yang aman & teratur",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="16" fill="#eff6ff" stroke="#93c5fd"/><path d="M90 100 H180 H270" stroke="#0891b2" stroke-width="4" stroke-dasharray="7 6" class="wq-flow"/><g filter="url(#wq-sh)" class="wq-pulse"><rect x="34" y="70" width="76" height="60" rx="12" fill="#0e3f82"/><text x="72" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Formasi 1</text><rect x="142" y="70" width="76" height="60" rx="12" fill="#0891b2"/><text x="180" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Formasi 2</text><rect x="250" y="70" width="76" height="60" rx="12" fill="#059669"/><text x="288" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Formasi 3</text></g></svg>`
     }
   };
 
@@ -361,6 +398,7 @@
     pecahan: ["pecahan_pizza", "pecahan_equiv", "pecahan_dec", "pecahan_pct", "pecahan_compare", "pecahan_faktor", "pecahan_kelipatan"],
     planet:  ["planet_solar", "planet_saturn", "planet_earth_day", "planet_season", "planet_calendar", "planet_solar_ec", "planet_lunar_ec"],
     robot:   ["robot_seq", "robot_turn", "robot_loop", "robot_cond", "robot_debug", "robot_star", "robot_grid"],
+    tari:    ["tari_unsur", "tari_pola", "tari_level", "tari_arah", "tari_properti", "tari_tempo", "tari_transisi"],
   };
 
   // Kunci domain khusus Optik & Akustik: soal Bunyi DILARANG mendapat gambar Cahaya/Kaca!
