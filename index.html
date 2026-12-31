@@ -927,6 +927,15 @@
     </div>
   </div>
 
+  <!-- Fullscreen-Persistent Module Shell (aktif otomatis saat membuka modul dalam mode Layar Penuh) -->
+  <div id="wan-fs-shell" class="hidden fixed inset-0 z-[120] bg-white">
+    <div id="wan-fs-loading" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#F8FAFC] text-[#0E3F82] transition-opacity duration-200 pointer-events-none">
+      <div class="w-9 h-9 rounded-full border-[3px] border-[#BFDBFE] border-t-[#0E3F82] animate-spin"></div>
+      <div class="text-xs font-bold tracking-wide">Memuat simulasi…</div>
+    </div>
+    <iframe id="wan-fs-frame" title="Simulasi Media Ajar Digital" class="relative z-0 w-full h-full border-0 bg-white block" allow="fullscreen; autoplay"></iframe>
+  </div>
+
   <script>
     // ========================================================================
     // IKON KHAS WANDRONE APP (Dual-tone geometric SVG + aksen emas #F59E0B)
@@ -2335,8 +2344,9 @@
         if (!link || link.target === "_blank") return;
         const href = link.getAttribute("href") || "";
         if (!href || href.startsWith("#") || /^https?:\/\//i.test(href)) return;
-        e.preventDefault();
-        openFsShell(link.href);
+        if (openFsShell(link.href)) {
+          e.preventDefault();
+        }
       });
     }
 
@@ -2394,13 +2404,5 @@
       }
     })();
   </script>
-  <!-- Fullscreen-Persistent Module Shell (aktif otomatis saat membuka modul dalam mode Layar Penuh) -->
-  <div id="wan-fs-shell" class="hidden fixed inset-0 z-[120] bg-white">
-    <div id="wan-fs-loading" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#F8FAFC] text-[#0E3F82] transition-opacity duration-200 pointer-events-none">
-      <div class="w-9 h-9 rounded-full border-[3px] border-[#BFDBFE] border-t-[#0E3F82] animate-spin"></div>
-      <div class="text-xs font-bold tracking-wide">Memuat simulasi…</div>
-    </div>
-    <iframe id="wan-fs-frame" title="Simulasi Media Ajar Digital" class="relative z-0 w-full h-full border-0 bg-white block" allow="fullscreen; autoplay"></iframe>
-  </div>
 </body>
 </html>

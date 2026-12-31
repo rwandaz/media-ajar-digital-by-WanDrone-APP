@@ -179,8 +179,14 @@
     <section id="panel-earth" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden">
         <div class="px-3.5 sm:px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
-          <span id="earth-status" class="inline-flex items-center rounded-full bg-blue-50 border border-blue-200 text-[#0E3F82] px-3 py-0.5 text-[11px] font-extrabold">Indonesia: Siang (12.00 WIB)</span>
-          <span id="season-status" class="font-mono text-xs font-bold text-amber-700">Bulan: Juni</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="earth-status" class="inline-flex items-center rounded-full bg-blue-50 border border-blue-200 text-[#0E3F82] px-3 py-0.5 text-[11px] font-extrabold">Indonesia: Siang (12.00 WIB)</span>
+            <span id="season-status" class="font-mono text-xs font-bold text-amber-700">Bulan: Juni</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-play-earth" type="button" class="touch-tap h-7 px-3 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-[11px] font-bold transition">Putar</button>
+            <button id="btn-play-season" type="button" class="touch-tap h-7 px-2.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 text-[11px] font-bold transition">Musim</button>
+          </div>
         </div>
         <div class="relative w-full h-[320px] sm:h-[390px] bg-[#050D26]">
           <canvas id="earth-canvas" class="block w-full h-full"></canvas>
@@ -207,8 +213,11 @@
     <section id="panel-moon" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden">
         <div class="px-3.5 sm:px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
-          <span id="moon-phase-name" class="inline-flex items-center rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 px-3 py-0.5 text-[11px] font-extrabold">Bulan Purnama</span>
-          <span id="eclipse-badge" class="hidden inline-flex items-center rounded-full bg-rose-100 border border-rose-300 text-rose-800 px-3 py-0.5 text-[11px] font-extrabold">Gerhana Terdeteksi!</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="moon-phase-name" class="inline-flex items-center rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 px-3 py-0.5 text-[11px] font-extrabold">Bulan Purnama</span>
+            <span id="eclipse-badge" class="hidden inline-flex items-center rounded-full bg-rose-100 border border-rose-300 text-rose-800 px-3 py-0.5 text-[11px] font-extrabold">Gerhana Terdeteksi!</span>
+          </div>
+          <button id="btn-play-moon" type="button" class="touch-tap h-7 px-3 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-[11px] font-bold transition">Putar</button>
         </div>
         <div class="relative w-full h-[320px] sm:h-[380px] bg-[#050D26]">
           <canvas id="moon-canvas" class="block w-full h-full"></canvas>
@@ -336,7 +345,8 @@
     const completedMissions = new Set();
     let solarPlaying = true, solarSpeed = 1, solarTime = 1.4, selectedPlanetId = "bumi";
     let earthHour = 12, earthMonth = 6;
-    let moonAngle = 180;
+    let earthPlaying = false, seasonPlaying = false, earthCloudOffset = 0, animTick = 0;
+    let moonAngle = 180, moonPlaying = false;
     let planetHits = [];
     let confetti = [];
 
@@ -382,9 +392,41 @@
       if (cv.width !== nw || cv.height !== nh) { cv.width = nw; cv.height = nh; }
       return { w: r.width, h: r.height, dpr };
     }
+    // Sabuk asteroid deterministik di antara orbit Mars (124) & Jupiter (168)
+    const ASTEROIDS = Array.from({ length: 130 }, (_, i) => ({
+      a: (i / 130) * Math.PI * 2 + Math.sin(i * 17.3) * 0.14,
+      r: 141 + ((i * 37) % 15),
+      s: 0.7 + ((i * 13) % 10) * 0.11,
+      al: 0.25 + ((i * 23) % 10) * 0.05
+    }));
+    const MOON_CRATERS = [
+      [-0.36, -0.26, 0.20, 0.17], [0.18, -0.34, 0.16, 0.15], [0.34, 0.05, 0.22, 0.16],
+      [-0.18, 0.24, 0.14, 0.15], [-0.46, 0.12, 0.12, 0.13], [0.06, 0.08, 0.10, 0.12],
+      [0.14, 0.42, 0.11, 0.14], [-0.08, -0.48, 0.09, 0.12], [0.45, -0.22, 0.08, 0.12]
+    ];
+    const CITY_LIGHTS = [
+      [-0.50, -0.05], [-0.45, 0.04], [-0.39, 0.10], // Sumatra
+      [-0.31, 0.19], [-0.25, 0.19], [-0.18, 0.195], [-0.11, 0.20], [-0.06, 0.205], // Jawa
+      [0.03, 0.21], [0.12, 0.21], // Bali–NT
+      [-0.26, -0.02], [-0.14, -0.06], [-0.12, 0.02], // Kalimantan
+      [0.02, 0.08], [0.06, -0.11], // Sulawesi
+      [0.42, 0.04], [0.56, 0.08], // Papua
+      [-0.48, -0.34], [-0.36, -0.48], [-0.22, -0.58], // Asia Tenggara
+      [0.10, -0.42], [0.12, -0.36], // Filipina
+      [0.42, 0.64], [0.32, 0.72], [0.02, 0.64] // Australia
+    ];
+
     function drawStars(ctx, w, h) {
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.08, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+      grad.addColorStop(0, "#0A1738"); grad.addColorStop(0.65, "#050D26"); grad.addColorStop(1, "#020617");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = "#FFFFFF";
-      for (const s of STARS) { ctx.globalAlpha = s.a; ctx.beginPath(); ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2); ctx.fill(); }
+      for (let i = 0; i < STARS.length; i++) {
+        const s = STARS[i];
+        const tw = 0.72 + 0.28 * Math.sin(animTick * 1.9 + i * 1.7);
+        ctx.globalAlpha = s.a * tw;
+        ctx.beginPath(); ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2); ctx.fill();
+      }
       ctx.globalAlpha = 1;
     }
 
@@ -398,41 +440,96 @@
       const cx = w / 2, cy = h / 2;
       if (solarPlaying) solarTime += 0.012 * solarSpeed;
 
-      // Glowing Sun
+      // Korona & bola Matahari beranimasi lembut
       const sunR = 32 * scale;
-      const sg = sctx.createRadialGradient(cx, cy, sunR * 0.2, cx, cy, sunR * 1.9);
-      sg.addColorStop(0, "#FEF08A"); sg.addColorStop(0.45, "#F59E0B"); sg.addColorStop(1, "rgba(245,158,11,0)");
-      sctx.fillStyle = sg; sctx.beginPath(); sctx.arc(cx, cy, sunR * 1.9, 0, Math.PI * 2); sctx.fill();
-      sctx.fillStyle = "#FACC15"; sctx.beginPath(); sctx.arc(cx, cy, sunR * 0.78, 0, Math.PI * 2); sctx.fill();
+      const pulse = 1 + 0.045 * Math.sin(animTick * 2.4);
+      const sg = sctx.createRadialGradient(cx, cy, sunR * 0.15, cx, cy, sunR * 2.25 * pulse);
+      sg.addColorStop(0, "rgba(254,249,195,0.95)");
+      sg.addColorStop(0.32, "rgba(250,204,21,0.72)");
+      sg.addColorStop(0.55, "rgba(245,158,11,0.28)");
+      sg.addColorStop(1, "rgba(245,158,11,0)");
+      sctx.fillStyle = sg; sctx.beginPath(); sctx.arc(cx, cy, sunR * 2.25 * pulse, 0, Math.PI * 2); sctx.fill();
+      const sCore = sctx.createRadialGradient(cx - sunR * 0.18, cy - sunR * 0.18, sunR * 0.06, cx, cy, sunR * 0.8);
+      sCore.addColorStop(0, "#FEF9C3"); sCore.addColorStop(0.55, "#FACC15"); sCore.addColorStop(1, "#EA580C");
+      sctx.fillStyle = sCore; sctx.beginPath(); sctx.arc(cx, cy, sunR * 0.8, 0, Math.PI * 2); sctx.fill();
+
+      // Sabuk Asteroid di antara Mars & Jupiter
+      sctx.fillStyle = "#CBD5E1";
+      for (const ast of ASTEROIDS) {
+        const aa = ast.a + solarTime * 0.28;
+        const ar = ast.r * scale;
+        sctx.globalAlpha = ast.al;
+        sctx.beginPath(); sctx.arc(cx + Math.cos(aa) * ar, cy + Math.sin(aa) * ar, ast.s * Math.max(0.75, scale), 0, Math.PI * 2); sctx.fill();
+      }
+      sctx.globalAlpha = 1;
 
       planetHits = [];
       for (const p of PLANETS) {
         const orb = p.orbit * scale;
-        sctx.strokeStyle = p.id === selectedPlanetId ? "rgba(56,189,248,0.65)" : "rgba(148,163,184,0.2)";
-        sctx.lineWidth = p.id === selectedPlanetId ? 1.8 : 1;
+        const isSel = p.id === selectedPlanetId;
+        sctx.strokeStyle = isSel ? "rgba(56,189,248,0.75)" : "rgba(148,163,184,0.2)";
+        sctx.lineWidth = isSel ? 1.8 : 1;
         sctx.beginPath(); sctx.arc(cx, cy, orb, 0, Math.PI * 2); sctx.stroke();
 
         const ang = solarTime * p.speed + p.order * 0.9;
         const px = cx + Math.cos(ang) * orb, py = cy + Math.sin(ang) * orb;
-        const pr = Math.max(5.5, p.r * scale * 1.15);
+        const pr = Math.max(5.8, p.r * scale * 1.18);
         planetHits.push({ id: p.id, x: px, y: py, r: Math.max(18, pr + 10) });
 
-        if (p.id === selectedPlanetId) {
+        if (isSel) {
           sctx.save();
           sctx.strokeStyle = "#38BDF8"; sctx.shadowColor = "#0284C7"; sctx.shadowBlur = 12;
           sctx.lineWidth = 2; sctx.setLineDash([4, 3]);
           sctx.beginPath(); sctx.arc(px, py, pr + 8, 0, Math.PI * 2); sctx.stroke();
           sctx.restore();
         }
+        // Cincin belakang Saturnus
         if (p.ring) {
           sctx.save(); sctx.translate(px, py); sctx.rotate(-0.32);
-          sctx.strokeStyle = "rgba(253, 230, 138, 0.85)"; sctx.lineWidth = Math.max(2, pr * 0.25);
-          sctx.beginPath(); sctx.ellipse(0, 0, pr * 1.85, pr * 0.55, 0, 0, Math.PI * 2); sctx.stroke();
+          sctx.strokeStyle = "rgba(253, 230, 138, 0.78)"; sctx.lineWidth = Math.max(2, pr * 0.24);
+          sctx.beginPath(); sctx.ellipse(0, 0, pr * 1.95, pr * 0.56, 0, Math.PI, Math.PI * 2); sctx.stroke();
+          sctx.strokeStyle = "rgba(217, 119, 6, 0.45)"; sctx.lineWidth = Math.max(1, pr * 0.12);
+          sctx.beginPath(); sctx.ellipse(0, 0, pr * 1.55, pr * 0.44, 0, Math.PI, Math.PI * 2); sctx.stroke();
           sctx.restore();
         }
-        const pg = sctx.createRadialGradient(px - pr * 0.3, py - pr * 0.3, pr * 0.1, px, py, pr);
-        pg.addColorStop(0, p.color); pg.addColorStop(1, p.color2);
+        // Bola planet dengan sisi terang menghadap Matahari
+        const lx = px - Math.cos(ang) * pr * 0.38, ly = py - Math.sin(ang) * pr * 0.38;
+        const pg = sctx.createRadialGradient(lx, ly, pr * 0.08, px, py, pr);
+        pg.addColorStop(0, p.color); pg.addColorStop(0.72, p.color2); pg.addColorStop(1, "#020617");
         sctx.fillStyle = pg; sctx.beginPath(); sctx.arc(px, py, pr, 0, Math.PI * 2); sctx.fill();
+
+        // Detail khas planet (sabuk awan Jupiter, atmosfer Bumi + Bulan mini)
+        if (p.id === "jupiter") {
+          sctx.save(); sctx.beginPath(); sctx.arc(px, py, pr, 0, Math.PI * 2); sctx.clip();
+          sctx.fillStyle = "rgba(255,237,213,0.28)"; sctx.fillRect(px - pr, py - pr * 0.42, pr * 2, pr * 0.18);
+          sctx.fillStyle = "rgba(154,52,18,0.34)"; sctx.fillRect(px - pr, py + pr * 0.05, pr * 2, pr * 0.22);
+          sctx.fillStyle = "rgba(194,65,12,0.72)"; sctx.beginPath(); sctx.ellipse(px + pr * 0.2, py + pr * 0.18, pr * 0.22, pr * 0.12, 0, 0, Math.PI * 2); sctx.fill();
+          sctx.restore();
+        } else if (p.id === "earth") {
+          sctx.save(); sctx.beginPath(); sctx.arc(px, py, pr, 0, Math.PI * 2); sctx.clip();
+          sctx.fillStyle = "rgba(34,197,94,0.68)";
+          sctx.beginPath(); sctx.arc(px - pr * 0.18, py - pr * 0.08, pr * 0.34, 0, Math.PI * 2); sctx.fill();
+          sctx.beginPath(); sctx.arc(px + pr * 0.32, py + pr * 0.22, pr * 0.25, 0, Math.PI * 2); sctx.fill();
+          sctx.fillStyle = "rgba(255,255,255,0.38)";
+          sctx.beginPath(); sctx.ellipse(px - pr * 0.05, py - pr * 0.35, pr * 0.42, pr * 0.12, 0.2, 0, Math.PI * 2); sctx.fill();
+          sctx.restore();
+          // Bulan mini mengorbit Bumi
+          const ma = solarTime * 6.5;
+          const mr = pr + 6.5 * Math.max(0.7, scale);
+          const mx = px + Math.cos(ma) * mr, my = py + Math.sin(ma) * mr;
+          sctx.fillStyle = "#E2E8F0"; sctx.beginPath(); sctx.arc(mx, my, Math.max(1.8, pr * 0.26), 0, Math.PI * 2); sctx.fill();
+        }
+        // Cincin depan Saturnus
+        if (p.ring) {
+          sctx.save(); sctx.translate(px, py); sctx.rotate(-0.32);
+          sctx.strokeStyle = "rgba(253, 230, 138, 0.9)"; sctx.lineWidth = Math.max(2, pr * 0.24);
+          sctx.beginPath(); sctx.ellipse(0, 0, pr * 1.95, pr * 0.56, 0, 0, Math.PI); sctx.stroke();
+          sctx.restore();
+        }
+        if (isSel) {
+          sctx.fillStyle = "#E0F2FE"; sctx.font = 'bold 10.5px "Plus Jakarta Sans", sans-serif'; sctx.textAlign = "center";
+          sctx.fillText(p.name, px, py - pr - 12);
+        }
       }
     }
     sCanvas.addEventListener("pointerdown", e => {
@@ -451,132 +548,291 @@
       ectx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ectx.clearRect(0, 0, w, h); drawStars(ectx, w, h);
 
-      // Sun rays from left
-      const sunGrad = ectx.createRadialGradient(0, h / 2, 10, 0, h / 2, w * 0.45);
-      sunGrad.addColorStop(0, "rgba(250,204,21,0.55)"); sunGrad.addColorStop(1, "rgba(250,204,21,0)");
-      ectx.fillStyle = sunGrad; ectx.fillRect(0, 0, w, h);
+      // Update animasi otomatis (rotasi Bumi & revolusi musim)
+      if (earthPlaying) {
+        earthHour = (earthHour + 0.045) % 24;
+        document.getElementById("hour-slider").value = String(Math.round(earthHour * 2) / 2);
+      }
+      if (seasonPlaying) {
+        earthMonth = ((earthMonth - 1 + 0.012) % 12) + 1;
+        document.getElementById("month-slider").value = String(Math.round(earthMonth));
+      }
+      const monthIdx = Math.max(1, Math.min(12, Math.round(earthMonth)));
+      earthCloudOffset = (earthCloudOffset + 0.0028) % 1;
 
       const cx = w * 0.56, cy = h * 0.5;
-      const r = Math.min(w, h) * 0.28;
-      // Earth axis 23.5 deg tilted toward sun in June, away in December
-      const tiltRad = Math.cos(((earthMonth - 6) / 12) * Math.PI * 2) * (23.5 * Math.PI / 180);
-      ectx.save(); ectx.translate(cx, cy); ectx.rotate(tiltRad);
-      // Axis line
-      ectx.strokeStyle = "rgba(250,204,21,0.7)"; ectx.lineWidth = 2; ectx.setLineDash([5, 4]);
-      ectx.beginPath(); ectx.moveTo(0, -r * 1.38); ectx.lineTo(0, r * 1.38); ectx.stroke(); ectx.setLineDash([]);
-      // Earth globe clipped so rotating Asia-Indonesia-Australia map stays inside the sphere
-      const eg = ectx.createRadialGradient(-r * 0.3, -r * 0.25, r * 0.1, 0, 0, r);
-      eg.addColorStop(0, "#38BDF8"); eg.addColorStop(0.55, "#0284C7"); eg.addColorStop(1, "#0C4A6E");
-      ectx.fillStyle = eg; ectx.beginPath(); ectx.arc(0, 0, r, 0, Math.PI * 2); ectx.fill();
+      const r = Math.min(w, h) * 0.30;
 
-      // Rotasi bujur (0 = Indonesia tepat di tengah depan saat pukul 12.00 menghadap kiri/Matahari)
-      const mapShift = Math.sin(((earthHour - 12) / 24) * Math.PI * 2) * (-r * 0.88);
-      const facingFront = Math.cos(((earthHour - 12) / 24) * Math.PI * 2);
-      const drawPoly = (pts, fill, stroke) => {
+      // Matahari realistis di tepi kiri + korona + berkas sinar sejajar menuju Bumi
+      const sunPulse = 1 + 0.03 * Math.sin(animTick * 2.1);
+      const sunGlow = ectx.createRadialGradient(-r * 0.25, cy, r * 0.2, -r * 0.1, cy, w * 0.62 * sunPulse);
+      sunGlow.addColorStop(0, "rgba(254,249,195,0.92)");
+      sunGlow.addColorStop(0.14, "rgba(250,204,21,0.52)");
+      sunGlow.addColorStop(0.35, "rgba(245,158,11,0.18)");
+      sunGlow.addColorStop(1, "rgba(245,158,11,0)");
+      ectx.fillStyle = sunGlow; ectx.fillRect(0, 0, w, h);
+
+      // Disk tepi Matahari di sisi kiri
+      const sunDiskR = Math.max(38, h * 0.24);
+      const sunCore = ectx.createRadialGradient(-sunDiskR * 0.62, cy, 4, -sunDiskR * 0.55, cy, sunDiskR);
+      sunCore.addColorStop(0, "#FFFFFF"); sunCore.addColorStop(0.45, "#FEF08A"); sunCore.addColorStop(0.85, "#F59E0B"); sunCore.addColorStop(1, "rgba(234,88,12,0)");
+      ectx.fillStyle = sunCore; ectx.beginPath(); ectx.arc(-sunDiskR * 0.55, cy, sunDiskR, 0, Math.PI * 2); ectx.fill();
+
+      // Berkas sinar sejajar Matahari -> Bumi (dengan panah arah)
+      const rayEnd = cx - r * 1.18;
+      if (rayEnd > 48) {
+        ectx.save();
+        ectx.strokeStyle = "rgba(254,240,138,0.28)"; ectx.lineWidth = 1.4;
+        [-0.72, -0.36, 0, 0.36, 0.72].forEach((f, idx) => {
+          const ry = cy + f * r;
+          const phase = ((animTick * 26 + idx * 14) % 44);
+          ectx.beginPath(); ectx.moveTo(22, ry); ectx.lineTo(rayEnd, ry); ectx.stroke();
+          // Titik cahaya melaju dari Matahari ke Bumi
+          const px = 22 + ((phase / 44) * Math.max(12, rayEnd - 22));
+          ectx.fillStyle = "rgba(254,249,195,0.75)";
+          ectx.beginPath(); ectx.arc(px, ry, 2, 0, Math.PI * 2); ectx.fill();
+          // Panah di ujung berkas
+          ectx.fillStyle = "rgba(254,240,138,0.52)";
+          ectx.beginPath(); ectx.moveTo(rayEnd + 5, ry); ectx.lineTo(rayEnd - 3, ry - 3); ectx.lineTo(rayEnd - 3, ry + 3); ectx.closePath(); ectx.fill();
+        });
+        ectx.fillStyle = "rgba(254,249,195,0.8)"; ectx.font = 'bold 9.5px "Inter", sans-serif'; ectx.textAlign = "left";
+        ectx.fillText("Sinar Matahari", 14, cy - r * 0.92);
+        ectx.restore();
+      }
+
+      // Halo atmosfer biru lembut di luar bola Bumi (Fresnel outer glow)
+      const atmo = ectx.createRadialGradient(cx, cy, r * 0.94, cx, cy, r * 1.24);
+      atmo.addColorStop(0, "rgba(56,189,248,0.52)");
+      atmo.addColorStop(0.45, "rgba(14,165,233,0.18)");
+      atmo.addColorStop(1, "rgba(14,165,233,0)");
+      ectx.fillStyle = atmo; ectx.beginPath(); ectx.arc(cx, cy, r * 1.24, 0, Math.PI * 2); ectx.fill();
+
+      // Kemiringan sumbu Bumi 23,5° (Juni miring ke Matahari, Desember menjauh)
+      const tiltRad = Math.cos(((earthMonth - 6) / 12) * Math.PI * 2) * (23.5 * Math.PI / 180);
+
+      // Rotasi bujur (pukul 12.00 = Indonesia menghadap lurus Matahari di sisi kiri;
+      // untuk keterbacaan visual bola 3D, kita tampilkan kepulauan Indonesia di depan saat siang & memutar mulus 360°)
+      const lonRad = ((earthHour - 12) / 24) * Math.PI * 2;
+      const mapShift = Math.sin(lonRad) * (-r * 0.92);
+      const facingFront = Math.cos(lonRad);
+      const drawPoly = (pts, fill, stroke, lw = 0.8) => {
         ectx.beginPath();
         pts.forEach(([x, y], i) => {
           const px = x * r, py = y * r;
           if (i === 0) ectx.moveTo(px, py); else ectx.lineTo(px, py);
         });
         ectx.closePath();
-        ectx.fillStyle = fill;
-        ectx.fill();
-        if (stroke) { ectx.strokeStyle = stroke; ectx.lineWidth = 0.8; ectx.stroke(); }
+        ectx.fillStyle = fill; ectx.fill();
+        if (stroke) { ectx.strokeStyle = stroke; ectx.lineWidth = lw; ectx.stroke(); }
       };
 
       ectx.save();
+      ectx.translate(cx, cy);
+      ectx.rotate(tiltRad);
+
+      // Garis sumbu rotasi Bumi 23,5° + Label U/S + panah putar Barat -> Timur
+      ectx.strokeStyle = "rgba(253,224,71,0.72)"; ectx.lineWidth = 1.8; ectx.setLineDash([5, 4]);
+      ectx.beginPath(); ectx.moveTo(0, -r * 1.38); ectx.lineTo(0, r * 1.38); ectx.stroke(); ectx.setLineDash([]);
+      ectx.fillStyle = "#FEF08A"; ectx.font = 'bold 10px "Plus Jakarta Sans", sans-serif'; ectx.textAlign = "center";
+      ectx.fillText("Kutub Utara (U)", 0, -r * 1.44);
+      ectx.fillText("Kutub Selatan (S)", 0, r * 1.50);
+
+      // Panah melengkung arah rotasi (Barat → Timur) di sekitar Kutub Utara
+      ectx.save();
+      ectx.strokeStyle = "rgba(125,211,252,0.85)"; ectx.lineWidth = 1.7;
+      ectx.beginPath(); ectx.ellipse(0, -r * 1.15, r * 0.28, r * 0.08, 0, Math.PI * 0.15, Math.PI * 1.1); ectx.stroke();
+      ectx.fillStyle = "#7DD3FC";
+      ectx.beginPath(); ectx.moveTo(r * 0.25, -r * 1.11); ectx.lineTo(r * 0.17, -r * 1.16); ectx.lineTo(r * 0.21, -r * 1.05); ectx.closePath(); ectx.fill();
+      ectx.restore();
+
+      // Bola samudra Bumi dengan gradasi kedalaman 3D
+      const eg = ectx.createRadialGradient(-r * 0.34, -r * 0.24, r * 0.08, 0, 0, r);
+      eg.addColorStop(0, "#38BDF8");
+      eg.addColorStop(0.38, "#0284C7");
+      eg.addColorStop(0.78, "#0369A1");
+      eg.addColorStop(1, "#082F49");
+      ectx.fillStyle = eg; ectx.beginPath(); ectx.arc(0, 0, r, 0, Math.PI * 2); ectx.fill();
+
+      // Klip isi permukaan bola Bumi
+      ectx.save();
       ectx.beginPath(); ectx.arc(0, 0, r, 0, Math.PI * 2); ectx.clip();
 
-      // Garis lintang & Garis Khatulistiwa (0°)
-      ectx.strokeStyle = "rgba(186,230,253,0.22)"; ectx.lineWidth = 1;
-      [-0.45, 0.45].forEach(lat => {
+      // Garis lintang & bujur tipis agar efek bola 3D terasa nyata
+      ectx.strokeStyle = "rgba(186,230,253,0.16)"; ectx.lineWidth = 0.9;
+      [-0.55, -0.28, 0.28, 0.55].forEach(lat => {
         ectx.beginPath(); ectx.moveTo(-r, lat * r); ectx.lineTo(r, lat * r); ectx.stroke();
       });
-      ectx.strokeStyle = "rgba(253,224,71,0.55)"; ectx.lineWidth = 1.2; ectx.setLineDash([4, 3]);
+      // Garis Khatulistiwa 0°
+      ectx.strokeStyle = "rgba(253,224,71,0.62)"; ectx.lineWidth = 1.3; ectx.setLineDash([4, 3]);
       ectx.beginPath(); ectx.moveTo(-r, 0); ectx.lineTo(r, 0); ectx.stroke(); ectx.setLineDash([]);
 
-      // Translasi peta Asia–Indonesia–Australia sesuai putaran rotasi Bumi
-      if (facingFront > -0.35) {
+      // Translasi & skala proyeksi peta Asia–Indonesia–Australia sesuai putaran rotasi Bumi
+      let pinLocalX = 0, pinLocalY = 0;
+      const sx = Math.max(0.28, 0.38 + 0.62 * Math.max(0, facingFront));
+      if (facingFront > -0.45) {
         ectx.save();
         ectx.translate(mapShift, 0);
-        ectx.scale(Math.max(0.35, 0.5 + 0.5 * Math.max(0, facingFront)), 1);
+        ectx.scale(sx, 1);
 
         // Asia Tenggara daratan (Semenanjung Malaya, Indochina, Thailand)
-        drawPoly([[-0.66, -0.78], [-0.26, -0.82], [-0.14, -0.62], [-0.26, -0.44], [-0.36, -0.28], [-0.46, -0.16], [-0.54, -0.22], [-0.52, -0.42], [-0.66, -0.58]], "#15803D");
-        // Filipina (ringkas di timur laut Kalimantan)
-        drawPoly([[0.04, -0.52], [0.14, -0.54], [0.17, -0.36], [0.09, -0.32], [0.03, -0.42]], "#16A34A");
-        // Sumatra (memanjang miring barat laut -> tenggara, tepat di garis Khatulistiwa)
-        drawPoly([[-0.64, -0.16], [-0.56, -0.18], [-0.42, -0.02], [-0.34, 0.12], [-0.40, 0.15], [-0.52, 0.01]], "#22C55E", "#86EFAC");
-        // Jawa (memanjang horizontal di selatan Sumatra/Kalimantan)
-        drawPoly([[-0.35, 0.17], [-0.08, 0.18], [-0.02, 0.22], [-0.32, 0.22]], "#22C55E", "#86EFAC");
-        // Bali & Nusa Tenggara (deretan pulau ke timur Jawa)
+        drawPoly([[-0.66, -0.78], [-0.26, -0.82], [-0.14, -0.62], [-0.26, -0.44], [-0.36, -0.28], [-0.46, -0.16], [-0.54, -0.22], [-0.52, -0.42], [-0.66, -0.58]], "#15803D", "rgba(134,239,172,0.35)", 0.6);
+        // Filipina
+        drawPoly([[0.04, -0.52], [0.14, -0.54], [0.17, -0.36], [0.09, -0.32], [0.03, -0.42]], "#16A34A", "rgba(134,239,172,0.45)", 0.5);
+        // Sumatra
+        drawPoly([[-0.64, -0.16], [-0.56, -0.18], [-0.42, -0.02], [-0.34, 0.12], [-0.40, 0.15], [-0.52, 0.01]], "#22C55E", "#86EFAC", 0.7);
+        // Jawa
+        drawPoly([[-0.35, 0.17], [-0.08, 0.18], [-0.02, 0.22], [-0.32, 0.22]], "#22C55E", "#86EFAC", 0.7);
+        // Bali & Nusa Tenggara
         drawPoly([[0.01, 0.20], [0.08, 0.19], [0.08, 0.23], [0.01, 0.23]], "#4ADE80");
         drawPoly([[0.11, 0.20], [0.20, 0.19], [0.20, 0.23], [0.11, 0.23]], "#4ADE80");
         drawPoly([[0.23, 0.19], [0.31, 0.18], [0.30, 0.22], [0.23, 0.22]], "#4ADE80");
-        // Kalimantan / Borneo (besar di tengah, dilewati Khatulistiwa)
-        drawPoly([[-0.31, -0.24], [-0.14, -0.30], [-0.04, -0.18], [-0.06, -0.01], [-0.16, 0.08], [-0.30, 0.03], [-0.34, -0.10]], "#22C55E", "#86EFAC");
-        // Sulawesi (bentuk huruf K khas!)
-        drawPoly([[0.01, -0.14], [0.13, -0.16], [0.11, -0.10], [0.04, -0.08], [0.10, -0.01], [0.04, 0.02], [0.09, 0.12], [0.04, 0.14], [0.00, 0.04], [-0.02, 0.12], [-0.06, 0.09], [-0.02, -0.02], [-0.01, -0.10]], "#4ADE80", "#86EFAC");
+        // Kalimantan / Borneo
+        drawPoly([[-0.31, -0.24], [-0.14, -0.30], [-0.04, -0.18], [-0.06, -0.01], [-0.16, 0.08], [-0.30, 0.03], [-0.34, -0.10]], "#22C55E", "#86EFAC", 0.7);
+        // Sulawesi (huruf K khas)
+        drawPoly([[0.01, -0.14], [0.13, -0.16], [0.11, -0.10], [0.04, -0.08], [0.10, -0.01], [0.04, 0.02], [0.09, 0.12], [0.04, 0.14], [0.00, 0.04], [-0.02, 0.12], [-0.06, 0.09], [-0.02, -0.02], [-0.01, -0.10]], "#4ADE80", "#86EFAC", 0.65);
         // Maluku
         drawPoly([[0.16, -0.07], [0.22, -0.09], [0.23, -0.02], [0.17, 0.00]], "#4ADE80");
         drawPoly([[0.19, 0.03], [0.27, 0.02], [0.27, 0.07], [0.19, 0.07]], "#4ADE80");
-        // Papua (kepala burung khas di barat, memanjang ke timur)
-        drawPoly([[0.27, -0.03], [0.36, -0.06], [0.43, -0.01], [0.64, 0.02], [0.70, 0.12], [0.58, 0.14], [0.44, 0.10], [0.35, 0.06], [0.28, 0.04]], "#22C55E", "#86EFAC");
-        // Australia di selatan Indonesia (konteks geografis)
-        drawPoly([[-0.08, 0.34], [0.22, 0.30], [0.46, 0.36], [0.56, 0.62], [0.34, 0.80], [0.04, 0.72], [-0.14, 0.56]], "#D97706");
+        // Papua
+        drawPoly([[0.27, -0.03], [0.36, -0.06], [0.43, -0.01], [0.64, 0.02], [0.70, 0.12], [0.58, 0.14], [0.44, 0.10], [0.35, 0.06], [0.28, 0.04]], "#22C55E", "#86EFAC", 0.7);
+        // Australia
+        drawPoly([[-0.08, 0.34], [0.22, 0.30], [0.46, 0.36], [0.56, 0.62], [0.34, 0.80], [0.04, 0.72], [-0.14, 0.56]], "#D97706", "rgba(253,230,138,0.4)", 0.6);
 
-        // Garis batas zona waktu WIB | WITA | WIT melintasi kepulauan Indonesia
-        ectx.strokeStyle = "rgba(255,255,255,0.48)"; ectx.lineWidth = 0.9; ectx.setLineDash([2, 2]);
+        // Garis batas zona waktu WIB | WITA | WIT
+        ectx.strokeStyle = "rgba(255,255,255,0.42)"; ectx.lineWidth = 0.85; ectx.setLineDash([2, 2]);
         [-0.02, 0.22].forEach(lon => {
           ectx.beginPath(); ectx.moveTo(lon * r, -0.28 * r); ectx.lineTo(lon * r, 0.28 * r); ectx.stroke();
         });
         ectx.setLineDash([]);
-        if (r >= 62) {
+        if (r >= 62 && facingFront > 0.08) {
           ectx.fillStyle = "rgba(254,249,195,0.92)"; ectx.font = `bold ${Math.max(8, Math.round(r * 0.095))}px "JetBrains Mono", monospace`; ectx.textAlign = "center";
           ectx.fillText("WIB", -0.24 * r, 0.31 * r);
           ectx.fillText("WITA", 0.10 * r, 0.31 * r);
           ectx.fillText("WIT", 0.44 * r, 0.23 * r);
         }
 
-        // Penanda kecil pulau Indonesia (di atas Kalimantan/Jawa)
+        // Lampu kota emas lembut (hanya bersinar di area yang masuk sisi malam!)
+        for (const [lx, ly] of CITY_LIGHTS) {
+          const gx = mapShift + lx * r * sx;
+          if (gx > r * 0.02) {
+            const alpha = Math.min(0.9, (gx / (r * 0.35)) * 0.85);
+            ectx.fillStyle = `rgba(253,224,71,${alpha.toFixed(2)})`;
+            ectx.beginPath(); ectx.arc(lx * r, ly * r, 1.5, 0, Math.PI * 2); ectx.fill();
+          }
+        }
+
+        // Pin Indonesia (tengah kepulauan)
+        pinLocalX = mapShift + (-0.08 * r) * sx;
+        pinLocalY = 0.03 * r;
         ectx.fillStyle = "#F59E0B"; ectx.strokeStyle = "#FFFFFF"; ectx.lineWidth = 1.6;
-        ectx.beginPath(); ectx.arc(-0.08 * r, 0.03 * r, 5, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
+        ectx.beginPath(); ectx.arc(-0.08 * r, 0.03 * r, 4.6, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
         ectx.restore();
       } else {
-        // Sisi belahan Bumi sebaliknya (benua lain sekadar tekstur halus)
-        drawPoly([[-0.45, -0.45], [-0.15, -0.50], [-0.08, -0.10], [-0.25, 0.30], [-0.42, 0.12]], "#16A34A");
-        drawPoly([[0.18, -0.32], [0.50, -0.28], [0.52, 0.15], [0.30, 0.45], [0.16, 0.18]], "#15803D");
+        // Sisi belahan Bumi sebaliknya (Amerika/Afrika disederhanakan)
+        ectx.save();
+        ectx.translate(Math.sin(lonRad + Math.PI) * (-r * 0.65), 0);
+        drawPoly([[-0.48, -0.52], [-0.14, -0.56], [-0.08, -0.10], [-0.26, 0.34], [-0.46, 0.14]], "#16A34A", "rgba(134,239,172,0.3)", 0.6);
+        drawPoly([[0.18, -0.34], [0.52, -0.30], [0.54, 0.16], [0.30, 0.48], [0.15, 0.20]], "#15803D", "rgba(134,239,172,0.3)", 0.6);
+        ectx.restore();
       }
 
-      // Garis tepi bening atmosfer Bumi
+      // Lapisan awan atmosfer putih lembut (seperti sapuan awan satelit asli)
+      ectx.save();
+      const cloudShift = (earthCloudOffset * 2 - 1) * r * 1.1;
+      [
+        [-0.35, -0.56, 0.44, 0.085, 0.12],
+        [0.24, -0.34, 0.38, 0.075, -0.1],
+        [-0.58, 0.08, 0.32, 0.065, 0.18],
+        [0.32, 0.36, 0.46, 0.09, -0.08],
+        [-0.12, 0.58, 0.40, 0.075, 0.1],
+        [0.08, -0.05, 0.30, 0.06, -0.16]
+      ].forEach(([cxp, cyp, rxp, ryp, rot]) => {
+        const px = ((cxp * r + cloudShift + r * 2.2) % (r * 2.2)) - r * 1.1;
+        ectx.save();
+        ectx.translate(px, cyp * r);
+        ectx.rotate(rot);
+        ectx.scale(1, ryp / rxp);
+        const cg = ectx.createRadialGradient(0, 0, rxp * r * 0.1, 0, 0, rxp * r);
+        cg.addColorStop(0, "rgba(255,255,255,0.28)");
+        cg.addColorStop(0.6, "rgba(241,245,249,0.14)");
+        cg.addColorStop(1, "rgba(255,255,255,0)");
+        ectx.fillStyle = cg;
+        ectx.beginPath(); ectx.arc(0, 0, rxp * r, 0, Math.PI * 2); ectx.fill();
+        ectx.restore();
+      });
       ectx.restore();
-      ectx.strokeStyle = "rgba(125,211,252,0.55)"; ectx.lineWidth = 1.8;
+
+      // Lapisan es Kutub Utara & Kutub Selatan
+      const iceN = ectx.createLinearGradient(0, -r, 0, -r * 0.72);
+      iceN.addColorStop(0, "rgba(240,249,255,0.92)"); iceN.addColorStop(1, "rgba(240,249,255,0)");
+      ectx.fillStyle = iceN; ectx.beginPath(); ectx.arc(0, 0, r, 0, Math.PI * 2); ectx.fill();
+      const iceS = ectx.createLinearGradient(0, r * 0.74, 0, r);
+      iceS.addColorStop(0, "rgba(240,249,255,0)"); iceS.addColorStop(1, "rgba(240,249,255,0.9)");
+      ectx.fillStyle = iceS; ectx.beginPath(); ectx.arc(0, 0, r, 0, Math.PI * 2); ectx.fill();
+
+      // Kilau specular sinar Matahari pada samudra di sisi siang
+      const glint = ectx.createRadialGradient(-r * 0.42, -r * 0.22, 2, -r * 0.36, -r * 0.16, r * 0.52);
+      glint.addColorStop(0, "rgba(255,255,255,0.34)"); glint.addColorStop(1, "rgba(255,255,255,0)");
+      ectx.fillStyle = glint; ectx.beginPath(); ectx.arc(0, 0, r, 0, Math.PI * 2); ectx.fill();
+
+      // Rim highlight atmosfer tipis di tepi sisi siang
+      ectx.restore();
+      ectx.strokeStyle = "rgba(125,211,252,0.68)"; ectx.lineWidth = 2;
       ectx.beginPath(); ectx.arc(0, 0, r, 0, Math.PI * 2); ectx.stroke();
+
+      // Simpan posisi layar pin Indonesia sebelum pop transformasi tilt
+      const pinScreenX = cx + (pinLocalX * Math.cos(tiltRad) - pinLocalY * Math.sin(tiltRad));
+      const pinScreenY = cy + (pinLocalX * Math.sin(tiltRad) + pinLocalY * Math.cos(tiltRad));
       ectx.restore();
 
-      // Night shadow half (right side always away from Sun on left)
-      ectx.save(); ectx.beginPath(); ectx.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2); ectx.fillStyle = "rgba(2, 6, 23, 0.62)"; ectx.fill(); ectx.restore();
+      // Bayangan malam & terminator lembut (semburat senja tipis jingga di perbatasan siang–malam!)
+      ectx.save();
+      ectx.beginPath(); ectx.arc(cx, cy, r, 0, Math.PI * 2); ectx.clip();
+      const term = ectx.createLinearGradient(cx - r * 0.28, cy, cx + r * 0.48, cy);
+      term.addColorStop(0, "rgba(2,6,23,0)");
+      term.addColorStop(0.28, "rgba(249,115,22,0.14)");
+      term.addColorStop(0.52, "rgba(15,23,42,0.52)");
+      term.addColorStop(1, "rgba(2,6,23,0.78)");
+      ectx.fillStyle = term; ectx.fillRect(cx - r, cy - r, r * 2, r * 2);
+      ectx.restore();
 
-      // Label Indonesia mengikuti posisi rotasi kepulauan di bola Bumi
-      const hAng = Math.PI + ((earthHour - 12) / 24) * Math.PI * 2;
-      const pinX = cx + Math.cos(hAng) * (r * 0.62), pinY = cy - r * 0.34;
-      ectx.fillStyle = "#FEF08A"; ectx.font = 'bold 11px "Plus Jakarta Sans", sans-serif'; ectx.textAlign = "center";
-      ectx.fillText(facingFront > -0.15 ? "Indonesia" : "Indonesia (sisi malam)", pinX, pinY);
-      ectx.fillStyle = "rgba(253,224,71,0.85)"; ectx.font = 'bold 9.5px "Inter", sans-serif';
-      ectx.fillText("Khatulistiwa 0°", cx, cy + r + 14);
+      // Label Indonesia akurat mengikuti pin di bola Bumi (dengan bayangan gelap tipis agar terbaca)
+      ectx.save();
+      ectx.font = 'bold 10.5px "Plus Jakarta Sans", sans-serif'; ectx.textAlign = "center";
+      ectx.shadowColor = "rgba(2,6,23,0.9)"; ectx.shadowBlur = 6;
+      ectx.fillStyle = "#FEF08A";
+      if (facingFront > -0.35) {
+        const clampedX = Math.max(cx - r * 0.85, Math.min(cx + r * 0.85, pinScreenX));
+        ectx.fillText(earthHour >= 6 && earthHour <= 18 ? "Indonesia (Siang)" : "Indonesia (Malam)", clampedX, pinScreenY - 18);
+      } else {
+        ectx.fillText("Indonesia (sisi malam)", cx + r * 0.35, cy - r * 0.2);
+      }
+      ectx.restore();
+      // Label Khatulistiwa 0° diletakkan di kanan garis khatulistiwa agar tidak bertabrakan dengan Kutub Selatan (S)
+      ectx.fillStyle = "rgba(253,224,71,0.88)"; ectx.font = 'bold 9.5px "Inter", sans-serif';
+      const eqRightX = cx + Math.cos(tiltRad) * (r + 8);
+      const eqRightY = cy + Math.sin(tiltRad) * (r + 8) + 3;
+      if (eqRightX + 74 < w) {
+        ectx.textAlign = "left";
+        ectx.fillText("Khatulistiwa 0°", eqRightX, eqRightY);
+      } else {
+        ectx.textAlign = "center";
+        ectx.fillText("Khatulistiwa 0°", cx + r * 0.65, cy + r * 0.92);
+      }
 
       const isDay = earthHour >= 6 && earthHour <= 18;
-      const hrStr = `${String(Math.floor(earthHour)).padStart(2, "0")}.${earthHour % 1 ? "30" : "00"} WIB`;
+      const half = (earthHour % 1) >= 0.25 && (earthHour % 1) < 0.75 ? "30" : "00";
+      const hrStr = `${String(Math.floor(earthHour) % 24).padStart(2, "0")}.${half} WIB`;
       document.getElementById("earth-status").textContent = `Indonesia: ${isDay ? "Siang" : "Malam"} (${hrStr})`;
       document.getElementById("hour-val").textContent = hrStr;
-      document.getElementById("month-val").textContent = MONTHS[earthMonth];
-      document.getElementById("season-status").textContent = `Bulan: ${MONTHS[earthMonth]}`;
-      const northSeason = [12, 1, 2].includes(earthMonth) ? "Dingin" : [3, 4, 5].includes(earthMonth) ? "Semi" : [6, 7, 8].includes(earthMonth) ? "Panas" : "Gugur";
+      document.getElementById("month-val").textContent = MONTHS[monthIdx];
+      document.getElementById("season-status").textContent = `Bulan: ${MONTHS[monthIdx]}`;
+      const northSeason = [12, 1, 2].includes(monthIdx) ? "Dingin" : [3, 4, 5].includes(monthIdx) ? "Semi" : [6, 7, 8].includes(monthIdx) ? "Panas" : "Gugur";
       const southSeason = northSeason === "Panas" ? "Dingin" : northSeason === "Dingin" ? "Panas" : northSeason === "Semi" ? "Gugur" : "Semi";
       const wib = Math.floor(earthHour) % 24;
       const wita = (wib + 1) % 24;
       const wit = (wib + 2) % 24;
-      const fmt = (h) => `${String(h).padStart(2, "0")}.${earthHour % 1 ? "30" : "00"}`;
+      const fmt = (h) => `${String(h).padStart(2, "0")}.${half}`;
       document.getElementById("earth-readout").innerHTML = `
         <div class="rounded-xl bg-blue-50 border border-blue-200 p-2.5"><strong>Waktu Indonesia:</strong> ${hrStr} (${isDay ? "Menghadap Matahari" : "Membelakangi Matahari"})</div>
         <div class="rounded-xl bg-sky-50 border border-sky-200 p-2.5 font-mono text-[11px]"><strong>Zona Waktu:</strong> WIB ${fmt(wib)} · WITA ${fmt(wita)} · WIT ${fmt(wit)}</div>
@@ -593,23 +849,41 @@
       mctx.clearRect(0, 0, w, h); drawStars(mctx, w, h);
 
       // Sun light glow from left
-      const sg = mctx.createRadialGradient(0, h / 2, 10, 0, h / 2, w * 0.42);
-      sg.addColorStop(0, "rgba(250,204,21,0.52)"); sg.addColorStop(1, "rgba(250,204,21,0)");
+      if (moonPlaying) {
+        moonAngle = (moonAngle + 0.45) % 360;
+        document.getElementById("moon-slider").value = String(Math.round(moonAngle));
+      }
+      const sg = mctx.createRadialGradient(0, h / 2, 10, 0, h / 2, w * 0.48);
+      sg.addColorStop(0, "rgba(254,249,195,0.85)"); sg.addColorStop(0.28, "rgba(250,204,21,0.4)"); sg.addColorStop(1, "rgba(250,204,21,0)");
       mctx.fillStyle = sg; mctx.fillRect(0, 0, w, h);
 
       const cx = w * 0.56, cy = h * 0.5;
       const orbR = Math.min(w * 0.34, h * 0.38);
-      mctx.strokeStyle = "rgba(148,163,184,0.32)"; mctx.setLineDash([4, 4]);
+      mctx.strokeStyle = "rgba(148,163,184,0.34)"; mctx.setLineDash([4, 4]);
       mctx.beginPath(); mctx.arc(cx, cy, orbR, 0, Math.PI * 2); mctx.stroke(); mctx.setLineDash([]);
 
-      // Earth shadow cone to the right
-      mctx.fillStyle = "rgba(15, 23, 42, 0.55)";
-      mctx.beginPath(); mctx.moveTo(cx, cy - 22); mctx.lineTo(w, cy - 10); mctx.lineTo(w, cy + 10); mctx.lineTo(cx, cy + 22); mctx.closePath(); mctx.fill();
+      // Bayangan Penumbra & Umbra Bumi ke kanan
+      mctx.fillStyle = "rgba(15, 23, 42, 0.28)";
+      mctx.beginPath(); mctx.moveTo(cx, cy - 26); mctx.lineTo(w, cy - 48); mctx.lineTo(w, cy + 48); mctx.lineTo(cx, cy + 26); mctx.closePath(); mctx.fill();
+      mctx.fillStyle = "rgba(2, 6, 23, 0.62)";
+      mctx.beginPath(); mctx.moveTo(cx, cy - 22); mctx.lineTo(w, cy - 8); mctx.lineTo(w, cy + 8); mctx.lineTo(cx, cy + 22); mctx.closePath(); mctx.fill();
 
-      // Earth
-      const eg = mctx.createRadialGradient(cx - 8, cy - 8, 3, cx, cy, 24);
-      eg.addColorStop(0, "#38BDF8"); eg.addColorStop(1, "#0C4A6E");
-      mctx.fillStyle = eg; mctx.beginPath(); mctx.arc(cx, cy, 24, 0, Math.PI * 2); mctx.fill();
+      // Bumi mini realistis (atmosfer + benua + awan + sisi malam)
+      const er = 26;
+      const ea = mctx.createRadialGradient(cx, cy, er * 0.9, cx, cy, er * 1.32);
+      ea.addColorStop(0, "rgba(56,189,248,0.45)"); ea.addColorStop(1, "rgba(56,189,248,0)");
+      mctx.fillStyle = ea; mctx.beginPath(); mctx.arc(cx, cy, er * 1.32, 0, Math.PI * 2); mctx.fill();
+      const eg = mctx.createRadialGradient(cx - 10, cy - 8, 3, cx, cy, er);
+      eg.addColorStop(0, "#38BDF8"); eg.addColorStop(0.65, "#0284C7"); eg.addColorStop(1, "#082F49");
+      mctx.fillStyle = eg; mctx.beginPath(); mctx.arc(cx, cy, er, 0, Math.PI * 2); mctx.fill();
+      mctx.save(); mctx.beginPath(); mctx.arc(cx, cy, er, 0, Math.PI * 2); mctx.clip();
+      mctx.fillStyle = "rgba(34,197,94,0.75)";
+      mctx.beginPath(); mctx.ellipse(cx - 7, cy - 4, 8, 5, 0.3, 0, Math.PI * 2); mctx.fill();
+      mctx.beginPath(); mctx.ellipse(cx + 8, cy + 7, 7, 4.5, -0.2, 0, Math.PI * 2); mctx.fill();
+      mctx.fillStyle = "rgba(255,255,255,0.34)";
+      mctx.beginPath(); mctx.ellipse(cx - 4, cy - 12, 10, 2.8, 0.15, 0, Math.PI * 2); mctx.fill();
+      mctx.fillStyle = "rgba(2,6,23,0.62)"; mctx.fillRect(cx, cy - er, er, er * 2);
+      mctx.restore();
 
       // Moon (0 deg = left between Sun & Earth)
       const rad = Math.PI + (moonAngle * Math.PI) / 180;
@@ -629,30 +903,64 @@
         mctx.fill();
       }
 
-      mctx.fillStyle = lunarEc ? "#DC2626" : "#E2E8F0";
+      const mr = 13;
+      const mg = mctx.createRadialGradient(mx - 4, my - 3, 2, mx, my, mr);
+      if (lunarEc) { mg.addColorStop(0, "#F87171"); mg.addColorStop(0.6, "#B91C1C"); mg.addColorStop(1, "#450A0A"); }
+      else { mg.addColorStop(0, "#F8FAFC"); mg.addColorStop(0.7, "#CBD5E1"); mg.addColorStop(1, "#475569"); }
+      mctx.save();
       mctx.shadowColor = solarEc ? "#F59E0B" : lunarEc ? "#EF4444" : "#BAE6FD";
       mctx.shadowBlur = solarEc || lunarEc ? 16 : 8;
-      mctx.beginPath(); mctx.arc(mx, my, 12, 0, Math.PI * 2); mctx.fill(); mctx.shadowBlur = 0;
+      mctx.fillStyle = mg; mctx.beginPath(); mctx.arc(mx, my, mr, 0, Math.PI * 2); mctx.fill();
+      mctx.restore();
+      // Kawah halus pada Bulan orbit
+      mctx.save(); mctx.beginPath(); mctx.arc(mx, my, mr, 0, Math.PI * 2); mctx.clip();
+      mctx.fillStyle = lunarEc ? "rgba(69,10,10,0.4)" : "rgba(71,85,105,0.38)";
+      MOON_CRATERS.slice(0, 5).forEach(([cxp, cyp, rxp, ryp]) => {
+        mctx.beginPath(); mctx.ellipse(mx + cxp * mr, my + cyp * mr, rxp * mr, ryp * mr, 0, 0, Math.PI * 2); mctx.fill();
+      });
+      mctx.restore();
 
-      // Moon phase preview from Earth
+      // Moon phase preview from Earth (dengan tekstur kawah & maria!)
       mvctx.clearRect(0, 0, 160, 160);
-      mvctx.fillStyle = lunarEc ? "#7F1D1D" : "#E2E8F0";
+      const mvg = mvctx.createRadialGradient(64, 62, 10, 80, 80, 58);
+      if (lunarEc) { mvg.addColorStop(0, "#EF4444"); mvg.addColorStop(0.65, "#991B1B"); mvg.addColorStop(1, "#450A0A"); }
+      else { mvg.addColorStop(0, "#F8FAFC"); mvg.addColorStop(0.68, "#CBD5E1"); mvg.addColorStop(1, "#64748B"); }
+      mvctx.fillStyle = mvg;
       mvctx.beginPath(); mvctx.arc(80, 80, 56, 0, Math.PI * 2); mvctx.fill();
+      mvctx.save(); mvctx.beginPath(); mvctx.arc(80, 80, 56, 0, Math.PI * 2); mvctx.clip();
+      // Kawah & maria lembut dengan radial gradient agar tampak seperti foto teleskop
+      MOON_CRATERS.forEach(([cxp, cyp, rxp, ryp]) => {
+        const kx = 80 + cxp * 56, ky = 80 + cyp * 56, kr = Math.max(rxp, ryp) * 58;
+        const kg = mvctx.createRadialGradient(kx - kr * 0.18, ky - kr * 0.18, kr * 0.08, kx, ky, kr);
+        if (lunarEc) {
+          kg.addColorStop(0, "rgba(69,10,10,0.45)");
+          kg.addColorStop(0.7, "rgba(127,29,29,0.22)");
+          kg.addColorStop(1, "rgba(127,29,29,0)");
+        } else {
+          kg.addColorStop(0, "rgba(71,85,105,0.34)");
+          kg.addColorStop(0.7, "rgba(100,116,139,0.16)");
+          kg.addColorStop(1, "rgba(100,116,139,0)");
+        }
+        mvctx.fillStyle = kg;
+        mvctx.beginPath(); mvctx.arc(kx, ky, kr, 0, Math.PI * 2); mvctx.fill();
+      });
       const illum = (1 - Math.cos((moonAngle * Math.PI) / 180)) / 2;
       if (illum < 0.98) {
-        mvctx.fillStyle = "#0F172A";
+        mvctx.fillStyle = "rgba(4, 11, 31, 0.92)";
         mvctx.beginPath();
         mvctx.arc(80, 80, 56, Math.PI * 0.5, Math.PI * 1.5, moonAngle > 180);
         mvctx.ellipse(80, 80, Math.abs(56 * Math.cos((moonAngle * Math.PI) / 180)), 56, 0, Math.PI * 1.5, Math.PI * 0.5, illum > 0.5);
         mvctx.fill();
       }
+      mvctx.restore();
 
+      const roundedAng = Math.round(moonAngle) % 360;
       const phase = solarEc ? "Bulan Baru (Gerhana Matahari)" : lunarEc ? "Purnama (Gerhana Bulan)" :
-        moonAngle < 80 ? "Bulan Sabit Awal" : moonAngle <= 100 ? "Kuartal Awal (Separuh)" :
-        moonAngle < 170 ? "Cembung Awal" : moonAngle < 260 ? "Cembung Akhir" :
-        moonAngle <= 280 ? "Kuartal Akhir (Separuh)" : "Bulan Sabit Akhir";
+        roundedAng < 80 ? "Bulan Sabit Awal" : roundedAng <= 100 ? "Kuartal Awal (Separuh)" :
+        roundedAng < 170 ? "Cembung Awal" : roundedAng < 260 ? "Cembung Akhir" :
+        roundedAng <= 280 ? "Kuartal Akhir (Separuh)" : "Bulan Sabit Akhir";
       document.getElementById("moon-phase-name").textContent = phase;
-      document.getElementById("moon-angle-val").textContent = `${moonAngle}°`;
+      document.getElementById("moon-angle-val").textContent = `${roundedAng}°`;
       const eb = document.getElementById("eclipse-badge");
       eb.classList.toggle("hidden", !(solarEc || lunarEc));
       eb.classList.toggle("inline-flex", solarEc || lunarEc);
@@ -672,6 +980,7 @@
       }
     }
     function loop() {
+      animTick += 0.016;
       if (activeTab === "solar") drawSolar();
       else if (activeTab === "earth") drawEarth();
       else drawMoon();
@@ -738,6 +1047,24 @@
 
     document.getElementById("btn-play-solar").addEventListener("click", e => { solarPlaying = !solarPlaying; e.target.textContent = solarPlaying ? "Jeda" : "Mulai"; playTab(); });
     document.getElementById("solar-speed").addEventListener("input", e => { solarSpeed = Number(e.target.value); document.getElementById("solar-speed-val").textContent = `${solarSpeed.toFixed(1).replace(".", ",")}×`; });
+    document.getElementById("btn-play-earth").addEventListener("click", e => {
+      earthPlaying = !earthPlaying;
+      e.target.textContent = earthPlaying ? "Jeda" : "Putar";
+      playTab();
+    });
+    document.getElementById("btn-play-season").addEventListener("click", e => {
+      seasonPlaying = !seasonPlaying;
+      e.target.textContent = seasonPlaying ? "Jeda Musim" : "Musim";
+      e.target.className = seasonPlaying
+        ? "touch-tap h-7 px-2.5 rounded-lg bg-amber-500 text-white text-[11px] font-bold transition"
+        : "touch-tap h-7 px-2.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 text-[11px] font-bold transition";
+      playTab();
+    });
+    document.getElementById("btn-play-moon").addEventListener("click", e => {
+      moonPlaying = !moonPlaying;
+      e.target.textContent = moonPlaying ? "Jeda" : "Putar";
+      playTab();
+    });
     document.getElementById("hour-slider").addEventListener("input", e => { earthHour = Number(e.target.value); });
     document.getElementById("month-slider").addEventListener("input", e => { earthMonth = Number(e.target.value); });
     document.getElementById("moon-slider").addEventListener("input", e => { moonAngle = Number(e.target.value); });
