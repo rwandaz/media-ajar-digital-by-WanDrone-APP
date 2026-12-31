@@ -176,12 +176,12 @@
 
     // === OPTIK & AKUSTIK (7) ===
     optik_reflect: {
-      kw: ["pemantulan", "cermin", "datar", "cembung", "cekung", "spion", "bayangan"],
+      kw: ["pemantulan", "cermin datar", "datar", "periskop", "baur", "ambulans", "bayangan"],
       cap: "Sinar cahaya memantul pada cermin perak dengan sudut datang = sudut pantul",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="url(#wq-space)"/><rect x="278" y="28" width="16" height="144" rx="5" fill="url(#wq-metal)" filter="url(#wq-sh)"/><rect x="274" y="28" width="6" height="144" fill="#bae6fd"/><path d="M40 46 L274 100 L40 156" fill="none" stroke="#fef08a" stroke-width="4.5" filter="url(#wq-gl)"/><line x1="168" y1="100" x2="274" y2="100" stroke="#94a3b8" stroke-dasharray="4 4"/><text x="116" y="48" font-size="10.5" font-weight="800" fill="#fef08a">Sinar Datang</text><text x="116" y="162" font-size="10.5" font-weight="800" fill="#7dd3fc">Sinar Pantul</text></svg>`
     },
     optik_refract: {
-      kw: ["pembiasan", "lensa", "mata", "fokus", "air", "pensil"],
+      kw: ["pembiasan", "lensa", "lensa cembung", "lensa cekung", "lup", "mata", "fokus", "air", "pensil"],
       cap: "Lensa kaca cembung 3D memfokuskan berkas cahaya ke satu titik fokus",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="url(#wq-space)"/><path d="M24 66 H170 L306 100 M24 100 H306 M24 134 H170 L306 100" fill="none" stroke="#fef08a" stroke-width="3.2" filter="url(#wq-gl)"/><ellipse cx="170" cy="100" rx="22" ry="64" fill="url(#wq-glass)" stroke="#bae6fd" stroke-width="2.5" filter="url(#wq-sh)"/><circle cx="306" cy="100" r="8" fill="#fef08a" class="wq-pulse" filter="url(#wq-gl)"/><text x="306" y="128" text-anchor="middle" font-size="10" font-weight="800" fill="#fef08a">Fokus</text></svg>`
     },
@@ -225,7 +225,7 @@
     },
     optik_convex: {
       domain: "light",
-      kw: ["cembung", "spion", "cekung", "sudut pandang", "pantul", "cermin lengkung"],
+      kw: ["cermin cembung", "cermin cekung", "cembung", "cekung", "spion", "sudut pandang", "cermin lengkung"],
       cap: "Cermin lengkung (cembung / cekung) memantulkan sinar cahaya membentuk bayangan khas",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="url(#wq-space)"/><path d="M40 56 L220 76 L62 110 M40 144 L220 124 L62 90" fill="none" stroke="#fef08a" stroke-width="3" opacity="0.88" filter="url(#wq-gl)"/><path d="M228 40 Q276 100 228 160" fill="none" stroke="url(#wq-metal)" stroke-width="14" stroke-linecap="round" filter="url(#wq-sh)"/><path d="M224 44 Q268 100 224 156" fill="none" stroke="#bae6fd" stroke-width="5" stroke-linecap="round"/><text x="298" y="98" text-anchor="middle" font-size="9.5" font-weight="800" fill="#bae6fd">Cermin</text><text x="298" y="112" text-anchor="middle" font-size="9.5" font-weight="800" fill="#bae6fd">Lengkung</text></svg>`
     },
@@ -238,7 +238,7 @@
 
     // === PECAHAN, DESIMAL & PERSEN (7) ===
     pecahan_pizza: {
-      kw: ["pizza", "dipotong", "potong", "bagian sama", "arti pecahan", "kasus"],
+      kw: ["pizza", "dipotong", "potong", "bagian sama", "arti pecahan", "operasi", "kasus"],
       cap: "Potongan piringan pizza 3D menggambarkan bagian dari satu utuh",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#fffbeb" stroke="#fcd34d"/><g transform="translate(180,100)" filter="url(#wq-sh)"><circle r="62" fill="#e2e8f0" stroke="#0e3f82" stroke-width="2.5"/><path d="M0 0 L0 -62 A62 62 0 0 1 62 0 Z" fill="url(#wq-cheese)"/><path d="M0 0 L62 0 A62 62 0 0 1 0 62 Z" fill="url(#wq-cheese)"/><circle cx="18" cy="-26" r="6" fill="#dc2626" opacity="0.8"/><circle cx="34" cy="-10" r="5" fill="#dc2626" opacity="0.8"/><circle cx="24" cy="24" r="6" fill="#dc2626" opacity="0.8"/><line x1="-62" y1="0" x2="62" y2="0" stroke="#0e3f82" stroke-width="2"/><line x1="0" y1="-62" x2="0" y2="62" stroke="#0e3f82" stroke-width="2"/></g></svg>`
     },
