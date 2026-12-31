@@ -122,6 +122,9 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 24. **Proaktif Perbaiki Masalah & Laporkan (Masalah → Solusi → Verifikasi):**
     - Setiap kali menemukan masalah saat pengerjaan, audit visual, maupun pengujian (mis. teks terpotong, overflow, tombol tidak responsif, error console, ketidaksesuaian ikon/aturan), agen **WAJIB langsung mencari dan menerapkan solusinya** — jangan hanya meninggalkan catatan kecil tanpa diperbaiki (kecuali bila membutuhkan keputusan produk/destruktif dari pemilik proyek).
     - Setelah selesai memperbaiki, agen **WAJIB menyertakan laporan ringkas** berisi: **(1) Masalah yang ditemukan**, **(2) Solusi yang diterapkan**, dan **(3) Hasil verifikasi** sesudah perbaikan.
+25. **Visualisasi Slide Materi & Kuis Wajib Realistis (Bukan Sekadar Gambar Garis/Datar):**
+    - Setiap ilustrasi/diagram SVG pada **slide `Materi`** (`../materi-modal.js`) dan **slide `Kuis`** (`../quiz-slide.js`) **WAJIB digambar realistis** — menggunakan gradasi warna (`linearGradient` / `radialGradient`), kedalaman/shading 3D, kilau pantulan (*specular highlight*), bayangan lembut (*drop shadow*/glow), dan bentuk fisik benda nyata (mis. baterai silinder berkutub logam, bohlam kaca berulir, partikel bola 3D glossy, prisma kaca transparan, potongan pizza/piringan 3D, planet berkorona & Bumi berbenua/awan/atmosfer, Bulan berkawah lembut).
+    - **Dilarang** hanya memakai gambar garis kawat polos, kotak datar satu warna, atau lingkaran polos tanpa tekstur/dimensi.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -148,5 +151,6 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan seluruh tombol berfungsi & halus (0 ID duplikat, 0 unbound button, modal tutup lewat `×`/backdrop/`Escape`) dan sudah diaudit kesesuaian CP/TP-nya.
 - [ ] Pastikan query *cache-buster* (`?v=...`) dinaikkan saat mengubah file JS/CSS bersama (`materi-modal.js`, `style.css`, `script.js`).
 - [ ] Pastikan setiap ilustrasi objek spesifik & konteks lokal (terutama peta/globe **Indonesia**: Sumatra, Jawa, Kalimantan, Sulawesi, Bali–Nusa Tenggara, Maluku, Papua, serta benda nyata lain) akurat secara bentuk — bukan bentuk abstrak/asal.
+- [ ] Pastikan setiap ilustrasi visualisasi pada **slide `Materi`** dan **slide `Kuis`** tampil **realistis** (gradasi 3D, shading, kilau pantulan, bayangan lembut, bentuk benda nyata — bukan hanya gambar garis/kotak datar).
 - [ ] Pastikan setiap masalah yang ditemukan selama pengerjaan/audit sudah langsung diperbaiki serta dilaporkan (Masalah → Solusi → Hasil Verifikasi).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
