@@ -133,8 +133,8 @@
     },
     wujud_thermo: {
       kw: ["suhu", "titik", "grafik", "analisis", "termometer", "celcius", "°c"],
-      cap: "Termometer & perbandingan titik leleh/didih berbagai zat (°C)",
-      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#f8fafc" stroke="#cbd5e1"/><g transform="translate(68,100)" filter="url(#wq-sh)"><rect x="-12" y="-66" width="24" height="106" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><rect x="-6" y="-42" width="12" height="82" rx="6" fill="url(#wq-heat)"/><circle cx="0" cy="48" r="18" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/></g><g font-size="11" font-weight="800"><rect x="122" y="48" width="194" height="22" rx="6" fill="url(#wq-pblue)"/><text x="132" y="63" fill="#fff">Es Mencair: 0°C</text><rect x="122" y="88" width="132" height="22" rx="6" fill="url(#wq-gold)"/><text x="132" y="103" fill="#78350f">Mentega: ~32°C</text><rect x="122" y="128" width="204" height="22" rx="6" fill="url(#wq-heat)"/><text x="132" y="143" fill="#fff">Air Mendidih: 100°C</text></g></svg>`
+      cap: "Termometer & skala perbandingan titik leleh/didih yang proporsional (°C)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#f8fafc" stroke="#cbd5e1"/><g transform="translate(56,100)" filter="url(#wq-sh)"><rect x="-12" y="-66" width="24" height="106" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><rect x="-6" y="-42" width="12" height="82" rx="6" fill="url(#wq-heat)"/><circle cx="0" cy="48" r="18" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/></g><g font-size="10.5" font-weight="800"><text x="104" y="54" fill="#0369a1">Es Mencair (0°C)</text><rect x="104" y="60" width="18" height="16" rx="5" fill="url(#wq-pblue)"/><text x="104" y="96" fill="#92400e">Mentega (~32°C)</text><rect x="104" y="102" width="76" height="16" rx="5" fill="url(#wq-gold)"/><text x="104" y="138" fill="#991b1b">Air Mendidih (100°C)</text><rect x="104" y="144" width="224" height="16" rx="5" fill="url(#wq-heat)"/></g></svg>`
     },
 
     // === ENERGI (7) ===
@@ -149,7 +149,7 @@
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#f0f9ff" stroke="#7dd3fc"/><path d="M28 74 H98 M42 104 H116 M22 132 H84" stroke="#0284c7" stroke-width="3.5" stroke-dasharray="8 8" class="wq-flow"/><g transform="translate(214,88)" filter="url(#wq-sh)"><rect x="-6" y="0" width="12" height="86" rx="4" fill="url(#wq-metal)"/><g class="wq-spin"><path d="M0 0 L0 -54 M0 0 L46 28 M0 0 L-46 28" stroke="url(#wq-bat)" stroke-width="10" stroke-linecap="round"/></g><circle r="10" fill="url(#wq-gold)"/></g><text x="180" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">Energi Angin → Listrik Bersih</text></svg>`
     },
     energi_water: {
-      kw: ["air", "plta", "sungai", "bendungan", "dinamo", "ramah", "alternatif"],
+      kw: ["plta", "sungai", "bendungan", "kincir air", "turbin air", "aliran air", "ramah", "alternatif"],
       cap: "Aliran air menggerakkan kincir/turbin PLTA menjadi listrik ramah lingkungan",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#ecfdf5" stroke="#6ee7b7"/><path d="M18 122 Q86 84 156 122 T342 118 L342 178 L18 178 Z" fill="url(#wq-glass)" stroke="#0d9488" stroke-width="2"/><g transform="translate(180,104)" filter="url(#wq-sh)"><g class="wq-spin-slow"><circle r="38" fill="none" stroke="url(#wq-wood)" stroke-width="10"/><path d="M-38 0 H38 M0 -38 V38 M-27 -27 L27 27 M27 -27 L-27 27" stroke="#92400e" stroke-width="5"/></g><circle r="10" fill="url(#wq-gold)"/></g><text x="180" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Kincir Air / PLTA</text></svg>`
     },
@@ -159,9 +159,9 @@
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#fffbeb" stroke="#fcd34d"/>${battery3D(94,100,1.15)}<path d="M128 100 H212" stroke="#f59e0b" stroke-width="5" stroke-dasharray="6 6" class="wq-flow"/><g transform="translate(260,100)" filter="url(#wq-sh)"><circle r="44" fill="url(#wq-cheese)" stroke="#b45309" stroke-width="2"/><path d="M-12 -18 L18 0 L-12 18 Z" fill="#fff" opacity="0.9"/><circle cx="-4" cy="-2" r="4" fill="#d97706"/></g><text x="180" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">Energi Kimia → Gerak &amp; Tenaga</text></svg>`
     },
     energi_heat: {
-      kw: ["panas", "pemanggang", "roti", "setrika", "kompor", "terbuang", "sampingan"],
-      cap: "Alat listrik menghasilkan panas (utama di setrika/pemanggang, sampingan di bohlam)",
-      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#fff7ed" stroke="#fdba74"/><g transform="translate(180,122)" filter="url(#wq-sh)"><rect x="-64" y="-34" width="128" height="68" rx="14" fill="url(#wq-metal)" stroke="#475569" stroke-width="2"/><rect x="-46" y="-44" width="92" height="16" rx="6" fill="url(#wq-wood)"/></g><g class="wq-float" stroke="url(#wq-heat)" stroke-width="4.5" fill="none" stroke-linecap="round"><path d="M142 74 Q134 56 146 42"/><path d="M180 74 Q172 52 184 36"/><path d="M218 74 Q210 56 222 42"/></g><text x="180" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c2410c">Energi Listrik → Panas</text></svg>`
+      kw: ["energi panas", "panas", "pemanggang", "roti", "setrika", "kompor", "gas", "memasak", "panci", "terbuang", "sampingan"],
+      cap: "Alat listrik/gas menghasilkan panas (setrika, kompor gas, pemanggang roti)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#fff7ed" stroke="#fdba74"/><g transform="translate(180,122)" filter="url(#wq-sh)"><rect x="-64" y="-34" width="128" height="68" rx="14" fill="url(#wq-metal)" stroke="#475569" stroke-width="2"/><rect x="-46" y="-44" width="92" height="16" rx="6" fill="url(#wq-wood)"/></g><g class="wq-float" stroke="url(#wq-heat)" stroke-width="4.5" fill="none" stroke-linecap="round"><path d="M142 74 Q134 56 146 42"/><path d="M180 74 Q172 52 184 36"/><path d="M218 74 Q210 56 222 42"/></g><text x="180" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c2410c">Energi → Panas</text></svg>`
     },
     energi_sound: {
       kw: ["bunyi", "radio", "speaker", "televisi", "suara", "intensitas"],
@@ -169,7 +169,7 @@
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="url(#wq-space)"/><g transform="translate(116,100)" filter="url(#wq-sh)"><rect x="-44" y="-56" width="88" height="112" rx="14" fill="#334155" stroke="#94a3b8" stroke-width="2"/><circle cx="0" cy="-24" r="14" fill="#0f172a" stroke="#64748b" stroke-width="2"/><circle cx="0" cy="20" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><circle cx="0" cy="20" r="9" fill="url(#wq-gold)"/></g><g fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" filter="url(#wq-gl)"><path d="M196 76 Q216 100 196 124" class="wq-pulse"/><path d="M232 58 Q266 100 232 142" class="wq-pulse"/><path d="M270 40 Q316 100 270 160" class="wq-pulse"/></g></svg>`
     },
     energi_save: {
-      kw: ["hemat", "keselamatan", "rantai", "kecocokan", "alat", "bentuk", "sumber"],
+      kw: ["hemat", "keselamatan", "rantai", "kecocokan", "bentuk", "sumber"],
       cap: "Rantai energi yang tepat & kebiasaan hemat energi di rumah",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#ecfdf5" stroke="#6ee7b7"/>${bulb3D(92,98,true,1.08)}<path d="M132 100 H202" stroke="#059669" stroke-width="5" stroke-dasharray="6 6" class="wq-flow"/><g transform="translate(264,100)" filter="url(#wq-sh)"><circle r="44" fill="url(#wq-pteal)"/><path d="M-16 0 L-4 12 L18 -12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="180" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">Gunakan Energi Secara Bijak &amp; Hemat</text></svg>`
     },
@@ -198,7 +198,7 @@
     optik_fork: {
       kw: ["sumber bunyi", "getar", "medium", "musik", "telinga", "pendengaran", "ultrasonik"],
       cap: "Garpu tala logam bergetar menghasilkan gelombang bunyi melalui medium",
-      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#f0fdfa" stroke="#5eead4"/><g transform="translate(88,102)" class="wq-vib" filter="url(#wq-sh)"><rect x="-18" y="-44" width="10" height="58" rx="5" fill="url(#wq-metal)"/><rect x="8" y="-44" width="10" height="58" rx="5" fill="url(#wq-metal)"/><rect x="-18" y="6" width="36" height="10" rx="5" fill="url(#wq-metal)"/><rect x="-5" y="14" width="10" height="34" rx="4" fill="url(#wq-metal)"/></g><g fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round"><path d="M138 76 Q158 100 138 124" class="wq-pulse"/><path d="M174 58 Q208 100 174 142" class="wq-pulse"/><path d="M214 40 Q262 100 214 160" class="wq-pulse"/></g><text x="292" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">Padat · Cair · Gas</text></svg>`
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#f0fdfa" stroke="#5eead4"/><g transform="translate(92,102)" class="wq-vib" filter="url(#wq-sh)"><rect x="-18" y="-44" width="10" height="58" rx="5" fill="url(#wq-metal)"/><rect x="8" y="-44" width="10" height="58" rx="5" fill="url(#wq-metal)"/><rect x="-18" y="6" width="36" height="10" rx="5" fill="url(#wq-metal)"/><rect x="-5" y="14" width="10" height="34" rx="4" fill="url(#wq-metal)"/></g><g fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round"><path d="M140 76 Q160 100 140 124" class="wq-pulse"/><path d="M174 58 Q206 100 174 142" class="wq-pulse"/><path d="M210 40 Q254 100 210 160" class="wq-pulse"/></g><text x="292" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">Padat · Cair · Gas</text></svg>`
     },
     optik_wave: {
       kw: ["frekuensi", "amplitudo", "nada", "kuat", "grafik"],
@@ -225,9 +225,9 @@
     },
     optik_convex: {
       domain: "light",
-      kw: ["cembung", "spion", "cekung", "sudut pandang", "pantul", "cermin"],
-      cap: "Cermin cembung (spion) memantulkan sinar cahaya dengan bidang pandang luas",
-      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="url(#wq-space)"/><path d="M40 56 L220 76 L62 110 M40 144 L220 124 L62 90" fill="none" stroke="#fef08a" stroke-width="3" opacity="0.88" filter="url(#wq-gl)"/><path d="M228 40 Q276 100 228 160" fill="none" stroke="url(#wq-metal)" stroke-width="14" stroke-linecap="round" filter="url(#wq-sh)"/><path d="M224 44 Q268 100 224 156" fill="none" stroke="#bae6fd" stroke-width="5" stroke-linecap="round"/><text x="296" y="104" text-anchor="middle" font-size="10" font-weight="800" fill="#bae6fd">Spion</text></svg>`
+      kw: ["cembung", "spion", "cekung", "sudut pandang", "pantul", "cermin lengkung"],
+      cap: "Cermin lengkung (cembung / cekung) memantulkan sinar cahaya membentuk bayangan khas",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="url(#wq-space)"/><path d="M40 56 L220 76 L62 110 M40 144 L220 124 L62 90" fill="none" stroke="#fef08a" stroke-width="3" opacity="0.88" filter="url(#wq-gl)"/><path d="M228 40 Q276 100 228 160" fill="none" stroke="url(#wq-metal)" stroke-width="14" stroke-linecap="round" filter="url(#wq-sh)"/><path d="M224 44 Q268 100 224 156" fill="none" stroke="#bae6fd" stroke-width="5" stroke-linecap="round"/><text x="298" y="98" text-anchor="middle" font-size="9.5" font-weight="800" fill="#bae6fd">Cermin</text><text x="298" y="112" text-anchor="middle" font-size="9.5" font-weight="800" fill="#bae6fd">Lengkung</text></svg>`
     },
     optik_both: {
       domain: "both",
@@ -238,12 +238,12 @@
 
     // === PECAHAN, DESIMAL & PERSEN (7) ===
     pecahan_pizza: {
-      kw: ["arti", "operasi", "pecahan", "potong", "pizza", "kasus"],
+      kw: ["pizza", "dipotong", "potong", "bagian sama", "arti pecahan", "kasus"],
       cap: "Potongan piringan pizza 3D menggambarkan bagian dari satu utuh",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#fffbeb" stroke="#fcd34d"/><g transform="translate(180,100)" filter="url(#wq-sh)"><circle r="62" fill="#e2e8f0" stroke="#0e3f82" stroke-width="2.5"/><path d="M0 0 L0 -62 A62 62 0 0 1 62 0 Z" fill="url(#wq-cheese)"/><path d="M0 0 L62 0 A62 62 0 0 1 0 62 Z" fill="url(#wq-cheese)"/><circle cx="18" cy="-26" r="6" fill="#dc2626" opacity="0.8"/><circle cx="34" cy="-10" r="5" fill="#dc2626" opacity="0.8"/><circle cx="24" cy="24" r="6" fill="#dc2626" opacity="0.8"/><line x1="-62" y1="0" x2="62" y2="0" stroke="#0e3f82" stroke-width="2"/><line x1="0" y1="-62" x2="0" y2="62" stroke="#0e3f82" stroke-width="2"/></g></svg>`
     },
     pecahan_equiv: {
-      kw: ["senilai", "sama", "banding", "membandingkan"],
+      kw: ["pecahan senilai", "senilai", "sama nilai", "setara", "2/5", "1/2", "2/4"],
       cap: "Pecahan senilai memiliki ukuran bagian yang sama persis (1/2 = 2/4)",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#eff6ff" stroke="#93c5fd"/><g transform="translate(104,100)" filter="url(#wq-sh)"><circle r="50" fill="#e2e8f0" stroke="#0e3f82" stroke-width="2"/><path d="M0 0 L0 -50 A50 50 0 0 1 0 50 Z" fill="url(#wq-cheese)"/><text y="70" text-anchor="middle" font-size="13" font-weight="900" fill="#0e3f82">1/2</text></g><text x="180" y="108" text-anchor="middle" font-size="22" font-weight="900" fill="#334155">=</text><g transform="translate(256,100)" filter="url(#wq-sh)"><circle r="50" fill="#e2e8f0" stroke="#0e3f82" stroke-width="2"/><path d="M0 0 L0 -50 A50 50 0 0 1 0 50 Z" fill="url(#wq-cheese)"/><line x1="-50" y1="0" x2="50" y2="0" stroke="#0e3f82" stroke-width="1.8"/><line x1="0" y1="-50" x2="0" y2="50" stroke="#0e3f82" stroke-width="1.8"/><text y="70" text-anchor="middle" font-size="13" font-weight="900" fill="#0e3f82">2/4</text></g></svg>`
     },
@@ -258,7 +258,7 @@
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#f8fafc" stroke="#cbd5e1"/><g transform="translate(46,42)" filter="url(#wq-sh)">${Array.from({length:10},(_,r)=>Array.from({length:10},(_,c)=>`<rect x="${c*12}" y="${r*12}" width="10" height="10" rx="2" fill="${(r*10+c)<50?"#0e3f82":"#e2e8f0"}"/>`).join("")).join("")}</g><text x="248" y="108" text-anchor="middle" font-size="38" font-weight="900" fill="#0e3f82">%</text><text x="248" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">Per Seratus</text></svg>`
     },
     pecahan_compare: {
-      kw: ["banding", "urut", "besar", "kecil", "lebih"],
+      kw: ["membandingkan", "urutkan", "terkecil", "terbesar", "lebih besar", "lebih kecil", "banding"],
       cap: "Perbandingan batang 3D untuk mengurutkan nilai pecahan/desimal/persen",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#eff6ff" stroke="#93c5fd"/><g filter="url(#wq-sh)"><rect x="38" y="48" width="120" height="28" rx="8" fill="url(#wq-bat)"/><rect x="38" y="88" width="210" height="28" rx="8" fill="url(#wq-pteal)"/><rect x="38" y="128" width="284" height="28" rx="8" fill="url(#wq-gold)"/></g></svg>`
     },
