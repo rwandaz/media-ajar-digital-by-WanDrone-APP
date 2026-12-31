@@ -486,8 +486,8 @@
     }
 
     // === STASIUN 2: MAGNET ===
-    let magA = { x: 0.32, flip: false }; // false = [U | S], true = [S | U]
-    let magB = { x: 0.68, flip: false }; // facing A's right pole with U -> attract if A right=S & B left=U
+    let magA = { x: 0.32, flip: false, flipT: 1 }; // false = [U | S], true = [S | U]
+    let magB = { x: 0.68, flip: false, flipT: 1 }; // facing A's right pole with U -> attract if A right=S & B left=U
     let dragMag = null;
     let testObj = null; // { id, name, magnetic, y, x, wob }
     function getPoles(m) { return m.flip ? ["S", "U"] : ["U", "S"]; }
@@ -499,8 +499,8 @@
       st.className = "font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg border " + (attract ? "bg-emerald-50 border-emerald-200 text-emerald-800" : "bg-rose-50 border-rose-200 text-rose-800");
       if (!attract) markMission("g3");
     }
-    document.getElementById("btn-flip-a").addEventListener("click", () => { SFX.snap(); magA.flip = !magA.flip; updateMagStatus(); });
-    document.getElementById("btn-flip-b").addEventListener("click", () => { SFX.snap(); magB.flip = !magB.flip; updateMagStatus(); });
+    document.getElementById("btn-flip-a").addEventListener("click", () => { SFX.snap(); magA.flip = !magA.flip; magA.flipT = 0; updateMagStatus(); });
+    document.getElementById("btn-flip-b").addEventListener("click", () => { SFX.snap(); magB.flip = !magB.flip; magB.flipT = 0; updateMagStatus(); });
     const OBJ_NAMES = { paku: "Paku Besi", klip: "Klip Baja", karet: "Karet", kayu: "Kayu" };
     document.querySelectorAll(".mag-obj").forEach(b => b.addEventListener("click", () => {
       const o = b.dataset.obj;
@@ -525,18 +525,21 @@
     cMag.addEventListener("pointerup", () => { dragMag = null; });
     cMag.addEventListener("pointercancel", () => { dragMag = null; });
 
-    function drawBarMagnet(c, cx, cy, mw, mh, flip, label) {
-      const [L, R] = flip ? ["S", "U"] : ["U", "S"];
+    function drawBarMagnet(c, cx, cy, mw, mh, m, label) {
+      if (m.flipT < 1) m.flipT = Math.min(1, m.flipT + 0.09);
+      const sx = Math.max(0.08, Math.abs(Math.cos((1 - m.flipT) * Math.PI)));
+      const [L, R] = m.flip ? ["S", "U"] : ["U", "S"];
       c.save();
+      c.translate(cx, cy); c.scale(sx, 1);
       c.fillStyle = L === "U" ? "#dc2626" : "#0e3f82";
-      c.beginPath(); c.roundRect(cx - mw / 2, cy - mh / 2, mw / 2, mh, [8, 0, 0, 8]); c.fill();
+      c.beginPath(); c.roundRect(-mw / 2, -mh / 2, mw / 2, mh, [8, 0, 0, 8]); c.fill();
       c.fillStyle = R === "U" ? "#dc2626" : "#0e3f82";
-      c.beginPath(); c.roundRect(cx, cy - mh / 2, mw / 2, mh, [0, 8, 8, 0]); c.fill();
-      c.strokeStyle = "#ffffff"; c.lineWidth = 2; c.strokeRect(cx - mw / 2, cy - mh / 2, mw, mh);
+      c.beginPath(); c.roundRect(0, -mh / 2, mw / 2, mh, [0, 8, 8, 0]); c.fill();
+      c.strokeStyle = "#ffffff"; c.lineWidth = 2; c.strokeRect(-mw / 2, -mh / 2, mw, mh);
       c.fillStyle = "#ffffff"; c.font = "900 18px Plus Jakarta Sans, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
-      c.fillText(L, cx - mw / 4, cy); c.fillText(R, cx + mw / 4, cy);
-      c.fillStyle = "#334155"; c.font = "800 11px Inter, sans-serif"; c.fillText(label, cx, cy + mh / 2 + 18);
+      c.fillText(L, -mw / 4, 0); c.fillText(R, mw / 4, 0);
       c.restore();
+      c.save(); c.fillStyle = "#334155"; c.font = "800 11px Inter, sans-serif"; c.textAlign = "center"; c.fillText(label, cx, cy + mh / 2 + 18); c.restore();
     }
     function stepMag(ts) {
       const { w, h, dpr } = szMag;
@@ -561,8 +564,15 @@
         xMag.stroke();
       }
       xMag.restore();
-      drawBarMagnet(xMag, magA.x * w, cy, mw, mh, magA.flip, "Magnet A (Geser)");
-      drawBarMagnet(xMag, magB.x * w, cy, mw, mh, magB.flip, "Magnet B (Geser)");
+      drawBarMagnet(xMag, magA.x * w, cy, mw, mh, magA, "Magnet A (Geser)");
+      drawBarMagnet(xMag, magB.x * w, cy, mw, mh, magB, "Magnet B (Geser)");
+      if (attract) {
+        drawArrow(xMag, magA.x * w + mw / 2 + 6, cy - mh / 2 - 14, midX - 4, cy - mh / 2 - 14, "#059669");
+        drawArrow(xMag, magB.x * w - mw / 2 - 6, cy - mh / 2 - 14, midX + 4, cy - mh / 2 - 14, "#059669");
+      } else {
+        drawArrow(xMag, midX - 6, cy - mh / 2 - 14, magA.x * w + mw / 2 + 4, cy - mh / 2 - 14, "#dc2626");
+        drawArrow(xMag, midX + 6, cy - mh / 2 - 14, magB.x * w - mw / 2 - 4, cy - mh / 2 - 14, "#dc2626");
+      }
       if (testObj) {
         if (testObj.magnetic) {
           testObj.y += (0.58 - testObj.y) * 0.12;
@@ -595,7 +605,7 @@
     }
 
     // === STASIUN 3: PEGAS & BENTUK ===
-    let mat = "pegas", stretch = 0, springVel = 0, springFree = false, plasticDeform = 0;
+    let mat = "pegas", stretch = 0, displayStretch = 0, springVel = 0, springFree = false, plasticDeform = 0;
     document.querySelectorAll(".mat-btn").forEach(b => b.addEventListener("click", () => {
       SFX.click(); mat = b.dataset.mat; stretch = 0; springVel = 0; springFree = false; plasticDeform = 0;
       document.getElementById("rng-stretch").value = "0"; document.getElementById("lbl-stretch").textContent = "0%";
@@ -633,12 +643,14 @@
         document.getElementById("rng-stretch").value = String(Math.max(0, Math.round(stretch)));
         document.getElementById("lbl-stretch").textContent = `${Math.max(0, Math.round(stretch))}%`;
       }
+      displayStretch += (stretch - displayStretch) * 0.18;
+      const ds = Math.max(0, displayStretch);
       const { w, h, dpr } = szSpr;
       xSpr.save(); xSpr.scale(dpr, dpr);
       xSpr.fillStyle = "#fffbeb"; xSpr.fillRect(0, 0, w, h);
       const cy = h * 0.5;
       if (mat === "pegas") {
-        const startX = w * 0.16, len = w * (0.28 + (stretch / 100) * 0.42);
+        const startX = w * 0.16, len = w * (0.28 + (ds / 100) * 0.42);
         xSpr.fillStyle = "#334155"; xSpr.fillRect(startX - 16, cy - 48, 16, 96);
         xSpr.strokeStyle = "#0e3f82"; xSpr.lineWidth = 4.5; xSpr.lineJoin = "round";
         xSpr.beginPath(); xSpr.moveTo(startX, cy);
@@ -649,17 +661,18 @@
         }
         xSpr.lineTo(startX + len, cy); xSpr.stroke();
         xSpr.fillStyle = "#f59e0b"; xSpr.beginPath(); xSpr.roundRect(startX + len, cy - 26, 36, 52, 8); xSpr.fill();
+        if (ds > 2) drawArrow(xSpr, startX + len + 42, cy, startX + len + 42 + (springFree ? -26 : 26), cy, springFree ? "#059669" : "#d97706");
         xSpr.fillStyle = "#0f172a"; xSpr.font = "800 12px Inter, sans-serif"; xSpr.textAlign = "center";
-        xSpr.fillText(stretch === 0 ? "Bentuk Semula" : "Meregang (Sementara)", w / 2, h - 18);
+        xSpr.fillText(ds < 1 ? "Bentuk Semula" : (springFree ? "Kembali Bertahap (Elastis)…" : "Meregang Bertahap (Sementara)"), w / 2, h - 18);
       } else {
-        const d = stretch / 100;
+        const d = ds / 100;
         const rx = 56 + d * 46, ry = 56 - d * 30;
         xSpr.fillStyle = "#0d9488"; xSpr.strokeStyle = "#0f766e"; xSpr.lineWidth = 3;
         xSpr.beginPath(); xSpr.ellipse(w / 2, cy + 20, rx, ry, 0, 0, Math.PI * 2); xSpr.fill(); xSpr.stroke();
-        if (stretch > 0) drawArrow(xSpr, w / 2, cy - 68, w / 2, cy + 20 - ry - 4, "#dc2626");
+        if (ds > 1) drawArrow(xSpr, w / 2, cy - 68, w / 2, cy + 20 - ry - 4, "#dc2626");
         xSpr.fillStyle = "#334155"; xSpr.fillRect(w * 0.2, cy + 20 + ry, w * 0.6, 12);
         xSpr.fillStyle = "#0f172a"; xSpr.font = "800 12px Inter, sans-serif"; xSpr.textAlign = "center";
-        xSpr.fillText(stretch === 0 ? "Bulat Utuh" : "Pipih (Perubahan Permanen)", w / 2, h - 18);
+        xSpr.fillText(ds < 1 ? "Bulat Utuh" : "Berubah Pipih Bertahap (Permanen)", w / 2, h - 18);
       }
       xSpr.restore();
     }

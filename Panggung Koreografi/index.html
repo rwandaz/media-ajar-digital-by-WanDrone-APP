@@ -484,6 +484,12 @@
       ctx.restore();
     }
 
+    let dancerVis = [];
+    function lerpAngle(a, b, t) {
+      let d = ((b - a + 540) % 360) - 180;
+      return a + d * t;
+    }
+
     function draw(ts) {
       const animT = (ts || 0) * 0.001;
       const tempoSel = document.getElementById("sel-tempo").value;
@@ -553,10 +559,19 @@
         ctx.restore();
       }
 
-      // Draw Dancers
+      // Draw Dancers (smooth gradual interpolation for position, direction & level!)
       renderDancers.forEach((d, i) => {
-        const px = d.x * cw, py = d.y * ch;
-        const scale = d.level === "tinggi" ? 1.16 : d.level === "rendah" ? 0.84 : 1.0;
+        const tScale = d.level === "tinggi" ? 1.16 : d.level === "rendah" ? 0.84 : 1.0;
+        if (!dancerVis[i]) dancerVis[i] = { x: d.x, y: d.y, dir: d.dir, scale: tScale };
+        const v = dancerVis[i];
+        const easeAmt = playing ? 0.35 : 0.16;
+        v.x += (d.x - v.x) * easeAmt;
+        v.y += (d.y - v.y) * easeAmt;
+        v.dir = lerpAngle(v.dir, d.dir, 0.18);
+        v.scale += (tScale - v.scale) * 0.16;
+
+        const px = v.x * cw, py = v.y * ch;
+        const scale = v.scale;
         const bob = playing ? Math.sin(animT * 7 + i) * 3 : 0;
 
         ctx.save();
@@ -574,9 +589,9 @@
           ctx.shadowBlur = 0;
         }
 
-        // Rotate facing arrow
+        // Rotate facing arrow smoothly
         ctx.save();
-        ctx.rotate(((d.dir - 180) * Math.PI) / 180);
+        ctx.rotate(((v.dir - 180) * Math.PI) / 180);
         ctx.fillStyle = "#fef08a";
         ctx.beginPath(); ctx.moveTo(0, 26 * scale); ctx.lineTo(-6 * scale, 16 * scale); ctx.lineTo(6 * scale, 16 * scale); ctx.closePath(); ctx.fill();
         ctx.scale(scale, scale);
