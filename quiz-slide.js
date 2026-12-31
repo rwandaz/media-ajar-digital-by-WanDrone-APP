@@ -466,6 +466,43 @@
       kw: ["perbandingan", "tak sentuh", "sentuh", "stasiun", "jenis gaya"],
       cap: "Perbandingan gaya sentuh (otot/gesek/pegas) vs gaya tak sentuh (magnet/gravitasi)",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="162" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd"/><text x="91" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0e3f82">GAYA SENTUH</text><rect x="28" y="68" width="126" height="54" rx="10" fill="#0e3f82" class="wq-pulse"/><text x="91" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Otot · Gesek · Pegas</text><rect x="188" y="14" width="162" height="172" rx="14" fill="#f0fdfa" stroke="#5eead4"/><text x="269" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">TAK SENTUH</text><rect x="206" y="68" width="126" height="54" rx="10" fill="#0d9488" class="wq-pulse"/><text x="269" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Magnet · Gravitasi</text></svg>`
+    },
+
+    // === KEAMANAN DIGITAL & RAKIT PC (7) ===
+    pc_ipo: {
+      kw: ["input", "proses", "output", "siklus", "biner", "keyboard", "mouse", "mikrofon", "monitor", "printer"],
+      cap: "Siklus kerja komputer: Input → Proses (CPU & RAM) → Output",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#0f172a"/><path d="M98 100 H136 M224 100 H262" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6 5" class="wq-flow"/><g class="wq-pulse"><rect x="20" y="66" width="84" height="68" rx="10" fill="#0e3f82" stroke="#fff" stroke-width="1.8"/><text x="62" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">INPUT</text><rect x="136" y="56" width="88" height="88" rx="12" fill="#6d28d9" stroke="#fef08a" stroke-width="2"/><text x="180" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">CPU &amp; RAM</text><rect x="256" y="66" width="84" height="68" rx="10" fill="#059669" stroke="#fff" stroke-width="1.8"/><text x="298" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">OUTPUT</text></g></svg>`
+    },
+    pc_hw: {
+      kw: ["perangkat keras", "hardware", "rakit", "motherboard", "papan induk", "kipas", "speaker"],
+      cap: "Komponen fisik (hardware) terhubung pada papan induk komputer",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#064e3b" stroke="#10b981" stroke-width="2"/><g transform="translate(180,100)"><g class="wq-spin"><line x1="-26" y1="0" x2="26" y2="0" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/><line x1="0" y1="-26" x2="0" y2="26" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/></g><circle r="8" fill="#fef08a"/></g><text x="180" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#a7f3d0">Papan Induk &amp; Kipas Pendingin CPU</text></svg>`
+    },
+    pc_data: {
+      kw: ["data pribadi", "privasi", "rahasia", "boleh dibagikan", "nik", "alamat", "foto", "hobi"],
+      cap: "Pilah data umum (boleh dibagikan) vs data rahasia (wajib dijaga)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="162" height="172" rx="14" fill="#ecfdf5" stroke="#6ee7b7"/><text x="91" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">BOLEH</text><rect x="26" y="68" width="130" height="58" rx="10" fill="#10b981" class="wq-pulse"/><text x="91" y="101" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Hobi · Warna</text><rect x="188" y="14" width="162" height="172" rx="14" fill="#fef2f2" stroke="#fca5a5"/><text x="269" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">RAHASIA</text><rect x="204" y="68" width="130" height="58" rx="10" fill="#dc2626" class="wq-pulse"/><text x="269" y="101" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Password · NIK</text></svg>`
+    },
+    pc_phish: {
+      kw: ["phishing", "penipuan", "otp", "tautan", "link", "hadiah", "mencurigakan"],
+      cap: "Waspadai phishing: pesan hadiah palsu & tautan minta password/OTP",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#fef2f2" stroke="#fca5a5"/><rect x="34" y="44" width="292" height="80" rx="12" fill="#fff" stroke="#ef4444" stroke-width="2.5" class="wq-vib"/><text x="180" y="78" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">“Menang HP! Kirim OTP!”</text><text x="180" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">BAHAYA PHISHING</text><text x="180" y="158" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0e3f82">Abaikan &amp; lapor guru / orang tua</text></svg>`
+    },
+    pc_pass: {
+      kw: ["sandi", "password", "karakter", "simbol", "kuat", "lemah", "123456"],
+      cap: "Sandi kuat: ≥ 8 karakter, huruf besar & kecil, angka, serta simbol",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd"/><rect x="36" y="48" width="288" height="44" rx="10" fill="#0e3f82" class="wq-pulse"/><text x="180" y="76" text-anchor="middle" font-size="18" font-weight="900" fill="#fef08a">WanDrone!2026#</text><rect x="36" y="112" width="288" height="22" rx="8" fill="#e2e8f0"/><rect x="36" y="112" width="288" height="22" rx="8" fill="#059669"/><text x="180" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Sandi Sangat Kuat (100%)</text></svg>`
+    },
+    pc_health: {
+      kw: ["manfaat", "dampak", "jejak digital", "20-20-20", "logout", "internet", "gawai"],
+      cap: "Gunakan perangkat digital secara seimbang, sehat (20-20-20), & aman",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#f0fdfa" stroke="#5eead4"/><g transform="translate(180,92)"><g class="wq-pulse"><circle r="40" fill="#0d9488" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">20-20-20</text></g></g><text x="180" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">Sehat Mata &amp; Jejak Digital Positif</text></svg>`
+    },
+    pc_ethics: {
+      kw: ["komunikasi", "daring", "sopan", "kapital", "hoaks", "cyberbullying", "perundungan", "literasi"],
+      cap: "Etika komunikasi daring: sopan, cek fakta sebelum kirim, anti perundungan",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#fffbeb" stroke="#fcd34d"/><g class="wq-pulse"><rect x="30" y="42" width="140" height="60" rx="12" fill="#0e3f82"/><text x="100" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Sopan &amp; Ramah</text><rect x="190" y="42" width="140" height="60" rx="12" fill="#059669"/><text x="260" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Cek Fakta Dulu</text></g><text x="180" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Tolak Perundungan Siber</text></svg>`
     }
   };
 
@@ -480,6 +517,7 @@
     tari:    ["tari_unsur", "tari_pola", "tari_level", "tari_arah", "tari_properti", "tari_tempo", "tari_transisi"],
     ai:      ["ai_knn", "ai_bias", "ai_acc", "ai_machine", "ai_ethics", "ai_privacy", "ai_daily"],
     gaya:    ["gaya_push", "gaya_fric", "gaya_mag", "gaya_spring", "gaya_grav", "gaya_muscle", "gaya_compare"],
+    pc:      ["pc_ipo", "pc_hw", "pc_data", "pc_phish", "pc_pass", "pc_health", "pc_ethics"],
   };
 
   // Kunci domain khusus Optik & Akustik: soal Bunyi DILARANG mendapat gambar Cahaya/Kaca!

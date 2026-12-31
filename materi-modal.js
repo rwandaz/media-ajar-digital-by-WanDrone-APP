@@ -291,6 +291,35 @@
         "Parasut & suspensi sepeda — memanfaatkan hambatan udara untuk mendarat pelan dan pegas untuk meredam guncangan."
       ],
       conclusion: "Gaya (sentuh maupun tak sentuh) mengubah <strong>gerak, arah, kecepatan, dan bentuk benda</strong>. Dengan mengamati gaya gesek, magnet, pegas/plastisin, serta gravitasi secara langsung, kita bisa menjelaskan banyak peristiwa gerak di sekitar kita."
+    },
+    pc: {
+      title: "Materi: Keamanan Digital & Rakit PC",
+      meta: "Koding & KA · Fase C (Kelas 5–6 SD)",
+      goal: "Setelah membaca materi dan mencoba simulasi Rakit PC, Data Pribadi, dan Lab Kekuatan Sandi, kamu memahami alur kerja komputer (Input → Proses → Output), cara menjaga data rahasia, mengenali phishing, dan membuat sandi kuat.",
+      sections: [
+        {
+          heading: "1. Siklus Kerja Komputer: Input → Proses → Output",
+          body: "Setiap komputer bekerja dalam tiga tahap berurutan: <strong>Input</strong> (<em>Keyboard, Mouse, Mikrofon</em>) memasukkan data, <strong>Proses</strong> (<em>CPU &amp; RAM</em> pada papan induk) mengolah data dalam bilangan biner <strong>0 dan 1</strong>, lalu <strong>Output</strong> (<em>Monitor, Speaker, Printer</em>) menampilkan hasilnya."
+        },
+        {
+          heading: "2. Menjaga Data Pribadi vs Boleh Dibagikan",
+          body: "Informasi umum seperti <em>hobi, warna favorit, dan makanan kesukaan</em> <strong>boleh dibagikan</strong> secara wajar. Sebaliknya, <strong>data rahasia</strong> seperti <em>password, alamat rumah, NIK, dan jadwal rumah kosong</em> <strong>wajib dirahasiakan</strong> agar tidak disalahgunakan."
+        },
+        {
+          heading: "3. Mengenali Pesan Phishing & Penipuan Daring",
+          body: "<strong>Phishing</strong> adalah tipuan pesan atau tautan palsu (mis. <em>menang hadiah HP gratis</em> atau <em>ancaman akun dihapus 1 jam lagi</em>) untuk mencuri password. Jangan pernah mengklik tautan asing — segera lapor kepada orang tua atau guru."
+        },
+        {
+          heading: "4. Membuat Sandi Kuat & Sehat Berdigital",
+          body: "Sandi kuat memiliki <strong>minimal 8 karakter</strong> dengan kombinasi <em>huruf besar, huruf kecil, angka, dan simbol</em> (mis. <code>WanDrone!2026#</code>). Biasakan pula <strong>logout</strong> di perangkat bersama dan istirahatkan mata tiap 20 menit!"
+        }
+      ],
+      examples: [
+        "Mengetik tugas lalu mencetaknya — Keyboard (Input) → CPU & RAM (Proses) → Monitor & Printer (Output).",
+        "Pesan hadiah palsu di chat — selalu abaikan dan jangan pernah memberikan password atau kode OTP.",
+        "Mengganti sandi '123456' menjadi kombinasi unik — melindungi akun belajar dari pencurian."
+      ],
+      conclusion: "Literasi digital memadukan pemahaman <strong>cara kerja perangkat keras (Input–Proses–Output)</strong> dengan kebiasaan <strong>aman &amp; beretika di internet</strong>: jaga data pribadi, waspadai phishing, gunakan sandi kuat, dan tetap sopan saat berkomunikasi daring."
     }
   };
 
@@ -727,6 +756,18 @@
         <text x="200" y="88" text-anchor="middle" fill="#065f46" font-size="13" font-weight="800">Gaya Dorong (50 N) →</text>
         <path d="M396 144 H536" stroke="#dc2626" stroke-width="6" stroke-dasharray="8 6" class="wan-m-flow"/>
         <text x="470" y="132" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">← Gaya Gesek</text>
+      </svg>`
+    },
+    pc: {
+      caption: "Alur data biner 0/1 mengalir dari perangkat Input menuju CPU & RAM lalu tampil di Output.",
+      svg: `<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid meet" class="wan-m-svg">
+        <rect x="6" y="6" width="668" height="198" rx="16" fill="#0f172a" stroke="#0d9488" stroke-width="1.8"/>
+        <path d="M168 105 H280 M400 105 H512" stroke="#38bdf8" stroke-width="5" stroke-dasharray="10 7" class="wan-m-flow"/>
+        <g class="wan-m-pulse">
+          <rect x="38" y="66" width="130" height="78" rx="12" fill="#0e3f82" stroke="#fff" stroke-width="2"/><text x="103" y="102" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">INPUT</text><text x="103" y="122" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="700">Keyboard · Mouse</text>
+          <rect x="275" y="54" width="130" height="102" rx="14" fill="#6d28d9" stroke="#fef08a" stroke-width="2.5"/><text x="340" y="100" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">PROSES</text><text x="340" y="120" text-anchor="middle" fill="#ede9fe" font-size="10" font-weight="700">CPU &amp; RAM (0/1)</text>
+          <rect x="512" y="66" width="130" height="78" rx="12" fill="#059669" stroke="#fff" stroke-width="2"/><text x="577" y="102" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">OUTPUT</text><text x="577" y="122" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="700">Monitor · Printer</text>
+        </g>
       </svg>`
     }
   };
@@ -1373,6 +1414,51 @@
             <ellipse cx="250" cy="88" rx="18" ry="7" fill="#fde047"/>
           </g>
           <text x="180" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#bae6fd">Ruang Hampa: Jatuh Bersamaan!</text>
+        </svg>`
+      }
+    ],
+    pc: [
+      {
+        cap: "Siklus kerja komputer: Input → Proses (CPU & RAM) → Output",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="340" height="172" rx="14" fill="#0f172a"/>
+          <path d="M98 100 H136 M224 100 H262" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6 5" class="wan-m-flow"/>
+          <g class="wan-m-pulse">
+            <rect x="20" y="66" width="84" height="68" rx="10" fill="#0e3f82" stroke="#fff" stroke-width="1.8"/><text x="62" y="104" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">INPUT</text>
+            <rect x="136" y="56" width="88" height="88" rx="12" fill="#6d28d9" stroke="#fef08a" stroke-width="2"/><text x="180" y="104" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">CPU &amp; RAM</text>
+            <rect x="256" y="66" width="84" height="68" rx="10" fill="#059669" stroke="#fff" stroke-width="1.8"/><text x="298" y="104" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">OUTPUT</text>
+          </g>
+        </svg>`
+      },
+      {
+        cap: "Pisahkan data umum (boleh dibagikan) dari data pribadi rahasia",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="162" height="172" rx="14" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="91" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">BOLEH DIBAGIKAN</text>
+          <rect x="26" y="68" width="130" height="58" rx="10" fill="#10b981" class="wan-m-pulse"/><text x="91" y="101" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Hobi · Warna Favorit</text>
+          <rect x="188" y="14" width="162" height="172" rx="14" fill="#fef2f2" stroke="#fca5a5"/>
+          <text x="269" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">RAHASIA</text>
+          <rect x="204" y="68" width="130" height="58" rx="10" fill="#dc2626" class="wan-m-pulse"/><text x="269" y="101" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Password · Alamat</text>
+        </svg>`
+      },
+      {
+        cap: "Waspadai pesan phishing yang menawarkan hadiah palsu atau meminta OTP",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="340" height="172" rx="14" fill="#fef2f2" stroke="#fca5a5"/>
+          <rect x="34" y="44" width="292" height="80" rx="12" fill="#fff" stroke="#ef4444" stroke-width="2.5" class="wan-m-vib"/>
+          <text x="180" y="78" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">“Menang HP! Kirim passwordmu!”</text>
+          <text x="180" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">TANDA PHISHING — JANGAN DIKLIK</text>
+          <text x="180" y="158" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0e3f82">Segera lapor ke orang tua / guru</text>
+        </svg>`
+      },
+      {
+        cap: "Sandi kuat: ≥ 8 karakter, huruf besar & kecil, angka, dan simbol",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="340" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+          <rect x="36" y="48" width="288" height="44" rx="10" fill="#0e3f82" class="wan-m-pulse"/>
+          <text x="180" y="76" text-anchor="middle" font-size="18" font-weight="900" fill="#fef08a">WanDrone!2026#</text>
+          <rect x="36" y="112" width="288" height="22" rx="8" fill="#e2e8f0"/><rect x="36" y="112" width="288" height="22" rx="8" fill="#059669"/>
+          <text x="180" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Kekuatan 100% — Sangat Kuat!</text>
         </svg>`
       }
     ]
