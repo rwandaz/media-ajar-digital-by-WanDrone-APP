@@ -162,6 +162,9 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 33. **Isolasi Tegas Antar Tab Mode (Dilarang 2 Tab Tampil Bersamaan di Satu Halaman):**
     - Setiap modul multi-tab (`panel-*`) **WAJIB** memastikan hanya **1 panel tab aktif** yang terlihat pada satu waktu di **semua ukuran layar** (HP, tablet, maupun desktop `≥ 1024px`).
     - **Wajib** menyertakan aturan CSS `section[id^="panel-"].hidden { display: none !important; }` apabila menggunakan utility Tailwind responsif (`lg:grid`, `md:flex`, `grid`, dll.), karena di Tailwind CSS `lg:grid` dapat mengalahkan `.hidden` biasa dan menyebabkan dua tab bertumpuk di halaman yang sama.
+34. **Search Bar Portal Selalu Tampil (*Sticky*) & Panorama Animasi Di-Minimize Saat Scroll (Desktop & HP):**
+    - Pada halaman utama portal (`index.html`), **search bar** wajib tetap menempel di atas layar tepat di bawah header (`position: sticky; top: var(--wan-header-offset)`) baik di **desktop maupun ponsel**.
+    - Saat pengguna menggulir halaman ke bawah, **gambar panorama animasi SVG** wajib **di-minimize secara mulus** (`grid-template-rows: 1fr → 0fr`, transisi ter-ease, menghormati `prefers-reduced-motion: reduce`) menggunakan **hysteresis anti-flicker** (`COLLAPSE_AT > EXPAND_AT` + batas ruang scroll) agar tidak memicu lompatan atau kedipan, dan kembali mengembang penuh saat kembali ke paling atas.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -198,5 +201,6 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan setiap media ajar baru/terubah telah **dibuka dan diuji langsung secara visual & sistem di browser Antigravity** (simulasi inti, Misi, `Materi`, `Kuis`, `Fullscreen`, `← Portal`, 0 console error) hingga tuntas tanpa bug.
 - [ ] Pastikan seluruh **tombol benda/alat menampilkan ikon SVG benda aslinya**, **berefek langsung ke kanvas simulasi** (bukan hanya notifikasi teks), dan setiap perubahan gerak/bentuk **beranimasi bertahap secara mulus** (bukan lompat instan).
 - [ ] Pastikan pada setiap modul multi-tab **hanya 1 tab yang tampil** di semua ukuran layar (`section[id^="panel-"].hidden { display: none !important; }`) — tidak boleh ada dua tab bertumpuk bersamaan.
+- [ ] Pastikan search bar portal `index.html` tetap menempel di atas saat digulir dan panorama animasi SVG di-minimize mulus tanpa flicker pada desktop & HP.
 - [ ] Pastikan setiap masalah yang ditemukan selama pengerjaan/audit sudah langsung diperbaiki serta dilaporkan (Masalah → Solusi → Hasil Verifikasi).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.

@@ -272,6 +272,72 @@
     }
 
     /* Animasi panorama WanDrone Kemendikdasmen (tema seragam guru.wandrone.web.id) */
+    #hero-search-hub {
+      position: sticky;
+      top: var(--wan-header-offset, 64px);
+      z-index: 30;
+      transition: border-radius 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 220ms ease;
+      will-change: box-shadow, border-radius;
+    }
+    #hero-search-hub .hero-scene-wrap {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+      transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 180ms ease,
+                  transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #hero-search-hub .hero-scene-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    #hero-search-hub .hero-search-bar {
+      transition: padding 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #hero-search-hub .hero-search-input {
+      transition: height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 180ms ease,
+                  border-color 180ms ease;
+    }
+    #hero-search-hub.is-minimized {
+      border-top-left-radius: 0.5rem;
+      border-top-right-radius: 0.5rem;
+      box-shadow: 0 10px 26px -10px rgba(10, 47, 102, 0.42), 0 4px 10px -4px rgba(15, 23, 42, 0.16);
+      border-color: rgba(14, 63, 130, 0.72);
+    }
+    #hero-search-hub.is-minimized .hero-scene-wrap {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+    #hero-search-hub.is-minimized .hero-search-bar {
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+    #hero-search-hub.is-minimized .hero-search-input {
+      height: 2.5rem;
+    }
+    @media (min-width: 640px) {
+      #hero-search-hub.is-minimized .hero-search-bar {
+        padding-top: 0.55rem;
+        padding-bottom: 0.55rem;
+      }
+      #hero-search-hub.is-minimized .hero-search-input {
+        height: 2.625rem;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #hero-search-hub,
+      #hero-search-hub .hero-scene-wrap,
+      #hero-search-hub .hero-search-bar,
+      #hero-search-hub .hero-search-input {
+        transition: none !important;
+      }
+    }
     @keyframes guruBob {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-2.5px); }
@@ -364,7 +430,7 @@
   <div class="h-1 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B] shrink-0 sticky top-0 z-50"></div>
 
   <!-- Header Portal (Mode Portal: bersih, tanpa sidebar) -->
-  <header class="sticky top-1 z-40 min-h-[60px] bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm shrink-0">
+  <header id="site-header" class="sticky top-1 z-40 min-h-[60px] bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm shrink-0">
     <div class="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
       <!-- Brand Identity -->
       <a href="#top" class="flex items-center gap-2.5 min-w-0 group focus:outline-none">
@@ -421,10 +487,11 @@
   <!-- Main Content -->
   <main id="top" class="flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-5 space-y-3.5 sm:space-y-4">
 
-    <!-- HERO SEARCH HUB (Panorama Kelas Ramai: Guru & Siswa Belajar + Search Bar) -->
-    <section class="wan-reveal hero-surface rounded-2xl border border-blue-900/50 shadow-sm overflow-hidden text-white">
+    <!-- HERO SEARCH HUB (Panorama Kelas Ramai: Guru & Siswa Belajar + Search Bar Sticky) -->
+    <section id="hero-search-hub" class="hero-surface rounded-2xl border border-blue-900/50 shadow-sm overflow-hidden text-white">
       <!-- Ilustrasi Panorama Kelas & Ekosistem WanDrone (Selaras Tema guru.wandrone.web.id) -->
-      <div class="w-full relative pt-2 select-none" aria-hidden="true">
+      <div class="hero-scene-wrap w-full relative select-none" aria-hidden="true">
+        <div class="hero-scene-inner pt-2">
         <svg id="hero-scene-svg" class="block w-full h-[108px] sm:h-[124px] lg:h-[136px]" viewBox="0 0 980 124" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="boardGrad" x1="464" y1="24" x2="628" y2="98" gradientUnits="userSpaceOnUse">
@@ -645,10 +712,11 @@
 
           <line x1="0" y1="123" x2="980" y2="123" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
         </svg>
+        </div>
       </div>
 
-      <!-- Search Bar bersih di bawah adegan kelas -->
-      <div class="px-3.5 pb-3.5 pt-2 sm:px-6 sm:pb-4 sm:pt-2.5">
+      <!-- Search Bar bersih di bawah adegan kelas (tetap menempel di atas saat digulir) -->
+      <div class="hero-search-bar px-3.5 pb-3.5 pt-2 sm:px-6 sm:pb-4 sm:pt-2.5">
         <div class="max-w-4xl mx-auto relative flex items-center">
           <label for="search-input" class="sr-only">Cari media ajar digital</label>
           <svg class="w-5 h-5 text-[#0E3F82] absolute left-3.5 sm:left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -661,7 +729,7 @@
             autocomplete="off"
             spellcheck="false"
             placeholder="Cari media ajar atau materi..."
-            class="w-full h-11 sm:h-12 pl-11 sm:pl-12 pr-14 sm:pr-20 rounded-xl bg-white border border-white/80 text-sm sm:text-base font-medium text-wan-ink placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-4 focus:ring-[#F59E0B]/35 focus:border-[#F59E0B] transition"
+            class="hero-search-input w-full h-11 sm:h-12 pl-11 sm:pl-12 pr-14 sm:pr-20 rounded-xl bg-white border border-white/80 text-sm sm:text-base font-medium text-wan-ink placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-4 focus:ring-[#F59E0B]/35 focus:border-[#F59E0B] transition"
           />
           <div class="absolute right-2.5 sm:right-3 flex items-center gap-1.5">
             <button
@@ -2363,6 +2431,54 @@
       };
       update();
       window.addEventListener("resize", update, { passive: true });
+    })();
+
+    // Sticky Search Bar + Auto-Minimize Panorama SVG saat digulir (desktop & mobile, anti-flicker hysteresis)
+    (function initStickySearchHub() {
+      const hub = document.getElementById("hero-search-hub");
+      const header = document.getElementById("site-header");
+      if (!hub || !header) return;
+
+      const syncHeaderOffset = () => {
+        // 4px accent bar + actual rendered header height
+        const offset = Math.round(header.getBoundingClientRect().height + 4);
+        hub.style.setProperty("--wan-header-offset", `${offset}px`);
+      };
+      syncHeaderOffset();
+
+      if (typeof ResizeObserver === "function") {
+        new ResizeObserver(syncHeaderOffset).observe(header);
+      }
+      window.addEventListener("resize", syncHeaderOffset, { passive: true });
+
+      let isMinimized = false;
+      let ticking = false;
+      const COLLAPSE_AT = 56;
+      const EXPAND_AT = 12;
+
+      const updateScrollState = () => {
+        ticking = false;
+        const y = window.scrollY || window.pageYOffset || 0;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+        if (!isMinimized && y > COLLAPSE_AT && maxScroll > 160) {
+          isMinimized = true;
+          hub.classList.add("is-minimized");
+        } else if (isMinimized && y < EXPAND_AT) {
+          isMinimized = false;
+          hub.classList.remove("is-minimized");
+        }
+      };
+
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(updateScrollState);
+      };
+
+      updateScrollState();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
     })();
 
     // Init & Boot Splash smooth dismiss (persis guru.wandrone.web.id)
