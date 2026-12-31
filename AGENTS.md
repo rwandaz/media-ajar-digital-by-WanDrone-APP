@@ -118,6 +118,9 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - **Dilarang** melabeli bentuk abstrak/acak sebagai objek nyata yang spesifik (mis. menempel label `"Indonesia"` di atas dua oval hijau acak pada globe Bumi, atau menggambar peta/bangun/alat ukur/hewan/tumbuhan yang tidak menyerupai bentuk aslinya).
     - Setiap ilustrasi **peta atau globe Bumi yang menyebut Indonesia** **WAJIB** menampilkan siluet kepulauan Indonesia yang langsung dikenali siswa (**Sumatra, Jawa, Kalimantan, Sulawesi, Bali–Nusa Tenggara, Maluku, dan Papua** — beserta konteks Asia daratan di utara, Australia di selatan, **Garis Khatulistiwa**, serta penanda **WIB / WITA / WIT** bila membahas waktu).
     - Prinsip yang sama berlaku untuk seluruh modul lain: setiap simbol, peta, mata uang, rambu, alat musik tradisional, pola lantai, maupun benda keseharian **WAJIB akurat secara bentuk dan relevan dengan konteks lokal Indonesia**.
+24. **Proaktif Perbaiki Masalah & Laporkan (Masalah → Solusi → Verifikasi):**
+    - Setiap kali menemukan masalah saat pengerjaan, audit visual, maupun pengujian (mis. teks terpotong, overflow, tombol tidak responsif, error console, ketidaksesuaian ikon/aturan), agen **WAJIB langsung mencari dan menerapkan solusinya** — jangan hanya meninggalkan catatan kecil tanpa diperbaiki (kecuali bila membutuhkan keputusan produk/destruktif dari pemilik proyek).
+    - Setelah selesai memperbaiki, agen **WAJIB menyertakan laporan ringkas** berisi: **(1) Masalah yang ditemukan**, **(2) Solusi yang diterapkan**, dan **(3) Hasil verifikasi** sesudah perbaikan.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -144,4 +147,5 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan seluruh tombol berfungsi & halus (0 ID duplikat, 0 unbound button, modal tutup lewat `×`/backdrop/`Escape`) dan sudah diaudit kesesuaian CP/TP-nya.
 - [ ] Pastikan query *cache-buster* (`?v=...`) dinaikkan saat mengubah file JS/CSS bersama (`materi-modal.js`, `style.css`, `script.js`).
 - [ ] Pastikan setiap ilustrasi objek spesifik & konteks lokal (terutama peta/globe **Indonesia**: Sumatra, Jawa, Kalimantan, Sulawesi, Bali–Nusa Tenggara, Maluku, Papua, serta benda nyata lain) akurat secara bentuk — bukan bentuk abstrak/asal.
+- [ ] Pastikan setiap masalah yang ditemukan selama pengerjaan/audit sudah langsung diperbaiki serta dilaporkan (Masalah → Solusi → Hasil Verifikasi).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.

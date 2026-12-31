@@ -1982,29 +1982,29 @@
             const isW2 = item.priority === "Gelombang 2";
             const delay = Math.min(idx, 10) * 20;
             const dot = isLive
-              ? `<span title="Tersedia" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>`
+              ? `<span title="Tersedia" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0 mt-[4px]"></span>`
               : isW2
-              ? `<span title="Segera Hadir · Gelombang 2" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>`
-              : `<span title="Segera Hadir · Gelombang 3" class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>`;
+              ? `<span title="Segera Hadir · Gelombang 2" class="w-2 h-2 rounded-full bg-amber-500 shrink-0 mt-[4px]"></span>`
+              : `<span title="Segera Hadir · Gelombang 3" class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0 mt-[5px]"></span>`;
             const sub = `${escapeHtml(item.subject)} · ${escapeHtml(item.phase)}${isLive ? "" : ` · ${escapeHtml(item.priority)}`}`;
 
             return `
-              <article class="wan-card-in group w-full rounded-xl border border-slate-200/85 bg-white hover:border-[#0E3F82]/35 hover:shadow-[0_6px_14px_-10px_rgba(14,63,130,0.3)] px-2.5 py-2 flex items-center gap-2.5 transition-all min-w-0" style="animation-delay:${delay}ms">
-                <button type="button" data-detail="${item.no}" aria-label="Lihat detail ${escapeHtml(item.title)}" class="btn-detail flex items-center gap-2.5 flex-1 min-w-0 text-left focus:outline-none">
+              <article class="wan-card-in group w-full rounded-xl border border-slate-200/85 bg-white hover:border-[#0E3F82]/35 hover:shadow-[0_6px_14px_-10px_rgba(14,63,130,0.3)] px-2 sm:px-2.5 py-2 flex items-center gap-2 sm:gap-2.5 transition-all min-w-0" style="animation-delay:${delay}ms">
+                <button type="button" data-detail="${item.no}" aria-label="Lihat detail ${escapeHtml(item.title)}" class="btn-detail flex items-center gap-2 sm:gap-2.5 flex-1 min-w-0 text-left focus:outline-none">
                   <div class="w-9 h-9 rounded-xl bg-gradient-to-br ${meta.iconGrad} text-white flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
                     ${wanIcon(WAN_MEDIA_ICON[item.no] || WAN_SUBJECT_ICON[item.subject], "w-5 h-5")}
                   </div>
                   <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-1.5 min-w-0">
+                    <div class="flex items-start gap-1.5 min-w-0">
                       ${dot}
-                      <span class="font-display text-xs font-extrabold leading-tight text-wan-ink group-hover:text-[#0E3F82] truncate transition-colors">${escapeHtml(item.title)}</span>
+                      <span class="font-display text-xs font-extrabold leading-snug text-wan-ink group-hover:text-[#0E3F82] line-clamp-2 transition-colors">${escapeHtml(item.title)}</span>
                     </div>
                     <div class="text-[11px] leading-tight text-slate-500 mt-0.5 truncate">${sub}</div>
                   </div>
                 </button>
-                <div class="flex items-center gap-1.5 shrink-0">
+                <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
                   ${isLive ? `
-                    <a href="${escapeHtml(item.url)}" class="h-7 px-2.5 rounded-lg touch-tap bg-[#0E3F82] hover:bg-[#0A2F66] active:scale-[0.96] text-white text-[11px] font-bold inline-flex items-center justify-center shadow-sm transition-all">Buka</a>
+                    <a href="${escapeHtml(item.url)}" class="h-7 px-2 sm:px-2.5 rounded-lg touch-tap bg-[#0E3F82] hover:bg-[#0A2F66] active:scale-[0.96] text-white text-[11px] font-bold inline-flex items-center justify-center shadow-sm transition-all">Buka</a>
                     <button type="button" data-detail="${item.no}" class="btn-detail h-7 px-2 rounded-lg touch-tap border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 active:scale-[0.96] text-slate-700 hover:text-[#0E3F82] text-[11px] font-bold inline-flex items-center justify-center transition-all">Detail</button>
                   ` : `
                     <button type="button" data-detail="${item.no}" class="btn-detail h-7 px-2.5 rounded-lg touch-tap border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 active:scale-[0.96] text-slate-700 hover:text-[#0E3F82] text-[11px] font-bold inline-flex items-center justify-center transition-all">Detail</button>
