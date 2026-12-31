@@ -707,7 +707,7 @@
     document.getElementById("btn-mission-check").addEventListener("click", () => {
       const m = MISSIONS[missionIdx];
       if (m.check({ count, formations })) {
-        SFX.win(); completed.add(missionIdx);
+        SFX.win(); completed.add(missionIdx); setFeedback("");
         localStorage.setItem("wan_tari_done", JSON.stringify([...completed]));
         document.getElementById("mission-title").textContent = "✓ " + m.title;
         document.getElementById("success-text").textContent = `Kamu berhasil menuntaskan misi "${m.title}"!`;
@@ -756,7 +756,7 @@
     })();
   })();
   </script>
-  <script src="../materi-modal.js?v=20261231z" data-modul="tari"></script>
-  <script src="../quiz-slide.js?v=20261231aa" data-quiz-modul="tari" data-quiz-bank="QUIZ_BANK_TARI"></script>
+  <script src="../materi-modal.js?v=20261231ab" data-modul="tari"></script>
+  <script src="../quiz-slide.js?v=20261231ab" data-quiz-modul="tari" data-quiz-bank="QUIZ_BANK_TARI"></script>
 </body>
 </html>

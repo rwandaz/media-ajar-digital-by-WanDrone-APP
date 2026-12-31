@@ -612,11 +612,11 @@
         <g transform="translate(320,25)">
           <rect width="318" height="160" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
           <path d="M52 124 H210 V54 H270" fill="none" stroke="#0284C7" stroke-width="5" stroke-dasharray="8 6" class="wan-m-flow"/>
-          <g transform="translate(52,124)" filter="url(#wm-sh)" class="wan-m-drift">
+          <g transform="translate(52,124)" filter="url(#wm-sh)"><g class="wan-m-drift">
             <rect x="-18" y="-15" width="36" height="30" rx="7" fill="url(#wm-bat)" stroke="#FFFFFF" stroke-width="2"/>
             <circle cx="8" cy="-5" r="3" fill="#38BDF8"/><circle cx="8" cy="5" r="3" fill="#38BDF8"/>
             <polygon points="24,0 16,-6 16,6" fill="#F59E0B"/>
-          </g>
+          </g></g>
           <polygon points="210,38 214,48 225,48 216,55 219,65 210,58 201,65 204,55 195,48 206,48" fill="#F59E0B" stroke="#B45309" stroke-width="1.5" class="wan-m-pulse"/>
           <rect x="252" y="34" width="40" height="40" rx="8" fill="#10B981" stroke="#047857" stroke-width="2"/>
           <text x="272" y="59" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">FINIS</text>
@@ -1079,12 +1079,12 @@
             <rect y="96" width="126" height="32" rx="8" fill="#d97706"/><text x="63" y="117" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">3. Ambil Bintang</text>
           </g>
           <path d="M180 100 H226" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 5" class="wan-m-flow"/>
-          <g transform="translate(278,100)" filter="url(#wm-sh)" class="wan-m-drift">
+          <g transform="translate(278,100)" filter="url(#wm-sh)"><g class="wan-m-drift">
             <rect x="-32" y="-26" width="64" height="52" rx="12" fill="url(#wm-bat)" stroke="#ffffff" stroke-width="2.5"/>
             <rect x="6" y="-16" width="16" height="32" rx="4" fill="#0f172a"/>
             <circle cx="14" cy="-7" r="4" fill="#38bdf8"/><circle cx="14" cy="7" r="4" fill="#38bdf8"/>
             <polygon points="44,0 30,-10 30,10" fill="#f59e0b"/>
-          </g>
+          </g></g>
         </svg>`
       },
       {
@@ -1096,10 +1096,10 @@
           <text x="180" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">BAWAH</text>
           <text x="92" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">KIRI</text>
           <text x="268" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">KANAN</text>
-          <g transform="translate(180,100)" class="wan-m-pulse">
+          <g transform="translate(180,100)"><g class="wan-m-pulse">
             <rect x="-24" y="-20" width="48" height="40" rx="9" fill="url(#wm-bat)" stroke="#ffffff" stroke-width="2"/>
             <polygon points="34,0 22,-8 22,8" fill="#f59e0b"/>
-          </g>
+          </g></g>
         </svg>`
       },
       {
@@ -1174,10 +1174,10 @@
         cap: "Properti tari tradisi (Selendang, Kipas, Piring, Payung) & hitungan 1–8",
         svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
           <rect x="12" y="14" width="336" height="172" rx="14" fill="#fffbeb" stroke="#fcd34d"/>
-          <g transform="translate(56,88)" class="wan-m-float"><path d="M-22 8 Q-6 -20 12 4 T32 -10" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Selendang</text></g>
-          <g transform="translate(138,88)" class="wan-m-pulse"><path d="M0 16 L-24 -12 A28 28 0 0 1 24 -12 Z" fill="#e11d48" stroke="#fef08a" stroke-width="2"/><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">Kipas</text></g>
-          <g transform="translate(222,88)" class="wan-m-drift"><circle r="22" fill="#ffffff" stroke="#0284c7" stroke-width="3.5"/><circle r="12" fill="none" stroke="#38bdf8" stroke-width="1.5"/><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">Piring</text></g>
-          <g transform="translate(302,88)" class="wan-m-pulse"><circle r="22" fill="#0891b2" stroke="#e0f2fe" stroke-width="2.5"/><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#0e7490">Payung</text></g>
+          <g transform="translate(56,88)"><g class="wan-m-float"><path d="M-22 8 Q-6 -20 12 4 T32 -10" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/></g><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Selendang</text></g>
+          <g transform="translate(138,88)"><g class="wan-m-pulse"><path d="M0 16 L-24 -12 A28 28 0 0 1 24 -12 Z" fill="#e11d48" stroke="#fef08a" stroke-width="2"/></g><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">Kipas</text></g>
+          <g transform="translate(222,88)"><g class="wan-m-drift"><circle r="22" fill="#ffffff" stroke="#0284c7" stroke-width="3.5"/><circle r="12" fill="none" stroke="#38bdf8" stroke-width="1.5"/></g><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">Piring</text></g>
+          <g transform="translate(302,88)"><g class="wan-m-pulse"><circle r="22" fill="#0891b2" stroke="#e0f2fe" stroke-width="2.5"/></g><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#0e7490">Payung</text></g>
           <text x="180" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">Transisi Formasi 1 → 2 → 3 · Ketukan 1–8</text>
         </svg>`
       }
