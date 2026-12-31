@@ -630,7 +630,7 @@
           <circle cx="158" cy="68" r="14" fill="url(#wm-sun)" stroke="#d97706" stroke-width="2"/>
           <text x="158" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Cahaya</text>
           <circle cx="158" cy="148" r="18" fill="url(#wm-bat)" stroke="#0a2f66" stroke-width="2"/>
-          <path d="M158 134 v28 M144 148 h28" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+          <g class="wan-m-spin" style="transform-origin:158px 148px;"><path d="M158 134 v28 M144 148 h28" stroke="#7dd3fc" stroke-width="3.2" stroke-linecap="round"/></g>
           <text x="158" y="182" text-anchor="middle" font-size="10" font-weight="800" fill="url(#wm-pblue)">Gerak (Dinamo)</text>
           <rect x="218" y="34" width="122" height="60" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
           <text x="279" y="60" text-anchor="middle" font-size="14" font-weight="800" fill="url(#wm-pblue)">V · Voltmeter</text>
@@ -754,7 +754,7 @@
           <text x="64" y="149" text-anchor="middle" font-size="9.5" fill="#713f12">Panel Surya</text>
           <rect x="128" y="20" width="104" height="160" rx="14" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.6"/>
           <line x1="180" y1="78" x2="180" y2="114" stroke="#334155" stroke-width="4"/>
-          <g class="wan-m-orbit" style="transform-origin:180px 76px;">
+          <g class="wan-m-spin" style="transform-origin:180px 76px;">
             <path d="M180 76 L180 48 M180 76 L204 90 M180 76 L156 90" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
           </g>
           <text x="180" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">ANGIN</text>
@@ -1123,6 +1123,7 @@
       .wan-m-drift { animation: wanMDrift 1.8s ease-in-out infinite; }
       .wan-m-float { animation: wanMFloat 1.5s ease-in-out infinite; }
       .wan-m-orbit { transform-origin: 180px 55px; animation: wanMOrbit 6s linear infinite; }
+      .wan-m-spin { animation: wanMOrbit 1.8s linear infinite; }
       .wan-materi-foot {
         padding: 10px 14px; border-top: 1px solid #e2e8f0; background: #ffffff;
         display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
@@ -1171,7 +1172,7 @@
         .wan-slide-counter { display: none; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .wan-m-flow, .wan-m-pulse, .wan-m-vib, .wan-m-drift, .wan-m-float, .wan-m-orbit, .wan-slide { animation: none !important; }
+        .wan-m-flow, .wan-m-pulse, .wan-m-vib, .wan-m-drift, .wan-m-float, .wan-m-orbit, .wan-m-spin, .wan-slide { animation: none !important; }
       }
     `;
     document.head.appendChild(st);

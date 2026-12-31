@@ -36,7 +36,11 @@
 
   const bulb3D = (x, y, lit = true, s = 1) => `
     <g transform="translate(${x},${y}) scale(${s})" filter="url(#wq-sh)">
-      ${lit ? `<circle cx="0" cy="-6" r="24" fill="#fef08a" opacity="0.5" class="wq-pulse" filter="url(#wq-gl)"/>` : ""}
+      ${lit ? `<circle cx="0" cy="-6" r="24" fill="#fef08a" opacity="0.52" class="wq-pulse" filter="url(#wq-gl)"/>
+      <g stroke="#facc15" stroke-width="2" stroke-linecap="round" opacity="0.85" class="wq-ray">
+        <line x1="0" y1="-26" x2="0" y2="-33"/><line x1="16" y1="-20" x2="22" y2="-25"/><line x1="-16" y1="-20" x2="-22" y2="-25"/>
+        <line x1="21" y1="-6" x2="28" y2="-6"/><line x1="-21" y1="-6" x2="-28" y2="-6"/>
+      </g>` : ""}
       <circle cx="0" cy="-6" r="14" fill="${lit ? "url(#wq-bulb)" : "#e2e8f0"}" stroke="${lit ? "#d97706" : "#64748b"}" stroke-width="1.4"/>
       <ellipse cx="-5" cy="-11" rx="4" ry="2.2" transform="rotate(-35 -5 -11)" fill="#ffffff" opacity="0.72"/>
       <path d="M-5 6 L-3 -4 Q0 -1 3 -4 L5 6" fill="none" stroke="${lit ? "#b45309" : "#94a3b8"}" stroke-width="1.4"/>
@@ -88,12 +92,12 @@
     listrik_fan: {
       kw: ["dinamo", "motor", "kipas", "gerak", "baling"],
       cap: "Dinamo motor mengubah energi listrik menjadi energi gerak putar kipas",
-      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#eff6ff" stroke="#93c5fd"/>${battery3D(74,104,1.0)}<path d="M98 104 H168" stroke="#0284c7" stroke-width="5" stroke-dasharray="6 8" class="wq-flow"/><g transform="translate(232,102)" filter="url(#wq-sh)"><circle r="52" fill="url(#wq-metal)"/><circle r="42" fill="#e0f2fe"/><g class="wq-pulse"><path d="M0 0 L0 -32" stroke="#0e3f82" stroke-width="10" stroke-linecap="round"/><path d="M0 0 L28 16" stroke="#0d9488" stroke-width="10" stroke-linecap="round"/><path d="M0 0 L-28 16" stroke="#0284c7" stroke-width="10" stroke-linecap="round"/></g><circle r="10" fill="url(#wq-gold)"/></g></svg>`
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#eff6ff" stroke="#93c5fd"/>${battery3D(74,104,1.0)}<path d="M98 104 H168" stroke="#0284c7" stroke-width="5" stroke-dasharray="6 8" class="wq-flow"/><g transform="translate(232,102)" filter="url(#wq-sh)"><circle r="52" fill="url(#wq-metal)"/><circle r="42" fill="#e0f2fe"/><g class="wq-spin"><path d="M0 0 L0 -32" stroke="#0e3f82" stroke-width="10" stroke-linecap="round"/><path d="M0 0 L28 16" stroke="#0d9488" stroke-width="10" stroke-linecap="round"/><path d="M0 0 L-28 16" stroke="#0284c7" stroke-width="10" stroke-linecap="round"/></g><circle r="10" fill="url(#wq-gold)"/></g></svg>`
     },
     listrik_meter: {
       kw: ["ukur", "volt", "ampere", "tegangan", "baterai", "kimia", "elektron", "sehari"],
       cap: "Multimeter digital: Voltmeter (Volt) & Amperemeter (Ampere)",
-      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#f8fafc" stroke="#cbd5e1"/><g transform="translate(106,100)" filter="url(#wq-sh)"><rect x="-66" y="-58" width="132" height="116" rx="14" fill="#1e293b"/><text x="0" y="-42" text-anchor="middle" font-size="9" font-weight="800" fill="#93c5fd">VOLTMETER</text><rect x="-52" y="-34" width="104" height="42" rx="7" fill="#dcfce7"/><text x="0" y="-6" text-anchor="middle" font-size="19" font-weight="900" fill="#065f46">1.5 V</text><circle cx="0" cy="30" r="16" fill="url(#wq-metal)"/><line x1="0" y1="30" x2="10" y2="22" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(254,100)" filter="url(#wq-sh)"><rect x="-66" y="-58" width="132" height="116" rx="14" fill="#1e293b"/><text x="0" y="-42" text-anchor="middle" font-size="9" font-weight="800" fill="#6ee7b7">AMPEREMETER</text><rect x="-52" y="-34" width="104" height="42" rx="7" fill="#fef3c7"/><text x="0" y="-6" text-anchor="middle" font-size="19" font-weight="900" fill="#92400e">0.5 A</text><circle cx="0" cy="30" r="16" fill="url(#wq-metal)"/><line x1="0" y1="30" x2="-10" y2="22" stroke="#0e3f82" stroke-width="3" stroke-linecap="round"/></g></svg>`
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#f8fafc" stroke="#cbd5e1"/><g transform="translate(106,100)" filter="url(#wq-sh)"><rect x="-66" y="-58" width="132" height="116" rx="14" fill="#1e293b"/><text x="0" y="-42" text-anchor="middle" font-size="9" font-weight="800" fill="#93c5fd">VOLTMETER</text><rect x="-52" y="-34" width="104" height="42" rx="7" fill="#dcfce7"/><text x="0" y="-6" text-anchor="middle" font-size="19" font-weight="900" fill="#065f46">1.5 V</text><circle cx="0" cy="30" r="16" fill="url(#wq-metal)"/><line x1="0" y1="30" x2="10" y2="20" stroke="#dc2626" stroke-width="3" stroke-linecap="round" class="wq-needle"/></g><g transform="translate(254,100)" filter="url(#wq-sh)"><rect x="-66" y="-58" width="132" height="116" rx="14" fill="#1e293b"/><text x="0" y="-42" text-anchor="middle" font-size="9" font-weight="800" fill="#6ee7b7">AMPEREMETER</text><rect x="-52" y="-34" width="104" height="42" rx="7" fill="#fef3c7"/><text x="0" y="-6" text-anchor="middle" font-size="19" font-weight="900" fill="#92400e">0.5 A</text><circle cx="0" cy="30" r="16" fill="url(#wq-metal)"/><line x1="0" y1="30" x2="-10" y2="20" stroke="#0e3f82" stroke-width="3" stroke-linecap="round" class="wq-needle"/></g></svg>`
     },
 
     // === WUJUD ZAT (7) ===
@@ -142,12 +146,12 @@
     energi_wind: {
       kw: ["angin", "turbin", "kincir", "gerak", "baling"],
       cap: "Turbin angin 3D menangkap gerak udara menjadi putaran generator",
-      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#f0f9ff" stroke="#7dd3fc"/><path d="M28 74 H98 M42 104 H116 M22 132 H84" stroke="#0284c7" stroke-width="3.5" stroke-dasharray="8 8" class="wq-flow"/><g transform="translate(214,88)" filter="url(#wq-sh)"><rect x="-6" y="0" width="12" height="86" rx="4" fill="url(#wq-metal)"/><path d="M0 0 L0 -54 M0 0 L46 28 M0 0 L-46 28" stroke="url(#wq-bat)" stroke-width="10" stroke-linecap="round"/><circle r="10" fill="url(#wq-gold)"/></g><text x="180" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">Energi Angin → Listrik Bersih</text></svg>`
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#f0f9ff" stroke="#7dd3fc"/><path d="M28 74 H98 M42 104 H116 M22 132 H84" stroke="#0284c7" stroke-width="3.5" stroke-dasharray="8 8" class="wq-flow"/><g transform="translate(214,88)" filter="url(#wq-sh)"><rect x="-6" y="0" width="12" height="86" rx="4" fill="url(#wq-metal)"/><g class="wq-spin"><path d="M0 0 L0 -54 M0 0 L46 28 M0 0 L-46 28" stroke="url(#wq-bat)" stroke-width="10" stroke-linecap="round"/></g><circle r="10" fill="url(#wq-gold)"/></g><text x="180" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">Energi Angin → Listrik Bersih</text></svg>`
     },
     energi_water: {
       kw: ["air", "plta", "sungai", "bendungan", "dinamo", "ramah", "alternatif"],
       cap: "Aliran air menggerakkan kincir/turbin PLTA menjadi listrik ramah lingkungan",
-      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#ecfdf5" stroke="#6ee7b7"/><path d="M18 122 Q86 84 156 122 T342 118 L342 178 L18 178 Z" fill="url(#wq-glass)" stroke="#0d9488" stroke-width="2"/><g transform="translate(180,104)" filter="url(#wq-sh)"><circle r="38" fill="none" stroke="url(#wq-wood)" stroke-width="10"/><path d="M-38 0 H38 M0 -38 V38 M-27 -27 L27 27 M27 -27 L-27 27" stroke="#92400e" stroke-width="5"/><circle r="10" fill="url(#wq-gold)"/></g><text x="180" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Kincir Air / PLTA</text></svg>`
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#ecfdf5" stroke="#6ee7b7"/><path d="M18 122 Q86 84 156 122 T342 118 L342 178 L18 178 Z" fill="url(#wq-glass)" stroke="#0d9488" stroke-width="2"/><g transform="translate(180,104)" filter="url(#wq-sh)"><g class="wq-spin-slow"><circle r="38" fill="none" stroke="url(#wq-wood)" stroke-width="10"/><path d="M-38 0 H38 M0 -38 V38 M-27 -27 L27 27 M27 -27 L-27 27" stroke="#92400e" stroke-width="5"/></g><circle r="10" fill="url(#wq-gold)"/></g><text x="180" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Kincir Air / PLTA</text></svg>`
     },
     energi_food: {
       kw: ["kimia", "makanan", "tubuh", "baterai", "sepeda"],
@@ -373,11 +377,18 @@
       .wq-nav.is-primary:hover:not(:disabled) { background: #0a2f66; border-color: #0a2f66; color: #fff; }
       .wq-counter { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: #475569; }
       @keyframes wqFlow { to { stroke-dashoffset: -34; } }
+      @keyframes wqSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
       @keyframes wqPulse { 0%, 100% { transform: scale(1); opacity: 0.92; } 50% { transform: scale(1.06); opacity: 1; } }
+      @keyframes wqRay { 0%, 100% { opacity: 0.5; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.08); } }
+      @keyframes wqNeedle { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(12deg); } }
       @keyframes wqVib { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(1.2px, -0.8px); } 75% { transform: translate(-1.2px, 0.8px); } }
       @keyframes wqDrift { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
       @keyframes wqFloat { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(4px); } }
       .wq-flow { animation: wqFlow 1.2s linear infinite; }
+      .wq-spin { transform-box: fill-box; transform-origin: center; animation: wqSpin 1.6s linear infinite; }
+      .wq-spin-slow { transform-box: fill-box; transform-origin: center; animation: wqSpin 4.5s linear infinite; }
+      .wq-ray { transform-box: fill-box; transform-origin: center; animation: wqRay 1.3s ease-in-out infinite; }
+      .wq-needle { transform-origin: 0px 30px; animation: wqNeedle 2.4s ease-in-out infinite; }
       .wq-pulse { transform-box: fill-box; transform-origin: center; animation: wqPulse 1.6s ease-in-out infinite; }
       .wq-vib { animation: wqVib 0.35s linear infinite; }
       .wq-drift { animation: wqDrift 1.8s ease-in-out infinite; }
@@ -405,7 +416,7 @@
         .wq-counter { display: none; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .wq-flow, .wq-pulse, .wq-vib, .wq-drift, .wq-float, .wq-slide { animation: none !important; }
+        .wq-flow, .wq-spin, .wq-spin-slow, .wq-ray, .wq-needle, .wq-pulse, .wq-vib, .wq-drift, .wq-float, .wq-slide { animation: none !important; }
       }
     `;
     document.head.appendChild(st);
