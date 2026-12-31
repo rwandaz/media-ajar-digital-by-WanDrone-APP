@@ -719,10 +719,10 @@
           <rect x="18" y="18" width="324" height="164" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           <text x="180" y="40" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">PERBANDINGAN TITIK LELEH (°C)</text>
           <g font-size="10.5" font-weight="700" fill="#334155">
-            <text x="34" y="72">Air / Es</text><rect x="112" y="60" width="18" height="16" rx="5" fill="#38bdf8"/><text x="136" y="72" fill="#0369a1">0°C</text>
-            <text x="34" y="102">Mentega</text><rect x="112" y="90" width="96" height="16" rx="5" fill="url(#wm-sun)"/><text x="214" y="102" fill="#a16207">~32°C</text>
-            <text x="34" y="132">Cokelat</text><rect x="112" y="120" width="104" height="16" rx="5" fill="#b45309"/><text x="222" y="132" fill="#78350f">~34°C</text>
-            <text x="34" y="162">Lilin</text><rect x="112" y="150" width="176" height="16" rx="5" fill="#f97316"/><text x="294" y="162" fill="#c2410c">~60°C</text>
+            <text x="34" y="72">Air / Es</text><rect x="112" y="60" width="18" height="16" rx="5" fill="#38bdf8" class="wan-m-pulse"/><text x="136" y="72" fill="#0369a1">0°C</text>
+            <text x="34" y="102">Mentega</text><rect x="112" y="90" width="96" height="16" rx="5" fill="url(#wm-sun)" class="wan-m-pulse"/><text x="214" y="102" fill="#a16207">~32°C</text>
+            <text x="34" y="132">Cokelat</text><rect x="112" y="120" width="104" height="16" rx="5" fill="#b45309" class="wan-m-pulse"/><text x="222" y="132" fill="#78350f">~34°C</text>
+            <text x="34" y="162">Lilin</text><rect x="112" y="150" width="176" height="16" rx="5" fill="#f97316" class="wan-m-pulse"/><text x="294" y="162" fill="#c2410c">~60°C</text>
           </g>
         </svg>`
       }
@@ -817,14 +817,16 @@
         cap: "Lensa cembung memfokuskan cahaya · Prisma menguraikan cahaya putih jadi pelangi",
         svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
           <path d="M24 100 H136" stroke="#f8fafc" stroke-width="6"/>
-          <path d="M24 100 H136" stroke="#0e3f82" stroke-width="2" stroke-dasharray="6 4"/>
+          <path d="M24 100 H136" stroke="#0e3f82" stroke-width="2" stroke-dasharray="6 4" class="wan-m-flow"/>
           <polygon points="150,48 206,148 94,148" filter="url(#wm-sh)" fill="url(#wm-glass)" stroke="#0284c7" stroke-width="2.5"/>
-          <line x1="176" y1="98" x2="328" y2="54" stroke="#ef4444" stroke-width="4"/>
-          <line x1="179" y1="104" x2="328" y2="76" stroke="#f97316" stroke-width="4"/>
-          <line x1="182" y1="110" x2="328" y2="98" stroke="#facc15" stroke-width="4"/>
-          <line x1="185" y1="116" x2="328" y2="120" stroke="#22c55e" stroke-width="4"/>
-          <line x1="188" y1="122" x2="328" y2="142" stroke="#3b82f6" stroke-width="4"/>
-          <line x1="191" y1="128" x2="328" y2="164" stroke="#8b5cf6" stroke-width="4"/>
+          <g class="wan-m-pulse">
+            <line x1="176" y1="98" x2="328" y2="54" stroke="#ef4444" stroke-width="4"/>
+            <line x1="179" y1="104" x2="328" y2="76" stroke="#f97316" stroke-width="4"/>
+            <line x1="182" y1="110" x2="328" y2="98" stroke="#facc15" stroke-width="4"/>
+            <line x1="185" y1="116" x2="328" y2="120" stroke="#22c55e" stroke-width="4"/>
+            <line x1="188" y1="122" x2="328" y2="142" stroke="#3b82f6" stroke-width="4"/>
+            <line x1="191" y1="128" x2="328" y2="164" stroke="#8b5cf6" stroke-width="4"/>
+          </g>
           <text x="150" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0e3f82">Prisma → Spektrum Pelangi</text>
         </svg>`
       },
@@ -852,10 +854,10 @@
         svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
           <rect x="14" y="18" width="332" height="72" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
           <text x="28" y="38" font-size="10.5" font-weight="800" fill="#0e3f82">Frekuensi tinggi → Nada tinggi</text>
-          <path d="M28 66 Q40 42 52 66 T76 66 T100 66 T124 66 T148 66 T172 66 T196 66 T220 66 T244 66 T268 66 T292 66 T316 66" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+          <path d="M28 66 Q40 42 52 66 T76 66 T100 66 T124 66 T148 66 T172 66 T196 66 T220 66 T244 66 T268 66 T292 66 T316 66" fill="none" stroke="#1d4ed8" stroke-width="3" class="wan-m-drift"/>
           <rect x="14" y="108" width="332" height="72" rx="12" fill="#fffbeb" stroke="#fcd34d"/>
           <text x="28" y="128" font-size="10.5" font-weight="800" fill="#b45309">Amplitudo besar → Suara keras</text>
-          <path d="M28 156 Q62 114 96 156 T164 156 T232 156 T300 156" fill="none" stroke="#d97706" stroke-width="3.5"/>
+          <path d="M28 156 Q62 114 96 156 T164 156 T232 156 T300 156" fill="none" stroke="#d97706" stroke-width="3.5" class="wan-m-vib"/>
         </svg>`
       }
     ],
@@ -863,18 +865,18 @@
       {
         cap: "1/2 = 2/4 = 4/8 memiliki ukuran bagian yang sama persis (pecahan senilai)",
         svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(68,94)"><circle r="44" fill="#e2e8f0" stroke="#0e3f82" stroke-width="2"/><path d="M0 0 L0 -44 A44 44 0 0 1 0 44 Z" fill="url(#wm-cheese)"/><text y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#0e3f82">1/2</text></g>
+          <g transform="translate(68,94)"><circle r="44" fill="#e2e8f0" stroke="#0e3f82" stroke-width="2"/><path d="M0 0 L0 -44 A44 44 0 0 1 0 44 Z" fill="url(#wm-cheese)" class="wan-m-pulse"/><text y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#0e3f82">1/2</text></g>
           <text x="124" y="100" text-anchor="middle" font-size="18" font-weight="800" fill="#475569">=</text>
-          <g transform="translate(180,94)"><circle r="44" fill="#e2e8f0" stroke="#0e3f82" stroke-width="2"/><path d="M0 0 L0 -44 A44 44 0 0 1 0 44 Z" fill="url(#wm-cheese)"/><line x1="-44" y1="0" x2="44" y2="0" stroke="#0e3f82" stroke-width="1.6"/><line x1="0" y1="-44" x2="0" y2="44" stroke="#0e3f82" stroke-width="1.6"/><text y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#0e3f82">2/4</text></g>
+          <g transform="translate(180,94)"><circle r="44" fill="#e2e8f0" stroke="#0e3f82" stroke-width="2"/><path d="M0 0 L0 -44 A44 44 0 0 1 0 44 Z" fill="url(#wm-cheese)" class="wan-m-pulse"/><line x1="-44" y1="0" x2="44" y2="0" stroke="#0e3f82" stroke-width="1.6"/><line x1="0" y1="-44" x2="0" y2="44" stroke="#0e3f82" stroke-width="1.6"/><text y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#0e3f82">2/4</text></g>
           <text x="236" y="100" text-anchor="middle" font-size="18" font-weight="800" fill="#475569">=</text>
-          <g transform="translate(292,94)"><circle r="44" fill="#e2e8f0" stroke="#0e3f82" stroke-width="2"/><path d="M0 0 L0 -44 A44 44 0 0 1 0 44 Z" fill="url(#wm-cheese)"/><line x1="-44" y1="0" x2="44" y2="0" stroke="#0e3f82" stroke-width="1.2"/><line x1="0" y1="-44" x2="0" y2="44" stroke="#0e3f82" stroke-width="1.2"/><line x1="-31" y1="-31" x2="31" y2="31" stroke="#0e3f82" stroke-width="1.2"/><line x1="31" y1="-31" x2="-31" y2="31" stroke="#0e3f82" stroke-width="1.2"/><text y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#0e3f82">4/8</text></g>
+          <g transform="translate(292,94)"><circle r="44" fill="#e2e8f0" stroke="#0e3f82" stroke-width="2"/><path d="M0 0 L0 -44 A44 44 0 0 1 0 44 Z" fill="url(#wm-cheese)" class="wan-m-pulse"/><line x1="-44" y1="0" x2="44" y2="0" stroke="#0e3f82" stroke-width="1.2"/><line x1="0" y1="-44" x2="0" y2="44" stroke="#0e3f82" stroke-width="1.2"/><line x1="-31" y1="-31" x2="31" y2="31" stroke="#0e3f82" stroke-width="1.2"/><line x1="31" y1="-31" x2="-31" y2="31" stroke="#0e3f82" stroke-width="1.2"/><text y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#0e3f82">4/8</text></g>
         </svg>`
       },
       {
         cap: "Pecahan, desimal, dan persen adalah tiga cara berbeda menulis nilai yang sama",
         svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
           <rect x="20" y="34" width="320" height="44" rx="10" fill="#e2e8f0"/>
-          <rect x="20" y="34" width="240" height="44" rx="10" fill="url(#wm-pblue)"/>
+          <rect x="20" y="34" width="240" height="44" rx="10" fill="url(#wm-pblue)" class="wan-m-pulse"/>
           <text x="140" y="61" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">75% terisi</text>
           <rect x="20" y="102" width="96" height="68" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="68" y="135" text-anchor="middle" font-size="18" font-weight="800" fill="#0e3f82">3/4</text><text x="68" y="154" text-anchor="middle" font-size="10" fill="#475569">Pecahan</text>
           <rect x="132" y="102" width="96" height="68" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/><text x="180" y="135" text-anchor="middle" font-size="18" font-weight="800" fill="#0f766e">0,75</text><text x="180" y="154" text-anchor="middle" font-size="10" fill="#475569">Desimal</text>
@@ -886,10 +888,10 @@
         svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
           <rect x="22" y="24" width="148" height="152" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
           <text x="96" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#0e3f82">3 × 4 = 12</text>
-          <g fill="url(#wm-pblue)">${[0,1,2].map(r=>[0,1,2,3].map(c=>`<circle cx="${52+c*29}" cy="${74+r*28}" r="8"/>`).join("")).join("")}</g>
+          <g fill="url(#wm-pblue)" class="wan-m-float">${[0,1,2].map(r=>[0,1,2,3].map(c=>`<circle cx="${52+c*29}" cy="${74+r*28}" r="8"/>`).join("")).join("")}</g>
           <rect x="190" y="24" width="148" height="152" rx="14" fill="#f0fdfa" stroke="#5eead4"/>
           <text x="264" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">2 × 6 = 12</text>
-          <g fill="url(#wm-pteal)">${[0,1].map(r=>[0,1,2,3,4,5].map(c=>`<circle cx="${214+c*20}" cy="${88+r*28}" r="6.5"/>`).join("")).join("")}</g>
+          <g fill="url(#wm-pteal)" class="wan-m-drift">${[0,1].map(r=>[0,1,2,3,4,5].map(c=>`<circle cx="${214+c*20}" cy="${88+r*28}" r="6.5"/>`).join("")).join("")}</g>
         </svg>`
       },
       {
@@ -949,9 +951,9 @@
         cap: "Fase Bulan berubah tiap ~29,5 hari; gerhana terjadi saat Matahari–Bumi–Bulan segaris",
         svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
           <rect x="6" y="10" width="348" height="180" rx="14" fill="url(#wm-space)"/>
-          <circle cx="34" cy="100" r="24" fill="url(#wm-sun)"/>
+          <circle cx="34" cy="100" r="24" fill="url(#wm-sun)" class="wan-m-pulse"/>
           <circle cx="180" cy="100" r="22" fill="url(#wm-earth)" stroke="#7dd3fc" stroke-width="2"/>
-          <circle cx="180" cy="100" r="76" fill="none" stroke="#64748b" stroke-dasharray="4 4"/>
+          <circle cx="180" cy="100" r="76" fill="none" stroke="#64748b" stroke-dasharray="4 4" class="wan-m-flow"/>
           <circle cx="104" cy="100" r="9" fill="#334155" stroke="#fde047" stroke-width="1.5"/>
           <circle cx="256" cy="100" r="9" fill="url(#wm-bmoon)" stroke="#fca5a5" stroke-width="1.5"/>
           <text x="104" y="128" text-anchor="middle" font-size="9.5" fill="#fde047">Gerhana Matahari</text>
