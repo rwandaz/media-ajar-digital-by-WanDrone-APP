@@ -159,6 +159,9 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - **Setiap Tombol Benda/Alat/Properti Wajib Bergambar:** tombol untuk memilih atau menambah benda fisik (mis. `Cermin`, `Prisma`, `Lensa`, `Penghalang`, `Es Licin`, `Karpet`, `Paku`, `Klip`, `Karet`, `Kayu`, `Pegas`, `Plastisin`, `Dinding`, `Air`, `Bintang`, `Selendang`, `Kipas`, `Piring`, `Payung`, kartu `Sampah`/`Buah`) **WAJIB menampilkan ilustrasi/ikon SVG benda aslinya** di samping label — dilarang hanya teks polos.
     - **Tombol Wajib Berefek Langsung ke Simulasi & Visualisasi (Dilarang Notifikasi Saja):** setiap klik tombol eksperimen/uji benda **WAJIB memunculkan, menggerakkan, atau mengubah objek nyata di atas kanvas simulasi** (mis. `Paku Besi` benar-benar muncul & meluncur menempel ke kutub magnet, `Karet` bergetar diam di tempat) — bukan sekadar memunculkan pesan teks/notifikasi.
     - **Perubahan Gerak & Bentuk Wajib Bertahap (*Smooth / Eased Animation*):** setiap **perubahan bentuk benda, perubahan arah/sudut, perubahan level, pelepasan pegas, tarikan/balik kutub magnet, maupun pergantian pola/formasi** **WAJIB dianimasikan bertahap secara mulus dan bervisualisasi** (dilengkapi panah gaya/indikator arah bila relevan) — **dilarang** melompat instan 1 frame.
+33. **Isolasi Tegas Antar Tab Mode (Dilarang 2 Tab Tampil Bersamaan di Satu Halaman):**
+    - Setiap modul multi-tab (`panel-*`) **WAJIB** memastikan hanya **1 panel tab aktif** yang terlihat pada satu waktu di **semua ukuran layar** (HP, tablet, maupun desktop `≥ 1024px`).
+    - **Wajib** menyertakan aturan CSS `section[id^="panel-"].hidden { display: none !important; }` apabila menggunakan utility Tailwind responsif (`lg:grid`, `md:flex`, `grid`, dll.), karena di Tailwind CSS `lg:grid` dapat mengalahkan `.hidden` biasa dan menyebabkan dua tab bertumpuk di halaman yang sama.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -194,5 +197,6 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan pemetaan visual kuis bebas tumpang-tindih sub-topik (cermin datar vs cermin lengkung vs lensa vs bunyi) dan lolos `zeroScore=0`, `crossDomain=0`, `sessionDups=0` dengan gerbang perintah berantai `&&` (exit code `0`) sebelum push.
 - [ ] Pastikan setiap media ajar baru/terubah telah **dibuka dan diuji langsung secara visual & sistem di browser Antigravity** (simulasi inti, Misi, `Materi`, `Kuis`, `Fullscreen`, `← Portal`, 0 console error) hingga tuntas tanpa bug.
 - [ ] Pastikan seluruh **tombol benda/alat menampilkan ikon SVG benda aslinya**, **berefek langsung ke kanvas simulasi** (bukan hanya notifikasi teks), dan setiap perubahan gerak/bentuk **beranimasi bertahap secara mulus** (bukan lompat instan).
+- [ ] Pastikan pada setiap modul multi-tab **hanya 1 tab yang tampil** di semua ukuran layar (`section[id^="panel-"].hidden { display: none !important; }`) — tidak boleh ada dua tab bertumpuk bersamaan.
 - [ ] Pastikan setiap masalah yang ditemukan selama pengerjaan/audit sudah langsung diperbaiki serta dilaporkan (Masalah → Solusi → Hasil Verifikasi).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.

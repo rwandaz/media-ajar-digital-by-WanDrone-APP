@@ -61,6 +61,7 @@
     .pop-in { animation: popIn 0.2s ease-out both; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    section[id^="panel-"].hidden { display: none !important; }
     @media (prefers-reduced-motion: reduce) { .wan-boot-bar-fill, .pop-in { animation: none !important; } }
   </style>
 </head>
@@ -210,7 +211,7 @@
     </section>
 
     <!-- ==================== TAB 2: MESIN BIASA VS CERDAS ==================== -->
-    <section id="panel-machine" class="hidden flex-col gap-3">
+    <section id="panel-machine" class="hidden flex flex-col gap-3">
       <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -224,7 +225,7 @@
     </section>
 
     <!-- ==================== TAB 3: DETEKTIF ETIKA KA ==================== -->
-    <section id="panel-ethics" class="hidden flex-col gap-3">
+    <section id="panel-ethics" class="hidden flex flex-col gap-3">
       <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
