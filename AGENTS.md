@@ -131,6 +131,9 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 27. **Slide Kuis & Materi Wajib Memenuhi Layar (Minim Ruang Kosong):**
     - Tampilan slide **`Materi`** (`../materi-modal.js`) dan **`Kuis`** (`../quiz-slide.js`) **WAJIB memenuhi area layar yang tersedia (`width: 100%; height: 100%` di dalam `100vw × 100dvh`)** — **dilarang** membatasi lebar dengan `max-width` sempit yang meninggalkan margin/ruang kosong besar di desktop maupun proyektor kelas.
     - Di desktop (`≥ 860px`), kedua kolom (Visual Kiri & Teks/Pilihan Kanan) wajib meregang penuh setinggi ruang konten dengan ukuran SVG, judul, teks materi/pertanyaan, dan tombol pilihan yang besar, tegas, dan jelas dibaca. Di HP (`< 860px`), tata letak vertikal tetap rapat rapi tanpa overflow.
+28. **Slide Kuis & Materi Wajib Bebas Gambar/Tulisan Terpotong (Anti-Clipping):**
+    - **Dilarang** ada teks, label SVG, tombol pilihan, caption, atau bagian gambar yang terpotong di tepi `viewBox`, keluar dari bingkai kartu, atau tertutup *overflow* pada **Desktop maupun HP (`360px–1920px+`)**.
+    - Setiap `<svg>` wajib memiliki `viewBox` proporsional, `preserveAspectRatio="xMidYMid meet"`, `overflow: visible` bila ada halo/drop-shadow di dekat tepi, dan margin aman bagi seluruh elemen `<text>`. Panel teks/tombol wajib memakai `word-break: break-word` dan `min-width: 0` agar selalu membungkus rapi.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -160,5 +163,6 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan setiap ilustrasi visualisasi pada **slide `Materi`** dan **slide `Kuis`** tampil **realistis** (gradasi 3D, shading, kilau pantulan, bayangan lembut, bentuk benda nyata — bukan hanya gambar garis/kotak datar).
 - [ ] Pastikan dalam setiap sesi **Kuis Interaktif (5 soal acak)**, seluruh gambar visualisasi **sesuai konteks spesifik soal** dan **tidak ada gambar berulang** (`0` duplikat per sesi).
 - [ ] Pastikan slide **`Materi`** dan **`Kuis`** **memenuhi layar penuh** (`width: 100%; height: 100%`, tanpa `max-width` sempit) sehingga teks dan visual tampak besar, jelas, dan minim ruang kosong di Desktop maupun HP.
+- [ ] Pastikan tidak ada **gambar, label SVG, maupun tulisan yang terpotong** di dalam slide **`Materi`** maupun **`Kuis`** pada Desktop maupun HP (`360px–1920px+`).
 - [ ] Pastikan setiap masalah yang ditemukan selama pengerjaan/audit sudah langsung diperbaiki serta dilaporkan (Masalah → Solusi → Hasil Verifikasi).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.

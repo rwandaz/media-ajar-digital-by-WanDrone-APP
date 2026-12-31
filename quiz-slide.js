@@ -93,7 +93,7 @@
     listrik_meter: {
       kw: ["ukur", "volt", "ampere", "tegangan", "baterai", "kimia", "elektron", "sehari"],
       cap: "Multimeter digital: Voltmeter (Volt) & Amperemeter (Ampere)",
-      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#f8fafc" stroke="#cbd5e1"/><g transform="translate(106,100)" filter="url(#wq-sh)"><rect x="-66" y="-56" width="132" height="112" rx="14" fill="#1e293b"/><rect x="-52" y="-42" width="104" height="44" rx="7" fill="#dcfce7"/><text x="0" y="-13" text-anchor="middle" font-size="19" font-weight="900" fill="#065f46">1.5 V</text><circle cx="0" cy="28" r="16" fill="url(#wq-metal)"/><line x1="0" y1="28" x2="10" y2="20" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><text x="0" y="-50" text-anchor="middle" font-size="9" font-weight="800" fill="#93c5fd">VOLTMETER</text></g><g transform="translate(254,100)" filter="url(#wq-sh)"><rect x="-66" y="-56" width="132" height="112" rx="14" fill="#1e293b"/><rect x="-52" y="-42" width="104" height="44" rx="7" fill="#fef3c7"/><text x="0" y="-13" text-anchor="middle" font-size="19" font-weight="900" fill="#92400e">0.5 A</text><circle cx="0" cy="28" r="16" fill="url(#wq-metal)"/><line x1="0" y1="28" x2="-10" y2="20" stroke="#0e3f82" stroke-width="3" stroke-linecap="round"/><text x="0" y="-50" text-anchor="middle" font-size="9" font-weight="800" fill="#6ee7b7">AMPEREMETER</text></g></svg>`
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#f8fafc" stroke="#cbd5e1"/><g transform="translate(106,100)" filter="url(#wq-sh)"><rect x="-66" y="-58" width="132" height="116" rx="14" fill="#1e293b"/><text x="0" y="-42" text-anchor="middle" font-size="9" font-weight="800" fill="#93c5fd">VOLTMETER</text><rect x="-52" y="-34" width="104" height="42" rx="7" fill="#dcfce7"/><text x="0" y="-6" text-anchor="middle" font-size="19" font-weight="900" fill="#065f46">1.5 V</text><circle cx="0" cy="30" r="16" fill="url(#wq-metal)"/><line x1="0" y1="30" x2="10" y2="22" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(254,100)" filter="url(#wq-sh)"><rect x="-66" y="-58" width="132" height="116" rx="14" fill="#1e293b"/><text x="0" y="-42" text-anchor="middle" font-size="9" font-weight="800" fill="#6ee7b7">AMPEREMETER</text><rect x="-52" y="-34" width="104" height="42" rx="7" fill="#fef3c7"/><text x="0" y="-6" text-anchor="middle" font-size="19" font-weight="900" fill="#92400e">0.5 A</text><circle cx="0" cy="30" r="16" fill="url(#wq-metal)"/><line x1="0" y1="30" x2="-10" y2="22" stroke="#0e3f82" stroke-width="3" stroke-linecap="round"/></g></svg>`
     },
 
     // === WUJUD ZAT (7) ===
@@ -336,10 +336,10 @@
       .wq-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; box-sizing: border-box; width: 100%; }
       .wq-slide { width: 100%; max-width: none; margin: 0; flex: 1; display: flex; flex-direction: column; gap: 12px; animation: wqIn 220ms cubic-bezier(0.16, 1, 0.3, 1); }
       @keyframes wqIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-      .wq-visual { border-radius: 18px; background: #fff; border: 1px solid #cbd5e1; padding: 14px; text-align: center; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 180px; }
-      .wq-svg { width: 100%; height: auto; max-height: 280px; display: block; margin: 0 auto; }
-      .wq-cap { font-size: 11.5px; font-weight: 700; color: #475569; margin-top: 8px; line-height: 1.4; }
-      .wq-panel { border-radius: 18px; background: #fff; border: 1px solid #e2e8f0; padding: 18px 20px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04); display: flex; flex-direction: column; gap: 12px; }
+      .wq-visual { border-radius: 18px; background: #fff; border: 1px solid #cbd5e1; padding: 16px; text-align: center; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 180px; min-width: 0; overflow: hidden; box-sizing: border-box; }
+      .wq-svg { width: 100%; max-width: 100%; height: auto; max-height: 280px; display: block; margin: 0 auto; overflow: visible; }
+      .wq-cap { font-size: 11.5px; font-weight: 700; color: #475569; margin-top: 8px; line-height: 1.4; flex-shrink: 0; overflow-wrap: break-word; max-width: 100%; }
+      .wq-panel { border-radius: 18px; background: #fff; border: 1px solid #e2e8f0; padding: 18px 20px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04); display: flex; flex-direction: column; gap: 12px; min-width: 0; overflow-wrap: break-word; box-sizing: border-box; }
       .wq-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
       .wq-badge { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #eff6ff; color: #0e3f82; border: 1px solid #bfdbfe; }
       .wq-lvl { padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
@@ -386,7 +386,7 @@
         .wq-slide { display: grid; grid-template-columns: minmax(420px, 50%) 1fr; gap: 18px; align-items: stretch; height: 100%; min-height: 0; }
         .wq-visual { height: 100%; min-height: 0; padding: 20px; }
         .wq-panel { height: 100%; min-height: 0; padding: 28px 34px; justify-content: center; overflow-y: auto; gap: 14px; }
-        .wq-svg { width: 100%; height: 100%; max-height: calc(100dvh - 205px); object-fit: contain; }
+        .wq-svg { width: 100%; height: auto; max-height: calc(100dvh - 230px); flex: 1 1 auto; min-height: 0; overflow: visible; }
         .wq-cap { font-size: 13px; margin-top: 10px; }
         .wq-q { font-size: clamp(19px, 1.9vw, 25px); line-height: 1.4; }
         .wq-opt { min-height: 52px; font-size: clamp(13.5px, 1.15vw, 16px); padding: 11px 16px; }
