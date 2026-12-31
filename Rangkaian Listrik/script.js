@@ -43,7 +43,7 @@
       osc.type ='triangle';
       osc.frequency.setValueAtTime(360, this.ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(120, this.ctx.currentTime + 0.05);
-      gain.gain.setValueAtTime(0.25, this.ctx.currentTime);
+      gain.gain.setValueAtTime(0.85, this.ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.05);
       osc.connect(gain);
       gain.connect(this.ctx.destination);
@@ -61,7 +61,7 @@
       osc.type ='sine';
       osc.frequency.setValueAtTime(520, this.ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(880, this.ctx.currentTime + 0.07);
-      gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
+      gain.gain.setValueAtTime(0.92, this.ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.07);
       osc.connect(gain);
       gain.connect(this.ctx.destination);
@@ -78,7 +78,7 @@
         const gain = this.ctx.createGain();
         osc.type ='sine';
         osc.frequency.setValueAtTime(freq, this.ctx.currentTime + idx * 0.06);
-        gain.gain.setValueAtTime(0.2, this.ctx.currentTime + idx * 0.06);
+        gain.gain.setValueAtTime(0.75, this.ctx.currentTime + idx * 0.06);
         gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + idx * 0.06 + 0.35);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
@@ -95,7 +95,7 @@
       const gain = this.ctx.createGain();
       osc.type ='sawtooth';
       osc.frequency.setValueAtTime(110, this.ctx.currentTime);
-      gain.gain.setValueAtTime(0.25, this.ctx.currentTime);
+      gain.gain.setValueAtTime(0.8, this.ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.3);
       osc.connect(gain);
       gain.connect(this.ctx.destination);
@@ -112,7 +112,7 @@
       osc.type ='square';
       osc.frequency.setValueAtTime(260, this.ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(70, this.ctx.currentTime + 0.06);
-      gain.gain.setValueAtTime(0.25, this.ctx.currentTime);
+      gain.gain.setValueAtTime(0.8, this.ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.06);
       osc.connect(gain);
       gain.connect(this.ctx.destination);
@@ -131,7 +131,7 @@
         const start = this.ctx.currentTime + idx * 0.12;
         const dur = idx === 3 ? 0.5 : 0.15;
         osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.25, start);
+        gain.gain.setValueAtTime(0.85, start);
         gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
@@ -150,7 +150,7 @@
         osc.type = idx === 0 ?'sine' :'triangle';
         const start = this.ctx.currentTime + idx * 0.065;
         osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.14, start);
+        gain.gain.setValueAtTime(0.72, start);
         gain.gain.exponentialRampToValueAtTime(0.001, start + 0.12);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
@@ -169,7 +169,7 @@
         osc.type ='triangle';
         const start = this.ctx.currentTime + idx * 0.07;
         osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.16, start);
+        gain.gain.setValueAtTime(0.8, start);
         gain.gain.exponentialRampToValueAtTime(0.001, start + 0.14);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
@@ -188,7 +188,7 @@
         osc.type ='sine';
         const start = this.ctx.currentTime + idx * 0.09;
         osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.16, start);
+        gain.gain.setValueAtTime(0.8, start);
         gain.gain.exponentialRampToValueAtTime(0.001, start + 0.15);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
