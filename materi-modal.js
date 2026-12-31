@@ -1257,12 +1257,12 @@
         svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
           <rect x="10" y="14" width="162" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
           <text x="91" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0e3f82">MESIN BIASA</text>
-          <rect x="49" y="66" width="84" height="58" rx="12" fill="#cbd5e1" stroke="#475569" stroke-width="2" class="wan-m-pulse"/>
+          <rect x="32" y="66" width="118" height="58" rx="12" fill="#cbd5e1" stroke="#475569" stroke-width="2" class="wan-m-pulse"/>
           <text x="91" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">ATURAN TETAP</text>
           <text x="91" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Kipas · Kalkulator · Jam</text>
           <rect x="188" y="14" width="162" height="172" rx="14" fill="#f0fdfa" stroke="#5eead4"/>
           <text x="269" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">MESIN CERDAS (KA)</text>
-          <rect x="227" y="66" width="84" height="58" rx="12" fill="#0d9488" stroke="#0f766e" stroke-width="2" class="wan-m-pulse"/>
+          <rect x="210" y="66" width="118" height="58" rx="12" fill="#0d9488" stroke="#0f766e" stroke-width="2" class="wan-m-pulse"/>
           <text x="269" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">BELAJAR POLA</text>
           <text x="269" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">Suara · Mobil Otonom</text>
         </svg>`
