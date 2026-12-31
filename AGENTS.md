@@ -125,6 +125,9 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 25. **Visualisasi Slide Materi & Kuis Wajib Realistis (Bukan Sekadar Gambar Garis/Datar):**
     - Setiap ilustrasi/diagram SVG pada **slide `Materi`** (`../materi-modal.js`) dan **slide `Kuis`** (`../quiz-slide.js`) **WAJIB digambar realistis** — menggunakan gradasi warna (`linearGradient` / `radialGradient`), kedalaman/shading 3D, kilau pantulan (*specular highlight*), bayangan lembut (*drop shadow*/glow), dan bentuk fisik benda nyata (mis. baterai silinder berkutub logam, bohlam kaca berulir, partikel bola 3D glossy, prisma kaca transparan, potongan pizza/piringan 3D, planet berkorona & Bumi berbenua/awan/atmosfer, Bulan berkawah lembut).
     - **Dilarang** hanya memakai gambar garis kawat polos, kotak datar satu warna, atau lingkaran polos tanpa tekstur/dimensi.
+26. **Visualisasi Slide Kuis Wajib Sesuai Konteks Soal & Tidak Berulang dalam 1 Sesi:**
+    - Setiap slide soal pada **Kuis Interaktif (`../quiz-slide.js`)** **WAJIB menampilkan ilustrasi yang sesuai dengan konteks spesifik soal** (memetakan kombinasi `topic` dan isi pertanyaan `q`, bukan 1 gambar generik untuk seluruh modul).
+    - Dalam **1 sesi kuis (5 soal acak)**, **DILARANG ada 2 slide soal yang memakai gambar visualisasi yang sama/berulang** — gunakan pemilihan kandidat berbasis skor kecocokan + daftar `usedKeys` per sesi agar **5 dari 5 slide soal selalu unik dan relevan**.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -152,5 +155,6 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan query *cache-buster* (`?v=...`) dinaikkan saat mengubah file JS/CSS bersama (`materi-modal.js`, `style.css`, `script.js`).
 - [ ] Pastikan setiap ilustrasi objek spesifik & konteks lokal (terutama peta/globe **Indonesia**: Sumatra, Jawa, Kalimantan, Sulawesi, Bali–Nusa Tenggara, Maluku, Papua, serta benda nyata lain) akurat secara bentuk — bukan bentuk abstrak/asal.
 - [ ] Pastikan setiap ilustrasi visualisasi pada **slide `Materi`** dan **slide `Kuis`** tampil **realistis** (gradasi 3D, shading, kilau pantulan, bayangan lembut, bentuk benda nyata — bukan hanya gambar garis/kotak datar).
+- [ ] Pastikan dalam setiap sesi **Kuis Interaktif (5 soal acak)**, seluruh gambar visualisasi **sesuai konteks spesifik soal** dan **tidak ada gambar berulang** (`0` duplikat per sesi).
 - [ ] Pastikan setiap masalah yang ditemukan selama pengerjaan/audit sudah langsung diperbaiki serta dilaporkan (Masalah → Solusi → Hasil Verifikasi).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
