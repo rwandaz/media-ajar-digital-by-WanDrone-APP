@@ -333,8 +333,8 @@
       .wq-close:hover { background: #f1f5f9; }
       .wq-progress { height: 4px; background: #e2e8f0; flex-shrink: 0; overflow: hidden; }
       .wq-progress-fill { height: 100%; background: linear-gradient(90deg, #0e3f82, #059669, #f59e0b); transition: width 240ms ease; }
-      .wq-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; }
-      .wq-slide { width: 100%; max-width: 1040px; margin: auto; display: flex; flex-direction: column; gap: 14px; animation: wqIn 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+      .wq-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; box-sizing: border-box; width: 100%; }
+      .wq-slide { width: 100%; max-width: none; margin: 0; flex: 1; display: flex; flex-direction: column; gap: 12px; animation: wqIn 220ms cubic-bezier(0.16, 1, 0.3, 1); }
       @keyframes wqIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
       .wq-visual { border-radius: 18px; background: #fff; border: 1px solid #cbd5e1; padding: 14px; text-align: center; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 180px; }
       .wq-svg { width: 100%; height: auto; max-height: 280px; display: block; margin: 0 auto; }
@@ -382,13 +382,17 @@
       .wq-drift { animation: wqDrift 1.8s ease-in-out infinite; }
       .wq-float { animation: wqFloat 1.5s ease-in-out infinite; }
       @media (min-width: 860px) {
-        .wq-body { padding: 20px 28px; }
-        .wq-slide { display: grid; grid-template-columns: minmax(380px, 46%) 1fr; gap: 22px; align-items: stretch; }
-        .wq-visual { min-height: 360px; padding: 20px; }
-        .wq-panel { padding: 24px 26px; justify-content: center; }
-        .wq-svg { max-height: 340px; }
-        .wq-q { font-size: 19px; }
-        .wq-foot { padding: 12px 24px; }
+        .wq-body { padding: 14px 18px; overflow: hidden; }
+        .wq-slide { display: grid; grid-template-columns: minmax(420px, 50%) 1fr; gap: 18px; align-items: stretch; height: 100%; min-height: 0; }
+        .wq-visual { height: 100%; min-height: 0; padding: 20px; }
+        .wq-panel { height: 100%; min-height: 0; padding: 28px 34px; justify-content: center; overflow-y: auto; gap: 14px; }
+        .wq-svg { width: 100%; height: 100%; max-height: calc(100dvh - 205px); object-fit: contain; }
+        .wq-cap { font-size: 13px; margin-top: 10px; }
+        .wq-q { font-size: clamp(19px, 1.9vw, 25px); line-height: 1.4; }
+        .wq-opt { min-height: 52px; font-size: clamp(13.5px, 1.15vw, 16px); padding: 11px 16px; }
+        .wq-opt-key { width: 30px; height: 30px; font-size: 13px; }
+        .wq-explain { font-size: clamp(13.5px, 1.1vw, 15px); padding: 13px 16px; }
+        .wq-foot { padding: 12px 20px; }
       }
       @media (max-width: 639px) {
         .wq-title { font-size: 14.5px; }

@@ -1059,13 +1059,13 @@
       .wan-materi-progress { height: 4px; background: #e2e8f0; width: 100%; flex-shrink: 0; overflow: hidden; }
       .wan-materi-progress-fill { height: 100%; background: linear-gradient(90deg, #0e3f82, #0d9488, #f59e0b); transition: width 240ms ease; }
       .wan-materi-body {
-        padding: 16px 14px; overflow-y: auto; flex: 1; min-height: 0;
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 12px 14px; overflow-y: auto; flex: 1; min-height: 0;
+        display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
         width: 100%; box-sizing: border-box;
       }
       .wan-slide {
-        width: 100%; max-width: 1040px; margin: auto;
-        display: flex; flex-direction: column; gap: 14px;
+        width: 100%; max-width: none; margin: 0; flex: 1;
+        display: flex; flex-direction: column; gap: 12px;
         animation: wanSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
       }
       @keyframes wanSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -1076,8 +1076,8 @@
       }
       .wan-slide-panel {
         border-radius: 18px; background: #ffffff; border: 1px solid #e2e8f0;
-        padding: 18px 20px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-        display: flex; flex-direction: column; justify-content: center; gap: 10px;
+        padding: 18px 22px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        display: flex; flex-direction: column; justify-content: center; gap: 12px;
       }
       .wan-slide-badge {
         display: inline-flex; align-self: flex-start; align-items: center; gap: 6px;
@@ -1140,14 +1140,17 @@
       .wan-slide-nav.is-primary:hover:not(:disabled) { background: #0a2f66; border-color: #0a2f66; color: #ffffff; }
       .wan-slide-counter { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: #475569; margin-right: 4px; }
       @media (min-width: 860px) {
-        .wan-materi-body { padding: 20px 28px; }
-        .wan-slide { display: grid; grid-template-columns: minmax(380px, 48%) 1fr; gap: 22px; align-items: stretch; }
-        .wan-slide-visual { min-height: 340px; padding: 20px; }
-        .wan-slide-panel { padding: 26px 28px; }
-        .wan-m-svg { max-height: 360px; }
-        .wan-slide-heading { font-size: 22px; }
-        .wan-slide-text { font-size: 15px; }
-        .wan-materi-foot { padding: 12px 24px; }
+        .wan-materi-body { padding: 14px 18px; overflow: hidden; }
+        .wan-slide { display: grid; grid-template-columns: minmax(420px, 50%) 1fr; gap: 18px; align-items: stretch; height: 100%; min-height: 0; }
+        .wan-slide-visual { height: 100%; min-height: 0; padding: 20px; }
+        .wan-slide-panel { height: 100%; min-height: 0; padding: 28px 34px; overflow-y: auto; }
+        .wan-m-svg { width: 100%; height: 100%; max-height: calc(100dvh - 205px); object-fit: contain; }
+        .wan-m-cap { font-size: 13px; margin-top: 10px; }
+        .wan-slide-heading { font-size: clamp(22px, 2.2vw, 30px); }
+        .wan-slide-text { font-size: clamp(15.5px, 1.35vw, 18.5px); line-height: 1.72; }
+        .wan-slide-ex-list li { font-size: clamp(14px, 1.2vw, 16.5px); padding: 12px 14px; }
+        .wan-slide-conc-box { font-size: clamp(15px, 1.3vw, 18px); padding: 18px 20px; }
+        .wan-materi-foot { padding: 12px 20px; }
       }
       @media (max-width: 639px) {
         .wan-materi-btn-label { display: none; }

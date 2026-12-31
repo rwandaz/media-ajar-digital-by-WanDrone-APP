@@ -128,6 +128,9 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 26. **Visualisasi Slide Kuis Wajib Sesuai Konteks Soal & Tidak Berulang dalam 1 Sesi:**
     - Setiap slide soal pada **Kuis Interaktif (`../quiz-slide.js`)** **WAJIB menampilkan ilustrasi yang sesuai dengan konteks spesifik soal** (memetakan kombinasi `topic` dan isi pertanyaan `q`, bukan 1 gambar generik untuk seluruh modul).
     - Dalam **1 sesi kuis (5 soal acak)**, **DILARANG ada 2 slide soal yang memakai gambar visualisasi yang sama/berulang** — gunakan pemilihan kandidat berbasis skor kecocokan + daftar `usedKeys` per sesi agar **5 dari 5 slide soal selalu unik dan relevan**.
+27. **Slide Kuis & Materi Wajib Memenuhi Layar (Minim Ruang Kosong):**
+    - Tampilan slide **`Materi`** (`../materi-modal.js`) dan **`Kuis`** (`../quiz-slide.js`) **WAJIB memenuhi area layar yang tersedia (`width: 100%; height: 100%` di dalam `100vw × 100dvh`)** — **dilarang** membatasi lebar dengan `max-width` sempit yang meninggalkan margin/ruang kosong besar di desktop maupun proyektor kelas.
+    - Di desktop (`≥ 860px`), kedua kolom (Visual Kiri & Teks/Pilihan Kanan) wajib meregang penuh setinggi ruang konten dengan ukuran SVG, judul, teks materi/pertanyaan, dan tombol pilihan yang besar, tegas, dan jelas dibaca. Di HP (`< 860px`), tata letak vertikal tetap rapat rapi tanpa overflow.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -156,5 +159,6 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan setiap ilustrasi objek spesifik & konteks lokal (terutama peta/globe **Indonesia**: Sumatra, Jawa, Kalimantan, Sulawesi, Bali–Nusa Tenggara, Maluku, Papua, serta benda nyata lain) akurat secara bentuk — bukan bentuk abstrak/asal.
 - [ ] Pastikan setiap ilustrasi visualisasi pada **slide `Materi`** dan **slide `Kuis`** tampil **realistis** (gradasi 3D, shading, kilau pantulan, bayangan lembut, bentuk benda nyata — bukan hanya gambar garis/kotak datar).
 - [ ] Pastikan dalam setiap sesi **Kuis Interaktif (5 soal acak)**, seluruh gambar visualisasi **sesuai konteks spesifik soal** dan **tidak ada gambar berulang** (`0` duplikat per sesi).
+- [ ] Pastikan slide **`Materi`** dan **`Kuis`** **memenuhi layar penuh** (`width: 100%; height: 100%`, tanpa `max-width` sempit) sehingga teks dan visual tampak besar, jelas, dan minim ruang kosong di Desktop maupun HP.
 - [ ] Pastikan setiap masalah yang ditemukan selama pengerjaan/audit sudah langsung diperbaiki serta dilaporkan (Masalah → Solusi → Hasil Verifikasi).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
