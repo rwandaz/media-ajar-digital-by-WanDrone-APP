@@ -142,6 +142,15 @@
     }
     .animate-modal-in { animation: modalIn 180ms cubic-bezier(0.16, 1, 0.3, 1); }
 
+    @keyframes wanFloatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .wan-float-slow { animation: wanFloatSlow 3.8s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .wan-float-slow { animation: none !important; }
+    }
+
     /* Boot splash — identik dengan guru.wandrone.web.id */
     .wan-boot-splash {
       position: fixed;
@@ -756,7 +765,7 @@
 
     <!-- CATALOG GRID / LIST RESULTS -->
     <section aria-live="polite" aria-label="Daftar media ajar digital">
-      <div id="results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4"></div>
+      <div id="results-grid" class="grid grid-cols-1 xl:grid-cols-3 gap-4 items-start"></div>
 
       <div id="results-list" class="hidden bg-white rounded-2xl border border-slate-200/80 wan-card-shadow overflow-hidden">
         <div class="overflow-x-auto">
@@ -957,34 +966,91 @@
       21: `<rect x="4" y="13" width="4" height="7" rx="1" fill="currentColor" fill-opacity="0.18"/><rect x="10" y="9" width="4" height="11" rx="1" fill="#F59E0B" fill-opacity="0.32" stroke="#F59E0B"/><rect x="16" y="4" width="4" height="16" rx="1" fill="currentColor" fill-opacity="0.18"/>`,
       22: `<path d="M4 17c1.5-4.5 4.5-4.5 6 0 1.5-4.5 4.5-4.5 6 0 1.5-4.5 4.5-4.5 4 0"/><circle cx="10" cy="17" r="1.4" fill="#F59E0B" stroke="none"/><circle cx="16" cy="17" r="1.4" fill="#F59E0B" stroke="none"/><path d="M5 7h14M12 4v6" stroke="currentColor"/>`,
       23: `<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z" fill="currentColor" fill-opacity="0.14"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/><circle cx="12" cy="7.5" r="1.4" fill="#F59E0B" stroke="none"/>`,
-      24: WAN_SUBJECT_ICON["Bahasa Indonesia"],
+      24: `<rect x="3.5" y="5" width="8" height="14" rx="1.8" fill="currentColor" fill-opacity="0.22"/><rect x="12.5" y="5" width="8" height="14" rx="1.8" fill="#F59E0B" fill-opacity="0.3" stroke="#F59E0B"/><path d="M6.2 14.5 7.5 9l1.3 5.5M6.6 13h1.8"/><path d="M15 9.5h3v5h-3z"/>`,
       25: `<circle cx="10.5" cy="10.5" r="6.5" fill="currentColor" fill-opacity="0.14"/><path d="m20 20-4.5-4.5"/><path d="M8.5 9.5h4M8.5 12.5h2.5" stroke="#F59E0B"/>`,
       26: `<path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z" fill="currentColor" fill-opacity="0.14"/><path d="m13.5 8.5 3 3" stroke="#F59E0B"/><path d="M14 20h6"/>`,
-      27: WAN_SUBJECT_ICON["Pendidikan Pancasila"],
+      27: `<path d="M12 3 4.5 6.5V12c0 4.5 3.1 8 7.5 9.2 4.4-1.2 7.5-4.7 7.5-9.2V6.5L12 3Z" fill="currentColor" fill-opacity="0.2"/><path d="m12 8.2 1.1 2.3 2.5.3-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.3L12 8.2Z" fill="#F59E0B" stroke="none"/>`,
       28: `<path d="M12 4v16M6 8h12"/><rect x="4" y="10" width="6" height="5" rx="1.5" fill="currentColor" fill-opacity="0.16"/><rect x="14" y="10" width="6" height="5" rx="1.5" fill="#F59E0B" fill-opacity="0.28" stroke="#F59E0B"/>`,
       29: `<circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.14"/><path d="M12 7v5l3.5 2" stroke="#F59E0B"/>`,
-      30: WAN_SUBJECT_ICON["Seni Rupa"],
+      30: `<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2.5-1 2.5-2.3 0-.8-.3-1.3-.3-2 0-.9.7-1.7 1.7-1.7H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z" fill="currentColor" fill-opacity="0.22"/><circle cx="7.8" cy="11" r="1.3" fill="currentColor" stroke="none"/><circle cx="10.8" cy="7.4" r="1.4" fill="#F59E0B" stroke="none"/><circle cx="15" cy="7.8" r="1.3" fill="currentColor" stroke="none"/>`,
       31: `<rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="m4 16.5 5-4.5 3.5 3 3-3.5 5 5"/><circle cx="8.5" cy="9" r="1.5" fill="#F59E0B" stroke="none"/>`,
       32: `<ellipse cx="12" cy="12" rx="8.5" ry="5.5" fill="currentColor" fill-opacity="0.14"/><path d="M3.5 12v4c0 3 3.8 5 8.5 5s8.5-2 8.5-5v-4"/><path d="m7 4 4.5 6M17 4l-4.5 6" stroke="#F59E0B"/>`,
-      33: WAN_SUBJECT_ICON["Seni Musik"],
-      34: WAN_SUBJECT_ICON["Seni Tari"],
-      35: WAN_SUBJECT_ICON["Seni Teater"],
+      33: `<path d="M4 17V9M8 19V5M12 16V8M16 19V6M20 15v-4"/><circle cx="8" cy="5" r="1.4" fill="#F59E0B" stroke="none"/><circle cx="16" cy="6" r="1.4" fill="#F59E0B" stroke="none"/>`,
+      34: `<circle cx="12" cy="4.8" r="2.1" fill="#F59E0B" stroke="none"/><path d="M6.5 9.5c2 1.2 4 1.5 5.5 1.5s3.5-.3 5.5-1.5M12 11v4.5M8.5 20.5l3.5-5 3.5 5"/><path d="M4.5 14c1.8-.5 3.2-1.8 4-3.5" stroke="#F59E0B"/>`,
+      35: `<path d="M4 5.5h11v7a5.5 5.5 0 0 1-11 0v-7Z" fill="currentColor" fill-opacity="0.22"/><path d="M7 9.5h.01M12 9.5h.01M7.2 13c1.2 1.3 3.4 1.3 4.6 0"/><path d="M15 9h5v5.5a4.5 4.5 0 0 1-5 4.5" stroke="#F59E0B"/>`,
       36: `<rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" fill-opacity="0.12"/><path d="M8 16v-4h4V8h4" stroke="#F59E0B"/><circle cx="8" cy="16" r="1.6" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.6" fill="#0D9488" stroke="none"/>`,
       37: `<rect x="3.5" y="5" width="17" height="11.5" rx="2" fill="currentColor" fill-opacity="0.14"/><path d="M8 20h8M12 16.5V20"/><path d="m10 9.5-2 1.8 2 1.7m4-3.5 2 1.8-2 1.7" stroke="#F59E0B"/>`,
-      38: WAN_SUBJECT_ICON["Koding & KA"],
+      38: `<rect x="4" y="7" width="16" height="12" rx="3.5" fill="currentColor" fill-opacity="0.22"/><path d="M12 7V4"/><circle cx="12" cy="3.2" r="1.5" fill="#F59E0B" stroke="none"/><circle cx="9.2" cy="13" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.8" cy="13" r="1.3" fill="currentColor" stroke="none"/><path d="M9.5 16h5" stroke="#F59E0B"/>`,
     };
 
     const SUBJECT_META = {
-      "IPAS":                 { chipBg: "bg-sky-50",     chipText: "text-[#0369A1]",   chipBorder: "border-sky-200",     iconBox: "bg-sky-50 border-sky-200 text-[#0284C7]",       bar: "bg-[#0284C7]" },
-      "Matematika":           { chipBg: "bg-blue-50",    chipText: "text-[#0E3F82]",   chipBorder: "border-blue-200",    iconBox: "bg-blue-50 border-blue-200 text-[#0E3F82]",     bar: "bg-[#0E3F82]" },
-      "Bahasa Indonesia":     { chipBg: "bg-amber-50",   chipText: "text-amber-800",   chipBorder: "border-amber-200",   iconBox: "bg-amber-50 border-amber-200 text-[#D97706]",   bar: "bg-[#D97706]" },
-      "Pendidikan Pancasila": { chipBg: "bg-blue-50",    chipText: "text-[#1E3A8A]",   chipBorder: "border-blue-200",    iconBox: "bg-blue-50 border-blue-200 text-[#1D4ED8]",     bar: "bg-[#1D4ED8]" },
-      "Seni Rupa":            { chipBg: "bg-indigo-50",  chipText: "text-indigo-800",  chipBorder: "border-indigo-200",  iconBox: "bg-indigo-50 border-indigo-200 text-[#4F46E5]", bar: "bg-[#4F46E5]" },
-      "Seni Musik":           { chipBg: "bg-emerald-50", chipText: "text-emerald-800", chipBorder: "border-emerald-200", iconBox: "bg-emerald-50 border-emerald-200 text-[#059669]", bar: "bg-[#059669]" },
-      "Seni Tari":            { chipBg: "bg-cyan-50",    chipText: "text-cyan-800",    chipBorder: "border-cyan-200",    iconBox: "bg-cyan-50 border-cyan-200 text-[#0891B2]",     bar: "bg-[#0891B2]" },
-      "Seni Teater":          { chipBg: "bg-slate-100",  chipText: "text-slate-700",   chipBorder: "border-slate-300",   iconBox: "bg-slate-100 border-slate-300 text-[#334155]",  bar: "bg-[#334155]" },
-      "Koding & KA":          { chipBg: "bg-teal-50",    chipText: "text-teal-800",    chipBorder: "border-teal-200",    iconBox: "bg-teal-50 border-teal-200 text-[#0D9488]",     bar: "bg-[#0D9488]" },
+      "IPAS":                 { chipBg: "bg-sky-50",     chipText: "text-[#0369A1]",   chipBorder: "border-sky-200",     iconBox: "bg-sky-50 border-sky-200 text-[#0284C7]",       iconGrad: "from-sky-500 to-[#0284C7] shadow-[0_6px_14px_-5px_rgba(2,132,199,0.5)]",       bar: "bg-[#0284C7]" },
+      "Matematika":           { chipBg: "bg-blue-50",    chipText: "text-[#0E3F82]",   chipBorder: "border-blue-200",    iconBox: "bg-blue-50 border-blue-200 text-[#0E3F82]",     iconGrad: "from-[#1D4ED8] to-[#0E3F82] shadow-[0_6px_14px_-5px_rgba(14,63,130,0.5)]",    bar: "bg-[#0E3F82]" },
+      "Bahasa Indonesia":     { chipBg: "bg-amber-50",   chipText: "text-amber-800",   chipBorder: "border-amber-200",   iconBox: "bg-amber-50 border-amber-200 text-[#D97706]",   iconGrad: "from-amber-400 to-orange-500 shadow-[0_6px_14px_-5px_rgba(245,158,11,0.5)]",   bar: "bg-[#D97706]" },
+      "Pendidikan Pancasila": { chipBg: "bg-blue-50",    chipText: "text-[#1E3A8A]",   chipBorder: "border-blue-200",    iconBox: "bg-blue-50 border-blue-200 text-[#1D4ED8]",     iconGrad: "from-blue-700 to-slate-800 shadow-[0_6px_14px_-5px_rgba(30,58,138,0.48)]",     bar: "bg-[#1D4ED8]" },
+      "Seni Rupa":            { chipBg: "bg-indigo-50",  chipText: "text-indigo-800",  chipBorder: "border-indigo-200",  iconBox: "bg-indigo-50 border-indigo-200 text-[#4F46E5]", iconGrad: "from-indigo-500 to-violet-600 shadow-[0_6px_14px_-5px_rgba(79,70,229,0.48)]",  bar: "bg-[#4F46E5]" },
+      "Seni Musik":           { chipBg: "bg-emerald-50", chipText: "text-emerald-800", chipBorder: "border-emerald-200", iconBox: "bg-emerald-50 border-emerald-200 text-[#059669]", iconGrad: "from-emerald-500 to-teal-700 shadow-[0_6px_14px_-5px_rgba(5,150,105,0.48)]",  bar: "bg-[#059669]" },
+      "Seni Tari":            { chipBg: "bg-cyan-50",    chipText: "text-cyan-800",    chipBorder: "border-cyan-200",    iconBox: "bg-cyan-50 border-cyan-200 text-[#0891B2]",     iconGrad: "from-cyan-500 to-sky-600 shadow-[0_6px_14px_-5px_rgba(8,145,178,0.48)]",       bar: "bg-[#0891B2]" },
+      "Seni Teater":          { chipBg: "bg-slate-100",  chipText: "text-slate-700",   chipBorder: "border-slate-300",   iconBox: "bg-slate-100 border-slate-300 text-[#334155]",  iconGrad: "from-slate-600 to-slate-800 shadow-[0_6px_14px_-5px_rgba(51,65,85,0.45)]",     bar: "bg-[#334155]" },
+      "Koding & KA":          { chipBg: "bg-teal-50",    chipText: "text-teal-800",    chipBorder: "border-teal-200",    iconBox: "bg-teal-50 border-teal-200 text-[#0D9488]",     iconGrad: "from-teal-500 to-cyan-600 shadow-[0_6px_14px_-5px_rgba(13,148,136,0.5)]",      bar: "bg-[#0D9488]" },
     };
+
+    const PORTAL_PILLARS = [
+      {
+        key: "sains",
+        title: "Sains & Alam",
+        subtitle: "IPAS",
+        bg: "from-[#ECFDF5] via-[#F0FDFA] to-[#E0F2FE]",
+        border: "border-emerald-200/80",
+        labelClass: "text-[#047857]",
+        bannerSvg: `<svg viewBox="0 0 110 68" class="w-20 h-12 sm:w-24 sm:h-14 shrink-0 wan-float-slow" aria-hidden="true">
+          <circle cx="72" cy="30" r="22" fill="#0D9488" fill-opacity="0.14"/>
+          <path d="M40 16h16M43 16v14L31 52a4.5 4.5 0 0 0 4 6.5h26a4.5 4.5 0 0 0 4-6.5L53 30V16" fill="#0284C7" fill-opacity="0.2" stroke="#0E3F82" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M36 45h24" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="48" cy="51" r="3" fill="#F59E0B"/>
+          <circle cx="80" cy="24" r="9" fill="#0E3F82" fill-opacity="0.18" stroke="#0E3F82" stroke-width="2"/>
+          <ellipse cx="80" cy="24" rx="16" ry="5.5" transform="rotate(-18 80 24)" fill="none" stroke="#F59E0B" stroke-width="2.2"/>
+        </svg>`,
+        match: (d) => d.subject === "IPAS",
+      },
+      {
+        key: "logika",
+        title: "Matematika & Logika",
+        subtitle: "Matematika + Koding & KA",
+        bg: "from-[#EFF6FF] via-[#F0F9FF] to-[#DBEAFE]",
+        border: "border-blue-200/80",
+        labelClass: "text-[#0E3F82]",
+        bannerSvg: `<svg viewBox="0 0 110 68" class="w-20 h-12 sm:w-24 sm:h-14 shrink-0 wan-float-slow" aria-hidden="true">
+          <circle cx="66" cy="34" r="24" fill="#1D4ED8" fill-opacity="0.12"/>
+          <path d="M22 54 50 22v32H22Z" fill="#0E3F82" fill-opacity="0.2" stroke="#0E3F82" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M36 47h9v-9Z" fill="#F59E0B"/>
+          <rect x="60" y="24" width="30" height="24" rx="6" fill="#0D9488" fill-opacity="0.2" stroke="#0E3F82" stroke-width="2.3"/>
+          <path d="M75 24v-7" stroke="#0E3F82" stroke-width="2.3" stroke-linecap="round"/>
+          <circle cx="75" cy="14" r="3.2" fill="#F59E0B"/>
+          <circle cx="69" cy="35" r="2.2" fill="#0E3F82"/><circle cx="81" cy="35" r="2.2" fill="#0E3F82"/>
+          <path d="M70 42h10" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+        match: (d) => d.subject === "Matematika" || d.subject === "Koding & KA",
+      },
+      {
+        key: "karya",
+        title: "Bahasa, Pancasila & Seni",
+        subtitle: "6 Mata Pelajaran",
+        bg: "from-[#F8FAFC] via-[#EEF2FF] to-[#FEF3C7]",
+        border: "border-amber-200/80",
+        labelClass: "text-[#334155]",
+        bannerSvg: `<svg viewBox="0 0 110 68" class="w-20 h-12 sm:w-24 sm:h-14 shrink-0 wan-float-slow" aria-hidden="true">
+          <circle cx="58" cy="34" r="24" fill="#F59E0B" fill-opacity="0.14"/>
+          <path d="M24 20h18a5 5 0 0 1 5 5v29a4 4 0 0 0-4-4H24V20Z" fill="#0E3F82" fill-opacity="0.16" stroke="#0E3F82" stroke-width="2.2"/>
+          <path d="M70 20H52a5 5 0 0 0-5 5v29a4 4 0 0 1 4-4h19V20Z" fill="#FFFFFF" fill-opacity="0.7" stroke="#0E3F82" stroke-width="2.2"/>
+          <path d="M30 28h10M30 35h10M54 28h10M54 35h7" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="86" cy="28" r="10" fill="#4F46E5" fill-opacity="0.2" stroke="#4F46E5" stroke-width="2"/>
+          <circle cx="83" cy="25" r="2" fill="#F59E0B"/><circle cx="89" cy="28" r="2" fill="#0D9488"/>
+          <path d="M84 48v10M84 48l10-3v8" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+        match: (d) => !["IPAS", "Matematika", "Koding & KA"].includes(d.subject),
+      },
+    ];
 
     const SUBJECT_ORDER = [
       "IPAS",
@@ -1906,65 +1972,62 @@
       elList.classList.toggle("hidden", isGrid);
 
       if (isGrid) {
-        elGrid.innerHTML = items.map((item, idx) => {
-          const meta = SUBJECT_META[item.subject] || SUBJECT_META["IPAS"];
-          const isLive = item.status === "live";
-          const delay = Math.min(idx, 11) * 28;
+        const pillarsHtml = PORTAL_PILLARS.map((pillar) => {
+          const groupItems = items.filter(pillar.match);
+          if (groupItems.length === 0) return "";
+          const liveCnt = groupItems.filter((i) => i.status === "live").length;
+          const rowsHtml = groupItems.map((item, idx) => {
+            const meta = SUBJECT_META[item.subject] || SUBJECT_META["IPAS"];
+            const isLive = item.status === "live";
+            const isW2 = item.priority === "Gelombang 2";
+            const delay = Math.min(idx, 10) * 20;
+            const dot = isLive
+              ? `<span title="Tersedia" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>`
+              : isW2
+              ? `<span title="Segera Hadir · Gelombang 2" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>`
+              : `<span title="Segera Hadir · Gelombang 3" class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>`;
+            const sub = `${escapeHtml(item.subject)} · ${escapeHtml(item.phase)}${isLive ? "" : ` · ${escapeHtml(item.priority)}`}`;
 
-          return `
-            <article class="wan-card-in wan-card-hover group rounded-2xl border border-slate-200/90 bg-white wan-card-shadow overflow-hidden flex flex-col h-full" style="animation-delay:${delay}ms">
-              <div class="h-1 w-full ${meta.bar}"></div>
-              <div class="p-4 flex flex-col flex-1">
-                <!-- Header row: Icon + Subject + Status + Title (klik untuk Detail) -->
-                <div class="btn-detail flex items-start gap-3 cursor-pointer" data-detail="${item.no}" role="button" tabindex="0" aria-label="Lihat detail ${escapeHtml(item.title)}">
-                  <div class="w-10 h-10 rounded-xl border ${meta.iconBox} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+            return `
+              <article class="wan-card-in group w-full rounded-xl border border-slate-200/85 bg-white hover:border-[#0E3F82]/35 hover:shadow-[0_6px_14px_-10px_rgba(14,63,130,0.3)] px-2.5 py-2 flex items-center gap-2.5 transition-all min-w-0" style="animation-delay:${delay}ms">
+                <button type="button" data-detail="${item.no}" aria-label="Lihat detail ${escapeHtml(item.title)}" class="btn-detail flex items-center gap-2.5 flex-1 min-w-0 text-left focus:outline-none">
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br ${meta.iconGrad} text-white flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
                     ${wanIcon(WAN_MEDIA_ICON[item.no] || WAN_SUBJECT_ICON[item.subject], "w-5 h-5")}
                   </div>
                   <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between gap-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider ${meta.chipText} truncate">${escapeHtml(item.subject)}</span>
-                      ${statusBadgeHtml(item)}
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      ${dot}
+                      <span class="font-display text-xs font-extrabold leading-tight text-wan-ink group-hover:text-[#0E3F82] truncate transition-colors">${escapeHtml(item.title)}</span>
                     </div>
-                    <h3 class="font-display font-extrabold text-[14.5px] text-wan-ink group-hover:text-[#0E3F82] leading-snug mt-0.5 line-clamp-2 min-h-[40px] transition-colors">
-                      ${escapeHtml(item.title)}
-                    </h3>
+                    <div class="text-[11px] leading-tight text-slate-500 mt-0.5 truncate">${sub}</div>
                   </div>
-                </div>
-
-                <!-- Description -->
-                <p class="btn-detail text-xs text-wan-slate leading-relaxed mt-2.5 line-clamp-2 min-h-[36px] flex-1 cursor-pointer" data-detail="${item.no}">
-                  ${escapeHtml(item.description)}
-                </p>
-
-                <!-- Meta row (1 baris sejajar seragam, tanpa kode CP) -->
-                <div class="flex items-center gap-1.5 mt-3 pt-2.5 border-t border-slate-100 min-w-0">
-                  <span class="inline-flex items-center shrink-0 rounded-md bg-blue-50 border border-blue-200/80 px-1.5 py-0.5 text-[10px] font-bold text-[#0E3F82] whitespace-nowrap">
-                    ${escapeHtml(item.phase)}
-                  </span>
-                  ${waveBadgeHtml(item)}
-                </div>
-
-                <!-- Action Row (Detail selalu tersedia di SEMUA media) -->
-                <div class="mt-3 flex items-center gap-2">
+                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
                   ${isLive ? `
-                    <a href="${escapeHtml(item.url)}" class="flex-1 h-10 sm:h-9 px-3 rounded-xl touch-tap bg-[#0E3F82] hover:bg-[#0A2F66] active:scale-[0.98] text-white text-xs font-bold inline-flex items-center justify-center shadow-sm transition-all">
-                      <span>Buka Simulasi</span>
-                    </a>
-                    <button type="button" data-detail="${item.no}"
-                      class="btn-detail h-10 sm:h-9 px-3 rounded-xl touch-tap border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 active:scale-[0.98] text-slate-700 hover:text-[#0E3F82] text-xs font-bold inline-flex items-center justify-center transition-all shrink-0">
-                      <span>Detail</span>
-                    </button>
+                    <a href="${escapeHtml(item.url)}" class="h-7 px-2.5 rounded-lg touch-tap bg-[#0E3F82] hover:bg-[#0A2F66] active:scale-[0.96] text-white text-[11px] font-bold inline-flex items-center justify-center shadow-sm transition-all">Buka</a>
+                    <button type="button" data-detail="${item.no}" class="btn-detail h-7 px-2 rounded-lg touch-tap border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 active:scale-[0.96] text-slate-700 hover:text-[#0E3F82] text-[11px] font-bold inline-flex items-center justify-center transition-all">Detail</button>
                   ` : `
-                    <button type="button" data-detail="${item.no}"
-                      class="btn-detail w-full h-10 sm:h-9 px-3 rounded-xl touch-tap border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 active:scale-[0.98] text-slate-700 hover:text-[#0E3F82] text-xs font-bold inline-flex items-center justify-center transition-all">
-                      <span>Detail</span>
-                    </button>
+                    <button type="button" data-detail="${item.no}" class="btn-detail h-7 px-2.5 rounded-lg touch-tap border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 active:scale-[0.96] text-slate-700 hover:text-[#0E3F82] text-[11px] font-bold inline-flex items-center justify-center transition-all">Detail</button>
                   `}
                 </div>
+              </article>`;
+          }).join("");
+
+          return `
+            <section class="rounded-2xl border border-slate-200/80 bg-white wan-card-shadow p-3.5 sm:p-4 space-y-3 min-w-0">
+              <div class="rounded-xl border ${pillar.border} bg-gradient-to-br ${pillar.bg} px-3.5 py-2.5 flex items-center justify-between gap-2 overflow-hidden">
+                <div class="min-w-0">
+                  <h2 class="font-display text-sm font-extrabold ${pillar.labelClass} leading-tight truncate">${escapeHtml(pillar.title)}</h2>
+                  <div class="text-[11px] text-slate-600 mt-0.5 truncate">${groupItems.length} modul · ${liveCnt > 0 ? `<span class="font-bold text-emerald-700">${liveCnt} Tersedia</span>` : "Segera Hadir"}</div>
+                </div>
+                ${pillar.bannerSvg}
               </div>
-            </article>
-          `;
+              <div class="grid grid-cols-1 gap-2">
+                ${rowsHtml}
+              </div>
+            </section>`;
         }).join("");
+        elGrid.innerHTML = pillarsHtml;
       } else {
         elListBody.innerHTML = items.map((item, idx) => {
           const meta = SUBJECT_META[item.subject] || SUBJECT_META["IPAS"];
@@ -1976,7 +2039,7 @@
               </td>
               <td class="py-3 px-4">
                 <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-lg border ${meta.iconBox} flex items-center justify-center shrink-0">${wanIcon(WAN_MEDIA_ICON[item.no] || WAN_SUBJECT_ICON[item.subject], "w-4 h-4")}</span>
+                  <span class="w-8 h-8 rounded-lg bg-gradient-to-br ${meta.iconGrad} text-white flex items-center justify-center shrink-0">${wanIcon(WAN_MEDIA_ICON[item.no] || WAN_SUBJECT_ICON[item.subject], "w-4 h-4")}</span>
                   <div class="min-w-0">
                     <div class="font-display font-bold text-sm text-wan-ink leading-snug">${escapeHtml(item.title)}</div>
                     <div class="text-[11px] text-slate-500 line-clamp-2 mt-0.5 max-w-xl">${escapeHtml(item.description)}</div>
@@ -2028,7 +2091,7 @@
 
       document.getElementById("modal-accent").className = `h-1.5 w-full shrink-0 ${meta.bar}`;
       const iconEl = document.getElementById("modal-icon");
-      iconEl.className = `w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border ${meta.iconBox}`;
+      iconEl.className = `w-11 h-11 rounded-2xl bg-gradient-to-br ${meta.iconGrad} text-white flex items-center justify-center shrink-0`;
       iconEl.innerHTML = wanIcon(WAN_MEDIA_ICON[item.no] || WAN_SUBJECT_ICON[item.subject], "w-6 h-6");
 
       document.getElementById("modal-badges").innerHTML = `
