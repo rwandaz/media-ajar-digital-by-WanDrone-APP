@@ -175,6 +175,35 @@
         "Kalender Hijriah — dihitung dari perputaran fase Bulan (sekitar 29–30 hari setiap bulan)."
       ],
       conclusion: "Keteraturan gerak benda langit membentuk seluruh ritme waktu kita: <strong>rotasi Bumi (24 jam)</strong> membuat siang–malam dan zona waktu, <strong>revolusi Bumi (365¼ hari)</strong> bersama poros miring 23,5° menciptakan kalender tahunan dan musim, sedangkan <strong>orbit Bulan (~29,5 hari)</strong> menghasilkan fase Bulan serta gerhana saat segaris tepat dengan Matahari dan Bumi."
+    },
+    robot: {
+      title: "Materi: Labirin Robot & Blok Algoritma",
+      meta: "Koding & KA · Fase C (Kelas 5–6 SD)",
+      goal: "Setelah membaca materi dan mencoba simulasi labirin 7×7, kamu mampu memecahkan masalah secara runtut dengan blok algoritma (sekuens, perulangan, kondisi), serta menemukan dan memperbaiki bug seperti programmer sungguhan.",
+      sections: [
+        {
+          heading: "1. Algoritma & Urutan Langkah (Sekuens)",
+          body: "<strong>Algoritma</strong> adalah urutan langkah logis yang jelas untuk menyelesaikan suatu tugas — persis seperti resep memasak atau petunjuk merakit mainan. Robot hanya menjalankan perintah <strong>persis dari atas ke bawah</strong>. Jika urutan <em>Maju</em> dan <em>Belok Kanan</em> tertukar, jalur robot akan berubah sama sekali!"
+        },
+        {
+          heading: "2. Arah Relatif: Kiri dan Kanan Robot",
+          body: "Ingat baik-baik: perintah <strong>Belok Kiri</strong> dan <strong>Belok Kanan</strong> mengikuti <strong>arah hadap robot</strong>, bukan sisi layar HP. Saat robot menghadap ke Bawah, belok kirinya justru menuju sisi kanan layar! Selain itu, blok belok hanya memutar robot 90° di tempat — untuk berpindah petak, robot tetap butuh blok <strong>Maju</strong>."
+        },
+        {
+          heading: "3. Perulangan (Loop) & Kondisi (If–Then)",
+          body: "Saat robot harus maju lurus 5 petak sama persis, gunakan blok <strong>Ulangi 5× Maju</strong> agar program ringkas dan rapi. Sementara itu, blok kondisi <strong>Jika Jalan Buntu → Belok Kanan</strong> membuat robot bisa <em>mengambil keputusan sendiri</em> ketika sensornya mendeteksi tembok, air, atau tepi papan."
+        },
+        {
+          heading: "4. Debugging: Melacak & Memperbaiki Bug",
+          body: "Kesalahan urutan atau hitungan langkah disebut <strong>bug</strong>. Saat robot menabrak dinding, masuk air, atau lupa mengambil bintang, blok yang bermasalah akan menyala <strong>merah</strong>. Amati langkah satu per satu, lalu perbaiki menggunakan tombol <strong>↑ / ↓ / ×</strong> (<em>debugging</em>) tanpa harus menghapus semua blok."
+        }
+      ],
+      examples: [
+        "Robot penyedot debu rumah — memakai sensor & aturan Jika–Maka untuk otomatis berbelok saat mendekati meja atau tembok.",
+        "Lampu lalu lintas & pintu otomatis — bekerja dengan urutan waktu (sekuens) dan syarat kondisi tertentu.",
+        "Resep minuman / panduan merakit LEGO — contoh algoritma sehari-hari yang harus diikuti secara berurutan agar berhasil."
+      ],
+      conclusion: "Empat pilar <strong>Berpikir Komputasional</strong> — <em>dekomposisi</em> (memecah masalah), <em>pengenalan pola</em> (Ulangi), <em>abstraksi</em> (fokus pada inti peta), dan <em>algoritma</em> (urutan blok logis) — membantu kamu menyusun solusi yang aman, tepat, dan efisien untuk robot maupun masalah sehari-hari."
     }
   };
 
@@ -533,6 +562,38 @@
         </g>
         <text x="580" y="102" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="800">Bulan</text>
         <text x="580" y="117" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="700">(Orbit ~29,5 hari)</text>
+      </svg>`
+    },
+    robot: {
+      caption: "Blok algoritma berurutan (Maju → Ulangi → Jika Buntu → Finis) mengarahkan robot beroda di papan grid 7×7.",
+      svg: `<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid meet" class="wan-m-svg">
+        <rect x="6" y="6" width="668" height="198" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+        <g transform="translate(38,28)">
+          <rect width="160" height="32" rx="8" fill="#0E3F82" class="wan-m-pulse"/>
+          <text x="80" y="21" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">1. Maju</text>
+          <rect y="40" width="160" height="32" rx="8" fill="#7C3AED"/>
+          <text x="80" y="61" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">2. Ulangi 3× Maju</text>
+          <rect y="80" width="160" height="32" rx="8" fill="#059669"/>
+          <text x="80" y="101" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">3. Jika Buntu → Kanan</text>
+          <rect y="120" width="160" height="32" rx="8" fill="#D97706"/>
+          <text x="80" y="141" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">4. Ambil Bintang</text>
+        </g>
+        <path d="M214 104 H284" stroke="#0284C7" stroke-width="4" stroke-dasharray="8 6" class="wan-m-flow"/>
+        <polygon points="296,104 282,95 282,113" fill="#0284C7"/>
+        <g transform="translate(320,25)">
+          <rect width="318" height="160" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+          <path d="M52 124 H210 V54 H270" fill="none" stroke="#0284C7" stroke-width="5" stroke-dasharray="8 6" class="wan-m-flow"/>
+          <g transform="translate(52,124)" filter="url(#wm-sh)" class="wan-m-drift">
+            <rect x="-18" y="-15" width="36" height="30" rx="7" fill="url(#wm-bat)" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="8" cy="-5" r="3" fill="#38BDF8"/><circle cx="8" cy="5" r="3" fill="#38BDF8"/>
+            <polygon points="24,0 16,-6 16,6" fill="#F59E0B"/>
+          </g>
+          <polygon points="210,38 214,48 225,48 216,55 219,65 210,58 201,65 204,55 195,48 206,48" fill="#F59E0B" stroke="#B45309" stroke-width="1.5" class="wan-m-pulse"/>
+          <rect x="252" y="34" width="40" height="40" rx="8" fill="#10B981" stroke="#047857" stroke-width="2"/>
+          <text x="272" y="59" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">FINIS</text>
+          <rect x="108" y="42" width="48" height="48" rx="7" fill="#334155"/>
+          <text x="132" y="70" text-anchor="middle" fill="#E2E8F0" font-size="9.5" font-weight="700">BLOK</text>
+        </g>
       </svg>`
     }
   };
@@ -960,6 +1021,71 @@
           <text x="256" y="128" text-anchor="middle" font-size="9.5" fill="#fca5a5">Gerhana Bulan</text>
           
           <circle cx="180" cy="24" r="8" fill="url(#wm-moon)"/><circle cx="180" cy="176" r="8" fill="url(#wm-moon)"/>
+        </svg>`
+      }
+    ],
+    robot: [
+      {
+        cap: "Robot menjalankan blok perintah tepat secara berurutan (sekuens) dari atas ke bawah",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="14" width="336" height="172" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+          <g transform="translate(36,34)">
+            <rect width="126" height="32" rx="8" fill="#0e3f82" class="wan-m-pulse"/><text x="63" y="21" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">1. Maju</text>
+            <rect y="48" width="126" height="32" rx="8" fill="#0284c7"/><text x="63" y="69" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">2. Belok Kanan</text>
+            <rect y="96" width="126" height="32" rx="8" fill="#d97706"/><text x="63" y="117" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">3. Ambil Bintang</text>
+          </g>
+          <path d="M180 100 H226" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 5" class="wan-m-flow"/>
+          <g transform="translate(278,100)" filter="url(#wm-sh)" class="wan-m-drift">
+            <rect x="-32" y="-26" width="64" height="52" rx="12" fill="url(#wm-bat)" stroke="#ffffff" stroke-width="2.5"/>
+            <rect x="6" y="-16" width="16" height="32" rx="4" fill="#0f172a"/>
+            <circle cx="14" cy="-7" r="4" fill="#38bdf8"/><circle cx="14" cy="7" r="4" fill="#38bdf8"/>
+            <polygon points="44,0 30,-10 30,10" fill="#f59e0b"/>
+          </g>
+        </svg>`
+      },
+      {
+        cap: "Arah Belok Kiri / Kanan mengikuti arah hadap robot, bukan sisi layar",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="14" width="336" height="172" rx="16" fill="#f0fdfa" stroke="#5eead4"/>
+          <circle cx="180" cy="100" r="56" fill="none" stroke="#0d9488" stroke-width="3" stroke-dasharray="8 6" class="wan-m-flow"/>
+          <text x="180" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">ATAS</text>
+          <text x="180" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">BAWAH</text>
+          <text x="92" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">KIRI</text>
+          <text x="268" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">KANAN</text>
+          <g transform="translate(180,100)" class="wan-m-pulse">
+            <rect x="-24" y="-20" width="48" height="40" rx="9" fill="url(#wm-bat)" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="34,0 22,-8 22,8" fill="#f59e0b"/>
+          </g>
+        </svg>`
+      },
+      {
+        cap: "Blok Ulangi meringkas langkah sama · Blok Jika memilih belok saat depan buntu",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="162" height="172" rx="14" fill="#f5f3ff" stroke="#c4b5fd"/>
+          <text x="91" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">ULANGI (LOOP)</text>
+          <circle cx="91" cy="100" r="34" fill="none" stroke="#7c3aed" stroke-width="5" stroke-dasharray="14 8" class="wan-m-flow"/>
+          <text x="91" y="105" text-anchor="middle" font-size="14" font-weight="900" fill="#5b21b6">5×</text>
+          <text x="91" y="162" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">Hemat blok perintah</text>
+          <rect x="188" y="14" width="162" height="172" rx="14" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="269" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">KONDISI (IF–THEN)</text>
+          <polygon points="269,62 308,100 269,138 230,100" fill="#10b981" stroke="#047857" stroke-width="2" class="wan-m-pulse"/>
+          <text x="269" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Buntu?</text>
+          <text x="269" y="162" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">Ya → Belok Kanan</text>
+        </svg>`
+      },
+      {
+        cap: "Debugging: blok merah menunjukkan letak kesalahan agar mudah diperbaiki",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="14" width="336" height="172" rx="16" fill="#fef2f2" stroke="#fca5a5"/>
+          <g transform="translate(36,34)">
+            <rect width="144" height="32" rx="8" fill="#0e3f82"/><text x="72" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1. Maju</text>
+            <rect y="48" width="144" height="32" rx="8" fill="#ef4444" stroke="#991b1b" stroke-width="2.5" class="wan-m-vib"/><text x="72" y="69" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2. Belok Kiri (Bug!)</text>
+            <rect y="96" width="144" height="32" rx="8" fill="#059669"/><text x="72" y="117" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3. Belok Kanan ✓</text>
+          </g>
+          <path d="M196 98 H234" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="5 5" class="wan-m-flow"/>
+          <rect x="242" y="54" width="84" height="84" rx="10" fill="#334155" filter="url(#wm-sh)"/>
+          <text x="284" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#fef08a">DINDING</text>
+          <text x="284" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cbd5e1">Berhenti aman</text>
         </svg>`
       }
     ]

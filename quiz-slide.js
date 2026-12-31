@@ -313,6 +313,43 @@
       kw: [],
       cap: "Ringkasan hasil latihan kuis interaktif",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="12" y="14" width="336" height="172" rx="18" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/><circle cx="180" cy="76" r="38" fill="url(#wq-pteal)" class="wq-pulse" filter="url(#wq-sh)"/><ellipse cx="168" cy="58" rx="12" ry="6" transform="rotate(-25 168 58)" fill="#fff" opacity="0.35"/><path d="M162 76 L174 88 L199 63" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><text x="180" y="140" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">Kuis Selesai!</text><text x="180" y="160" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Ulangi kuis untuk mencoba soal baru</text></svg>`
+    },
+
+    // === LABIRIN ROBOT & BLOK ALGORITMA (7) ===
+    robot_seq: {
+      kw: ["algoritma", "urutan", "sekuens", "langkah", "maju", "atas ke bawah", "resep"],
+      cap: "Blok perintah berurutan (sekuens) dijalankan robot tepat dari atas ke bawah",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#eff6ff" stroke="#93c5fd"/><g transform="translate(36,36)" filter="url(#wq-sh)"><rect width="128" height="32" rx="8" fill="#0e3f82" class="wq-pulse"/><text x="64" y="21" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">1. Maju</text><rect y="46" width="128" height="32" rx="8" fill="#0284c7"/><text x="64" y="67" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">2. Belok Kanan</text><rect y="92" width="128" height="32" rx="8" fill="#059669"/><text x="64" y="113" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">3. Maju</text></g><path d="M180 100 H226" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 5" class="wq-flow"/><g transform="translate(278,100)" filter="url(#wq-sh)" class="wq-drift"><rect x="-32" y="-26" width="64" height="52" rx="12" fill="url(#wq-bat)" stroke="#ffffff" stroke-width="2.5"/><rect x="6" y="-16" width="16" height="32" rx="4" fill="#0f172a"/><circle cx="14" cy="-7" r="4" fill="#38bdf8"/><circle cx="14" cy="7" r="4" fill="#38bdf8"/><polygon points="44,0 30,-10 30,10" fill="#f59e0b"/></g></svg>`
+    },
+    robot_turn: {
+      kw: ["arah", "belok", "kiri", "kanan", "hadap", "90°", "180°", "360°"],
+      cap: "Arah Belok Kiri / Kanan mengikuti arah hadap robot (90° per belokan)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#f0fdfa" stroke="#5eead4"/><circle cx="180" cy="100" r="56" fill="none" stroke="#0d9488" stroke-width="3.5" stroke-dasharray="9 6" class="wq-flow"/><text x="180" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">ATAS (0°)</text><text x="180" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">BAWAH (180°)</text><text x="86" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">KIRI</text><text x="274" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">KANAN</text><g transform="translate(180,100)" class="wq-pulse" filter="url(#wq-sh)"><rect x="-24" y="-20" width="48" height="40" rx="10" fill="url(#wq-bat)" stroke="#ffffff" stroke-width="2"/><polygon points="34,0 22,-9 22,9" fill="#f59e0b"/></g></svg>`
+    },
+    robot_loop: {
+      kw: ["perulangan", "loop", "ulangi", "off-by-one", "berulang", "efisien", "hemat blok"],
+      cap: "Blok Ulangi (Loop) meringkas perintah yang sama berulang kali",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#f5f3ff" stroke="#c4b5fd"/><circle cx="180" cy="96" r="48" fill="none" stroke="#7c3aed" stroke-width="8" stroke-dasharray="22 10" class="wq-flow"/><circle cx="180" cy="96" r="32" fill="#ede9fe" stroke="#a78bfa" stroke-width="2" class="wq-pulse"/><text x="180" y="102" text-anchor="middle" font-size="22" font-weight="900" fill="#5b21b6">5×</text><text x="180" y="170" text-anchor="middle" font-size="11" font-weight="800" fill="#6d28d9">Ulangi Perintah → Lebih Ringkas</text></svg>`
+    },
+    robot_cond: {
+      kw: ["kondisi", "if-then", "jika", "buntu", "sensor", "lampu", "penyedot", "percabangan"],
+      cap: "Logika Jika–Maka (If–Then): belok kanan otomatis bila jalan di depan buntu",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#ecfdf5" stroke="#6ee7b7"/><polygon points="148,50 208,100 148,150 88,100" fill="#10b981" stroke="#047857" stroke-width="2.5" class="wq-pulse" filter="url(#wq-sh)"/><text x="148" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Jalan</text><text x="148" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Buntu?</text><path d="M208 100 H258" stroke="#059669" stroke-width="4" stroke-dasharray="6 5" class="wq-flow"/><rect x="260" y="76" width="76" height="48" rx="10" fill="#0e3f82" filter="url(#wq-sh)"/><text x="298" y="97" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Belok</text><text x="298" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#fef08a">Kanan</text></svg>`
+    },
+    robot_debug: {
+      kw: ["debugging", "bug", "error", "merah", "keliru", "perbaiki", "tracing", "kesalahan"],
+      cap: "Debugging: temukan blok yang menyala merah lalu perbaiki urutannya",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#fef2f2" stroke="#fca5a5"/><g transform="translate(36,36)" filter="url(#wq-sh)"><rect width="144" height="32" rx="8" fill="#0e3f82"/><text x="72" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1. Maju</text><rect y="46" width="144" height="32" rx="8" fill="#ef4444" stroke="#991b1b" stroke-width="2.5" class="wq-vib"/><text x="72" y="67" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2. Blok Salah!</text><rect y="92" width="144" height="32" rx="8" fill="#059669"/><text x="72" y="113" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3. Diperbaiki ✓</text></g><path d="M196 98 H234" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="5 5" class="wq-flow"/><rect x="242" y="54" width="84" height="84" rx="10" fill="#334155" filter="url(#wq-sh)"/><text x="284" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#fef08a">DINDING</text><text x="284" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cbd5e1">Cek Blok Merah</text></svg>`
+    },
+    robot_star: {
+      kw: ["bintang", "target", "finis", "air", "genangan", "jalur", "korsleting", "hijau"],
+      cap: "Ambil seluruh bintang emas, hindari air & dinding, lalu berhenti di finis",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#fffbeb" stroke="#fcd34d"/><path d="M58 100 H176 H292" stroke="#0284c7" stroke-width="4" stroke-dasharray="7 6" class="wq-flow"/><rect x="34" y="76" width="48" height="48" rx="10" fill="url(#wq-bat)" filter="url(#wq-sh)"/><text x="58" y="104" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">BOT</text><polygon points="180,58 190,82 216,84 196,101 202,126 180,112 158,126 164,101 144,84 170,82" fill="url(#wq-gold)" stroke="#b45309" stroke-width="2" class="wq-pulse" filter="url(#wq-sh)"/><rect x="272" y="76" width="52" height="48" rx="10" fill="#10b981" stroke="#047857" stroke-width="2" filter="url(#wq-sh)"/><text x="298" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">FINIS</text></svg>`
+    },
+    robot_grid: {
+      kw: ["peta", "grid", "7×7", "dekomposisi", "pola", "abstraksi", "komputasional", "lab bebas", "kecepatan"],
+      cap: "Berpikir Komputasional di papan 7×7: dekomposisi, pola, abstraksi, & algoritma",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#eff6ff" stroke="#93c5fd"/><g transform="translate(106,26)" filter="url(#wq-sh)">${Array.from({length:5},(_,r)=>Array.from({length:5},(_,c)=>`<rect x="${c*30}" y="${r*30}" width="26" height="26" rx="5" fill="${(r===1&&c===2)||(r===2&&c===2)?"#334155":(r===3&&c===1)?"#38bdf8":(r===0&&c===4)?"#10b981":"#ffffff"}" stroke="#cbd5e1"/>`).join("")).join("")}<path d="M13 133 H73 V73 H133 V13" fill="none" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 5" class="wq-flow"/><circle cx="13" cy="133" r="8" fill="#f59e0b" class="wq-pulse"/></g></svg>`
     }
   };
 
@@ -323,6 +360,7 @@
     optik:   ["optik_reflect", "optik_refract", "optik_prism", "optik_shadow", "optik_convex", "optik_fork", "optik_wave", "optik_echo", "optik_speaker", "optik_music", "optik_both"],
     pecahan: ["pecahan_pizza", "pecahan_equiv", "pecahan_dec", "pecahan_pct", "pecahan_compare", "pecahan_faktor", "pecahan_kelipatan"],
     planet:  ["planet_solar", "planet_saturn", "planet_earth_day", "planet_season", "planet_calendar", "planet_solar_ec", "planet_lunar_ec"],
+    robot:   ["robot_seq", "robot_turn", "robot_loop", "robot_cond", "robot_debug", "robot_star", "robot_grid"],
   };
 
   // Kunci domain khusus Optik & Akustik: soal Bunyi DILARANG mendapat gambar Cahaya/Kaca!
