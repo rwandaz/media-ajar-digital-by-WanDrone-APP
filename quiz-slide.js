@@ -314,6 +314,11 @@
       cap: "Ringkasan hasil latihan kuis interaktif",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="12" y="14" width="336" height="172" rx="18" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/><circle cx="180" cy="76" r="38" fill="url(#wq-pteal)" class="wq-pulse" filter="url(#wq-sh)"/><ellipse cx="168" cy="58" rx="12" ry="6" transform="rotate(-25 168 58)" fill="#fff" opacity="0.35"/><path d="M162 76 L174 88 L199 63" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><text x="180" y="140" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">Kuis Selesai!</text><text x="180" y="160" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Ulangi kuis untuk mencoba soal baru</text></svg>`
     },
+    question: {
+      kw: [],
+      cap: "Baca pertanyaan dengan teliti lalu pilih jawaban yang paling tepat",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="12" y="14" width="336" height="172" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/><circle cx="180" cy="82" r="38" fill="url(#wq-pblue)" class="wq-pulse" filter="url(#wq-sh)"/><text x="180" y="96" text-anchor="middle" font-size="40" font-weight="900" fill="#ffffff">?</text><text x="180" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#0e3f82">Ayo Berpikir!</text><text x="180" y="166" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e40af">Pilih satu jawaban terbaik</text></svg>`
+    },
 
     // === LABIRIN ROBOT & BLOK ALGORITMA (7) ===
     robot_seq: {
@@ -403,7 +408,7 @@
 
   // Kunci domain khusus Optik & Akustik: soal Bunyi DILARANG mendapat gambar Cahaya/Kaca!
   function pickVisualKey(modul, qObj, usedKeys) {
-    let pool = (MODULE_KEYS[modul] || ["summary"]).slice();
+    let pool = (MODULE_KEYS[modul] || ["question"]).slice();
     const topicTxt = String((qObj && qObj.topic) || "").toLowerCase();
     const qTxt = String((qObj && qObj.q) || "").toLowerCase();
 
@@ -644,7 +649,7 @@
       const q = session.qs[session.idx];
       const chosen = session.ans[session.idx];
       const locked = chosen !== undefined;
-      const vis = VIS[session.visKeys[session.idx]] || VIS.summary;
+      const vis = VIS[session.visKeys[session.idx]] || VIS.question;
       const lvlCls = q.level === "Mahir" ? "is-hard" : q.level === "Menengah" ? "is-mid" : "";
 
       stage.innerHTML = `
