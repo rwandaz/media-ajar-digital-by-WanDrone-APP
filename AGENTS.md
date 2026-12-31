@@ -164,7 +164,7 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - **Wajib** menyertakan aturan CSS `section[id^="panel-"].hidden { display: none !important; }` apabila menggunakan utility Tailwind responsif (`lg:grid`, `md:flex`, `grid`, dll.), karena di Tailwind CSS `lg:grid` dapat mengalahkan `.hidden` biasa dan menyebabkan dua tab bertumpuk di halaman yang sama.
 34. **Search Bar Portal Selalu Tampil (*Sticky*) & Panorama Animasi Di-Minimize Saat Scroll (Desktop & HP):**
     - Pada halaman utama portal (`index.html`), **search bar** wajib tetap menempel di atas layar tepat di bawah header (`position: sticky; top: var(--wan-header-offset)`) baik di **desktop maupun ponsel**.
-    - Saat pengguna menggulir halaman ke bawah, **gambar panorama animasi SVG** wajib **di-minimize secara mulus** (`grid-template-rows: 1fr → 0fr`, transisi ter-ease, menghormati `prefers-reduced-motion: reduce`) menggunakan **hysteresis anti-flicker** (`COLLAPSE_AT > EXPAND_AT` + batas ruang scroll) agar tidak memicu lompatan atau kedipan, dan kembali mengembang penuh saat kembali ke paling atas.
+    - Saat pengguna menggulir halaman ke bawah, **gambar panorama animasi SVG** wajib **di-minimize secara mulus 1:1 mengikuti scroll menggunakan animasi GPU (`transform: translate3d(...) scale(...)` + `opacity`)** — **dilarang** menganimasikan `height`/`padding`/`grid-template-rows` pada kontainer sticky yang memicu *layout reflow* & patah-patah. Menghormati `prefers-reduced-motion: reduce`.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.

@@ -271,71 +271,45 @@
       -webkit-appearance: none;
     }
 
-    /* Animasi panorama WanDrone Kemendikdasmen (tema seragam guru.wandrone.web.id) */
+    /* Animasi panorama & search bar sticky 60/120 FPS (nol layout reflow saat scroll) */
     #hero-search-hub {
+      background:
+        radial-gradient(640px circle at 92% -10%, rgba(245, 158, 11, 0.22), transparent 55%),
+        radial-gradient(520px circle at 8% 110%, rgba(29, 78, 216, 0.42), transparent 60%),
+        linear-gradient(135deg, #0f4593 0%, #0e3f82 58%, #0a2f66 100%);
+    }
+    #hero-scene-parallax {
+      transform-origin: center bottom;
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+    #hero-search-sticky {
       position: sticky;
       top: var(--wan-header-offset, 64px);
       z-index: 30;
-      transition: border-radius 220ms cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 220ms ease;
-      will-change: box-shadow, border-radius;
+      background:
+        radial-gradient(560px circle at 92% 0%, rgba(245, 158, 11, 0.16), transparent 55%),
+        linear-gradient(135deg, #0f4593 0%, #0e3f82 52%, #0a2f66 100%);
+      contain: layout style;
     }
-    #hero-search-hub .hero-scene-wrap {
-      display: grid;
-      grid-template-rows: 1fr;
-      opacity: 1;
-      transform: translateY(0);
-      transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 180ms ease,
-                  transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #hero-search-hub .hero-scene-inner {
-      overflow: hidden;
-      min-height: 0;
-    }
-    #hero-search-hub .hero-search-bar {
-      transition: padding 220ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #hero-search-hub .hero-search-input {
-      transition: height 220ms cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 180ms ease,
-                  border-color 180ms ease;
-    }
-    #hero-search-hub.is-minimized {
-      border-top-left-radius: 0.5rem;
-      border-top-right-radius: 0.5rem;
-      box-shadow: 0 10px 26px -10px rgba(10, 47, 102, 0.42), 0 4px 10px -4px rgba(15, 23, 42, 0.16);
-      border-color: rgba(14, 63, 130, 0.72);
-    }
-    #hero-search-hub.is-minimized .hero-scene-wrap {
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transform: translateY(-10px);
+    #hero-search-sticky::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: 0 12px 28px -10px rgba(10, 47, 102, 0.48), 0 4px 10px -4px rgba(15, 23, 42, 0.18);
+      opacity: var(--wan-sticky-shadow, 0);
       pointer-events: none;
+      will-change: opacity;
     }
-    #hero-search-hub.is-minimized .hero-search-bar {
-      padding-top: 0.5rem;
-      padding-bottom: 0.5rem;
-    }
-    #hero-search-hub.is-minimized .hero-search-input {
-      height: 2.5rem;
-    }
-    @media (min-width: 640px) {
-      #hero-search-hub.is-minimized .hero-search-bar {
-        padding-top: 0.55rem;
-        padding-bottom: 0.55rem;
-      }
-      #hero-search-hub.is-minimized .hero-search-input {
-        height: 2.625rem;
-      }
+    #hero-search-sticky.is-stuck {
+      border-color: rgba(14, 63, 130, 0.78);
     }
     @media (prefers-reduced-motion: reduce) {
-      #hero-search-hub,
-      #hero-search-hub .hero-scene-wrap,
-      #hero-search-hub .hero-search-bar,
-      #hero-search-hub .hero-search-input {
-        transition: none !important;
+      #hero-scene-parallax {
+        transform: none !important;
+        opacity: 1 !important;
       }
     }
     @keyframes guruBob {
@@ -487,11 +461,9 @@
   <!-- Main Content -->
   <main id="top" class="flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-5 space-y-3.5 sm:space-y-4">
 
-    <!-- HERO SEARCH HUB (Panorama Kelas Ramai: Guru & Siswa Belajar + Search Bar Sticky) -->
-    <section id="hero-search-hub" class="hero-surface rounded-2xl border border-blue-900/50 shadow-sm overflow-hidden text-white">
-      <!-- Ilustrasi Panorama Kelas & Ekosistem WanDrone (Selaras Tema guru.wandrone.web.id) -->
-      <div class="hero-scene-wrap w-full relative select-none" aria-hidden="true">
-        <div class="hero-scene-inner pt-2">
+    <!-- HERO PANORAMA (Menggulir keluar mulus 1:1 mengikuti scroll dengan parallax & fade GPU) -->
+    <section id="hero-search-hub" class="relative rounded-t-2xl border border-b-0 border-blue-900/50 overflow-hidden text-white select-none" aria-hidden="true">
+      <div id="hero-scene-parallax" class="pt-2">
         <svg id="hero-scene-svg" class="block w-full h-[108px] sm:h-[124px] lg:h-[136px]" viewBox="0 0 980 124" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="boardGrad" x1="464" y1="24" x2="628" y2="98" gradientUnits="userSpaceOnUse">
@@ -712,39 +684,38 @@
 
           <line x1="0" y1="123" x2="980" y2="123" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
         </svg>
-        </div>
-      </div>
-
-      <!-- Search Bar bersih di bawah adegan kelas (tetap menempel di atas saat digulir) -->
-      <div class="hero-search-bar px-3.5 pb-3.5 pt-2 sm:px-6 sm:pb-4 sm:pt-2.5">
-        <div class="max-w-4xl mx-auto relative flex items-center">
-          <label for="search-input" class="sr-only">Cari media ajar digital</label>
-          <svg class="w-5 h-5 text-[#0E3F82] absolute left-3.5 sm:left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-          </svg>
-          <input
-            id="search-input"
-            type="text"
-            inputmode="search"
-            autocomplete="off"
-            spellcheck="false"
-            placeholder="Cari media ajar atau materi..."
-            class="hero-search-input w-full h-11 sm:h-12 pl-11 sm:pl-12 pr-14 sm:pr-20 rounded-xl bg-white border border-white/80 text-sm sm:text-base font-medium text-wan-ink placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-4 focus:ring-[#F59E0B]/35 focus:border-[#F59E0B] transition"
-          />
-          <div class="absolute right-2.5 sm:right-3 flex items-center gap-1.5">
-            <button
-              id="btn-clear-search"
-              type="button"
-              aria-label="Hapus pencarian"
-              class="hidden h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-            </button>
-            <kbd class="hidden sm:inline-flex items-center justify-center h-7 min-w-[28px] px-1.5 rounded-md bg-slate-100 border border-slate-300 text-[11px] font-mono font-bold text-slate-500" title="Tekan / untuk langsung mencari">/</kbd>
-          </div>
-        </div>
       </div>
     </section>
+
+    <!-- Search Bar Sticky (Menempel presisi di bawah header, nol layout reflow & 60/120 FPS di desktop & HP) -->
+    <div id="hero-search-sticky" class="!mt-0 rounded-b-2xl border border-t-0 border-blue-900/50 text-white px-3.5 py-2.5 sm:px-6 sm:py-3">
+      <div class="max-w-4xl mx-auto relative flex items-center">
+        <label for="search-input" class="sr-only">Cari media ajar digital</label>
+        <svg class="w-5 h-5 text-[#0E3F82] absolute left-3.5 sm:left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          inputmode="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Cari media ajar atau materi..."
+          class="w-full h-11 sm:h-11 pl-11 sm:pl-12 pr-14 sm:pr-20 rounded-xl bg-white border border-white/80 text-sm sm:text-base font-medium text-wan-ink placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-4 focus:ring-[#F59E0B]/35 focus:border-[#F59E0B] transition"
+        />
+        <div class="absolute right-2.5 sm:right-3 flex items-center gap-1.5">
+          <button
+            id="btn-clear-search"
+            type="button"
+            aria-label="Hapus pencarian"
+            class="hidden h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+          <kbd class="hidden sm:inline-flex items-center justify-center h-7 min-w-[28px] px-1.5 rounded-md bg-slate-100 border border-slate-300 text-[11px] font-mono font-bold text-slate-500" title="Tekan / untuk langsung mencari">/</kbd>
+        </div>
+      </div>
+    </div>
 
     <!-- FILTER & CONTROL PANEL (1 Panel Ringkas, Tanpa Duplikasi) -->
     <section aria-label="Filter media ajar" class="wan-reveal bg-white rounded-2xl border border-slate-200/80 wan-card-shadow p-3 sm:p-3.5 space-y-2.5" style="animation-delay:60ms">
@@ -2433,52 +2404,65 @@
       window.addEventListener("resize", update, { passive: true });
     })();
 
-    // Sticky Search Bar + Auto-Minimize Panorama SVG saat digulir (desktop & mobile, anti-flicker hysteresis)
+    // Sticky Search Bar + Scroll-Linked Panorama Minimize (1:1 GPU transform/opacity, nol layout reflow!)
     (function initStickySearchHub() {
-      const hub = document.getElementById("hero-search-hub");
+      const hero = document.getElementById("hero-search-hub");
+      const parallax = document.getElementById("hero-scene-parallax");
+      const stickyBar = document.getElementById("hero-search-sticky");
       const header = document.getElementById("site-header");
-      if (!hub || !header) return;
+      if (!hero || !stickyBar || !header) return;
 
-      const syncHeaderOffset = () => {
-        // 4px accent bar + actual rendered header height
-        const offset = Math.round(header.getBoundingClientRect().height + 4);
-        hub.style.setProperty("--wan-header-offset", `${offset}px`);
-      };
-      syncHeaderOffset();
-
-      if (typeof ResizeObserver === "function") {
-        new ResizeObserver(syncHeaderOffset).observe(header);
-      }
-      window.addEventListener("resize", syncHeaderOffset, { passive: true });
-
-      let isMinimized = false;
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let heroHeight = hero.offsetHeight || 136;
       let ticking = false;
-      const COLLAPSE_AT = 56;
-      const EXPAND_AT = 12;
 
-      const updateScrollState = () => {
-        ticking = false;
-        const y = window.scrollY || window.pageYOffset || 0;
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-        if (!isMinimized && y > COLLAPSE_AT && maxScroll > 160) {
-          isMinimized = true;
-          hub.classList.add("is-minimized");
-        } else if (isMinimized && y < EXPAND_AT) {
-          isMinimized = false;
-          hub.classList.remove("is-minimized");
-        }
+      const syncMetrics = () => {
+        // 4px gradient accent bar + rendered header height
+        const offset = Math.round(header.getBoundingClientRect().height + 4);
+        stickyBar.style.setProperty("--wan-header-offset", `${offset}px`);
+        heroHeight = Math.max(80, hero.offsetHeight || 136);
       };
 
-      const onScroll = () => {
+      const renderFrame = () => {
+        ticking = false;
+        const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+        const p = Math.min(1, y / heroHeight);
+
+        if (parallax && !prefersReduced.matches) {
+          // Subtle upward parallax + gentle scale + smooth fade synced 1:1 with scroll
+          const ty = (y * 0.28).toFixed(2);
+          const sc = (1 - p * 0.045).toFixed(4);
+          const op = (1 - p * 0.92).toFixed(3);
+          parallax.style.transform = `translate3d(0, ${ty}px, 0) scale(${sc})`;
+          parallax.style.opacity = op;
+        }
+
+        // Shadow layer fades in smoothly as search bar pins under header
+        const shadowP = Math.max(0, Math.min(1, (p - 0.55) / 0.45));
+        stickyBar.style.setProperty("--wan-sticky-shadow", shadowP.toFixed(3));
+        stickyBar.classList.toggle("is-stuck", p >= 0.98);
+      };
+
+      const requestFrame = () => {
         if (ticking) return;
         ticking = true;
-        window.requestAnimationFrame(updateScrollState);
+        window.requestAnimationFrame(renderFrame);
       };
 
-      updateScrollState();
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll, { passive: true });
+      syncMetrics();
+      renderFrame();
+
+      if (typeof ResizeObserver === "function") {
+        new ResizeObserver(() => {
+          syncMetrics();
+          requestFrame();
+        }).observe(header);
+      }
+      window.addEventListener("resize", () => {
+        syncMetrics();
+        requestFrame();
+      }, { passive: true });
+      window.addEventListener("scroll", requestFrame, { passive: true });
     })();
 
     // Init & Boot Splash smooth dismiss (persis guru.wandrone.web.id)
