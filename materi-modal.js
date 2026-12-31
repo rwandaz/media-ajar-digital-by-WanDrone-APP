@@ -233,6 +233,35 @@
         "Tari Piring & Tari Payung (Sumatra Barat) — menonjolkan properti khas untuk mendukung cerita dan keindahan gerak."
       ],
       conclusion: "Tari kelompok yang memukau lahir dari keseimbangan <strong>gerak, ruang, tenaga, dan waktu</strong>. Dengan memadukan pola lantai bervariasi, level bertingkat, arah hadap kompak, properti tradisi, dan transisi teratur dalam hitungan 1–8, pertunjukan menjadi harmonis dan bercerita."
+    },
+    ai: {
+      title: "Materi: Lab Latih AI Sederhana & Detektif Etika",
+      meta: "Koding & KA · Fase C (Kelas 5–6 SD)",
+      goal: "Setelah membaca materi dan mencoba Lab Latih AI, kamu memahami cara kerja AI sederhana mengenali pola dari data latih, dampak data bias vs adil, perbedaan mesin biasa vs cerdas, serta etika dan keamanan memakai KA.",
+      sections: [
+        {
+          heading: "1. Bagaimana AI Belajar dari Data Latih?",
+          body: "Kecerdasan Artifisial (KA / AI) tidak langsung pintar begitu saja. Ia belajar dari <strong>data latih</strong> — kumpulan contoh benda beserta labelnya (mis. <em>Organik</em> vs <em>Anorganik</em>). Saat diberi benda baru, AI membandingkan ciri terdekatnya (seperti <strong>3 tetangga terdekat / k-NN</strong>) lalu menebak kelasnya."
+        },
+        {
+          heading: "2. Data Bias vs Data Adil & Beragam",
+          body: "Jika contoh di keranjang berat sebelah (<strong>bias</strong>) — misalnya semua apel berwarna merah saja — robot bisa salah menebak apel hijau! Semakin <strong>adil dan beragam</strong> data latih yang diberikan, semakin akurat dan adil pula tebakan AI pada kondisi nyata."
+        },
+        {
+          heading: "3. Mesin Biasa vs Mesin Cerdas (KA)",
+          body: "<strong>Mesin biasa</strong> (kipas angin tombol, jam dinding, kalkulator) bekerja dengan aturan tetap tanpa belajar dari pengalaman baru. Sebaliknya, <strong>mesin cerdas</strong> (lampu sensor gerak, asisten suara, mobil otonom, rekomendasi video) menggunakan sensor/data untuk mengenali pola dan beradaptasi."
+        },
+        {
+          heading: "4. Etika, Kejujuran & Keamanan Privasi",
+          body: "Pakai AI sebagai <strong>alat bantu belajar</strong>, bukan untuk menyontek PR, mengejek teman, atau menyebarkan hoaks suara tiruan. Selalu <strong>cek ulang fakta</strong> dari buku/guru (karena AI bisa berhalusinasi) dan <strong>jangan bagikan data pribadi</strong> seperti alamat atau password."
+        }
+      ],
+      examples: [
+        "Pemilah sampah otomatis — memakai kamera dan model klasifikasi untuk mengenali organik vs plastik.",
+        "Peta navigasi pintar — membaca pola kepadatan lalu lintas untuk menyarankan rute tercepat.",
+        "Asisten suara & penerjemah — mengenali pola bahasa manusia dari jutaan contoh ucapan."
+      ],
+      conclusion: "Kekuatan AI ditentukan oleh <strong>data latih yang adil dan beragam</strong> serta <strong>penggunaan yang bijak oleh manusia</strong>. Empat sikap utama kita saat berinteraksi dengan KA adalah <em>kritis</em> (cek fakta), <em>jujur</em> (cantumkan sumber), <em>aman</em> (jaga privasi), dan <em>berempati</em>."
     }
   };
 
@@ -638,6 +667,22 @@
           <text x="120" y="75">1</text><text x="230" y="110">2</text><text x="340" y="147">3</text><text x="450" y="110">4</text><text x="560" y="75">5</text>
         </g>
         <text x="340" y="180" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="800">AREA PENONTON (POLA HURUF V · HITUNGAN 1–8)</text>
+      </svg>`
+    },
+    ai: {
+      caption: "AI belajar dari data latih di peta kemiripan (k=3 tetangga terdekat) untuk mengklasifikasi benda baru secara lokal.",
+      svg: `<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid meet" class="wan-m-svg">
+        <rect x="6" y="6" width="668" height="198" rx="16" fill="#f8fafc" stroke="#0d9488" stroke-width="1.8"/>
+        <g stroke="#0284c7" stroke-width="3" stroke-dasharray="7 6" class="wan-m-flow">
+          <line x1="340" y1="104" x2="210" y2="70"/><line x1="340" y1="104" x2="230" y2="144"/><line x1="340" y1="104" x2="460" y2="76"/>
+        </g>
+        <g class="wan-m-pulse">
+          <circle cx="210" cy="70" r="18" fill="#10b981" stroke="#fff" stroke-width="2.5"/><text x="210" y="75" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">A</text>
+          <circle cx="230" cy="144" r="18" fill="#10b981" stroke="#fff" stroke-width="2.5"/><text x="230" y="149" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">A</text>
+          <circle cx="460" cy="76" r="18" fill="#0284c7" stroke="#fff" stroke-width="2.5"/><text x="460" y="81" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">B</text>
+        </g>
+        <g transform="translate(340,104)"><g class="wan-m-float"><rect x="-18" y="-18" width="36" height="36" rx="8" transform="rotate(45)" fill="#f59e0b" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">?</text></g></g>
+        <text x="340" y="182" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="800">2 tetangga terdekat A vs 1 B → Ditebak Kelas A</text>
       </svg>`
     }
   };
@@ -1179,6 +1224,59 @@
           <g transform="translate(222,88)"><g class="wan-m-drift"><circle r="22" fill="#ffffff" stroke="#0284c7" stroke-width="3.5"/><circle r="12" fill="none" stroke="#38bdf8" stroke-width="1.5"/></g><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">Piring</text></g>
           <g transform="translate(302,88)"><g class="wan-m-pulse"><circle r="22" fill="#0891b2" stroke="#e0f2fe" stroke-width="2.5"/></g><text y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#0e7490">Payung</text></g>
           <text x="180" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">Transisi Formasi 1 → 2 → 3 · Ketukan 1–8</text>
+        </svg>`
+      }
+    ],
+    ai: [
+      {
+        cap: "Model k-NN menebak label benda baru dari 3 contoh latih terdekat (paling mirip)",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="14" width="336" height="172" rx="14" fill="#f0fdfa" stroke="#5eead4"/>
+          <g stroke="#0284c7" stroke-width="3" stroke-dasharray="6 5" class="wan-m-flow">
+            <line x1="180" y1="96" x2="108" y2="64"/><line x1="180" y1="96" x2="122" y2="136"/><line x1="180" y1="96" x2="254" y2="72"/>
+          </g>
+          <circle cx="108" cy="64" r="16" fill="#10b981" stroke="#fff" stroke-width="2" class="wan-m-pulse"/><text x="108" y="69" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">A</text>
+          <circle cx="122" cy="136" r="16" fill="#10b981" stroke="#fff" stroke-width="2"/><text x="122" y="141" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">A</text>
+          <circle cx="254" cy="72" r="16" fill="#0284c7" stroke="#fff" stroke-width="2"/><text x="254" y="77" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">B</text>
+          <g transform="translate(180,96)"><g class="wan-m-float"><rect x="-15" y="-15" width="30" height="30" rx="6" transform="rotate(45)" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">?</text></g></g>
+          <text x="180" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">3 Tetangga Terdekat → Mayoritas Kelas A</text>
+        </svg>`
+      },
+      {
+        cap: "Data Bias (kurang beragam) menurunkan akurasi · Data Adil meningkatkan akurasi",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="14" width="336" height="172" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="34" y="54" font-size="11.5" font-weight="800" fill="#991b1b">Data Bias (Akurasi Rendah)</text>
+          <rect x="34" y="64" width="292" height="26" rx="8" fill="#e2e8f0"/><rect x="34" y="64" width="146" height="26" rx="8" fill="#ef4444" class="wan-m-pulse"/><text x="107" y="81" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">50%</text>
+          <text x="34" y="124" font-size="11.5" font-weight="800" fill="#065f46">Data Adil &amp; Beragam (Akurasi Tinggi)</text>
+          <rect x="34" y="134" width="292" height="26" rx="8" fill="#e2e8f0"/><rect x="34" y="134" width="292" height="26" rx="8" fill="#059669" class="wan-m-pulse"/><text x="180" y="151" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">100%</text>
+        </svg>`
+      },
+      {
+        cap: "Mesin biasa mengikuti aturan tetap · Mesin cerdas mengenali pola & beradaptasi",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="162" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="91" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0e3f82">MESIN BIASA</text>
+          <rect x="49" y="66" width="84" height="58" rx="12" fill="#cbd5e1" stroke="#475569" stroke-width="2" class="wan-m-pulse"/>
+          <text x="91" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">ATURAN TETAP</text>
+          <text x="91" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Kipas · Kalkulator · Jam</text>
+          <rect x="188" y="14" width="162" height="172" rx="14" fill="#f0fdfa" stroke="#5eead4"/>
+          <text x="269" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">MESIN CERDAS (KA)</text>
+          <rect x="227" y="66" width="84" height="58" rx="12" fill="#0d9488" stroke="#0f766e" stroke-width="2" class="wan-m-pulse"/>
+          <text x="269" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">BELAJAR POLA</text>
+          <text x="269" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">Suara · Mobil Otonom</text>
+        </svg>`
+      },
+      {
+        cap: "4 sikap etis memakai AI: Jujur, Cek Fakta, Jaga Privasi, & Berempati",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="14" width="336" height="172" rx="14" fill="#fffbeb" stroke="#fcd34d"/>
+          <g class="wan-m-pulse">
+            <rect x="30" y="34" width="142" height="56" rx="10" fill="#0e3f82"/><text x="101" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Jujur &amp; Sumber</text>
+            <rect x="188" y="34" width="142" height="56" rx="10" fill="#0d9488"/><text x="259" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Cek Ulang Fakta</text>
+            <rect x="30" y="108" width="142" height="56" rx="10" fill="#059669"/><text x="101" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Jaga Data Pribadi</text>
+            <rect x="188" y="108" width="142" height="56" rx="10" fill="#d97706"/><text x="259" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Empati &amp; Aman</text>
+          </g>
         </svg>`
       }
     ]

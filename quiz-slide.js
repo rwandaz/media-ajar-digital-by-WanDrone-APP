@@ -392,6 +392,43 @@
       kw: ["transisi", "formasi", "jalur", "putar koreografi", "terapkan", "penari", "jumlah"],
       cap: "Transisi halus Formasi 1 → 2 → 3 melalui jalur yang aman & teratur",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="16" fill="#eff6ff" stroke="#93c5fd"/><path d="M90 100 H180 H270" stroke="#0891b2" stroke-width="4" stroke-dasharray="7 6" class="wq-flow"/><g filter="url(#wq-sh)" class="wq-pulse"><rect x="34" y="70" width="76" height="60" rx="12" fill="#0e3f82"/><text x="72" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Formasi 1</text><rect x="142" y="70" width="76" height="60" rx="12" fill="#0891b2"/><text x="180" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Formasi 2</text><rect x="250" y="70" width="76" height="60" rx="12" fill="#059669"/><text x="288" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Formasi 3</text></g></svg>`
+    },
+
+    // === LAB LATIH AI & DETEKTIF ETIKA (7) ===
+    ai_knn: {
+      kw: ["data latih", "klasifikasi", "k-nn", "tetangga", "kemiripan", "label", "dataset", "peta kemiripan"],
+      cap: "Model k-NN membandingkan jarak ciri ke 3 data latih terdekat untuk menebak label",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#f0fdfa" stroke="#5eead4"/><g stroke="#0284c7" stroke-width="3" stroke-dasharray="6 5" class="wq-flow"><line x1="180" y1="96" x2="108" y2="64"/><line x1="180" y1="96" x2="122" y2="136"/><line x1="180" y1="96" x2="254" y2="72"/></g><circle cx="108" cy="64" r="16" fill="#10b981" stroke="#fff" stroke-width="2" class="wq-pulse"/><text x="108" y="69" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">A</text><circle cx="122" cy="136" r="16" fill="#10b981" stroke="#fff" stroke-width="2"/><text x="122" y="141" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">A</text><circle cx="254" cy="72" r="16" fill="#0284c7" stroke="#fff" stroke-width="2"/><text x="254" y="77" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">B</text><g transform="translate(180,96)"><g class="wq-float"><rect x="-15" y="-15" width="30" height="30" rx="6" transform="rotate(45)" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">?</text></g></g><text x="180" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">3 Tetangga Terdekat → Mayoritas A</text></svg>`
+    },
+    ai_bias: {
+      kw: ["bias", "adil", "beragam", "berat sebelah", "apel hijau", "tutup botol"],
+      cap: "Perbandingan dampak data bias (akurasi rendah) vs data adil & beragam",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#f8fafc" stroke="#cbd5e1"/><text x="34" y="54" font-size="11.5" font-weight="800" fill="#991b1b">Data Bias (Kurang Beragam)</text><rect x="34" y="64" width="292" height="26" rx="8" fill="#e2e8f0"/><rect x="34" y="64" width="146" height="26" rx="8" fill="#ef4444" class="wq-pulse"/><text x="107" y="81" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">50%</text><text x="34" y="124" font-size="11.5" font-weight="800" fill="#065f46">Data Adil &amp; Beragam</text><rect x="34" y="134" width="292" height="26" rx="8" fill="#e2e8f0"/><rect x="34" y="134" width="292" height="26" rx="8" fill="#059669" class="wq-pulse"/><text x="180" y="151" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">100%</text></svg>`
+    },
+    ai_acc: {
+      kw: ["akurasi", "uji semua", "pengujian", "benda baru", "persen", "50%", "100%"],
+      cap: "Mengukur akurasi tebakan AI pada benda baru yang belum pernah dilihat",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd"/><rect x="36" y="68" width="288" height="36" rx="10" fill="#e2e8f0"/><rect x="36" y="68" width="240" height="36" rx="10" fill="#059669" class="wq-pulse"/><text x="156" y="92" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">Akurasi Tinggi</text><text x="180" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#0e3f82">Benar ÷ Total Uji × 100%</text></svg>`
+    },
+    ai_machine: {
+      kw: ["mesin biasa", "mesin cerdas", "non-cerdas", "kipas", "kalkulator", "blender", "mobil otonom", "asisten suara", "rekomendasi", "sensor"],
+      cap: "Perbedaan Mesin Biasa (aturan tetap) vs Mesin Cerdas / KA (belajar pola)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="162" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd"/><text x="91" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0e3f82">MESIN BIASA</text><rect x="49" y="66" width="84" height="58" rx="12" fill="#cbd5e1" stroke="#475569" stroke-width="2" class="wq-pulse"/><text x="91" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">ATURAN TETAP</text><text x="91" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Kipas · Kalkulator</text><rect x="188" y="14" width="162" height="172" rx="14" fill="#f0fdfa" stroke="#5eead4"/><text x="269" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">MESIN CERDAS</text><rect x="227" y="66" width="84" height="58" rx="12" fill="#0d9488" stroke="#0f766e" stroke-width="2" class="wq-pulse"/><text x="269" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">BELAJAR POLA</text><text x="269" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">Suara · Mobil Otonom</text></svg>`
+    },
+    ai_ethics: {
+      kw: ["etika", "kejujuran", "menyontek", "ejekan", "halusinasi", "sumber", "tanggung jawab", "empati"],
+      cap: "Etika memakai AI: jujur, cek ulang fakta, empati, dan bertanggung jawab",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#fffbeb" stroke="#fcd34d"/><g class="wq-pulse"><rect x="30" y="34" width="142" height="56" rx="10" fill="#0e3f82"/><text x="101" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Jujur &amp; Sumber</text><rect x="188" y="34" width="142" height="56" rx="10" fill="#0d9488"/><text x="259" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Cek Ulang Fakta</text><rect x="30" y="108" width="142" height="56" rx="10" fill="#059669"/><text x="101" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Jaga Privasi</text><rect x="188" y="108" width="142" height="56" rx="10" fill="#d97706"/><text x="259" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Empati Digital</text></g></svg>`
+    },
+    ai_privacy: {
+      kw: ["privasi", "keamanan", "data pribadi", "password", "hoaks", "suara tiruan", "izin", "deepfake"],
+      cap: "Lindungi data pribadi & waspadai suara/gambar tiruan (hoaks)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#ecfdf5" stroke="#6ee7b7"/><g transform="translate(180,92)"><g class="wq-pulse" filter="url(#wq-sh)"><path d="M0 -52 L42 -36 V4 C42 32 22 48 0 56 C-22 48 -42 32 -42 4 V-36 Z" fill="#0e3f82" stroke="#38bdf8" stroke-width="3"/><path d="M-14 2 L-4 12 L16 -10" fill="none" stroke="#fef08a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g></g><text x="180" y="172" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Rahasiakan Password &amp; Alamat Rumah</text></svg>`
+    },
+    ai_daily: {
+      kw: ["pemanfaatan", "sehari-hari", "pendidikan", "navigasi", "pertanian", "penerjemah", "siklus", "lingkungan"],
+      cap: "Siklus pemanfaatan KA positif: Data → Pola → Uji → Etis",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd"/><path d="M68 100 H292" stroke="#0d9488" stroke-width="4" stroke-dasharray="7 6" class="wq-flow"/><g class="wq-pulse" filter="url(#wq-sh)"><rect x="26" y="72" width="68" height="56" rx="10" fill="#0e3f82"/><text x="60" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Data</text><rect x="108" y="72" width="68" height="56" rx="10" fill="#0284c7"/><text x="142" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Pola</text><rect x="190" y="72" width="68" height="56" rx="10" fill="#0d9488"/><text x="224" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Uji</text><rect x="272" y="72" width="68" height="56" rx="10" fill="#059669"/><text x="306" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Etis</text></g></svg>`
     }
   };
 
@@ -404,6 +441,7 @@
     planet:  ["planet_solar", "planet_saturn", "planet_earth_day", "planet_season", "planet_calendar", "planet_solar_ec", "planet_lunar_ec"],
     robot:   ["robot_seq", "robot_turn", "robot_loop", "robot_cond", "robot_debug", "robot_star", "robot_grid"],
     tari:    ["tari_unsur", "tari_pola", "tari_level", "tari_arah", "tari_properti", "tari_tempo", "tari_transisi"],
+    ai:      ["ai_knn", "ai_bias", "ai_acc", "ai_machine", "ai_ethics", "ai_privacy", "ai_daily"],
   };
 
   // Kunci domain khusus Optik & Akustik: soal Bunyi DILARANG mendapat gambar Cahaya/Kaca!

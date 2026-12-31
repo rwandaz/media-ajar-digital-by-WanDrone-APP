@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Lab Latih AI Sederhana &amp; Detektif Etika — Media Ajar Digital by WanDrone APP</title>
+  <meta name="description" content="Simulasi interaktif Koding & KA SD Fase C: latih robot mengklasifikasi benda dengan data adil vs bias, bedakan mesin biasa vs cerdas, dan uji skenario etika KA." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wan: {
+              primary: "#0E3F82",
+              royal: "#0F4593",
+              navy: "#0A2F66",
+              bright: "#1D4ED8",
+              amber: "#F59E0B",
+              emerald: "#059669",
+              ink: "#0F172A",
+            },
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+            display: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+      background-size: 20px 20px;
+      color: #0f172a;
+    }
+    .touch-tap { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .wan-boot-splash {
+      position: fixed; inset: 0; z-index: 99999;
+      background: linear-gradient(135deg, #0F4593 0%, #0E3F82 55%, #0A2F66 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      transition: opacity 0.36s ease, visibility 0.36s ease;
+    }
+    .wan-boot-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .wan-boot-logo {
+      width: 68px; height: 68px; border-radius: 20px; background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+    .wan-boot-bar { width: 168px; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden; }
+    .wan-boot-bar-fill { height: 100%; width: 42%; border-radius: 999px; background: linear-gradient(90deg, #FBBF24, #F59E0B); animation: wanSlide 1.15s infinite ease-in-out; }
+    @keyframes wanSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+    @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .pop-in { animation: popIn 0.2s ease-out both; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (prefers-reduced-motion: reduce) { .wan-boot-bar-fill, .pop-in { animation: none !important; } }
+  </style>
+</head>
+<body class="min-h-dvh flex flex-col overflow-x-clip font-sans antialiased">
+
+  <!-- Boot Splash -->
+  <div id="wan-boot-splash" class="wan-boot-splash" role="status" aria-live="polite">
+    <div class="wan-boot-logo"><img src="../favicon.svg" alt="WanDrone APP" style="width:48px;height:48px;object-fit:contain;" /></div>
+    <div style="text-align:center;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px;color:#fff;">Lab Latih AI &amp; Detektif Etika</div>
+      <div style="font-size:12px;font-weight:700;color:#FBBF24;margin-top:2px;letter-spacing:0.04em;">by WanDrone APP</div>
+    </div>
+    <div class="wan-boot-bar"><div class="wan-boot-bar-fill"></div></div>
+  </div>
+
+  <!-- Garis Aksen Gradasi 4px -->
+  <div class="h-1 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B] shrink-0 sticky top-0 z-50"></div>
+
+  <!-- Header -->
+  <header class="sticky top-1 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm shrink-0">
+    <div class="max-w-[1440px] mx-auto w-full px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 w-full sm:w-auto sm:flex-1">
+        <a href="../" class="touch-tap inline-flex items-center justify-center gap-1 h-9 px-2.5 sm:px-3.5 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shrink-0 shadow-sm transition-colors active:scale-95" aria-label="Kembali ke Portal Media Ajar Digital">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Portal</span>
+        </a>
+        <!-- 1:1 Dashboard WAN_MEDIA_ICON[38] + SUBJECT_META["Koding & KA"].iconGrad -->
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 shadow-[0_6px_14px_-5px_rgba(13,148,136,0.5)] text-white hidden sm:flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="currentColor" fill-opacity="0.22"/><path d="M12 7V4"/><circle cx="12" cy="3.2" r="1.5" fill="#F59E0B" stroke="none"/><circle cx="9.2" cy="13" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.8" cy="13" r="1.3" fill="currentColor" stroke="none"/><path d="M9.5 16h5" stroke="#F59E0B"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h1 class="font-display font-extrabold text-sm sm:text-base text-wan-ink leading-tight truncate">Lab Latih AI &amp; Detektif Etika</h1>
+          <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+            <span class="text-[#0D9488] font-bold">Koding &amp; KA · Fase C</span><span>·</span><span>by WanDrone APP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0 sm:shrink-0 border-t border-slate-100 pt-2 sm:border-t-0 sm:pt-0">
+        <div class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5 min-w-0 max-w-full overflow-x-auto no-scrollbar" role="tablist">
+          <button id="tab-train" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Latih AI</button>
+          <button id="tab-machine" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-700 hover:bg-white text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Mesin <span id="machine-pill" class="font-mono text-[10px] opacity-80 ml-0.5">0/8</span></button>
+          <button id="tab-ethics" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-amber-800 hover:bg-amber-50 text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Etika <span id="ethics-pill" class="font-mono text-[10px] opacity-85 ml-0.5">0/6</span></button>
+          <button id="tab-quiz" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-emerald-700 hover:bg-emerald-50 text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Kuis</button>
+        </div>
+
+        <div class="ml-auto sm:ml-0 flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <button id="btn-sound" type="button" title="Suara aktif" aria-label="Matikan atau nyalakan suara" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center transition-colors active:scale-95">
+            <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+          </button>
+          <button id="btn-reset" type="button" title="Reset simulasi" aria-label="Reset simulasi" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center transition-colors active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button id="btn-help" type="button" title="Petunjuk" aria-label="Petunjuk" class="touch-tap h-9 w-9 rounded-full border border-amber-300 bg-amber-100 hover:bg-amber-200 text-amber-900 inline-flex items-center justify-center transition-colors active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          </button>
+          <button id="btn-fullscreen" type="button" title="Layar Penuh" aria-label="Masuk atau keluar layar penuh" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center shrink-0 transition-colors active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-col gap-3 min-h-0">
+
+    <!-- ==================== TAB 1: LATIH AI (k-NN LOCAL) ==================== -->
+    <section id="panel-train" class="flex flex-col lg:grid lg:grid-cols-12 gap-3 sm:gap-4">
+
+      <!-- Left: Peta Kemiripan (Feature Space) & Hasil Prediksi -->
+      <div class="lg:col-span-7 flex flex-col gap-3 min-w-0">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-4 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" data-ds="sampah" class="ds-btn touch-tap h-8 px-3 rounded-lg bg-[#0E3F82] text-white text-xs font-bold">Sampah (Organik vs Anorganik)</button>
+              <button type="button" data-ds="buah" class="ds-btn touch-tap h-8 px-3 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold">Buah (Apel vs Pisang)</button>
+            </div>
+            <span id="knn-status" class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg bg-teal-50 border border-teal-200 text-teal-800">Data Latih: 0</span>
+          </div>
+
+          <!-- Canvas Feature Space -->
+          <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-2 border-slate-200 bg-slate-50 shadow-inner">
+            <canvas id="ai-canvas" class="w-full h-full block" style="touch-action: none;"></canvas>
+          </div>
+
+          <!-- Accuracy Bars -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-slate-700">Akurasi Uji Robot (k=3)</span>
+                <span id="acc-text" class="font-mono font-extrabold text-[#0E3F82]">—</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+                <div id="acc-bar" class="h-full rounded-full bg-emerald-600 transition-all duration-300" style="width:0%"></div>
+              </div>
+              <div id="acc-note" class="text-[11px] text-slate-600 leading-snug">Masukkan data latih atau klik preset di kanan, lalu tekan <strong>Uji Semua</strong>.</div>
+            </div>
+            <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-2.5 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between text-xs font-bold text-[#0E3F82]">
+                <span>Eksperimen Cepat</span>
+                <span class="font-mono text-[10px] bg-white border border-blue-200 px-1.5 py-0.5 rounded">100% Lokal</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="btn-bias" type="button" class="touch-tap h-9 px-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-extrabold transition-colors active:scale-95">Coba Data Bias!</button>
+                <button id="btn-fair" type="button" class="touch-tap h-9 px-2 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-[11px] font-extrabold transition-colors active:scale-95">Latih Adil &amp; Beragam</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="train-feedback" class="hidden rounded-xl border px-3 py-2 text-xs leading-relaxed font-medium"></div>
+        </div>
+      </div>
+
+      <!-- Right: 2 Keranjang Latih + Daftar Kartu Benda + Pengujian -->
+      <div class="lg:col-span-5 flex flex-col gap-3 min-w-0">
+
+        <!-- Tambah Contoh ke Data Latih -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-4 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display font-extrabold text-sm text-slate-900">1. Masukkan Data Latih</h2>
+            <button id="btn-clear-train" type="button" class="touch-tap h-7 px-2.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-[11px] font-bold text-rose-700">Kosongkan</button>
+          </div>
+          <p class="text-[11.5px] text-slate-600 leading-snug">Pilih kartu benda di bawah untuk dimasukkan ke keranjang kelasnya sebagai contoh belajar robot.</p>
+          <div id="sample-cards" class="grid grid-cols-2 gap-2"></div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2">
+              <div id="bin-a-title" class="text-[11px] font-extrabold text-emerald-900 flex items-center justify-between"><span>Organik</span><span id="bin-a-count" class="font-mono">0</span></div>
+              <div id="bin-a-items" class="text-[10.5px] text-emerald-800 mt-1 flex flex-wrap gap-1 min-h-[22px]"></div>
+            </div>
+            <div class="rounded-xl bg-sky-50 border border-sky-200 p-2">
+              <div id="bin-b-title" class="text-[11px] font-extrabold text-sky-900 flex items-center justify-between"><span>Anorganik</span><span id="bin-b-count" class="font-mono">0</span></div>
+              <div id="bin-b-items" class="text-[10.5px] text-sky-800 mt-1 flex flex-wrap gap-1 min-h-[22px]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Uji Robot dengan Benda Baru -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-4 flex flex-col gap-2.5 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display font-extrabold text-sm text-slate-900">2. Uji Tebakan Robot</h2>
+            <button id="btn-test-all" type="button" class="touch-tap h-8 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-colors active:scale-95">Uji Semua</button>
+          </div>
+          <div id="test-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MESIN BIASA VS CERDAS ==================== -->
+    <section id="panel-machine" class="hidden flex-col gap-3">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display font-extrabold text-base text-[#0E3F82]">Sortir: Mesin Biasa vs Mesin Cerdas (KA)</h2>
+            <p class="text-xs text-slate-600 mt-0.5">Tentukan apakah tiap alat bekerja dengan <strong>aturan tetap (Mesin Biasa)</strong> atau mampu <strong>mengenali pola/belajar/beradaptasi (Mesin Cerdas)</strong>.</p>
+          </div>
+          <span id="machine-score" class="font-mono text-xs font-extrabold bg-blue-50 border border-blue-200 text-[#0E3F82] px-3 py-1 rounded-lg">Benar: 0 / 8</span>
+        </div>
+        <div id="machine-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DETEKTIF ETIKA KA ==================== -->
+    <section id="panel-ethics" class="hidden flex-col gap-3">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display font-extrabold text-base text-[#0E3F82]">Detektif Etika Kecerdasan Artifisial (KA)</h2>
+            <p class="text-xs text-slate-600 mt-0.5">Analisis 6 kasus nyata di sekolah dan rumah. Pilih apakah tindakan tersebut <strong>Etis &amp; Bijak</strong> atau <strong>Tidak Etis</strong>!</p>
+          </div>
+          <span id="ethics-score" class="font-mono text-xs font-extrabold bg-amber-50 border border-amber-300 text-amber-900 px-3 py-1 rounded-lg">Tuntas: 0 / 6</span>
+        </div>
+        <div id="ethics-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="hidden fixed inset-0 z-[9998] bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-base text-[#0E3F82]">Panduan Lab Latih AI</h3>
+        <button type="button" data-close="help-modal" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold">×</button>
+      </div>
+      <ol class="list-decimal list-inside text-xs text-slate-700 space-y-2 leading-relaxed">
+        <li>Di tab <strong>Latih AI</strong>, klik kartu benda untuk memasukkannya ke keranjang data latih, lalu amati titik-titiknya di peta kemiripan (warna vs bentuk/tekstur).</li>
+        <li>Klik <strong>Coba Data Bias!</strong> lalu tekan <strong>Uji Semua</strong> — lihat bagaimana robot salah menebak bila contoh yang diberikan berat sebelah!</li>
+        <li>Klik <strong>Latih Adil &amp; Beragam</strong> lalu <strong>Uji Semua</strong> lagi untuk membandingkan kenaikan akurasinya.</li>
+        <li>Lanjutkan ke tab <strong>Mesin</strong> (8 alat) dan <strong>Etika</strong> (6 kasus nyata), lalu uji pemahamanmu di <strong>Kuis</strong>.</li>
+      </ol>
+      <button type="button" data-close="help-modal" class="h-10 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-extrabold mt-1">Mengerti</button>
+    </div>
+  </div>
+
+  <script src="quiz-data.js?v=20261231ac"></script>
+  <script>
+  (function () {
+    "use strict";
+
+    // === SOUND ENGINE (Web Audio API — Loud & Clean per Rule #14) ===
+    let soundOn = true, audioCtx = null;
+    function getCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function tone(freq, dur = 0.08, type = "triangle", vol = 0.78, delay = 0) {
+      if (!soundOn) return;
+      const ctx = getCtx(); if (!ctx) return;
+      const t = ctx.currentTime + delay;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.min(0.92, vol), t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+    const SFX = {
+      click: () => tone(520, 0.07, "triangle", 0.76),
+      add: () => { tone(480, 0.06, "sine", 0.78); tone(700, 0.09, "sine", 0.8, 0.05); },
+      right: () => { tone(659, 0.09, "triangle", 0.82); tone(987, 0.14, "triangle", 0.84, 0.07); },
+      wrong: () => { tone(240, 0.13, "sawtooth", 0.74); tone(180, 0.18, "sawtooth", 0.7, 0.09); },
+      win: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.18, "triangle", 0.85, i * 0.09)); }
+    };
+
+    // === DATASETS (2D feature space: x = Kekerasan/Panjang 0..1, y = Kehijauan/Merah 0..1) ===
+    const DATASETS = {
+      sampah: {
+        nameA: "Organik", nameB: "Anorganik",
+        xLabel: "Keras / Awet (Plastik & Kaleng) →",
+        yLabel: "Warna Hijau / Alami ↑",
+        trainPool: [
+          { id: "s1", label: "Daun Hijau", cls: "A", x: 0.16, y: 0.82, col: "#16a34a" },
+          { id: "s2", label: "Kulit Pisang", cls: "A", x: 0.22, y: 0.28, col: "#ca8a04" },
+          { id: "s3", label: "Sisa Apel", cls: "A", x: 0.28, y: 0.36, col: "#dc2626" },
+          { id: "s4", label: "Ranting Kering", cls: "A", x: 0.34, y: 0.18, col: "#92400e" },
+          { id: "s5", label: "Botol Bening", cls: "B", x: 0.82, y: 0.22, col: "#0284c7" },
+          { id: "s6", label: "Kaleng Logam", cls: "B", x: 0.88, y: 0.16, col: "#64748b" },
+          { id: "s7", label: "Botol Hijau", cls: "B", x: 0.78, y: 0.78, col: "#0d9488" },
+          { id: "s8", label: "Sedotan Plastik", cls: "B", x: 0.72, y: 0.66, col: "#0891b2" },
+        ],
+        biasIds: ["s1", "s1", "s1", "s5", "s6"], // hanya daun hijau vs plastik/kaleng tak hijau
+        fairIds: ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"],
+        testItems: [
+          { id: "t1", label: "Sayur Bayam", truth: "A", x: 0.14, y: 0.86, col: "#15803d" },
+          { id: "t2", label: "Kulit Jeruk", truth: "A", x: 0.25, y: 0.24, col: "#ea580c" },
+          { id: "t3", label: "Daun Kering", truth: "A", x: 0.31, y: 0.22, col: "#a16207" },
+          { id: "t4", label: "Gelas Plastik", truth: "B", x: 0.84, y: 0.26, col: "#0ea5e9" },
+          { id: "t5", label: "Tutup Botol Hijau", truth: "B", x: 0.75, y: 0.82, col: "#0f766e" },
+          { id: "t6", label: "Kresek Hijau", truth: "B", x: 0.64, y: 0.76, col: "#14b8a6" },
+        ]
+      },
+      buah: {
+        nameA: "Apel", nameB: "Pisang",
+        xLabel: "Bentuk Panjang →",
+        yLabel: "Warna Merah/Kuning (Tinggi=Merah) ↑",
+        trainPool: [
+          { id: "b1", label: "Apel Merah", cls: "A", x: 0.18, y: 0.86, col: "#dc2626" },
+          { id: "b2", label: "Apel Hijau", cls: "A", x: 0.24, y: 0.28, col: "#16a34a" },
+          { id: "b3", label: "Apel Kuning", cls: "A", x: 0.22, y: 0.44, col: "#eab308" },
+          { id: "b4", label: "Apel Fuji", cls: "A", x: 0.16, y: 0.74, col: "#e11d48" },
+          { id: "b5", label: "Pisang Kuning", cls: "B", x: 0.84, y: 0.42, col: "#facc15" },
+          { id: "b6", label: "Pisang Hijau", cls: "B", x: 0.82, y: 0.22, col: "#65a30d" },
+          { id: "b7", label: "Pisang Merah", cls: "B", x: 0.78, y: 0.78, col: "#b91c1c" },
+          { id: "b8", label: "Pisang Ambon", cls: "B", x: 0.88, y: 0.36, col: "#eab308" },
+        ],
+        biasIds: ["b1", "b1", "b4", "b5", "b6"],
+        fairIds: ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"],
+        testItems: [
+          { id: "tb1", label: "Apel Gala", truth: "A", x: 0.2, y: 0.82, col: "#ef4444" },
+          { id: "tb2", label: "Apel Malang Hijau", truth: "A", x: 0.26, y: 0.22, col: "#22c55e" },
+          { id: "tb3", label: "Apel Emas", truth: "A", x: 0.2, y: 0.48, col: "#eab308" },
+          { id: "tb4", label: "Pisang Kepok", truth: "B", x: 0.8, y: 0.4, col: "#ca8a04" },
+          { id: "tb5", label: "Pisang Muda", truth: "B", x: 0.86, y: 0.2, col: "#84cc16" },
+          { id: "tb6", label: "Pisang Udang Merah", truth: "B", x: 0.74, y: 0.82, col: "#dc2626" },
+        ]
+      }
+    };
+
+    const MACHINES = [
+      { id: "m1", name: "Kipas Angin Biasa", ai: false, desc: "Berputar sesuai tombol kecepatan 1/2/3 yang ditekan.", why: "Kipas biasa hanya menjalankan aturan saklar tetap tanpa sensor maupun belajar.", ico: `<circle cx="12" cy="12" r="9" fill="#cbd5e1" fill-opacity="0.3"/><path d="M12 12c0-4 3-5 4-3s-1 4-4 3Zm0 0c4 0 5 3 3 4s-4-1-3-4Zm0 0c0 4-3 5-4 3s1-4 4-3Zm0 0c-4 0-5-3-3-4s4 1 3 4Z" fill="#0e3f82"/>` },
+      { id: "m2", name: "Kalkulator Sederhana", ai: false, desc: "Menghitung penjumlahan/perkalian mengikuti rumus pasti.", why: "Kalkulator sangat cepat berhitung, tetapi tidak belajar dari data baru.", ico: `<rect x="5" y="3" width="14" height="18" rx="2.5" fill="#e2e8f0"/><rect x="7.5" y="5.5" width="9" height="4" rx="1" fill="#0e3f82"/><circle cx="8.5" cy="13" r="1" fill="#334155"/><circle cx="12" cy="13" r="1" fill="#334155"/><circle cx="15.5" cy="13" r="1" fill="#f59e0b"/>` },
+      { id: "m3", name: "Jam Dinding Analog", ai: false, desc: "Jarum berputar konstan setiap detik tanpa membaca kondisi sekitar.", why: "Jam bekerja secara mekanik/tetap tanpa sensor atau pengambilan keputusan.", ico: `<circle cx="12" cy="12" r="9" fill="#eff6ff"/><path d="M12 7v5l3.5 2" stroke="#0e3f82" stroke-width="2.2"/>` },
+      { id: "m4", name: "Blender Dapur", ai: false, desc: "Pisau berputar saat tombol daya dinyalakan.", why: "Blender tidak dapat mengenali jenis buah atau menyesuaikan diri otomatis.", ico: `<path d="M7 4h10l-1.5 11h-7L7 4Z" fill="#bae6fd"/><rect x="6" y="15" width="12" height="5" rx="1.5" fill="#0e3f82"/>` },
+      { id: "m5", name: "Lampu Sensor Gerak", ai: true, desc: "Mendeteksi ada orang lalu otomatis menyala dan padam saat sepi.", why: "Menggunakan sensor untuk menilai kondisi lingkungan lalu mengambil aksi.", ico: `<circle cx="12" cy="10" r="5" fill="#fef08a"/><path d="M9 17h6M10 20h4M4 10a8 8 0 0 1 1.5-4.5M20 10a8 8 0 0 0-1.5-4.5" stroke="#d97706"/>` },
+      { id: "m6", name: "Asisten Suara Pintar", ai: true, desc: "Memahami kalimat manusia dan menjawab pertanyaan dengan belajar pola bahasa.", why: "Memanfaatkan KA pemrosesan bahasa alami dari jutaan contoh suara.", ico: `<rect x="9" y="4" width="6" height="10" rx="3" fill="#0d9488"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="#0f766e"/>` },
+      { id: "m7", name: "Mobil Otonom", ai: true, desc: "Kamera & sensor mengenali rambu, pejalan kaki, dan menentukan arah rem/belok.", why: "KA visi komputer memproses situasi jalan yang selalu berubah secara real-time.", ico: `<rect x="3" y="10" width="18" height="7" rx="2.5" fill="#0284c7"/><circle cx="7.5" cy="17.5" r="2" fill="#0f172a"/><circle cx="16.5" cy="17.5" r="2" fill="#0f172a"/><path d="M6 10l2-4h8l2 4" fill="#38bdf8"/>` },
+      { id: "m8", name: "Rekomendasi Video", ai: true, desc: "Menyarankan video pelajaran/hiburan sesuai kebiasaan tontonan pengguna.", why: "Sistem mempelajari pola pilihan sebelumnya untuk memprediksi minat baru.", ico: `<rect x="3" y="5" width="18" height="14" rx="3" fill="#1d4ed8" fill-opacity="0.18"/><polygon points="10 9 16 12 10 15" fill="#f59e0b"/>` },
+    ];
+
+    const ETHICS = [
+      { id: "e1", title: "Menyontek Seluruh Jawaban PR", scene: "Dina menyalin semua jawaban soal Matematika dari aplikasi AI lalu langsung dikumpulkan sebagai hasil karyanya sendiri.", ethical: false, why: "Tidak etis & tidak jujur. AI sebaiknya dipakai untuk membantu memahami cara kerja soal, bukan menggantikan usahamu belajar." },
+      { id: "e2", title: "Mengecek Ulang Fakta dari AI", scene: "Raka meminta ide ringkasan sejarah dari AI, lalu membandingkannya dengan buku paket agar tidak salah informasi.", ethical: true, why: "Etis & cerdas! AI bisa keliru (halusinasi), sehingga selalu perlu diverifikasi dengan sumber tepercaya." },
+      { id: "e3", title: "Membuat Gambar Ejekan Teman", scene: "Seseorang membuat gambar olok-olok menggunakan AI dari foto teman sekelas lalu menyebarkannya di grup chat.", ethical: false, why: "Tidak etis & menyakiti hati! Menggunakan AI untuk perundungan digital melanggar rasa empati dan privasi." },
+      { id: "e4", title: "Menjaga Data Pribadi", scene: "Siti tidak memasukkan nama lengkap, alamat rumah, nomor telepon, atau password saat mencoba chatbot AI.", ethical: true, why: "Etis & aman! Data pribadi wajib dilindungi agar tidak disalahgunakan di internet." },
+      { id: "e5", title: "Menyebarkan Suara Tiruan (Hoaks)", scene: "Membuat rekaman suara tiruan guru pakai AI untuk menipu teman bahwa besok sekolah libur.", ethical: false, why: "Tidak etis! Menyamar dan menyebarkan berita palsu merugikan banyak orang." },
+      { id: "e6", title: "Mencantumkan Sumber Bantuan", scene: "Kelompok Bima memakai bantuan AI untuk mencari inspirasi poster, menggambarnya sendiri, lalu menulis keterangan sumber.", ethical: true, why: "Etis & bertanggung jawab! Menghargai kejujuran akademik dan tetap mengasah kreativitas sendiri." },
+    ];
+
+    // === STATE ===
+    let dsKey = "sampah";
+    let trainData = [];
+    let biasMode = false;
+    let activeTest = null;
+    let nearestIds = [];
+    let machineAns = {};
+    let ethicsAns = {};
+
+    const canvas = document.getElementById("ai-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function setTrainFeedback(txt, tone = "info") {
+      const el = document.getElementById("train-feedback");
+      if (!txt) { el.classList.add("hidden"); return; }
+      const map = { info: "bg-blue-50 border-blue-200 text-[#0E3F82]", ok: "bg-emerald-50 border-emerald-300 text-emerald-900", warn: "bg-amber-50 border-amber-300 text-amber-950", err: "bg-rose-50 border-rose-300 text-rose-900" };
+      el.className = `rounded-xl border px-3 py-2 text-xs leading-relaxed font-medium ${map[tone] || map.info}`;
+      el.textContent = txt;
+    }
+
+    function predictKNN(item, k = 3) {
+      if (trainData.length === 0) return { pred: null, neighbors: [] };
+      const dists = trainData.map((d, idx) => {
+        // When biased (all same color in one class), weight y slightly higher to make bias vividly demonstrable!
+        const dyW = biasMode ? 1.85 : 1.0;
+        const dist = Math.hypot((d.x - item.x), (d.y - item.y) * dyW);
+        return { d, idx, dist };
+      }).sort((a, b) => a.dist - b.dist);
+      const top = dists.slice(0, Math.min(k, dists.length));
+      let a = 0, b = 0;
+      top.forEach(t => { if (t.d.cls === "A") a++; else b++; });
+      return { pred: a >= b ? "A" : "B", neighbors: top.map(t => t.d) };
+    }
+
+    function renderTrainUI() {
+      const ds = DATASETS[dsKey];
+      document.querySelectorAll(".ds-btn").forEach(b => {
+        const on = b.dataset.ds === dsKey;
+        b.className = "ds-btn touch-tap h-8 px-3 rounded-lg text-xs font-bold " + (on ? "bg-[#0E3F82] text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200");
+      });
+      document.getElementById("knn-status").textContent = `Data Latih: ${trainData.length}`;
+      const binA = trainData.filter(d => d.cls === "A");
+      const binB = trainData.filter(d => d.cls === "B");
+      document.getElementById("bin-a-title").innerHTML = `<span>${ds.nameA}</span><span class="font-mono">${binA.length}</span>`;
+      document.getElementById("bin-b-title").innerHTML = `<span>${ds.nameB}</span><span class="font-mono">${binB.length}</span>`;
+      document.getElementById("bin-a-items").innerHTML = binA.map(d => `<span class="px-1.5 py-0.5 rounded bg-white border border-emerald-200 font-semibold">${d.label}</span>`).join("") || `<span class="italic text-emerald-700/60">kosong</span>`;
+      document.getElementById("bin-b-items").innerHTML = binB.map(d => `<span class="px-1.5 py-0.5 rounded bg-white border border-sky-200 font-semibold">${d.label}</span>`).join("") || `<span class="italic text-sky-700/60">kosong</span>`;
+
+      document.getElementById("sample-cards").innerHTML = ds.trainPool.map(item => `
+        <button type="button" data-train="${item.id}" class="touch-tap h-10 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-[#0E3F82] text-left flex items-center gap-2 transition-colors active:scale-95">
+          <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/10" style="background:${item.col}"></span>
+          <span class="text-[11px] font-bold text-slate-800 truncate flex-1">${item.label}</span>
+          <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${item.cls === "A" ? "bg-emerald-100 text-emerald-800" : "bg-sky-100 text-sky-800"}">${item.cls === "A" ? ds.nameA.slice(0,3) : ds.nameB.slice(0,3)}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("test-cards").innerHTML = ds.testItems.map(item => {
+        const res = trainData.length ? predictKNN(item) : { pred: null };
+        const ok = res.pred === item.truth;
+        const badge = !res.pred
+          ? `<span class="text-[10px] font-bold text-slate-400">Belum dilatih</span>`
+          : ok
+          ? `<span class="text-[10px] font-extrabold text-emerald-700">✓ ${res.pred === "A" ? ds.nameA : ds.nameB}</span>`
+          : `<span class="text-[10px] font-extrabold text-rose-700">✗ ${res.pred === "A" ? ds.nameA : ds.nameB}</span>`;
+        return `<button type="button" data-test="${item.id}" class="touch-tap rounded-xl border px-2.5 py-2 text-left flex items-center justify-between gap-2 transition-colors ${activeTest && activeTest.id === item.id ? "border-[#0284c7] bg-sky-50 ring-2 ring-[#38bdf8]/50" : "border-slate-200 bg-white hover:bg-slate-50"}">
+          <span class="flex items-center gap-2 min-w-0">
+            <span class="w-3 h-3 rounded-sm shrink-0 rotate-45 border border-black/10" style="background:${item.col}"></span>
+            <span class="text-[11px] font-bold text-slate-800 truncate">${item.label}</span>
+          </span>
+          ${badge}
+        </button>`;
+      }).join("");
+    }
+
+    function runAllTests() {
+      const ds = DATASETS[dsKey];
+      if (trainData.length === 0) {
+        SFX.wrong();
+        setTrainFeedback("Masukkan data latih dulu (atau klik 'Coba Data Bias!' / 'Latih Adil & Beragam').", "warn");
+        return;
+      }
+      let correct = 0;
+      ds.testItems.forEach(t => { if (predictKNN(t).pred === t.truth) correct++; });
+      const pct = Math.round((correct / ds.testItems.length) * 100);
+      document.getElementById("acc-text").textContent = `${correct}/${ds.testItems.length} (${pct}%)`;
+      const bar = document.getElementById("acc-bar");
+      bar.style.width = `${pct}%`;
+      bar.className = "h-full rounded-full transition-all duration-300 " + (pct >= 85 ? "bg-emerald-600" : pct >= 60 ? "bg-amber-500" : "bg-rose-600");
+      document.getElementById("acc-note").innerHTML = pct === 100
+        ? "<strong>Sempurna!</strong> Data latih yang adil &amp; beragam membuat tebakan robot tepat semua."
+        : "Robot masih salah menebak beberapa benda baru karena <strong>data latih kurang beragam (bias)</strong>.";
+      if (pct === 100) SFX.win(); else SFX.wrong();
+      setTrainFeedback(pct === 100
+        ? `Akurasi 100% (${correct}/${ds.testItems.length})! Karena contoh di kedua keranjang beragam, pola jarak k=3 akurat.`
+        : `Akurasi ${pct}% (${correct}/${ds.testItems.length}). Klik salah satu benda bertanda ✗ di kanan untuk melihat tetangga terdekat yang bikin robot keliru!`, pct === 100 ? "ok" : "warn");
+      renderTrainUI();
+    }
+
+    // === 60 FPS FEATURE SPACE CANVAS ===
+    let dpr = 1, cw = 640, ch = 400;
+    function resize() {
+      const r = canvas.parentElement.getBoundingClientRect();
+      if (!r.width) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = Math.max(260, r.width); ch = Math.max(180, r.height);
+      canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function drawAI(ts) {
+      const animT = (ts || 0) * 0.001;
+      if (canvas.width === 0) resize();
+      const ds = DATASETS[dsKey];
+      const pL = 42, pR = 24, pT = 22, pB = 34;
+      const plotW = cw - pL - pR, plotH = ch - pT - pB;
+      const toX = x => pL + x * plotW;
+      const toY = y => pT + (1 - y) * plotH;
+
+      ctx.save(); ctx.scale(dpr, dpr);
+      ctx.fillStyle = "#f8fafc"; ctx.fillRect(0, 0, cw, ch);
+
+      // Grid lines
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const gx = pL + (i / 4) * plotW, gy = pT + (i / 4) * plotH;
+        ctx.beginPath(); ctx.moveTo(gx, pT); ctx.lineTo(gx, pT + plotH); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pL, gy); ctx.lineTo(pL + plotW, gy); ctx.stroke();
+      }
+      // Axes
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(pL, pT); ctx.lineTo(pL, pT + plotH); ctx.lineTo(pL + plotW, pT + plotH); ctx.stroke();
+      ctx.fillStyle = "#334155"; ctx.font = "700 10.5px Inter, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(ds.xLabel, pL + plotW / 2, ch - 10);
+      ctx.save(); ctx.translate(14, pT + plotH / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(ds.yLabel, 0, 0); ctx.restore();
+
+      // Nearest neighbor animated lines
+      if (activeTest && nearestIds.length) {
+        ctx.save();
+        ctx.setLineDash([6, 5]); ctx.lineDashOffset = -animT * 24;
+        ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 2.4;
+        nearestIds.forEach(nb => {
+          ctx.beginPath(); ctx.moveTo(toX(activeTest.x), toY(activeTest.y)); ctx.lineTo(toX(nb.x), toY(nb.y)); ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      // Training points
+      trainData.forEach((d, idx) => {
+        const px = toX(d.x), py = toY(d.y);
+        const pulse = activeTest && nearestIds.includes(d) ? Math.sin(animT * 6) * 2.5 : 0;
+        ctx.fillStyle = d.cls === "A" ? "#10b981" : "#0284c7";
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(px, py, 10 + pulse, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#ffffff"; ctx.font = "800 9.5px JetBrains Mono, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(d.cls, px, py + 0.5);
+      });
+
+      // Active test point (diamond + amber glow)
+      if (activeTest) {
+        const tx = toX(activeTest.x), ty = toY(activeTest.y);
+        ctx.save(); ctx.translate(tx, ty);
+        ctx.shadowColor = "#f59e0b"; ctx.shadowBlur = 14;
+        ctx.fillStyle = "#f59e0b"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5;
+        ctx.rotate(Math.PI / 4); ctx.fillRect(-10, -10, 20, 20); ctx.strokeRect(-10, -10, 20, 20);
+        ctx.restore();
+        ctx.fillStyle = "#0f172a"; ctx.font = "800 10.5px Inter, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(`? ${activeTest.label}`, tx, ty - 20);
+      }
+
+      if (trainData.length === 0) {
+        ctx.fillStyle = "rgba(100,116,139,0.75)"; ctx.font = "700 12.5px Inter, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("Belum ada data latih — klik kartu atau preset di samping", pL + plotW / 2, pT + plotH / 2);
+      }
+
+      ctx.restore();
+      requestAnimationFrame(drawAI);
+    }
+
+    // === TAB 2: MACHINES ===
+    function renderMachines() {
+      const right = MACHINES.filter(m => machineAns[m.id] === m.ai).length;
+      document.getElementById("machine-pill").textContent = `${right}/${MACHINES.length}`;
+      document.getElementById("machine-score").textContent = `Benar: ${right} / ${MACHINES.length}`;
+      document.getElementById("machine-grid").innerHTML = MACHINES.map(m => {
+        const chosen = machineAns[m.id];
+        const locked = chosen !== undefined;
+        const ok = chosen === m.ai;
+        return `<div class="rounded-2xl border p-3 flex flex-col gap-2.5 pop-in ${locked ? (ok ? "border-emerald-300 bg-emerald-50/70" : "border-rose-300 bg-rose-50/70") : "border-slate-200 bg-slate-50/60"}">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#0e3f82" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${m.ico}</svg>
+            </div>
+            <div class="font-display font-extrabold text-xs text-slate-900 leading-tight">${m.name}</div>
+          </div>
+          <p class="text-[11px] text-slate-600 leading-snug flex-1">${m.desc}</p>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-m="${m.id}" data-v="false" class="touch-tap h-8 rounded-lg text-[10.5px] font-bold border transition-colors ${locked && chosen === false ? (ok ? "bg-emerald-600 text-white border-emerald-600" : "bg-rose-600 text-white border-rose-600") : "bg-white border-slate-200 text-slate-700 hover:bg-blue-50"}">Mesin Biasa</button>
+            <button type="button" data-m="${m.id}" data-v="true" class="touch-tap h-8 rounded-lg text-[10.5px] font-bold border transition-colors ${locked && chosen === true ? (ok ? "bg-emerald-600 text-white border-emerald-600" : "bg-rose-600 text-white border-rose-600") : "bg-white border-slate-200 text-slate-700 hover:bg-teal-50"}">Mesin Cerdas</button>
+          </div>
+          ${locked ? `<div class="text-[10.5px] leading-snug font-medium ${ok ? "text-emerald-900" : "text-rose-900"}"><strong>${ok ? "Benar!" : `Seharusnya ${m.ai ? "Mesin Cerdas" : "Mesin Biasa"}.`}</strong> ${m.why}</div>` : ""}
+        </div>`;
+      }).join("");
+    }
+
+    // === TAB 3: ETHICS ===
+    function renderEthics() {
+      const done = ETHICS.filter(e => ethicsAns[e.id] === e.ethical).length;
+      document.getElementById("ethics-pill").textContent = `${done}/${ETHICS.length}`;
+      document.getElementById("ethics-score").textContent = `Tuntas: ${done} / ${ETHICS.length}`;
+      document.getElementById("ethics-grid").innerHTML = ETHICS.map((e, i) => {
+        const chosen = ethicsAns[e.id];
+        const locked = chosen !== undefined;
+        const ok = chosen === e.ethical;
+        return `<div class="rounded-2xl border p-3.5 flex flex-col gap-2.5 pop-in ${locked ? (ok ? "border-emerald-300 bg-emerald-50/70" : "border-rose-300 bg-rose-50/70") : "border-slate-200 bg-slate-50/60"}">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-[#0E3F82] text-white font-mono text-[11px] font-extrabold flex items-center justify-center shrink-0">${i + 1}</span>
+            <h3 class="font-display font-extrabold text-sm text-slate-900">${e.title}</h3>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">${e.scene}</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-e="${e.id}" data-v="true" class="touch-tap h-9 rounded-xl text-xs font-bold border transition-colors ${locked && chosen === true ? (ok ? "bg-emerald-600 text-white border-emerald-600" : "bg-rose-600 text-white border-rose-600") : "bg-white border-emerald-200 text-emerald-800 hover:bg-emerald-50"}">Etis &amp; Bijak</button>
+            <button type="button" data-e="${e.id}" data-v="false" class="touch-tap h-9 rounded-xl text-xs font-bold border transition-colors ${locked && chosen === false ? (ok ? "bg-emerald-600 text-white border-emerald-600" : "bg-rose-600 text-white border-rose-600") : "bg-white border-rose-200 text-rose-800 hover:bg-rose-50"}">Tidak Etis</button>
+          </div>
+          ${locked ? `<div class="text-[11px] leading-snug font-medium rounded-lg px-2.5 py-2 bg-white/80 ${ok ? "text-emerald-900" : "text-rose-900"}"><strong>${ok ? "Tepat!" : `Kurang tepat (${e.ethical ? "Etis & Bijak" : "Tidak Etis"}).`}</strong> ${e.why}</div>` : ""}
+        </div>`;
+      }).join("");
+    }
+
+    // === TAB SWITCHING ===
+    function switchTab(id) {
+      SFX.click();
+      [["tab-train","panel-train","bg-[#0E3F82] text-white"], ["tab-machine","panel-machine","bg-[#0E3F82] text-white"], ["tab-ethics","panel-ethics","bg-[#D97706] text-white"]].forEach(([tb, pn, actCls]) => {
+        const active = tb === id;
+        document.getElementById(pn).classList.toggle("hidden", !active);
+        document.getElementById(tb).className = `touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors ${active ? actCls : "text-slate-700 hover:bg-white"}`;
+      });
+      if (id === "tab-train") setTimeout(resize, 30);
+    }
+
+    // === EVENTS ===
+    document.getElementById("tab-train").addEventListener("click", () => switchTab("tab-train"));
+    document.getElementById("tab-machine").addEventListener("click", () => switchTab("tab-machine"));
+    document.getElementById("tab-ethics").addEventListener("click", () => switchTab("tab-ethics"));
+
+    document.querySelectorAll(".ds-btn").forEach(b => b.addEventListener("click", () => {
+      SFX.click(); dsKey = b.dataset.ds; trainData = []; biasMode = false; activeTest = null; nearestIds = [];
+      document.getElementById("acc-text").textContent = "—"; document.getElementById("acc-bar").style.width = "0%";
+      setTrainFeedback(""); renderTrainUI();
+    }));
+    document.getElementById("sample-cards").addEventListener("click", e => {
+      const btn = e.target.closest("[data-train]"); if (!btn) return;
+      const item = DATASETS[dsKey].trainPool.find(x => x.id === btn.dataset.train);
+      if (item) { SFX.add(); biasMode = false; trainData.push(item); renderTrainUI(); }
+    });
+    document.getElementById("test-cards").addEventListener("click", e => {
+      const btn = e.target.closest("[data-test]"); if (!btn) return;
+      const ds = DATASETS[dsKey];
+      const item = ds.testItems.find(x => x.id === btn.dataset.test);
+      if (!item) return;
+      activeTest = item;
+      const res = predictKNN(item);
+      nearestIds = res.neighbors;
+      if (!res.pred) { SFX.wrong(); setTrainFeedback("Tambahkan data latih dulu supaya robot bisa menebak.", "warn"); }
+      else {
+        const ok = res.pred === item.truth;
+        if (ok) SFX.right(); else SFX.wrong();
+        setTrainFeedback(`${item.label} ditebak sebagai ${res.pred === "A" ? ds.nameA : ds.nameB} (${ok ? "BENAR" : "SALAH — seharusnya " + (item.truth === "A" ? ds.nameA : ds.nameB)}). Garis biru putus-putus menunjukkan 3 data latih paling mirip!`, ok ? "ok" : "err");
+      }
+      renderTrainUI();
+    });
+    document.getElementById("btn-bias").addEventListener("click", () => {
+      const ds = DATASETS[dsKey];
+      trainData = ds.biasIds.map(id => ds.trainPool.find(x => x.id === id)).filter(Boolean);
+      biasMode = true; activeTest = ds.testItems[4]; nearestIds = predictKNN(activeTest).neighbors;
+      SFX.click(); runAllTests();
+    });
+    document.getElementById("btn-fair").addEventListener("click", () => {
+      const ds = DATASETS[dsKey];
+      trainData = ds.fairIds.map(id => ds.trainPool.find(x => x.id === id)).filter(Boolean);
+      biasMode = false; activeTest = ds.testItems[4]; nearestIds = predictKNN(activeTest).neighbors;
+      SFX.win(); runAllTests();
+    });
+    document.getElementById("btn-test-all").addEventListener("click", runAllTests);
+    document.getElementById("btn-clear-train").addEventListener("click", () => {
+      SFX.click(); trainData = []; biasMode = false; activeTest = null; nearestIds = [];
+      document.getElementById("acc-text").textContent = "—"; document.getElementById("acc-bar").style.width = "0%";
+      setTrainFeedback(""); renderTrainUI();
+    });
+
+    document.getElementById("machine-grid").addEventListener("click", e => {
+      const b = e.target.closest("[data-m]"); if (!b) return;
+      const m = MACHINES.find(x => x.id === b.dataset.m); if (!m) return;
+      const v = b.dataset.v === "true";
+      machineAns[m.id] = v;
+      if (v === m.ai) SFX.right(); else SFX.wrong();
+      renderMachines();
+    });
+    document.getElementById("ethics-grid").addEventListener("click", e => {
+      const b = e.target.closest("[data-e]"); if (!b) return;
+      const et = ETHICS.find(x => x.id === b.dataset.e); if (!et) return;
+      const v = b.dataset.v === "true";
+      ethicsAns[et.id] = v;
+      if (v === et.ethical) SFX.right(); else SFX.wrong();
+      renderEthics();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      SFX.click(); trainData = []; biasMode = false; activeTest = null; nearestIds = []; machineAns = {}; ethicsAns = {};
+      document.getElementById("acc-text").textContent = "—"; document.getElementById("acc-bar").style.width = "0%";
+      setTrainFeedback(""); renderTrainUI(); renderMachines(); renderEthics();
+    });
+    document.getElementById("btn-sound").addEventListener("click", () => {
+      soundOn = !soundOn;
+      document.getElementById("icon-sound-on").classList.toggle("hidden", !soundOn);
+      document.getElementById("icon-sound-off").classList.toggle("hidden", soundOn);
+      if (soundOn) SFX.click();
+    });
+    document.getElementById("btn-help").addEventListener("click", () => { SFX.click(); document.getElementById("help-modal").classList.remove("hidden"); });
+    document.getElementById("btn-fullscreen").addEventListener("click", () => {
+      SFX.click();
+      const doc = document, el = doc.documentElement;
+      if (!doc.fullscreenElement && !doc.webkitFullscreenElement) (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el);
+      else (doc.exitFullscreen || doc.webkitExitFullscreen || (() => {})).call(doc);
+    });
+    document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => document.getElementById(btn.dataset.close).classList.add("hidden")));
+    document.getElementById("help-modal").addEventListener("click", e => { if (e.target.id === "help-modal") e.target.classList.add("hidden"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("help-modal").classList.add("hidden"); });
+
+    // Seed with fair initial sample so canvas looks alive on first open
+    renderTrainUI(); renderMachines(); renderEthics();
+    requestAnimationFrame(drawAI);
+    (function hideSplash() {
+      const splash = document.getElementById("wan-boot-splash"); if (!splash) return;
+      const done = () => { splash.classList.add("is-hidden"); setTimeout(() => splash.remove(), 360); };
+      const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480;
+      if (document.readyState === "complete") setTimeout(done, delay);
+      else { window.addEventListener("load", () => setTimeout(done, delay), { once: true }); setTimeout(done, 1500); }
+    })();
+  })();
+  </script>
+  <script src="../materi-modal.js?v=20261231ac" data-modul="ai"></script>
+  <script src="../quiz-slide.js?v=20261231ac" data-quiz-modul="ai" data-quiz-bank="QUIZ_BANK_AI"></script>
+</body>
+</html>
