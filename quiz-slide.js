@@ -675,7 +675,45 @@
     const progressEl = backdrop.querySelector("#wq-progress");
     const metaEl = backdrop.querySelector("#wq-meta");
 
-    let session = { qs: [], ans: [], visKeys: [], idx: 0 };
+    let session = { qs: [], ans: [], visKeys: [], idx: 0, finishPlayed: false };
+
+    // SFX Web Audio API terpusat untuk Kuis Interaktif (Aturan #14 — lantang & jernih, hormati toggle Suara)
+    let qAudioCtx = null;
+    function isQuizSoundOn() {
+      const offIcon = document.getElementById("icon-sound-off");
+      if (offIcon && !offIcon.classList.contains("hidden")) return false;
+      const btn = document.getElementById("btn-sound");
+      if (btn && /mati|off|bisu|mute/i.test(`${btn.getAttribute("title") || ""} ${btn.getAttribute("aria-label") || ""}`) && !/aktifkan|nyalakan|matikan atau nyalakan/i.test(btn.getAttribute("aria-label") || "")) return false;
+      return true;
+    }
+    function qTone(freq, dur = 0.09, type = "triangle", vol = 0.8, delay = 0) {
+      if (!isQuizSoundOn()) return;
+      try {
+        if (!qAudioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) qAudioCtx = new AC();
+        }
+        if (!qAudioCtx) return;
+        if (qAudioCtx.state === "suspended") qAudioCtx.resume().catch(() => {});
+        const t = qAudioCtx.currentTime + delay;
+        const o = qAudioCtx.createOscillator(), g = qAudioCtx.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(Math.min(0.92, vol), t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(qAudioCtx.destination);
+        o.start(t); o.stop(t + dur + 0.02);
+      } catch (_) {}
+    }
+    const QSFX = {
+      click: () => qTone(520, 0.06, "triangle", 0.62),
+      right: () => { qTone(659.25, 0.11, "triangle", 0.85); qTone(987.77, 0.19, "triangle", 0.88, 0.08); },
+      wrong: () => { qTone(290, 0.13, "sawtooth", 0.76); qTone(205, 0.22, "sine", 0.82, 0.09); },
+      finish: (ok) => {
+        if (ok) [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => qTone(f, 0.2, "triangle", 0.88, i * 0.095));
+        else { qTone(392, 0.14, "sine", 0.78); qTone(523.25, 0.22, "triangle", 0.82, 0.1); }
+      }
+    };
 
     function render() {
       const totalSlides = session.qs.length + 1;
@@ -792,12 +830,23 @@
       const qs = drawFreshQuestions(bank, 5);
       const usedKeys = new Set();
       const visKeys = qs.map((q) => pickVisualKey(modul, q, usedKeys));
-      session = { qs, ans: [], visKeys, idx: 0 };
+      session = { qs, ans: [], visKeys, idx: 0, finishPlayed: false };
       backdrop.classList.remove("is-hidden");
+      QSFX.click();
       render();
     }
 
-    const goTo = (i) => { session.idx = Math.max(0, Math.min(session.qs.length, i)); render(); };
+    const goTo = (i) => {
+      const next = Math.max(0, Math.min(session.qs.length, i));
+      if (next !== session.idx) QSFX.click();
+      session.idx = next;
+      if (session.idx >= session.qs.length && !session.finishPlayed && session.qs.length > 0) {
+        session.finishPlayed = true;
+        const correct = session.qs.reduce((a, q, k) => a + (session.ans[k] === q.answer ? 1 : 0), 0);
+        QSFX.finish(correct >= 3);
+      }
+      render();
+    };
     const close = () => backdrop.classList.add("is-hidden");
 
     quizBtn.addEventListener("click", (e) => {
@@ -809,7 +858,11 @@
     stage.addEventListener("click", (e) => {
       const ob = e.target.closest("[data-opt]");
       if (!ob || session.ans[session.idx] !== undefined) return;
-      session.ans[session.idx] = Number(ob.dataset.opt);
+      const picked = Number(ob.dataset.opt);
+      session.ans[session.idx] = picked;
+      const q = session.qs[session.idx];
+      if (q && picked === q.answer) QSFX.right();
+      else QSFX.wrong();
       render();
     });
     dotsEl.addEventListener("click", (e) => {
