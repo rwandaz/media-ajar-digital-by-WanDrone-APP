@@ -185,11 +185,11 @@
         <!-- Lab Bebas Draw Tools -->
         <div id="draw-toolbar" class="flex flex-wrap items-center gap-1.5 bg-slate-50 border border-slate-200/80 rounded-xl p-1.5">
           <span class="text-[11px] font-bold text-slate-500 px-1.5">Gambar Peta:</span>
-          <button type="button" data-tool="wall" class="tool-btn touch-tap h-8 px-2.5 rounded-lg text-[11px] font-bold border border-[#0E3F82] bg-[#0E3F82] text-white transition-colors">Dinding</button>
-          <button type="button" data-tool="water" class="tool-btn touch-tap h-8 px-2.5 rounded-lg text-[11px] font-bold border border-slate-200 bg-white text-slate-700 hover:bg-sky-50 transition-colors">Air</button>
-          <button type="button" data-tool="star" class="tool-btn touch-tap h-8 px-2.5 rounded-lg text-[11px] font-bold border border-slate-200 bg-white text-slate-700 hover:bg-amber-50 transition-colors">Bintang</button>
-          <button type="button" data-tool="finish" class="tool-btn touch-tap h-8 px-2.5 rounded-lg text-[11px] font-bold border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 transition-colors">Finis</button>
-          <button type="button" data-tool="robot" class="tool-btn touch-tap h-8 px-2.5 rounded-lg text-[11px] font-bold border border-slate-200 bg-white text-slate-700 hover:bg-blue-50 transition-colors">Posisi Robot</button>
+          <button type="button" data-tool="wall" class="tool-btn touch-tap h-8 px-2.5 rounded-lg text-[11px] font-bold border border-[#0E3F82] bg-[#0E3F82] text-white transition-colors inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" fill="#64748B" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 5v7M8 12v7M16 12v7" stroke="#1E293B" stroke-width="1.4"/></svg><span>Dinding</span></button>
+          <button type="button" data-tool="water" class="tool-btn touch-tap h-8 px-2.5 rounded-lg text-[11px] font-bold border border-slate-200 bg-white text-slate-700 hover:bg-sky-50 transition-colors inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round"><path d="M3 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg><span>Air</span></button>
+          <button type="button" data-tool="star" class="tool-btn touch-tap h-8 px-2.5 rounded-lg text-[11px] font-bold border border-slate-200 bg-white text-slate-700 hover:bg-amber-50 transition-colors inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#F59E0B" stroke="#B45309" stroke-width="1.6"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><span>Bintang</span></button>
+          <button type="button" data-tool="finish" class="tool-btn touch-tap h-8 px-2.5 rounded-lg text-[11px] font-bold border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 transition-colors inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M6 20V4" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/><path d="M6 4h11l-3 4 3 4H6" fill="#10B981" stroke="#047857" stroke-width="1.4"/></svg><span>Finis</span></button>
+          <button type="button" data-tool="robot" class="tool-btn touch-tap h-8 px-2.5 rounded-lg text-[11px] font-bold border border-slate-200 bg-white text-slate-700 hover:bg-blue-50 transition-colors inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="12" rx="3" fill="#0E3F82"/><circle cx="9.5" cy="12" r="1.5" fill="#38BDF8"/><circle cx="14.5" cy="12" r="1.5" fill="#38BDF8"/></svg><span>Posisi Robot</span></button>
           <button type="button" id="btn-clear-map" class="touch-tap h-8 px-2.5 rounded-lg text-[11px] font-bold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 ml-auto transition-colors">Bersihkan</button>
         </div>
 
@@ -1144,7 +1144,7 @@
         selectedTool = btn.dataset.tool;
         document.querySelectorAll(".tool-btn").forEach(b => {
           const active = b.dataset.tool === selectedTool;
-          b.className = "tool-btn touch-tap h-8 px-2.5 rounded-lg text-[11px] font-bold border transition-colors " + (
+          b.className = "tool-btn touch-tap h-8 px-2.5 rounded-lg text-[11px] font-bold border transition-colors inline-flex items-center gap-1 " + (
             active ? "border-[#0E3F82] bg-[#0E3F82] text-white" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
           );
         });
