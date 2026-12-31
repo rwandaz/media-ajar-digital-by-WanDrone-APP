@@ -63,6 +63,7 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - Setiap sesi latihan **mengacak (*roll random*) 5 soal tanpa duplikasi** dari bank 50 soal. Saat siswa mengulang latihan, sistem kembali mengacak 5 soal baru.
     - **Alur interaktif wajib:** soal ditampilkan untuk dijawab siswa → setelah menjawab (atau saat selesai), tampilkan **kunci jawaban yang benar** beserta **penjelasan/pembahasan konsep singkat** mengapa jawaban tersebut benar → di akhir sesi tampilkan ringkasan skor dan tombol ulangi latihan.
     - Kualitas soal wajib selaras dengan Aturan no. 10: memicu pemahaman dan penalaran siswa SD (Fase A–C), bukan hafalan dangkal.
+    - **Kuis Wajib Berupa Slide Interaktif Bervisualisasi (Kompatibel Penuh Desktop & HP):** seluruh sesi kuis **WAJIB** tampil dalam format **slide satu layar penuh (`100vw × 100dvh`)** melalui komponen seragam `../quiz-slide.js` — **setiap slide soal (dan slide ringkasan skor) wajib memiliki visualisasi SVG yang relevan dengan topik materi soal**, dilengkapi navigasi **`← Sebelumnya` / `Berikutnya →`**, titik indikator slide yang dapat diklik, *progress bar*, keyboard **`←` / `→` / `Escape`**, serta *swipe* kiri/kanan di HP (2 kolom di Desktop, tumpukan vertikal rapi di HP tanpa overflow).
 12. **Kesesuaian Misi & Soal dengan Fase dan Tingkat Berpikir Kelas (Wajib):**
     - Setiap misi, tantangan, dan soal kuis **WAJIB disesuaikan dengan Fase dan tingkat berpikir siswa SD pada kelas sasaran modul**:
       - **Fase A (Kelas 1–2 SD):** bahasa sangat sederhana dengan kalimat pendek, konkret dan dekat dengan kehidupan sehari-hari anak, fokus pada mengenali, mengelompokkan, membandingkan sederhana, serta mencoba langsung dengan sedikit langkah (ranah berpikir dasar/konkret).
@@ -133,7 +134,7 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan tidak ada overflow horizontal di layar ponsel (`~390px`).
 - [ ] Pastikan tidak ada file pratinjau sementara (`preview-*.html`) yang tertinggal di root.
 - [ ] Pastikan setiap modul aktif memiliki game/tantangan yang menantang, bertahap, dan memicu anak berpikir dengan umpan balik konseptual.
-- [ ] Pastikan setiap modul aktif memiliki Kuis Interaktif berisi 5 soal acak dari bank minimal 50 soal unik lengkap dengan kunci jawaban & pembahasan.
+- [ ] Pastikan setiap modul aktif memiliki Kuis Interaktif berbentuk **slide satu layar penuh** (`../quiz-slide.js`) berisi **5 soal acak dari bank minimal 50 soal unik**, **setiap slide memiliki visualisasi relevan**, kunci jawaban & pembahasan, serta kompatibel penuh di Desktop & HP.
 - [ ] Pastikan seluruh misi dan soal kuis sesuai dengan Fase (A/B/C), rentang kelas, bahasa, dan tingkat berpikir siswa sasaran.
 - [ ] Pastikan media ajar menampilkan simulasi animatif dan interaktif yang bereaksi real-time terhadap input siswa (bukan hanya gambar statis).
 - [ ] Pastikan setiap modul aktif memiliki SFX interaktif lengkap (Web Audio API) beserta tombol toggle suara di header.
