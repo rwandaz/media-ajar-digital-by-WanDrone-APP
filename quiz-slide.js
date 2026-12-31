@@ -311,8 +311,8 @@
     },
     summary: {
       kw: [],
-      cap: "Hasil latihan kuis 5 soal acak dari bank 50 soal unik",
-      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="12" y="14" width="336" height="172" rx="18" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/><circle cx="180" cy="76" r="38" fill="url(#wq-pteal)" class="wq-pulse" filter="url(#wq-sh)"/><ellipse cx="168" cy="58" rx="12" ry="6" transform="rotate(-25 168 58)" fill="#fff" opacity="0.35"/><path d="M162 76 L174 88 L199 63" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><text x="180" y="140" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">Kuis Selesai!</text><text x="180" y="160" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Ulangi untuk mendapatkan 5 soal acak baru</text></svg>`
+      cap: "Ringkasan hasil latihan kuis interaktif",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="12" y="14" width="336" height="172" rx="18" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/><circle cx="180" cy="76" r="38" fill="url(#wq-pteal)" class="wq-pulse" filter="url(#wq-sh)"/><ellipse cx="168" cy="58" rx="12" ry="6" transform="rotate(-25 168 58)" fill="#fff" opacity="0.35"/><path d="M162 76 L174 88 L199 63" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><text x="180" y="140" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">Kuis Selesai!</text><text x="180" y="160" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Ulangi kuis untuk mencoba soal baru</text></svg>`
     }
   };
 
@@ -490,7 +490,7 @@
       <div class="wq-head">
         <div style="min-width:0;">
           <h3 class="wq-title">Kuis Interaktif (Slide)</h3>
-          <div class="wq-meta" id="wq-meta">5 soal acak dari 50 soal</div>
+          <div class="wq-meta" id="wq-meta">Latihan soal interaktif lengkap dengan pembahasan</div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
           <span class="wq-counter" id="wq-counter">1 / 6</span>
@@ -553,7 +553,7 @@
                 <div class="wq-score-num">${correct} / ${session.qs.length}</div>
                 <p style="font-size:13.5px;color:#334155;margin:10px 0 18px;line-height:1.55;">${msg}<br><span style="font-size:12px;color:#64748b;">Terjawab: ${answered} dari ${session.qs.length} soal</span></p>
                 <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-                  <button type="button" id="wq-retry" class="wq-nav is-primary">Ulangi 5 Soal Acak</button>
+                  <button type="button" id="wq-retry" class="wq-nav is-primary">Ulangi Kuis</button>
                   <button type="button" id="wq-done" class="wq-nav">Kembali ke Simulasi</button>
                 </div>
               </div>
@@ -601,7 +601,7 @@
 
     function startSession() {
       const bank = Array.isArray(window[bankName]) ? window[bankName] : [];
-      metaEl.textContent = `5 soal acak dari ${bank.length} soal`;
+      metaEl.textContent = `Latihan soal interaktif lengkap dengan pembahasan`;
       const qs = shuffle(bank).slice(0, Math.min(5, bank.length));
       const usedKeys = new Set();
       const visKeys = qs.map((q) => pickVisualKey(modul, q, usedKeys));

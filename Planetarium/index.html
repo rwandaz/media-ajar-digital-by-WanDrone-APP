@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Planetarium & Simulator Rotasi–Revolusi — Media Ajar Digital by WanDrone APP</title>
-  <meta name="description" content="Planetarium interaktif SD Fase C: 8 planet mengorbit Matahari, rotasi & revolusi Bumi miring 23,5° dengan pin Indonesia, fase Bulan & deteksi gerhana, 8 misi bertahap, dan kuis 5/50 soal acak." />
+  <meta name="description" content="Planetarium interaktif SD Fase C: 8 planet mengorbit Matahari, rotasi & revolusi Bumi miring 23,5° dengan pin Indonesia, fase Bulan & deteksi gerhana, 8 misi bertahap, dan kuis interaktif." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -285,14 +285,14 @@
     </div>
   </div>
 
-  <!-- Modal Kuis 5/50 -->
+  <!-- Modal Kuis -->
   <div id="quiz-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-5 bg-[#0A2F66]/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
     <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[92dvh] flex flex-col overflow-hidden animate-pop-in">
       <div class="h-1.5 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B]"></div>
       <div class="px-4 sm:px-5 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
           <h3 id="quiz-modal-title" class="font-display font-extrabold text-sm sm:text-base text-wan-ink truncate">Kuis Planetarium &amp; Gerak Bumi</h3>
-          <p class="text-[11px] text-slate-500 font-medium">5 soal acak dari bank <span id="quiz-bank-count" class="font-mono font-bold text-[#0E3F82]">50</span> soal</p>
+          <p class="text-[11px] text-slate-500 font-medium">Latihan soal interaktif lengkap dengan pembahasan</p>
         </div>
         <button id="btn-close-quiz" type="button" class="h-8 w-8 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center shrink-0" aria-label="Tutup Kuis">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -1076,7 +1076,7 @@
     document.getElementById("btn-help-ok").addEventListener("click", () => elHelp.classList.add("hidden"));
     elHelp.addEventListener("click", e => { if (e.target === elHelp) elHelp.classList.add("hidden"); });
 
-    // Kuis 5/50
+    // Kuis
     const QUIZ_LETTERS = ["A", "B", "C", "D"];
     let quizSession = { questions: [], idx: 0, answers: [], locked: false };
     const elQuizModal = document.getElementById("quiz-modal"), elQuizBody = document.getElementById("quiz-body"), elQuizFooter = document.getElementById("quiz-footer");
@@ -1136,7 +1136,7 @@
       else { window.addEventListener("load", () => setTimeout(done, delay), { once: true }); setTimeout(done, 1500); }
     })();
   </script>
-  <script src="../materi-modal.js?v=20261231a" data-modul="planet"></script>
-  <script src="../quiz-slide.js?v=20261231b" data-quiz-modul="planet" data-quiz-bank="QUIZ_BANK_PLANET"></script>
+  <script src="../materi-modal.js?v=20261231n" data-modul="planet"></script>
+  <script src="../quiz-slide.js?v=20261231n" data-quiz-modul="planet" data-quiz-bank="QUIZ_BANK_PLANET"></script>
 </body>
 </html>

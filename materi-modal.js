@@ -1227,7 +1227,7 @@
       <circle cx="180" cy="76" r="36" fill="url(#wm-pteal)" class="wan-m-pulse" filter="url(#wm-sh)"/><ellipse cx="168" cy="58" rx="12" ry="6" transform="rotate(-25 168 58)" fill="#fff" opacity="0.35"/>
       <path d="M163 76 L175 88 L199 63" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="180" y="138" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">Ringkasan Utama Siap Diingat!</text>
-      <text x="180" y="159" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Lanjutkan ke Simulasi, Misi, atau Kuis 5/50</text>
+      <text x="180" y="159" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Lanjutkan ke Simulasi, Misi, atau Kuis Interaktif</text>
     </svg>`;
 
     const slides = [
