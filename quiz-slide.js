@@ -337,7 +337,8 @@
       .wq-slide { width: 100%; max-width: none; margin: 0; flex: 1; display: flex; flex-direction: column; gap: 12px; animation: wqIn 220ms cubic-bezier(0.16, 1, 0.3, 1); }
       @keyframes wqIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
       .wq-visual { border-radius: 18px; background: #fff; border: 1px solid #cbd5e1; padding: 16px; text-align: center; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 180px; min-width: 0; overflow: hidden; box-sizing: border-box; }
-      .wq-svg { width: 100%; max-width: 100%; height: auto; max-height: 280px; display: block; margin: 0 auto; overflow: visible; }
+      .wq-svg-wrap { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .wq-svg { width: 100%; max-width: 100%; height: auto; max-height: 100%; display: block; margin: 0 auto; overflow: hidden; }
       .wq-cap { font-size: 11.5px; font-weight: 700; color: #475569; margin-top: 8px; line-height: 1.4; flex-shrink: 0; overflow-wrap: break-word; max-width: 100%; }
       .wq-panel { border-radius: 18px; background: #fff; border: 1px solid #e2e8f0; padding: 18px 20px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04); display: flex; flex-direction: column; gap: 12px; min-width: 0; overflow-wrap: break-word; box-sizing: border-box; }
       .wq-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -384,9 +385,10 @@
       @media (min-width: 860px) {
         .wq-body { padding: 14px 18px; overflow: hidden; }
         .wq-slide { display: grid; grid-template-columns: minmax(420px, 50%) 1fr; gap: 18px; align-items: stretch; height: 100%; min-height: 0; }
-        .wq-visual { height: 100%; min-height: 0; padding: 20px; }
+        .wq-visual { height: 100%; min-height: 0; padding: 18px 20px; }
         .wq-panel { height: 100%; min-height: 0; padding: 28px 34px; justify-content: center; overflow-y: auto; gap: 14px; }
-        .wq-svg { width: 100%; height: auto; max-height: calc(100dvh - 230px); flex: 1 1 auto; min-height: 0; overflow: visible; }
+        .wq-svg-wrap { height: 100%; min-height: 0; }
+        .wq-svg { width: 100%; height: 100%; max-width: 100%; max-height: 100%; }
         .wq-cap { font-size: 13px; margin-top: 10px; }
         .wq-q { font-size: clamp(19px, 1.9vw, 25px); line-height: 1.4; }
         .wq-opt { min-height: 52px; font-size: clamp(13.5px, 1.15vw, 16px); padding: 11px 16px; }
@@ -494,7 +496,7 @@
           : "Tidak apa-apa, pelajari pembahasan tiap soal lalu coba lagi ya!";
         stage.innerHTML = `
           <div class="wq-slide">
-            <div class="wq-visual">${VIS.summary.svg}<div class="wq-cap">${VIS.summary.cap}</div></div>
+            <div class="wq-visual"><div class="wq-svg-wrap">${VIS.summary.svg}</div><div class="wq-cap">${VIS.summary.cap}</div></div>
             <div class="wq-panel">
               <div class="wq-score">
                 <div class="wq-badge" style="margin-bottom:10px;">Ringkasan Skor</div>
@@ -520,7 +522,7 @@
 
       stage.innerHTML = `
         <div class="wq-slide">
-          <div class="wq-visual">${vis.svg}<div class="wq-cap">${vis.cap}</div></div>
+          <div class="wq-visual"><div class="wq-svg-wrap">${vis.svg}</div><div class="wq-cap">${vis.cap}</div></div>
           <div class="wq-panel">
             <div class="wq-badges">
               <span class="wq-badge">Soal ${session.idx + 1} · ${q.topic}</span>

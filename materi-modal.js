@@ -1105,7 +1105,11 @@
         border-radius: 14px; background: #ecfdf5; border: 2px solid #10b981;
         padding: 14px 16px; font-size: 14px; line-height: 1.65; color: #064e3b;
       }
-      .wan-m-svg { width: 100%; max-width: 100%; height: auto; max-height: 280px; display: block; margin: 0 auto; overflow: visible; }
+      .wan-m-svg-wrap {
+        flex: 1 1 auto; min-height: 0; width: 100%;
+        display: flex; align-items: center; justify-content: center; overflow: hidden;
+      }
+      .wan-m-svg { width: 100%; max-width: 100%; height: auto; max-height: 100%; display: block; margin: 0 auto; overflow: hidden; }
       .wan-m-cap { font-size: 11.5px; font-weight: 700; color: #475569; margin-top: 8px; line-height: 1.4; flex-shrink: 0; overflow-wrap: break-word; max-width: 100%; }
       @keyframes wanMFlow { to { stroke-dashoffset: -30; } }
       @keyframes wanMPulse { 0%, 100% { transform: scale(1); opacity: 0.92; } 50% { transform: scale(1.06); opacity: 1; } }
@@ -1144,9 +1148,10 @@
       @media (min-width: 860px) {
         .wan-materi-body { padding: 14px 18px; overflow: hidden; }
         .wan-slide { display: grid; grid-template-columns: minmax(420px, 50%) 1fr; gap: 18px; align-items: stretch; height: 100%; min-height: 0; }
-        .wan-slide-visual { height: 100%; min-height: 0; padding: 20px; }
+        .wan-slide-visual { height: 100%; min-height: 0; padding: 18px 20px; }
         .wan-slide-panel { height: 100%; min-height: 0; padding: 28px 34px; overflow-y: auto; }
-        .wan-m-svg { width: 100%; height: auto; max-height: calc(100dvh - 230px); flex: 1 1 auto; min-height: 0; overflow: visible; }
+        .wan-m-svg-wrap { height: 100%; min-height: 0; }
+        .wan-m-svg { width: 100%; height: 100%; max-width: 100%; max-height: 100%; }
         .wan-m-cap { font-size: 13px; margin-top: 10px; }
         .wan-slide-heading { font-size: clamp(22px, 2.2vw, 30px); }
         .wan-slide-text { font-size: clamp(15.5px, 1.35vw, 18.5px); line-height: 1.72; }
@@ -1303,7 +1308,7 @@
       stage.innerHTML = `
         <div class="wan-slide">
           <div class="wan-slide-visual">
-            ${s.visual}
+            <div class="wan-m-svg-wrap">${s.visual}</div>
             <div class="wan-m-cap">${s.cap}</div>
           </div>
           <div class="wan-slide-panel">
