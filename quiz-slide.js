@@ -287,7 +287,7 @@
     planet_earth_day: {
       kw: ["rotasi", "zona waktu", "wib", "wita", "wit", "siang", "malam", "bayangan"],
       cap: "Rotasi Bumi 24 jam menimbulkan siang–malam & WIB · WITA · WIT",
-      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="6" y="10" width="348" height="180" rx="16" fill="url(#wq-space)"/><circle cx="38" cy="100" r="34" fill="#fef08a" opacity="0.35" class="wq-pulse" filter="url(#wq-gl)"/><circle cx="38" cy="100" r="24" fill="url(#wq-sun)"/><path d="M72 80 H126 M72 100 H126 M72 120 H126" stroke="#fde047" stroke-width="2" stroke-dasharray="5 5" class="wq-flow"/><g transform="translate(188,100) rotate(23.5)"><line y1="-60" y2="60" stroke="#fde047" stroke-width="1.8" stroke-dasharray="4 3"/><circle r="50" fill="#38bdf8" opacity="0.24" filter="url(#wq-gl)"/><circle r="44" fill="url(#wq-earth)" stroke="#7dd3fc" stroke-width="1.6"/><ellipse cx="-14" cy="-8" rx="14" ry="8" fill="#22c55e" opacity="0.82"/><path d="M0 -44 A44 44 0 0 1 0 44 Z" fill="rgba(2,6,23,0.68)"/></g><text x="298" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde68a">WIB · WITA · WIT</text><text x="298" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#bae6fd">Sumbu 23,5°</text></svg>`
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="6" y="10" width="348" height="180" rx="16" fill="url(#wq-space)"/><circle cx="38" cy="100" r="34" fill="#fef08a" opacity="0.35" class="wq-pulse" filter="url(#wq-gl)"/><circle cx="38" cy="100" r="24" fill="url(#wq-sun)"/><path d="M72 80 H126 M72 100 H126 M72 120 H126" stroke="#fde047" stroke-width="2" stroke-dasharray="5 5" class="wq-flow"/><g transform="translate(188,100) rotate(23.5)"><line y1="-60" y2="60" stroke="#fde047" stroke-width="1.8" stroke-dasharray="4 3"/><circle r="50" fill="#38bdf8" opacity="0.24" filter="url(#wq-gl)"/><circle r="44" fill="url(#wq-earth)" stroke="#7dd3fc" stroke-width="1.6"/><path d="M-30 -24 L-12 -32 L-4 -18 L-14 -10 L-26 -14 Z" fill="#15803d" opacity="0.9"/><path d="M-26 -6 L-18 -2 L-12 6 L-24 2 Z" fill="#22c55e"/><path d="M-12 -10 L0 -12 L2 -2 L-10 2 Z" fill="#22c55e"/><path d="M2 -6 L8 -8 L6 2 L2 0 Z" fill="#4ade80"/><path d="M10 -2 L24 0 L22 6 L10 4 Z" fill="#22c55e"/><path d="M-8 14 L8 12 L16 24 L2 32 L-12 24 Z" fill="#d97706" opacity="0.9"/><ellipse cx="-8" cy="-34" rx="16" ry="5" fill="#f0f9ff" opacity="0.82"/><ellipse cx="0" cy="36" rx="18" ry="5" fill="#f0f9ff" opacity="0.78"/><path d="M0 -44 A44 44 0 0 1 0 44 Z" fill="rgba(2,6,23,0.62)"/></g><text x="298" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde68a">WIB · WITA · WIT</text><text x="298" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#bae6fd">Sumbu 23,5°</text></svg>`
     },
     planet_season: {
       kw: ["revolusi", "musim", "iklim", "khatulistiwa", "indonesia", "hujan", "kemarau"],
@@ -424,10 +424,11 @@
       @keyframes wqDrift { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
       @keyframes wqFloat { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(4px); } }
       .wq-flow { animation: wqFlow 1.2s linear infinite; }
-      .wq-spin { transform-box: fill-box; transform-origin: center; animation: wqSpin 1.6s linear infinite; }
-      .wq-spin-slow { transform-box: fill-box; transform-origin: center; animation: wqSpin 4.5s linear infinite; }
-      .wq-ray { transform-box: fill-box; transform-origin: center; animation: wqRay 1.3s ease-in-out infinite; }
-      .wq-needle { transform-origin: 0px 30px; animation: wqNeedle 2.4s ease-in-out infinite; }
+      /* Poros baling-baling, kipas, turbin & kincir wajib di titik tengah hub (0,0) lokal — DILARANG fill-box;center pada path 3 bilah asimetris */
+      .wq-spin { transform-box: view-box; transform-origin: 0px 0px; animation: wqSpin 1.6s linear infinite; }
+      .wq-spin-slow { transform-box: view-box; transform-origin: 0px 0px; animation: wqSpin 4.5s linear infinite; }
+      .wq-ray { transform-box: view-box; transform-origin: 0px -6px; animation: wqRay 1.3s ease-in-out infinite; }
+      .wq-needle { transform-box: view-box; transform-origin: 0px 30px; animation: wqNeedle 2.4s ease-in-out infinite; }
       .wq-pulse { transform-box: fill-box; transform-origin: center; animation: wqPulse 1.6s ease-in-out infinite; }
       .wq-vib { animation: wqVib 0.35s linear infinite; }
       .wq-drift { animation: wqDrift 1.8s ease-in-out infinite; }
@@ -599,10 +600,39 @@
       stage.scrollTop = 0;
     }
 
+    // Deck anti-berulang antar sesi (localStorage) — setiap sesi mengacak 5 soal BARU hingga bank habis
+    function drawFreshQuestions(bank, count) {
+      const storageKey = `wan_quiz_seen_${modul}`;
+      let seen = [];
+      try {
+        const raw = localStorage.getItem(storageKey);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) seen = parsed;
+      } catch (_) {}
+
+      const seenSet = new Set(seen);
+      let unseen = bank.filter((q) => !seenSet.has(q.id));
+      const lastIds = new Set(seen.slice(-count));
+
+      if (unseen.length < count) {
+        // Bank habis: reset sambil mencegah 5 soal terakhir langsung muncul ulang
+        const fallback = bank.filter((q) => !lastIds.has(q.id));
+        const pool = unseen.concat(shuffle(fallback.filter((q) => seenSet.has(q.id))));
+        const chosen = pool.slice(0, Math.min(count, bank.length));
+        try { localStorage.setItem(storageKey, JSON.stringify(chosen.map((q) => q.id))); } catch (_) {}
+        return chosen;
+      }
+
+      const chosen = shuffle(unseen).slice(0, Math.min(count, bank.length));
+      const updated = seen.concat(chosen.map((q) => q.id));
+      try { localStorage.setItem(storageKey, JSON.stringify(updated)); } catch (_) {}
+      return chosen;
+    }
+
     function startSession() {
       const bank = Array.isArray(window[bankName]) ? window[bankName] : [];
       metaEl.textContent = `Latihan soal interaktif lengkap dengan pembahasan`;
-      const qs = shuffle(bank).slice(0, Math.min(5, bank.length));
+      const qs = drawFreshQuestions(bank, 5);
       const usedKeys = new Set();
       const visKeys = qs.map((q) => pickVisualKey(modul, q, usedKeys));
       session = { qs, ans: [], visKeys, idx: 0 };

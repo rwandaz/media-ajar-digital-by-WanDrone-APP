@@ -392,10 +392,10 @@
       if (cv.width !== nw || cv.height !== nh) { cv.width = nw; cv.height = nh; }
       return { w: r.width, h: r.height, dpr };
     }
-    // Sabuk asteroid deterministik di antara orbit Mars (124) & Jupiter (168)
+    // Sabuk asteroid deterministik tepat di tengah antara orbit Mars (138) & Jupiter (176)
     const ASTEROIDS = Array.from({ length: 130 }, (_, i) => ({
       a: (i / 130) * Math.PI * 2 + Math.sin(i * 17.3) * 0.14,
-      r: 141 + ((i * 37) % 15),
+      r: 151 + ((i * 37) % 14),
       s: 0.7 + ((i * 13) % 10) * 0.11,
       al: 0.25 + ((i * 23) % 10) * 0.05
     }));
@@ -505,12 +505,12 @@
           sctx.fillStyle = "rgba(154,52,18,0.34)"; sctx.fillRect(px - pr, py + pr * 0.05, pr * 2, pr * 0.22);
           sctx.fillStyle = "rgba(194,65,12,0.72)"; sctx.beginPath(); sctx.ellipse(px + pr * 0.2, py + pr * 0.18, pr * 0.22, pr * 0.12, 0, 0, Math.PI * 2); sctx.fill();
           sctx.restore();
-        } else if (p.id === "earth") {
+        } else if (p.id === "bumi" || p.id === "earth") {
           sctx.save(); sctx.beginPath(); sctx.arc(px, py, pr, 0, Math.PI * 2); sctx.clip();
-          sctx.fillStyle = "rgba(34,197,94,0.68)";
+          sctx.fillStyle = "rgba(34,197,94,0.72)";
           sctx.beginPath(); sctx.arc(px - pr * 0.18, py - pr * 0.08, pr * 0.34, 0, Math.PI * 2); sctx.fill();
           sctx.beginPath(); sctx.arc(px + pr * 0.32, py + pr * 0.22, pr * 0.25, 0, Math.PI * 2); sctx.fill();
-          sctx.fillStyle = "rgba(255,255,255,0.38)";
+          sctx.fillStyle = "rgba(255,255,255,0.42)";
           sctx.beginPath(); sctx.ellipse(px - pr * 0.05, py - pr * 0.35, pr * 0.42, pr * 0.12, 0.2, 0, Math.PI * 2); sctx.fill();
           sctx.restore();
           // Bulan mini mengorbit Bumi
@@ -728,11 +728,20 @@
         ectx.beginPath(); ectx.arc(-0.08 * r, 0.03 * r, 4.6, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
         ectx.restore();
       } else {
-        // Sisi belahan Bumi sebaliknya (Amerika/Afrika disederhanakan)
+        // Sisi belahan Bumi Barat (Amerika Utara, Amerika Selatan, Eropa Barat & Afrika) agar seluruh benua lengkap saat berotasi
         ectx.save();
-        ectx.translate(Math.sin(lonRad + Math.PI) * (-r * 0.65), 0);
-        drawPoly([[-0.48, -0.52], [-0.14, -0.56], [-0.08, -0.10], [-0.26, 0.34], [-0.46, 0.14]], "#16A34A", "rgba(134,239,172,0.3)", 0.6);
-        drawPoly([[0.18, -0.34], [0.52, -0.30], [0.54, 0.16], [0.30, 0.48], [0.15, 0.20]], "#15803D", "rgba(134,239,172,0.3)", 0.6);
+        const westShift = Math.sin(lonRad + Math.PI) * (-r * 0.72);
+        ectx.translate(westShift, 0);
+        // Amerika Utara
+        drawPoly([[-0.68, -0.58], [-0.34, -0.66], [-0.18, -0.50], [-0.28, -0.28], [-0.38, -0.14], [-0.46, -0.10], [-0.52, -0.24], [-0.64, -0.36]], "#16A34A", "rgba(134,239,172,0.4)", 0.6);
+        // Greenland
+        drawPoly([[-0.22, -0.76], [-0.04, -0.78], [-0.02, -0.64], [-0.18, -0.62]], "#E2E8F0", "rgba(186,230,253,0.6)", 0.5);
+        // Amerika Selatan
+        drawPoly([[-0.38, -0.04], [-0.18, -0.02], [-0.10, 0.14], [-0.16, 0.36], [-0.28, 0.62], [-0.36, 0.58], [-0.38, 0.26], [-0.44, 0.08]], "#22C55E", "rgba(134,239,172,0.4)", 0.6);
+        // Eropa
+        drawPoly([[0.22, -0.62], [0.52, -0.64], [0.58, -0.44], [0.38, -0.36], [0.20, -0.44]], "#15803D", "rgba(134,239,172,0.4)", 0.6);
+        // Afrika
+        drawPoly([[0.18, -0.30], [0.48, -0.32], [0.64, -0.12], [0.58, 0.12], [0.46, 0.42], [0.34, 0.44], [0.28, 0.18], [0.14, 0.02]], "#16A34A", "rgba(134,239,172,0.4)", 0.6);
         ectx.restore();
       }
 
@@ -1137,6 +1146,6 @@
     })();
   </script>
   <script src="../materi-modal.js?v=20261231n" data-modul="planet"></script>
-  <script src="../quiz-slide.js?v=20261231n" data-quiz-modul="planet" data-quiz-bank="QUIZ_BANK_PLANET"></script>
+  <script src="../quiz-slide.js?v=20261231z" data-quiz-modul="planet" data-quiz-bank="QUIZ_BANK_PLANET"></script>
 </body>
 </html>

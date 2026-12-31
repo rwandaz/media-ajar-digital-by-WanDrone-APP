@@ -135,6 +135,12 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 28. **Slide Kuis & Materi Wajib Bebas Gambar/Tulisan Terpotong (Anti-Clipping):**
     - **Dilarang** ada teks, label SVG, tombol pilihan, caption, atau bagian gambar yang terpotong di tepi `viewBox`, keluar dari bingkai kartu, atau tertutup *overflow* pada **Desktop maupun HP (`360px–1920px+`)**.
     - Setiap `<svg>` wajib memiliki `viewBox` proporsional, `preserveAspectRatio="xMidYMid meet"`, `overflow: visible` bila ada halo/drop-shadow di dekat tepi, dan margin aman bagi seluruh elemen `<text>`. Panel teks/tombol wajib memakai `word-break: break-word` dan `min-width: 0` agar selalu membungkus rapi.
+29. **Standar Audit Sistem, Mekanik Presisi, Benua Lengkap & Kuis Anti-Berulang Antar Sesi:**
+    - **Rotasi Tepat pada Poros (*Exact Pivot*):** setiap bagian berputar asimetris (baling-baling kipas, turbin angin, kincir air, jarum meteran, sinar bohlam) **WAJIB** memakai `transform-box: view-box` dengan `transform-origin` tepat pada koordinat poros lokal (`0px 0px` atau titik hub eksak) — **dilarang** memakai `transform-box: fill-box; transform-origin: center;` pada path 3-bilah asimetris karena membuat baling-baling bergoyang tidak seporos.
+    - **Konsistensi ID & Logika Simulasi:** seluruh ID data (`bumi`, `jupiter`, dst.) dan jarak orbit/mekanik wajib konsisten antara model data dan fungsi render agar fitur detail (benua, awan, Bulan mini, sabuk asteroid) selalu benar-benar tampil.
+    - **Bumi Berbenua Lengkap:** saat globe Bumi berotasi 360°, kedua belahan bumi wajib menampilkan siluet benua lengkap (**Asia + kepulauan Indonesia + Australia** di belahan timur; **Amerika Utara, Amerika Selatan, Greenland, Eropa, dan Afrika** di belahan barat; serta lapisan es Kutub Utara & Selatan).
+    - **Kuis Anti-Berulang Antar Sesi (*No-Repeat Deck*):** pengacakan 5 soal kuis wajib menyimpan daftar soal yang sudah tampil per modul di `localStorage` (`wan_quiz_seen_<modul>`) sehingga **setiap sesi baru selalu menghadirkan soal berbeda** hingga seluruh bank 50 soal habis, lalu direset tanpa langsung mengulang 5 soal terakhir.
+    - **Gerbang Audit Otomatis Sebelum Push:** wajib memastikan `node --check` lulus, `0` gambar/teks SVG terpotong, `300/300` soal cocok dengan domain visualnya (`0` *cross-domain* seperti Bunyi → Kaca/Cermin), dan `0` duplikat visual dalam 1 sesi kuis.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -165,5 +171,6 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan dalam setiap sesi **Kuis Interaktif (5 soal acak)**, seluruh gambar visualisasi **sesuai konteks spesifik soal** dan **tidak ada gambar berulang** (`0` duplikat per sesi).
 - [ ] Pastikan slide **`Materi`** dan **`Kuis`** **memenuhi layar penuh** (`width: 100%; height: 100%`, tanpa `max-width` sempit) sehingga teks dan visual tampak besar, jelas, dan minim ruang kosong di Desktop maupun HP.
 - [ ] Pastikan tidak ada **gambar, label SVG, maupun tulisan yang terpotong** di dalam slide **`Materi`** maupun **`Kuis`** pada Desktop maupun HP (`360px–1920px+`).
+- [ ] Pastikan seluruh animasi berputar (kipas, turbin, kincir, jarum) tepat pada **porosnya** (`transform-box: view-box`), globe Bumi menampilkan **seluruh benua lengkap**, dan kuis memakai **deck anti-berulang antar sesi** (`localStorage`).
 - [ ] Pastikan setiap masalah yang ditemukan selama pengerjaan/audit sudah langsung diperbaiki serta dilaporkan (Masalah → Solusi → Hasil Verifikasi).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
