@@ -65,7 +65,7 @@
   const VIS = {
     // === LISTRIK (7) ===
     listrik_closed: {
-      kw: ["tertutup", "konvensional", "aliran", "kutub", "arus"],
+      kw: ["tertutup", "konvensional", "aliran", "kutub", "arus", "bohlam", "pijar", "simulasi", "klek", "sambung"],
       cap: "Rangkaian tertutup 3D: arus mengalir penuh dari kutub (+) ke (−)",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="12" y="12" width="336" height="176" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="66" y="56" width="228" height="90" rx="16" fill="none" stroke="#1e293b" stroke-width="8" filter="url(#wq-sh)"/><rect x="66" y="56" width="228" height="90" rx="16" fill="none" stroke="#0284c7" stroke-width="4.5"/><rect x="66" y="56" width="228" height="90" rx="16" fill="none" stroke="#fef08a" stroke-width="2.2" stroke-dasharray="7 10" class="wq-flow"/>${battery3D(66,102,1.02)}${bulb3D(180,54,true,1.08)}<g transform="translate(180,146)" filter="url(#wq-sh)"><rect x="-28" y="-8" width="56" height="16" rx="5" fill="url(#wq-metal)"/><line x1="-18" y1="0" x2="18" y2="0" stroke="#059669" stroke-width="5" stroke-linecap="round"/><circle cx="-18" cy="0" r="4.5" fill="url(#wq-gold)"/><circle cx="18" cy="0" r="4.5" fill="url(#wq-gold)"/></g><text x="180" y="176" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">Jalur Tertutup · Menyala</text></svg>`
     },
@@ -117,7 +117,7 @@
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#f0f9ff" stroke="#7dd3fc"/><g transform="translate(90,104)" filter="url(#wq-sh)"><path d="M-28 -28 L28 -28 L22 30 L-22 30 Z" fill="url(#wq-glass)" stroke="#0284c7" stroke-width="2"/><path d="M-23 0 L23 0 L20 28 L-20 28 Z" fill="#0ea5e9" opacity="0.78"/></g><path d="M138 100 H206" stroke="#0284c7" stroke-width="5" stroke-dasharray="6 6" class="wq-flow"/><g transform="translate(268,100)" filter="url(#wq-sh)"><rect x="-32" y="-32" width="64" height="64" rx="10" fill="url(#wq-glass)" stroke="#0369a1" stroke-width="2.5"/><path d="M0 -20 V20 M-20 0 H20 M-14 -14 L14 14 M14 -14 L-14 14" stroke="#fff" stroke-width="2.5" opacity="0.8"/></g><text x="180" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">− MELEPAS PANAS · MEMBEKU</text></svg>`
     },
     wujud_evap: {
-      kw: ["menguap", "uap", "didih", "mendidih", "kering", "jemuran", "laut", "siklus"],
+      kw: ["menguap", "uap", "didih", "mendidih", "kering", "jemuran", "laut", "siklus", "wangi", "alkohol", "bensin", "habis", "terbuka"],
       cap: "Menguap: zat cair yang dipanaskan berubah menjadi uap gas ke udara",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#fefce8" stroke="#fde047"/><g transform="translate(180,132)" filter="url(#wq-sh)"><path d="M-76 -16 H76 L62 28 H-62 Z" fill="url(#wq-metal)"/><rect x="-66" y="-22" width="132" height="10" rx="4" fill="#38bdf8"/></g><g class="wq-float" fill="#fff" stroke="#cbd5e1" opacity="0.9"><circle cx="144" cy="76" r="14"/><circle cx="176" cy="58" r="18"/><circle cx="212" cy="74" r="15"/></g><text x="180" y="180" text-anchor="middle" font-size="10.5" font-weight="800" fill="#a16207">Air Dipanaskan → Uap Naik (Menguap)</text></svg>`
     },
@@ -206,9 +206,34 @@
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="url(#wq-space)"/><path d="M28 66 Q44 34 60 66 T92 66 T124 66 T156 66 T188 66 T220 66 T252 66 T284 66 T316 66" fill="none" stroke="#38bdf8" stroke-width="3.5" filter="url(#wq-gl)"/><text x="180" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="#bae6fd">Frekuensi Tinggi → Nada Tinggi</text><path d="M28 144 Q64 106 100 144 T172 144 T244 144 T316 144" fill="none" stroke="#facc15" stroke-width="3.8" filter="url(#wq-gl)"/><text x="180" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fef08a">Amplitudo Besar → Suara Keras</text></svg>`
     },
     optik_echo: {
-      kw: ["gaung", "gema", "penyerapan", "dinding", "pantul bunyi", "jarak"],
-      cap: "Gelombang bunyi memantul pada dinding keras (gema/gaung)",
-      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#eff6ff" stroke="#93c5fd"/><rect x="278" y="32" width="28" height="136" rx="6" fill="url(#wq-wood)" filter="url(#wq-sh)"/><path d="M56 84 H268" stroke="#0e3f82" stroke-width="4" stroke-dasharray="7 6" class="wq-flow"/><path d="M268 122 H56" stroke="#d97706" stroke-width="4" stroke-dasharray="7 6" class="wq-flow"/><text x="160" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0e3f82">Bunyi Datang →</text><text x="160" y="146" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">← Pantul (Gema)</text></svg>`
+      domain: "sound",
+      kw: ["gaung", "gema", "penyerapan", "dinding", "pemantulan bunyi", "pantulan bunyi", "jarak", "tebing", "sonar", "penerapan bunyi"],
+      cap: "Gelombang bunyi memantul pada dinding keras / dasar laut (gema, gaung, SONAR)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#eff6ff" stroke="#93c5fd"/><rect x="278" y="32" width="28" height="136" rx="6" fill="url(#wq-wood)" filter="url(#wq-sh)"/><path d="M56 84 H268" stroke="#0e3f82" stroke-width="4" stroke-dasharray="7 6" class="wq-flow"/><path d="M268 122 H56" stroke="#d97706" stroke-width="4" stroke-dasharray="7 6" class="wq-flow"/><text x="160" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0e3f82">Bunyi Datang →</text><text x="160" y="146" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">← Pantul (Gema / SONAR)</text></svg>`
+    },
+    optik_speaker: {
+      domain: "sound",
+      kw: ["speaker", "suara", "telinga", "pendengaran", "desibel", "keselamatan telinga", "keras"],
+      cap: "Speaker 3D memancarkan gelombang bunyi menuju telinga pendengar",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="url(#wq-space)"/><g transform="translate(110,100)" filter="url(#wq-sh)"><rect x="-42" y="-54" width="84" height="108" rx="14" fill="#334155" stroke="#94a3b8" stroke-width="2"/><circle cx="0" cy="-22" r="14" fill="#0f172a" stroke="#64748b" stroke-width="2"/><circle cx="0" cy="20" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" class="wq-pulse"/><circle cx="0" cy="20" r="8" fill="url(#wq-gold)"/></g><g fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" filter="url(#wq-gl)"><path d="M184 74 Q206 100 184 126" class="wq-pulse"/><path d="M220 56 Q254 100 220 144" class="wq-pulse"/><path d="M258 38 Q304 100 258 162" class="wq-pulse"/></g></svg>`
+    },
+    optik_music: {
+      domain: "sound",
+      kw: ["musik", "gitar", "drum", "gendang", "senar", "seruling", "alat musik", "ultrasonik"],
+      cap: "Alat musik (gitar/drum) bergetar menciptakan tinggi-rendah nada bunyi",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="#ecfdf5" stroke="#6ee7b7"/><g transform="translate(116,104)" filter="url(#wq-sh)"><circle r="48" fill="url(#wq-wood)" stroke="#78350f" stroke-width="2"/><ellipse rx="36" ry="36" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><circle r="12" fill="#78350f"/><line x1="-8" y1="-44" x2="-8" y2="44" stroke="#94a3b8" stroke-width="2" class="wq-vib"/><line x1="0" y1="-46" x2="0" y2="46" stroke="#94a3b8" stroke-width="2" class="wq-vib"/><line x1="8" y1="-44" x2="8" y2="44" stroke="#94a3b8" stroke-width="2" class="wq-vib"/></g><g fill="none" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"><path d="M196 76 Q216 100 196 124" class="wq-pulse"/><path d="M232 58 Q266 100 232 142" class="wq-pulse"/><path d="M270 40 Q314 100 270 160" class="wq-pulse"/></g></svg>`
+    },
+    optik_convex: {
+      domain: "light",
+      kw: ["cembung", "spion", "cekung", "sudut pandang", "pantul", "cermin"],
+      cap: "Cermin cembung (spion) memantulkan sinar cahaya dengan bidang pandang luas",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="340" height="176" rx="18" fill="url(#wq-space)"/><path d="M40 56 L220 76 L62 110 M40 144 L220 124 L62 90" fill="none" stroke="#fef08a" stroke-width="3" opacity="0.88" filter="url(#wq-gl)"/><path d="M228 40 Q276 100 228 160" fill="none" stroke="url(#wq-metal)" stroke-width="14" stroke-linecap="round" filter="url(#wq-sh)"/><path d="M224 44 Q268 100 224 156" fill="none" stroke="#bae6fd" stroke-width="5" stroke-linecap="round"/><text x="296" y="104" text-anchor="middle" font-size="10" font-weight="800" fill="#bae6fd">Spion</text></svg>`
+    },
+    optik_both: {
+      domain: "both",
+      kw: ["perbandingan cahaya", "cahaya dan bunyi", "cahaya & bunyi", "petir", "kilat", "hampa", "kesimpulan"],
+      cap: "Perbandingan cepat rambat cahaya (terang) dan gelombang bunyi (suara)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="12" width="164" height="176" rx="16" fill="#fefce8" stroke="#fde047"/><text x="92" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">CAHAYA</text>${bulb3D(92,102,true,1.15)}<text x="92" y="172" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a16207">Sangat cepat · Lurus</text><rect x="186" y="12" width="164" height="176" rx="16" fill="#eff6ff" stroke="#93c5fd"/><text x="268" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#0e3f82">BUNYI</text><g fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"><path d="M230 82 Q248 104 230 126" class="wq-pulse"/><path d="M262 66 Q290 104 262 142" class="wq-pulse"/><path d="M294 50 Q332 104 294 158" class="wq-pulse"/></g><text x="268" y="172" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">Butuh medium · Getaran</text></svg>`
     },
 
     // === PECAHAN, DESIMAL & PERSEN (7) ===
@@ -250,7 +275,7 @@
 
     // === PLANETARIUM (7) ===
     planet_solar: {
-      kw: ["tata surya", "planet dalam", "jupiter", "mars", "venus", "merkurius", "gravitasi", "komet", "meteor", "bintang"],
+      kw: ["tata surya", "planet dalam", "jupiter", "mars", "venus", "merkurius", "gravitasi", "komet", "meteor", "bintang", "cahaya matahari"],
       cap: "Tata Surya 3D: Matahari berkorona & 8 planet dalam orbitnya",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="6" y="10" width="348" height="180" rx="16" fill="url(#wq-space)"/><circle cx="34" cy="100" r="34" fill="#fef08a" opacity="0.38" class="wq-pulse" filter="url(#wq-gl)"/><circle cx="34" cy="100" r="24" fill="url(#wq-sun)"/>${ball(78,100,5.5,"wq-moon")}${ball(102,100,8,"wq-pamber")}${ball(130,100,9,"wq-earth")}${ball(158,100,6.5,"wq-bmoon")}${ball(202,100,20,"wq-jup")}<ellipse cx="256" cy="100" rx="28" ry="8" fill="none" stroke="#fde68a" stroke-width="4" opacity="0.88" transform="rotate(-16 256 100)"/>${ball(256,100,15,"wq-sat")}${ball(300,100,11.5,"wq-pteal")}${ball(332,100,11,"wq-pblue")}</svg>`
     },
@@ -275,12 +300,12 @@
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="18" fill="#eff6ff" stroke="#93c5fd"/><g transform="translate(180,104)" filter="url(#wq-sh)"><rect x="-82" y="-62" width="164" height="124" rx="14" fill="#fff" stroke="#cbd5e1"/><rect x="-82" y="-62" width="164" height="34" rx="14" fill="url(#wq-bat)"/><text x="0" y="-40" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">FEBRUARI (KABISAT)</text><text x="0" y="20" text-anchor="middle" font-size="42" font-weight="900" fill="#0e3f82">29</text><text x="0" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">4 × ¼ hari = 1 hari</text></g></svg>`
     },
     planet_solar_ec: {
-      kw: ["gerhana matahari", "bulan baru", "satelit", "pasang", "fase"],
+      kw: ["gerhana matahari", "bulan baru", "satelit", "pasang", "fase", "antara matahari dan bumi"],
       cap: "Posisi Bulan di antara Matahari dan Bumi (Bulan Baru / Gerhana Matahari)",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="6" y="10" width="348" height="180" rx="16" fill="url(#wq-space)"/><circle cx="46" cy="100" r="36" fill="#fef08a" opacity="0.38" filter="url(#wq-gl)"/><circle cx="46" cy="100" r="28" fill="url(#wq-sun)"/><polygon points="154,84 268,94 268,106 154,116" fill="rgba(2,6,23,0.75)"/><circle cx="154" cy="100" r="14" fill="url(#wq-moon)" stroke="#fde047" stroke-width="2"/><circle cx="272" cy="100" r="34" fill="url(#wq-earth)" stroke="#7dd3fc" stroke-width="2"/><circle cx="242" cy="100" r="6" fill="#020617" opacity="0.8"/></svg>`
     },
     planet_lunar_ec: {
-      kw: ["gerhana bulan", "purnama", "umbra", "penumbra", "merah"],
+      kw: ["gerhana bulan", "purnama", "umbra", "penumbra", "merah", "antara matahari dan bulan"],
       cap: "Bumi berada di antara Matahari dan Bulan (Purnama / Gerhana Bulan)",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="6" y="10" width="348" height="180" rx="16" fill="url(#wq-space)"/><circle cx="40" cy="100" r="34" fill="#fef08a" opacity="0.35" filter="url(#wq-gl)"/><circle cx="40" cy="100" r="26" fill="url(#wq-sun)"/><polygon points="166,70 344,86 344,114 166,130" fill="rgba(2,6,23,0.65)"/><circle cx="166" cy="100" r="32" fill="url(#wq-earth)" stroke="#7dd3fc" stroke-width="2"/><circle cx="288" cy="100" r="18" fill="url(#wq-bmoon)" filter="url(#wq-gl)"/></svg>`
     },
@@ -295,16 +320,30 @@
     listrik: ["listrik_closed", "listrik_open", "listrik_sp", "listrik_mat", "listrik_solar", "listrik_fan", "listrik_meter"],
     wujud:   ["wujud_part", "wujud_melt", "wujud_freeze", "wujud_evap", "wujud_cond", "wujud_subl", "wujud_thermo"],
     energi:  ["energi_solar", "energi_wind", "energi_water", "energi_food", "energi_heat", "energi_sound", "energi_save"],
-    optik:   ["optik_reflect", "optik_refract", "optik_prism", "optik_shadow", "optik_fork", "optik_wave", "optik_echo"],
+    optik:   ["optik_reflect", "optik_refract", "optik_prism", "optik_shadow", "optik_convex", "optik_fork", "optik_wave", "optik_echo", "optik_speaker", "optik_music", "optik_both"],
     pecahan: ["pecahan_pizza", "pecahan_equiv", "pecahan_dec", "pecahan_pct", "pecahan_compare", "pecahan_faktor", "pecahan_kelipatan"],
     planet:  ["planet_solar", "planet_saturn", "planet_earth_day", "planet_season", "planet_calendar", "planet_solar_ec", "planet_lunar_ec"],
   };
 
-  // Skor kecocokan spesifik (topic + pertanyaan q) + jaminan TIDAK berulang dalam 1 sesi kuis!
+  // Kunci domain khusus Optik & Akustik: soal Bunyi DILARANG mendapat gambar Cahaya/Kaca!
   function pickVisualKey(modul, qObj, usedKeys) {
-    const pool = MODULE_KEYS[modul] || ["summary"];
+    let pool = (MODULE_KEYS[modul] || ["summary"]).slice();
     const topicTxt = String((qObj && qObj.topic) || "").toLowerCase();
     const qTxt = String((qObj && qObj.q) || "").toLowerCase();
+
+    if (modul === "optik") {
+      const soundPool = ["optik_fork", "optik_wave", "optik_echo", "optik_speaker", "optik_music"];
+      const lightPool = ["optik_reflect", "optik_refract", "optik_prism", "optik_shadow", "optik_convex"];
+      const hasSound = /bunyi|suara|gema|gaung|nada|frekuensi|amplitudo|telinga|musik|gitar|drum|gendang|seruling|ultrasonik|sonar|desibel|gelombang bunyi/.test(topicTxt);
+      const hasLight = /cahaya|cermin|lensa|prisma|pelangi|bayangan|bias|pantul/.test(topicTxt) && !hasSound;
+      if (/perbandingan cahaya|cahaya dan bunyi|cahaya & bunyi|kesimpulan/.test(topicTxt)) {
+        pool = ["optik_both", ...soundPool, ...lightPool];
+      } else if (hasSound) {
+        pool = soundPool; // HANYA visual Bunyi — 5 unik, tidak akan pernah jatuh ke Cermin/Kaca!
+      } else if (hasLight) {
+        pool = lightPool; // HANYA visual Cahaya
+      }
+    }
 
     const scored = pool.map((k, idx) => {
       const kws = (VIS[k] && VIS[k].kw) || [];
