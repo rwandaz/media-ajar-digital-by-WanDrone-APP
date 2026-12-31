@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Arena Laboratorium Gaya &amp; Gerak — Media Ajar Digital by WanDrone APP</title>
+  <meta name="description" content="Simulasi interaktif IPAS SD Fase B: uji gaya dorong, gesek, magnet, pegas & perubahan bentuk, serta gravitasi di empat stasiun virtual." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wan: {
+              primary: "#0E3F82",
+              royal: "#0F4593",
+              navy: "#0A2F66",
+              bright: "#1D4ED8",
+              amber: "#F59E0B",
+              emerald: "#059669",
+              ink: "#0F172A",
+            },
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+            display: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+      background-size: 20px 20px;
+      color: #0f172a;
+    }
+    .touch-tap { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .wan-boot-splash {
+      position: fixed; inset: 0; z-index: 99999;
+      background: linear-gradient(135deg, #0F4593 0%, #0E3F82 55%, #0A2F66 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      transition: opacity 0.36s ease, visibility 0.36s ease;
+    }
+    .wan-boot-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .wan-boot-logo {
+      width: 68px; height: 68px; border-radius: 20px; background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+    .wan-boot-bar { width: 168px; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden; }
+    .wan-boot-bar-fill { height: 100%; width: 42%; border-radius: 999px; background: linear-gradient(90deg, #FBBF24, #F59E0B); animation: wanSlide 1.15s infinite ease-in-out; }
+    @keyframes wanSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (prefers-reduced-motion: reduce) { .wan-boot-bar-fill { animation: none !important; } }
+  </style>
+</head>
+<body class="min-h-dvh flex flex-col overflow-x-clip font-sans antialiased">
+
+  <!-- Boot Splash -->
+  <div id="wan-boot-splash" class="wan-boot-splash" role="status" aria-live="polite">
+    <div class="wan-boot-logo"><img src="../favicon.svg" alt="WanDrone APP" style="width:48px;height:48px;object-fit:contain;" /></div>
+    <div style="text-align:center;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px;color:#fff;">Arena Gaya &amp; Gerak</div>
+      <div style="font-size:12px;font-weight:700;color:#FBBF24;margin-top:2px;letter-spacing:0.04em;">by WanDrone APP</div>
+    </div>
+    <div class="wan-boot-bar"><div class="wan-boot-bar-fill"></div></div>
+  </div>
+
+  <!-- Garis Aksen Gradasi 4px -->
+  <div class="h-1 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B] shrink-0 sticky top-0 z-50"></div>
+
+  <!-- Header -->
+  <header class="sticky top-1 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm shrink-0">
+    <div class="max-w-[1440px] mx-auto w-full px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 w-full sm:w-auto sm:flex-1">
+        <a href="../" class="touch-tap inline-flex items-center justify-center gap-1 h-9 px-2.5 sm:px-3.5 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shrink-0 shadow-sm transition-colors active:scale-95" aria-label="Kembali ke Portal Media Ajar Digital">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Portal</span>
+        </a>
+        <!-- 1:1 Dashboard WAN_MEDIA_ICON[3] + SUBJECT_META["IPAS"].iconGrad -->
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-[#0284C7] shadow-[0_6px_14px_-5px_rgba(2,132,199,0.5)] text-white hidden sm:flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12v4a6 6 0 0 0 12 0v-4" fill="currentColor" fill-opacity="0.12"/><path d="M6 12V7a2 2 0 0 1 2-2h1v4H6ZM18 12V7a2 2 0 0 0-2-2h-1v4h3Z"/><path d="M6 9h3M15 9h3" stroke="#F59E0B"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h1 class="font-display font-extrabold text-sm sm:text-base text-wan-ink leading-tight truncate">Arena Gaya &amp; Gerak</h1>
+          <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+            <span class="text-[#0369A1] font-bold">IPAS · Fase B</span><span>·</span><span>by WanDrone APP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0 sm:shrink-0 border-t border-slate-100 pt-2 sm:border-t-0 sm:pt-0">
+        <div class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5 min-w-0 max-w-full overflow-x-auto no-scrollbar" role="tablist">
+          <button id="tab-push" type="button" class="touch-tap h-8 px-2.5 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Gesek</button>
+          <button id="tab-mag" type="button" class="touch-tap h-8 px-2.5 rounded-lg text-slate-700 hover:bg-white text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Magnet</button>
+          <button id="tab-spring" type="button" class="touch-tap h-8 px-2.5 rounded-lg text-slate-700 hover:bg-white text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Bentuk</button>
+          <button id="tab-grav" type="button" class="touch-tap h-8 px-2.5 rounded-lg text-slate-700 hover:bg-white text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Gravitasi</button>
+          <button id="tab-missions" type="button" class="touch-tap h-8 px-2.5 rounded-lg text-amber-800 hover:bg-amber-50 text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Misi <span id="mission-pill" class="font-mono text-[10px] opacity-85 ml-0.5">0/6</span></button>
+          <button id="tab-quiz" type="button" class="touch-tap h-8 px-2.5 rounded-lg text-emerald-700 hover:bg-emerald-50 text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Kuis</button>
+        </div>
+
+        <div class="ml-auto sm:ml-0 flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <button id="btn-sound" type="button" title="Suara aktif" aria-label="Matikan atau nyalakan suara" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center transition-colors active:scale-95">
+            <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+          </button>
+          <button id="btn-reset" type="button" title="Reset stasiun" aria-label="Reset stasiun" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center transition-colors active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button id="btn-help" type="button" title="Petunjuk" aria-label="Petunjuk" class="touch-tap h-9 w-9 rounded-full border border-amber-300 bg-amber-100 hover:bg-amber-200 text-amber-900 inline-flex items-center justify-center transition-colors active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          </button>
+          <button id="btn-fullscreen" type="button" title="Layar Penuh" aria-label="Masuk atau keluar layar penuh" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center shrink-0 transition-colors active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-col gap-3 min-h-0">
+
+    <!-- ==================== STASIUN 1: DORONG & GESEK ==================== -->
+    <section id="panel-push" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display font-extrabold text-sm sm:text-base text-[#0E3F82]">Stasiun 1 · Gaya Dorong &amp; Gaya Gesek</h2>
+          <p class="text-xs text-slate-600">Pilih lantai, atur gaya dorong, lalu amati panah gaya dan kecepatan balok.</p>
+        </div>
+        <div class="flex items-center gap-2 font-mono text-xs font-bold">
+          <span id="push-readout-v" class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-[#0E3F82]">Kecepatan: 0,0 m/s</span>
+          <span id="push-readout-net" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-900">Gaya Bersih: 0 N</span>
+        </div>
+      </div>
+
+      <div class="relative w-full aspect-[16/7] min-h-[210px] rounded-2xl overflow-hidden border-2 border-slate-200 bg-sky-50">
+        <canvas id="canvas-push" class="w-full h-full block"></canvas>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-col gap-2">
+          <span class="text-xs font-extrabold text-slate-800">Jenis Permukaan Lantai</span>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-surf="es" class="surf-btn touch-tap h-9 rounded-lg border text-xs font-bold border-sky-400 bg-sky-100 text-sky-900">Es Licin</button>
+            <button type="button" data-surf="keramik" class="surf-btn touch-tap h-9 rounded-lg border text-xs font-bold border-slate-200 bg-white text-slate-700">Keramik</button>
+            <button type="button" data-surf="kayu" class="surf-btn touch-tap h-9 rounded-lg border text-xs font-bold border-slate-200 bg-white text-slate-700">Kayu</button>
+            <button type="button" data-surf="karpet" class="surf-btn touch-tap h-9 rounded-lg border text-xs font-bold border-slate-200 bg-white text-slate-700">Karpet Kasar</button>
+          </div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between gap-2">
+          <label class="flex items-center justify-between text-xs font-bold text-slate-700">
+            <span>Gaya Dorong</span><span id="lbl-force" class="font-mono text-[#0E3F82]">50 N</span>
+          </label>
+          <input id="rng-force" type="range" min="10" max="100" step="5" value="50" class="w-full accent-[#0E3F82]" />
+          <label class="flex items-center justify-between text-xs font-bold text-slate-700">
+            <span>Massa Balok</span><span id="lbl-mass" class="font-mono text-[#0E3F82]">2 kg</span>
+          </label>
+          <input id="rng-mass" type="range" min="1" max="5" step="1" value="2" class="w-full accent-[#D97706]" />
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-col justify-center gap-2">
+          <button id="btn-push-go" type="button" class="touch-tap h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-sm active:scale-95 transition-all">Dorong Balok!</button>
+          <button id="btn-push-reset" type="button" class="touch-tap h-9 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Kembalikan Posisi</button>
+        </div>
+      </div>
+      <div id="push-note" class="rounded-xl bg-blue-50 border border-blue-200 px-3 py-2 text-xs text-[#0E3F82] font-medium">Es licin memiliki gaya gesek kecil sehingga balok meluncur cepat dan jauh!</div>
+    </section>
+
+    <!-- ==================== STASIUN 2: MAGNET ==================== -->
+    <section id="panel-mag" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display font-extrabold text-sm sm:text-base text-[#0E3F82]">Stasiun 2 · Magnet (Tarik-Menarik &amp; Tolak-Menolak)</h2>
+          <p class="text-xs text-slate-600">Geser Magnet B mendekati Magnet A, balik kutubnya, dan uji 4 benda di bawah!</p>
+        </div>
+        <span id="mag-status" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800">Tarik-Menarik!</span>
+      </div>
+
+      <div class="relative w-full aspect-[16/7] min-h-[210px] rounded-2xl overflow-hidden border-2 border-slate-200 bg-slate-50">
+        <canvas id="canvas-mag" class="w-full h-full block cursor-grab active:cursor-grabbing" style="touch-action:none;"></canvas>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-wrap items-center gap-2">
+          <button id="btn-flip-a" type="button" class="touch-tap flex-1 h-10 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Balik Kutub Magnet A</button>
+          <button id="btn-flip-b" type="button" class="touch-tap flex-1 h-10 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold">Balik Kutub Magnet B</button>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-col gap-1.5">
+          <span class="text-[11px] font-bold text-slate-600">Uji Benda Magnetis / Non-Magnetis:</span>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-obj="paku" class="mag-obj touch-tap h-9 rounded-lg border border-slate-200 bg-white hover:bg-emerald-50 text-[11px] font-bold">Paku Besi</button>
+            <button type="button" data-obj="klip" class="mag-obj touch-tap h-9 rounded-lg border border-slate-200 bg-white hover:bg-emerald-50 text-[11px] font-bold">Klip Baja</button>
+            <button type="button" data-obj="karet" class="mag-obj touch-tap h-9 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 text-[11px] font-bold">Karet</button>
+            <button type="button" data-obj="kayu" class="mag-obj touch-tap h-9 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 text-[11px] font-bold">Kayu</button>
+          </div>
+          <div id="mag-obj-note" class="text-[11px] text-slate-600 font-medium">Klik salah satu benda untuk menguji apakah bisa ditarik magnet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STASIUN 3: PEGAS & BENTUK ==================== -->
+    <section id="panel-spring" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display font-extrabold text-sm sm:text-base text-[#0E3F82]">Stasiun 3 · Gaya Pegas &amp; Perubahan Bentuk Benda</h2>
+          <p class="text-xs text-slate-600">Bandingkan perubahan bentuk <strong>sementara (elastis)</strong> vs <strong>permanen (plastis)</strong>.</p>
+        </div>
+        <span id="spring-badge" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-cyan-50 border border-cyan-200 text-cyan-800">Elastis (Sementara)</span>
+      </div>
+
+      <div class="relative w-full aspect-[16/7] min-h-[210px] rounded-2xl overflow-hidden border-2 border-slate-200 bg-amber-50/50">
+        <canvas id="canvas-spring" class="w-full h-full block"></canvas>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center gap-2">
+          <button type="button" data-mat="pegas" class="mat-btn touch-tap flex-1 h-10 rounded-xl border border-[#0E3F82] bg-[#0E3F82] text-white text-xs font-bold">Pegas / Karet</button>
+          <button type="button" data-mat="plastisin" class="mat-btn touch-tap flex-1 h-10 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold">Plastisin</button>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-col justify-center gap-1.5">
+          <label class="flex items-center justify-between text-xs font-bold text-slate-700">
+            <span id="lbl-mat-action">Gaya Tarik</span><span id="lbl-stretch" class="font-mono text-[#0E3F82]">0%</span>
+          </label>
+          <input id="rng-stretch" type="range" min="0" max="100" value="0" class="w-full accent-[#0D9488]" />
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center gap-2">
+          <button id="btn-release" type="button" class="touch-tap flex-1 h-10 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold active:scale-95">Lepas Gaya</button>
+          <button id="btn-reshape" type="button" class="touch-tap flex-1 h-10 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Bentuk Ulang</button>
+        </div>
+      </div>
+      <div id="spring-note" class="rounded-xl bg-cyan-50 border border-cyan-200 px-3 py-2 text-xs text-cyan-900 font-medium">Tarik pegas lalu klik <strong>Lepas Gaya</strong> — pegas kembali ke panjang semula (gaya elastis!).</div>
+    </section>
+
+    <!-- ==================== STASIUN 4: GRAVITASI ==================== -->
+    <section id="panel-grav" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display font-extrabold text-sm sm:text-base text-[#0E3F82]">Stasiun 4 · Gravitasi (Udara Normal vs Ruang Hampa)</h2>
+          <p class="text-xs text-slate-600">Jatuhkan Bola Besi, Kertas, dan Bulu secara bersamaan untuk melihat efek hambatan udara!</p>
+        </div>
+        <span id="grav-badge" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-800">Udara Normal</span>
+      </div>
+
+      <div class="relative w-full aspect-[16/8] min-h-[240px] rounded-2xl overflow-hidden border-2 border-slate-200 bg-[#0f172a]">
+        <canvas id="canvas-grav" class="w-full h-full block"></canvas>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button type="button" data-env="air" class="env-btn touch-tap h-10 px-4 rounded-xl border border-[#0E3F82] bg-[#0E3F82] text-white text-xs font-bold">Udara Normal</button>
+          <button type="button" data-env="vacuum" class="env-btn touch-tap h-10 px-4 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold">Ruang Hampa</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-drop" type="button" class="touch-tap h-10 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold active:scale-95">Jatuhkan Benda!</button>
+          <button id="btn-grav-reset" type="button" class="touch-tap h-10 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Ulangi</button>
+        </div>
+      </div>
+      <div id="grav-note" class="rounded-xl bg-blue-50 border border-blue-200 px-3 py-2 text-xs text-[#0E3F82] font-medium">Di udara normal, bulu dan kertas tertahan oleh <strong>hambatan udara</strong> sehingga jatuh lebih lambat daripada bola besi.</div>
+    </section>
+
+    <!-- ==================== TAB MISI (6 PRAKTEK) ==================== -->
+    <section id="panel-missions" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-extrabold text-base text-[#0E3F82]">Tantangan Misi Gaya &amp; Gerak</h2>
+          <p class="text-xs text-slate-600">Lakukan eksperimen nyata di keempat stasiun untuk membuka seluruh centang misi!</p>
+        </div>
+        <span id="mission-score" class="font-mono text-xs font-extrabold bg-amber-50 border border-amber-300 text-amber-900 px-3 py-1 rounded-lg">0 / 6</span>
+      </div>
+      <div id="mission-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+  </main>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="hidden fixed inset-0 z-[9998] bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-base text-[#0E3F82]">Panduan Arena Gaya &amp; Gerak</h3>
+        <button type="button" data-close="help-modal" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold">×</button>
+      </div>
+      <ol class="list-decimal list-inside text-xs text-slate-700 space-y-2 leading-relaxed">
+        <li><strong>Gesek:</strong> Bandingkan kecepatan balok di lantai <em>Es Licin</em> vs <em>Karpet Kasar</em> dengan gaya dorong sama.</li>
+        <li><strong>Magnet:</strong> Geser magnet dengan mouse/sentuhan HP, balik kutubnya, dan lihat tarik-menarik (U–S) vs tolak-menolak (U–U).</li>
+        <li><strong>Bentuk:</strong> Bandingkan <em>Pegas</em> (kembali semula) dengan <em>Plastisin</em> (berubah permanen).</li>
+        <li><strong>Gravitasi:</strong> Jatuhkan ketiga benda di <em>Udara Normal</em> lalu di <em>Ruang Hampa</em> — buktikan temuan Galileo!</li>
+      </ol>
+      <button type="button" data-close="help-modal" class="h-10 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-extrabold mt-1">Mengerti</button>
+    </div>
+  </div>
+
+  <script src="quiz-data.js?v=20261231ae"></script>
+  <script>
+  (function () {
+    "use strict";
+
+    // === SOUND ENGINE (Web Audio API — Loud & Clean per Rule #14) ===
+    let soundOn = true, audioCtx = null;
+    function getCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function tone(freq, dur = 0.08, type = "triangle", vol = 0.78, delay = 0) {
+      if (!soundOn) return;
+      const ctx = getCtx(); if (!ctx) return;
+      const t = ctx.currentTime + delay;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.min(0.92, vol), t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+    const SFX = {
+      click: () => tone(520, 0.07, "triangle", 0.76),
+      push: () => { tone(180, 0.14, "sawtooth", 0.74); tone(260, 0.12, "triangle", 0.7, 0.05); },
+      snap: () => { tone(560, 0.07, "sine", 0.8); tone(820, 0.09, "sine", 0.82, 0.05); },
+      boing: () => { tone(240, 0.09, "sine", 0.78); tone(380, 0.14, "sine", 0.8, 0.06); },
+      win: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.18, "triangle", 0.85, i * 0.09)); },
+      err: () => { tone(220, 0.13, "sawtooth", 0.74); tone(165, 0.18, "sawtooth", 0.7, 0.09); }
+    };
+
+    // === MISSION TRACKING ===
+    const MISSIONS = [
+      { id: "g1", title: "Meluncur di Es Licin", desc: "Dorong balok di permukaan Es Licin dengan gaya ≥ 50 N.", tab: "tab-push" },
+      { id: "g2", title: "Hambatan Karpet Kasar", desc: "Uji dorong balok di permukaan Karpet Kasar agar merasakan gaya gesek besar.", tab: "tab-push" },
+      { id: "g3", title: "Kutub Sama Tolak-Menolak", desc: "Balik salah satu magnet hingga muncul status 'Tolak-Menolak!' (U–U atau S–S).", tab: "tab-mag" },
+      { id: "g4", title: "Uji Benda Magnetis", desc: "Uji Paku Besi atau Klip Baja di Stasiun Magnet.", tab: "tab-mag" },
+      { id: "g5", title: "Perubahan Bentuk Permanen", desc: "Tekan Plastisin ≥ 60% lalu klik Lepas Gaya untuk melihat bentuk tetap berubah.", tab: "tab-spring" },
+      { id: "g6", title: "Eksperimen Ruang Hampa", desc: "Jatuhkan Bola Besi, Kertas, dan Bulu di mode Ruang Hampa hingga mendarat bersama!", tab: "tab-grav" },
+    ];
+    let doneMissions = new Set(JSON.parse(localStorage.getItem("wan_gaya_done") || "[]"));
+    function markMission(id) {
+      if (doneMissions.has(id)) return;
+      doneMissions.add(id);
+      localStorage.setItem("wan_gaya_done", JSON.stringify([...doneMissions]));
+      SFX.win();
+      renderMissions();
+    }
+    function renderMissions() {
+      document.getElementById("mission-pill").textContent = `${doneMissions.size}/${MISSIONS.length}`;
+      document.getElementById("mission-score").textContent = `${doneMissions.size} / ${MISSIONS.length}`;
+      document.getElementById("mission-list").innerHTML = MISSIONS.map((m, i) => {
+        const ok = doneMissions.has(m.id);
+        return `<div class="rounded-2xl border p-3.5 flex flex-col gap-2 ${ok ? "border-emerald-300 bg-emerald-50" : "border-slate-200 bg-slate-50"}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display font-extrabold text-sm ${ok ? "text-emerald-900" : "text-slate-900"}">${i + 1}. ${m.title}</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md ${ok ? "bg-emerald-600 text-white" : "bg-amber-100 text-amber-900 border border-amber-300"}">${ok ? "Selesai" : "Belum"}</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-snug flex-1">${m.desc}</p>
+          <button type="button" data-go-tab="${m.tab}" class="touch-tap h-8 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Buka Stasiun →</button>
+        </div>`;
+      }).join("");
+    }
+
+    // === TAB NAVIGATION ===
+    let activeTab = "tab-push";
+    const TABS = ["tab-push", "tab-mag", "tab-spring", "tab-grav", "tab-missions"];
+    function switchTab(id) {
+      SFX.click(); activeTab = id;
+      TABS.forEach(tb => {
+        const on = tb === id;
+        const pn = tb.replace("tab-", "panel-");
+        document.getElementById(pn).classList.toggle("hidden", !on);
+        document.getElementById(tb).className = `touch-tap h-8 px-2.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors ${on ? (tb === "tab-missions" ? "bg-[#D97706] text-white" : "bg-[#0E3F82] text-white") : (tb === "tab-missions" ? "text-amber-800 hover:bg-amber-50" : "text-slate-700 hover:bg-white")}`;
+      });
+      setTimeout(resizeAll, 25);
+    }
+    TABS.forEach(tb => document.getElementById(tb).addEventListener("click", () => switchTab(tb)));
+    document.getElementById("mission-list").addEventListener("click", e => {
+      const b = e.target.closest("[data-go-tab]"); if (b) switchTab(b.dataset.goTab);
+    });
+
+    // === CANVAS HELPERS ===
+    function fitCanvas(c) {
+      const r = c.parentElement.getBoundingClientRect();
+      if (!r.width) return null;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+      return { w: r.width, h: r.height, dpr };
+    }
+    const cPush = document.getElementById("canvas-push"), xPush = cPush.getContext("2d");
+    const cMag = document.getElementById("canvas-mag"), xMag = cMag.getContext("2d");
+    const cSpr = document.getElementById("canvas-spring"), xSpr = cSpr.getContext("2d");
+    const cGrav = document.getElementById("canvas-grav"), xGrav = cGrav.getContext("2d");
+    let szPush = {w:700,h:300,dpr:1}, szMag = {w:700,h:300,dpr:1}, szSpr = {w:700,h:300,dpr:1}, szGrav = {w:700,h:320,dpr:1};
+    function resizeAll() {
+      szPush = fitCanvas(cPush) || szPush;
+      szMag = fitCanvas(cMag) || szMag;
+      szSpr = fitCanvas(cSpr) || szSpr;
+      szGrav = fitCanvas(cGrav) || szGrav;
+    }
+    window.addEventListener("resize", resizeAll);
+
+    // === STASIUN 1: DORONG & GESEK ===
+    const SURFACES = {
+      es:      { name: "Es Licin", mu: 0.08, col: "#bae6fd", top: "#e0f2fe", note: "Es licin memiliki gaya gesek sangat kecil sehingga balok meluncur cepat dan jauh!" },
+      keramik: { name: "Keramik", mu: 0.25, col: "#e2e8f0", top: "#f1f5f9", note: "Keramik cukup halus; gaya gesek sedang memperlambat balok secara bertahap." },
+      kayu:    { name: "Kayu", mu: 0.45, col: "#d97706", top: "#f59e0b", note: "Permukaan kayu menahan gerak lebih kuat dibanding keramik atau es." },
+      karpet:  { name: "Karpet Kasar", mu: 0.85, col: "#b45309", top: "#92400e", note: "Karpet kasar memiliki gaya gesek besar sehingga butuh dorongan kuat untuk menggerakkan balok!" }
+    };
+    let surfKey = "es", forceN = 50, massKg = 2;
+    let boxX = 0.14, boxV = 0, pushing = false, pushTimer = 0;
+
+    document.querySelectorAll(".surf-btn").forEach(b => b.addEventListener("click", () => {
+      SFX.click(); surfKey = b.dataset.surf;
+      document.querySelectorAll(".surf-btn").forEach(x => {
+        const on = x.dataset.surf === surfKey;
+        x.className = "surf-btn touch-tap h-9 rounded-lg border text-xs font-bold " + (on ? "border-sky-400 bg-sky-100 text-sky-900" : "border-slate-200 bg-white text-slate-700");
+      });
+      document.getElementById("push-note").textContent = SURFACES[surfKey].note;
+      boxX = 0.14; boxV = 0; pushing = false;
+    }));
+    document.getElementById("rng-force").addEventListener("input", e => { forceN = Number(e.target.value); document.getElementById("lbl-force").textContent = `${forceN} N`; });
+    document.getElementById("rng-mass").addEventListener("input", e => { massKg = Number(e.target.value); document.getElementById("lbl-mass").textContent = `${massKg} kg`; });
+    document.getElementById("btn-push-go").addEventListener("click", () => {
+      SFX.push(); boxX = 0.14; boxV = 0; pushing = true; pushTimer = 0.85;
+      if (surfKey === "es" && forceN >= 50) markMission("g1");
+      if (surfKey === "karpet") markMission("g2");
+    });
+    document.getElementById("btn-push-reset").addEventListener("click", () => { SFX.click(); boxX = 0.14; boxV = 0; pushing = false; });
+
+    function drawArrow(c, x1, y1, x2, y2, color) {
+      if (Math.abs(x2 - x1) < 4) return;
+      c.save(); c.strokeStyle = color; c.fillStyle = color; c.lineWidth = 4; c.lineCap = "round";
+      c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+      const dir = x2 >= x1 ? 1 : -1;
+      c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - 10 * dir, y2 - 6); c.lineTo(x2 - 10 * dir, y2 + 6); c.closePath(); c.fill();
+      c.restore();
+    }
+
+    function stepPush(dt) {
+      const s = SURFACES[surfKey];
+      const fFric = s.mu * massKg * 9.8 * 1.4;
+      const fApp = pushing ? forceN : 0;
+      let fNet = fApp > 0 ? Math.max(0, fApp - fFric) : (boxV > 0.02 ? -fFric : 0);
+      if (pushing) {
+        pushTimer -= dt;
+        if (pushTimer <= 0) pushing = false;
+      }
+      const acc = fNet / massKg;
+      boxV = Math.max(0, boxV + acc * dt * 0.18);
+      if (!pushing && boxV < 0.01) boxV = 0;
+      boxX += boxV * dt * 0.14;
+      if (boxX > 0.88) { boxX = 0.88; boxV = 0; pushing = false; }
+
+      document.getElementById("push-readout-v").textContent = `Kecepatan: ${(boxV * 4).toFixed(1).replace(".", ",")} m/s`;
+      document.getElementById("push-readout-net").textContent = `Gaya Bersih: ${Math.round(Math.max(0, fApp - fFric))} N`;
+
+      const { w, h, dpr } = szPush;
+      xPush.save(); xPush.scale(dpr, dpr);
+      xPush.fillStyle = "#e0f2fe"; xPush.fillRect(0, 0, w, h);
+      const floorY = h * 0.72;
+      xPush.fillStyle = s.col; xPush.fillRect(0, floorY, w, h - floorY);
+      xPush.fillStyle = s.top; xPush.fillRect(0, floorY, w, 10);
+      // Rough texture bumps on carpet/wood
+      if (surfKey === "karpet" || surfKey === "kayu") {
+        xPush.fillStyle = "rgba(0,0,0,0.16)";
+        for (let i = 0; i < w; i += 14) xPush.fillRect(i, floorY + 2, 4, 4);
+      }
+      const bx = boxX * w, bw = 46 + massKg * 8, bh = 38 + massKg * 6;
+      xPush.fillStyle = "#0e3f82"; xPush.strokeStyle = "#ffffff"; xPush.lineWidth = 2.5;
+      xPush.beginPath(); xPush.roundRect(bx - bw / 2, floorY - bh, bw, bh, 9); xPush.fill(); xPush.stroke();
+      xPush.fillStyle = "#ffffff"; xPush.font = "800 13px JetBrains Mono, monospace"; xPush.textAlign = "center";
+      xPush.fillText(`${massKg} kg`, bx, floorY - bh / 2 + 5);
+
+      // Force arrows
+      const pushLen = pushing ? (forceN / 100) * 110 : 0;
+      const fricLen = (pushing || boxV > 0.01) ? Math.min(95, (fFric / 80) * 80) : 0;
+      if (pushLen > 0) drawArrow(xPush, bx - bw / 2 - pushLen, floorY - bh / 2, bx - bw / 2 - 4, floorY - bh / 2, "#059669");
+      if (fricLen > 0) drawArrow(xPush, bx + bw / 2 - 6, floorY - 6, bx - fricLen, floorY - 6, "#dc2626");
+      if (pushLen > 0) { xPush.fillStyle = "#065f46"; xPush.font = "800 11px Inter, sans-serif"; xPush.fillText(`Dorong ${forceN}N`, bx - bw / 2 - pushLen / 2, floorY - bh / 2 - 12); }
+      if (fricLen > 0) { xPush.fillStyle = "#991b1b"; xPush.font = "800 11px Inter, sans-serif"; xPush.fillText(`Gesek ${Math.round(fFric)}N`, bx - fricLen / 2, floorY + 22); }
+      xPush.restore();
+    }
+
+    // === STASIUN 2: MAGNET ===
+    let magA = { x: 0.32, flip: false }; // false = [U | S], true = [S | U]
+    let magB = { x: 0.68, flip: false }; // facing A's right pole with U -> attract if A right=S & B left=U
+    let dragMag = null;
+    function getPoles(m) { return m.flip ? ["S", "U"] : ["U", "S"]; }
+    function updateMagStatus() {
+      const aR = getPoles(magA)[1], bL = getPoles(magB)[0];
+      const attract = aR !== bL;
+      const st = document.getElementById("mag-status");
+      st.textContent = attract ? "Tarik-Menarik!" : "Tolak-Menolak!";
+      st.className = "font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg border " + (attract ? "bg-emerald-50 border-emerald-200 text-emerald-800" : "bg-rose-50 border-rose-200 text-rose-800");
+      if (!attract) markMission("g3");
+    }
+    document.getElementById("btn-flip-a").addEventListener("click", () => { SFX.snap(); magA.flip = !magA.flip; updateMagStatus(); });
+    document.getElementById("btn-flip-b").addEventListener("click", () => { SFX.snap(); magB.flip = !magB.flip; updateMagStatus(); });
+    document.querySelectorAll(".mag-obj").forEach(b => b.addEventListener("click", () => {
+      const o = b.dataset.obj;
+      const magnetic = (o === "paku" || o === "klip");
+      if (magnetic) { SFX.snap(); markMission("g4"); } else SFX.err();
+      document.getElementById("mag-obj-note").innerHTML = magnetic
+        ? `<strong class="text-emerald-700">Ditarik magnet!</strong> Benda berbahan besi/baja termasuk benda <strong>magnetis</strong>.`
+        : `<strong class="text-rose-700">Tidak ditarik.</strong> Benda berbahan karet/kayu termasuk benda <strong>non-magnetis</strong>.`;
+    }));
+    cMag.addEventListener("pointerdown", e => {
+      const r = cMag.getBoundingClientRect(), px = (e.clientX - r.left) / r.width;
+      dragMag = Math.abs(px - magA.x) < Math.abs(px - magB.x) ? "A" : "B";
+      cMag.setPointerCapture(e.pointerId); SFX.click();
+    });
+    cMag.addEventListener("pointermove", e => {
+      if (!dragMag) return;
+      const r = cMag.getBoundingClientRect(), px = Math.max(0.14, Math.min(0.86, (e.clientX - r.left) / r.width));
+      if (dragMag === "A") magA.x = Math.min(magB.x - 0.16, px);
+      else magB.x = Math.max(magA.x + 0.16, px);
+    });
+    cMag.addEventListener("pointerup", () => { dragMag = null; });
+    cMag.addEventListener("pointercancel", () => { dragMag = null; });
+
+    function drawBarMagnet(c, cx, cy, mw, mh, flip, label) {
+      const [L, R] = flip ? ["S", "U"] : ["U", "S"];
+      c.save();
+      c.fillStyle = L === "U" ? "#dc2626" : "#0e3f82";
+      c.beginPath(); c.roundRect(cx - mw / 2, cy - mh / 2, mw / 2, mh, [8, 0, 0, 8]); c.fill();
+      c.fillStyle = R === "U" ? "#dc2626" : "#0e3f82";
+      c.beginPath(); c.roundRect(cx, cy - mh / 2, mw / 2, mh, [0, 8, 8, 0]); c.fill();
+      c.strokeStyle = "#ffffff"; c.lineWidth = 2; c.strokeRect(cx - mw / 2, cy - mh / 2, mw, mh);
+      c.fillStyle = "#ffffff"; c.font = "900 18px Plus Jakarta Sans, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText(L, cx - mw / 4, cy); c.fillText(R, cx + mw / 4, cy);
+      c.fillStyle = "#334155"; c.font = "800 11px Inter, sans-serif"; c.fillText(label, cx, cy + mh / 2 + 18);
+      c.restore();
+    }
+    function stepMag(ts) {
+      const { w, h, dpr } = szMag;
+      const aR = getPoles(magA)[1], bL = getPoles(magB)[0];
+      const attract = aR !== bL;
+      const dist = magB.x - magA.x;
+      if (!dragMag) {
+        if (attract && dist > 0.21) { magA.x += 0.0012; magB.x -= 0.0012; }
+        else if (!attract && dist < 0.44) { magA.x = Math.max(0.16, magA.x - 0.002); magB.x = Math.min(0.84, magB.x + 0.002); }
+      }
+      xMag.save(); xMag.scale(dpr, dpr);
+      xMag.fillStyle = "#f8fafc"; xMag.fillRect(0, 0, w, h);
+      const cy = h * 0.48, mw = Math.min(130, w * 0.19), mh = 54;
+      const midX = (magA.x + magB.x) / 2 * w;
+      xMag.save();
+      xMag.strokeStyle = attract ? "rgba(16,185,129,0.5)" : "rgba(220,38,38,0.5)";
+      xMag.lineWidth = 2.2; xMag.setLineDash([6, 5]); xMag.lineDashOffset = -(ts * 0.02);
+      for (let i = -2; i <= 2; i++) {
+        xMag.beginPath();
+        if (attract) { xMag.moveTo(magA.x * w + mw / 2, cy + i * 9); xMag.quadraticCurveTo(midX, cy + i * 24, magB.x * w - mw / 2, cy + i * 9); }
+        else { xMag.moveTo(magA.x * w + mw / 2, cy + i * 8); xMag.quadraticCurveTo(midX - 18, cy + i * 38, magA.x * w + mw / 2 - 4, cy + i * 28); }
+        xMag.stroke();
+      }
+      xMag.restore();
+      drawBarMagnet(xMag, magA.x * w, cy, mw, mh, magA.flip, "Magnet A (Geser)");
+      drawBarMagnet(xMag, magB.x * w, cy, mw, mh, magB.flip, "Magnet B (Geser)");
+      xMag.restore();
+    }
+
+    // === STASIUN 3: PEGAS & BENTUK ===
+    let mat = "pegas", stretch = 0, plasticDeform = 0;
+    document.querySelectorAll(".mat-btn").forEach(b => b.addEventListener("click", () => {
+      SFX.click(); mat = b.dataset.mat; stretch = 0; plasticDeform = 0;
+      document.getElementById("rng-stretch").value = "0"; document.getElementById("lbl-stretch").textContent = "0%";
+      document.querySelectorAll(".mat-btn").forEach(x => {
+        const on = x.dataset.mat === mat;
+        x.className = "mat-btn touch-tap flex-1 h-10 rounded-xl border text-xs font-bold " + (on ? "border-[#0E3F82] bg-[#0E3F82] text-white" : "border-slate-200 bg-white text-slate-700");
+      });
+      document.getElementById("spring-badge").textContent = mat === "pegas" ? "Elastis (Sementara)" : "Plastis (Permanen)";
+      document.getElementById("lbl-mat-action").textContent = mat === "pegas" ? "Gaya Tarik" : "Gaya Tekan";
+      document.getElementById("spring-note").innerHTML = mat === "pegas"
+        ? "Tarik pegas lalu klik <strong>Lepas Gaya</strong> — pegas kembali ke panjang semula (gaya elastis!)."
+        : "Tekan plastisin lalu klik <strong>Lepas Gaya</strong> — bentuknya <strong>tetap berubah permanen!</strong>";
+    }));
+    document.getElementById("rng-stretch").addEventListener("input", e => {
+      stretch = Number(e.target.value); document.getElementById("lbl-stretch").textContent = `${stretch}%`;
+      if (mat === "plastisin") plasticDeform = Math.max(plasticDeform, stretch);
+    });
+    document.getElementById("btn-release").addEventListener("click", () => {
+      SFX.boing();
+      if (mat === "pegas") { stretch = 0; document.getElementById("rng-stretch").value = "0"; document.getElementById("lbl-stretch").textContent = "0%"; }
+      else {
+        stretch = plasticDeform; document.getElementById("rng-stretch").value = String(stretch); document.getElementById("lbl-stretch").textContent = `${stretch}%`;
+        if (plasticDeform >= 60) markMission("g5");
+      }
+    });
+    document.getElementById("btn-reshape").addEventListener("click", () => { SFX.click(); stretch = 0; plasticDeform = 0; document.getElementById("rng-stretch").value = "0"; document.getElementById("lbl-stretch").textContent = "0%"; });
+
+    function stepSpring() {
+      const { w, h, dpr } = szSpr;
+      xSpr.save(); xSpr.scale(dpr, dpr);
+      xSpr.fillStyle = "#fffbeb"; xSpr.fillRect(0, 0, w, h);
+      const cy = h * 0.5;
+      if (mat === "pegas") {
+        const startX = w * 0.16, len = w * (0.28 + (stretch / 100) * 0.42);
+        xSpr.fillStyle = "#334155"; xSpr.fillRect(startX - 16, cy - 48, 16, 96);
+        xSpr.strokeStyle = "#0e3f82"; xSpr.lineWidth = 4.5; xSpr.lineJoin = "round";
+        xSpr.beginPath(); xSpr.moveTo(startX, cy);
+        const coils = 9;
+        for (let i = 1; i <= coils; i++) {
+          const px = startX + (len * i) / (coils + 1);
+          xSpr.lineTo(px, cy + (i % 2 === 0 ? -24 : 24));
+        }
+        xSpr.lineTo(startX + len, cy); xSpr.stroke();
+        xSpr.fillStyle = "#f59e0b"; xSpr.beginPath(); xSpr.roundRect(startX + len, cy - 26, 36, 52, 8); xSpr.fill();
+        xSpr.fillStyle = "#0f172a"; xSpr.font = "800 12px Inter, sans-serif"; xSpr.textAlign = "center";
+        xSpr.fillText(stretch === 0 ? "Bentuk Semula" : "Meregang (Sementara)", w / 2, h - 18);
+      } else {
+        const d = stretch / 100;
+        const rx = 56 + d * 46, ry = 56 - d * 30;
+        xSpr.fillStyle = "#0d9488"; xSpr.strokeStyle = "#0f766e"; xSpr.lineWidth = 3;
+        xSpr.beginPath(); xSpr.ellipse(w / 2, cy + 20, rx, ry, 0, 0, Math.PI * 2); xSpr.fill(); xSpr.stroke();
+        if (stretch > 0) drawArrow(xSpr, w / 2, cy - 68, w / 2, cy + 20 - ry - 4, "#dc2626");
+        xSpr.fillStyle = "#334155"; xSpr.fillRect(w * 0.2, cy + 20 + ry, w * 0.6, 12);
+        xSpr.fillStyle = "#0f172a"; xSpr.font = "800 12px Inter, sans-serif"; xSpr.textAlign = "center";
+        xSpr.fillText(stretch === 0 ? "Bulat Utuh" : "Pipih (Perubahan Permanen)", w / 2, h - 18);
+      }
+      xSpr.restore();
+    }
+
+    // === STASIUN 4: GRAVITASI ===
+    let gravEnv = "air", dropping = false;
+    let bodies = [
+      { name: "Bola Besi", y: 0.14, v: 0, drag: 0.04, col: "#64748b", r: 16 },
+      { name: "Kertas", y: 0.14, v: 0, drag: 0.55, col: "#f8fafc", r: 15 },
+      { name: "Bulu", y: 0.14, v: 0, drag: 0.92, col: "#fde047", r: 14 },
+    ];
+    function resetGrav() { dropping = false; bodies.forEach(b => { b.y = 0.14; b.v = 0; }); }
+    document.querySelectorAll(".env-btn").forEach(b => b.addEventListener("click", () => {
+      SFX.click(); gravEnv = b.dataset.env; resetGrav();
+      document.querySelectorAll(".env-btn").forEach(x => {
+        const on = x.dataset.env === gravEnv;
+        x.className = "env-btn touch-tap h-10 px-4 rounded-xl border text-xs font-bold " + (on ? "border-[#0E3F82] bg-[#0E3F82] text-white" : "border-slate-200 bg-white text-slate-700");
+      });
+      document.getElementById("grav-badge").textContent = gravEnv === "air" ? "Udara Normal" : "Ruang Hampa";
+      document.getElementById("grav-note").innerHTML = gravEnv === "air"
+        ? "Di udara normal, bulu dan kertas tertahan oleh <strong>hambatan udara</strong> sehingga jatuh lebih lambat daripada bola besi."
+        : "Di <strong>ruang hampa</strong> (tanpa udara), ketiga benda jatuh <strong>bersamaan</strong> karena tarikan gravitasi sama!";
+    }));
+    document.getElementById("btn-drop").addEventListener("click", () => {
+      SFX.click(); resetGrav(); dropping = true;
+      if (gravEnv === "vacuum") markMission("g6");
+    });
+    document.getElementById("btn-grav-reset").addEventListener("click", () => { SFX.click(); resetGrav(); });
+
+    function stepGrav(dt) {
+      const { w, h, dpr } = szGrav;
+      if (dropping) {
+        bodies.forEach(b => {
+          if (b.y >= 0.84) return;
+          const acc = gravEnv === "vacuum" ? 1.05 : 1.05 * (1 - b.drag * 0.78);
+          b.v += acc * dt;
+          b.y = Math.min(0.84, b.y + b.v * dt * 0.65);
+        });
+      }
+      xGrav.save(); xGrav.scale(dpr, dpr);
+      xGrav.fillStyle = "#0f172a"; xGrav.fillRect(0, 0, w, h);
+      // Glass chamber
+      xGrav.fillStyle = gravEnv === "air" ? "rgba(56,189,248,0.08)" : "rgba(15,23,42,0.5)";
+      xGrav.strokeStyle = "#7dd3fc"; xGrav.lineWidth = 2;
+      xGrav.beginPath(); xGrav.roundRect(w * 0.14, 14, w * 0.72, h - 28, 16); xGrav.fill(); xGrav.stroke();
+      // Floor
+      xGrav.fillStyle = "#334155"; xGrav.fillRect(w * 0.14, h * 0.88, w * 0.72, 12);
+      // Draw 3 bodies
+      bodies.forEach((b, i) => {
+        const bx = w * (0.28 + i * 0.22), by = b.y * h;
+        xGrav.fillStyle = b.col; xGrav.strokeStyle = "#0e3f82"; xGrav.lineWidth = 2;
+        if (i === 0) { xGrav.beginPath(); xGrav.arc(bx, by, b.r, 0, Math.PI * 2); xGrav.fill(); xGrav.stroke(); }
+        else if (i === 1) { xGrav.fillRect(bx - 16, by - 10, 32, 20); xGrav.strokeRect(bx - 16, by - 10, 32, 20); }
+        else { xGrav.beginPath(); xGrav.ellipse(bx, by, 18, 7, -0.3, 0, Math.PI * 2); xGrav.fill(); }
+        xGrav.fillStyle = "#e2e8f0"; xGrav.font = "800 11px Inter, sans-serif"; xGrav.textAlign = "center";
+        xGrav.fillText(b.name, bx, 36);
+      });
+      xGrav.restore();
+    }
+
+    // === MAIN LOOP ===
+    let lastTs = 0;
+    function loop(ts) {
+      const dt = Math.min(0.05, lastTs ? (ts - lastTs) / 1000 : 0.016);
+      lastTs = ts;
+      if (activeTab === "tab-push") stepPush(dt);
+      else if (activeTab === "tab-mag") stepMag(ts);
+      else if (activeTab === "tab-spring") stepSpring();
+      else if (activeTab === "tab-grav") stepGrav(dt);
+      requestAnimationFrame(loop);
+    }
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      SFX.click(); boxX = 0.14; boxV = 0; pushing = false; magA = { x: 0.32, flip: false }; magB = { x: 0.68, flip: false }; updateMagStatus(); stretch = 0; plasticDeform = 0; resetGrav();
+    });
+    document.getElementById("btn-sound").addEventListener("click", () => {
+      soundOn = !soundOn;
+      document.getElementById("icon-sound-on").classList.toggle("hidden", !soundOn);
+      document.getElementById("icon-sound-off").classList.toggle("hidden", soundOn);
+      if (soundOn) SFX.click();
+    });
+    document.getElementById("btn-help").addEventListener("click", () => { SFX.click(); document.getElementById("help-modal").classList.remove("hidden"); });
+    document.getElementById("btn-fullscreen").addEventListener("click", () => {
+      SFX.click();
+      const doc = document, el = doc.documentElement;
+      if (!doc.fullscreenElement && !doc.webkitFullscreenElement) (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el);
+      else (doc.exitFullscreen || doc.webkitExitFullscreen || (() => {})).call(doc);
+    });
+    document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => document.getElementById(btn.dataset.close).classList.add("hidden")));
+    document.getElementById("help-modal").addEventListener("click", e => { if (e.target.id === "help-modal") e.target.classList.add("hidden"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("help-modal").classList.add("hidden"); });
+
+    renderMissions(); resizeAll(); requestAnimationFrame(loop);
+    (function hideSplash() {
+      const splash = document.getElementById("wan-boot-splash"); if (!splash) return;
+      const done = () => { splash.classList.add("is-hidden"); setTimeout(() => splash.remove(), 360); };
+      const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480;
+      if (document.readyState === "complete") setTimeout(done, delay);
+      else { window.addEventListener("load", () => setTimeout(done, delay), { once: true }); setTimeout(done, 1500); }
+    })();
+  })();
+  </script>
+  <script src="../materi-modal.js?v=20261231ae" data-modul="gaya"></script>
+  <script src="../quiz-slide.js?v=20261231ae" data-quiz-modul="gaya" data-quiz-bank="QUIZ_BANK_GAYA"></script>
+</body>
+</html>

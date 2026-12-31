@@ -429,6 +429,43 @@
       kw: ["pemanfaatan", "sehari-hari", "pendidikan", "navigasi", "pertanian", "penerjemah", "siklus", "lingkungan"],
       cap: "Siklus pemanfaatan KA positif: Data → Pola → Uji → Etis",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd"/><path d="M68 100 H292" stroke="#0d9488" stroke-width="4" stroke-dasharray="7 6" class="wq-flow"/><g class="wq-pulse" filter="url(#wq-sh)"><rect x="26" y="72" width="68" height="56" rx="10" fill="#0e3f82"/><text x="60" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Data</text><rect x="108" y="72" width="68" height="56" rx="10" fill="#0284c7"/><text x="142" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Pola</text><rect x="190" y="72" width="68" height="56" rx="10" fill="#0d9488"/><text x="224" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Uji</text><rect x="272" y="72" width="68" height="56" rx="10" fill="#059669"/><text x="306" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Etis</text></g></svg>`
+    },
+
+    // === ARENA LABORATORIUM GAYA & GERAK (7) ===
+    gaya_push: {
+      kw: ["pengertian gaya", "dorong", "tarik", "newton", "massa", "kiper", "raket"],
+      cap: "Gaya berupa tarikan atau dorongan (Newton) yang memengaruhi gerak benda",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd"/><path d="M40 100 H156" stroke="#059669" stroke-width="7" stroke-dasharray="9 6" class="wq-flow"/><g transform="translate(226,100)"><g class="wq-drift" filter="url(#wq-sh)"><rect x="-44" y="-36" width="88" height="72" rx="12" fill="#0e3f82" stroke="#fff" stroke-width="2.5"/><text y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">50 N</text></g></g><text x="98" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Dorongan →</text></svg>`
+    },
+    gaya_fric: {
+      kw: ["gesek", "es", "licin", "keramik", "karpet", "kasar", "sepatu", "rem", "oli", "pelumas"],
+      cap: "Gaya gesek selalu berlawanan arah dengan gerak benda (Es < Keramik < Karpet)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#e0f2fe" stroke="#7dd3fc"/><rect x="20" y="138" width="320" height="36" rx="8" fill="#94a3b8"/><g transform="translate(180,104)"><g class="wq-drift"><rect x="-32" y="-32" width="64" height="64" rx="10" fill="#0e3f82" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">2 kg</text></g></g><path d="M40 104 H136" stroke="#059669" stroke-width="6" stroke-dasharray="8 5" class="wq-flow"/><path d="M224 138 H320" stroke="#dc2626" stroke-width="5" stroke-dasharray="7 5" class="wq-flow"/><text x="86" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">Dorong →</text><text x="272" y="128" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">← Gesek</text></svg>`
+    },
+    gaya_mag: {
+      kw: ["magnet", "kutub", "utara", "selatan", "tarik-menarik", "tolak-menolak", "kompas", "magnetis", "paku", "baja"],
+      cap: "Magnet: kutub berbeda (U–S) tarik-menarik, kutub senama (U–U) tolak-menolak",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#f8fafc" stroke="#cbd5e1"/><g class="wq-pulse"><rect x="34" y="72" width="54" height="48" rx="6" fill="#dc2626"/><text x="61" y="102" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">U</text><rect x="88" y="72" width="54" height="48" rx="6" fill="#0e3f82"/><text x="115" y="102" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">S</text><rect x="218" y="72" width="54" height="48" rx="6" fill="#dc2626"/><text x="245" y="102" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">U</text><rect x="272" y="72" width="54" height="48" rx="6" fill="#0e3f82"/><text x="299" y="102" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">S</text></g><path d="M148 96 H212" stroke="#059669" stroke-width="5" stroke-dasharray="6 5" class="wq-flow"/><text x="180" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">U–S Tarik-Menarik</text></svg>`
+    },
+    gaya_spring: {
+      kw: ["pegas", "elastis", "plastis", "plastisin", "karet", "bentuk", "sementara", "permanen", "ketapel"],
+      cap: "Pegas/karet elastis (sementara) vs Plastisin plastis (permanen)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="162" height="172" rx="14" fill="#ecfeff" stroke="#22d3ee"/><text x="91" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#0e7490">PEGAS</text><path d="M36 96 L52 72 L68 120 L84 72 L100 120 L116 72 L132 120 L146 96" fill="none" stroke="#0e3f82" stroke-width="4.5" stroke-linejoin="round" class="wq-drift"/><text x="91" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490">Elastis (Sementara)</text><rect x="188" y="14" width="162" height="172" rx="14" fill="#fffbeb" stroke="#fcd34d"/><text x="269" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">PLASTISIN</text><ellipse cx="269" cy="108" rx="48" ry="22" fill="#0d9488" class="wq-pulse"/><text x="269" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Plastis (Permanen)</text></svg>`
+    },
+    gaya_grav: {
+      kw: ["gravitasi", "jatuh", "ruang hampa", "udara", "bulu", "kertas", "bola besi", "galileo", "parasut"],
+      cap: "Gravitasi menarik semua benda ke bawah; di ruang hampa jatuh bersamaan",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#0f172a"/><rect x="44" y="28" width="272" height="142" rx="12" fill="rgba(56,189,248,0.1)" stroke="#7dd3fc" stroke-width="2"/><g class="wq-float"><circle cx="110" cy="88" r="14" fill="#94a3b8" stroke="#fff" stroke-width="1.8"/><rect x="166" y="78" width="28" height="20" rx="3" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/><ellipse cx="250" cy="88" rx="18" ry="7" fill="#fde047"/></g><text x="180" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#bae6fd">Besi · Kertas · Bulu (Ruang Hampa)</text></svg>`
+    },
+    gaya_muscle: {
+      kw: ["otot", "sehari-hari", "roda", "tarik tambang", "seimbang", "rumput", "meja"],
+      cap: "Gaya otot manusia untuk mendorong, menarik, & menggerakkan benda",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#fffbeb" stroke="#fcd34d"/><path d="M52 100 H136" stroke="#d97706" stroke-width="6" stroke-dasharray="8 5" class="wq-flow"/><path d="M308 100 H224" stroke="#0e3f82" stroke-width="6" stroke-dasharray="8 5" class="wq-flow"/><g class="wq-pulse" filter="url(#wq-sh)"><circle cx="180" cy="100" r="30" fill="#059669" stroke="#fff" stroke-width="3"/><text x="180" y="105" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">SEIMBANG</text></g><text x="180" y="166" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">Resultan Gaya = 0 N</text></svg>`
+    },
+    gaya_compare: {
+      kw: ["perbandingan", "tak sentuh", "sentuh", "stasiun", "jenis gaya"],
+      cap: "Perbandingan gaya sentuh (otot/gesek/pegas) vs gaya tak sentuh (magnet/gravitasi)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="162" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd"/><text x="91" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0e3f82">GAYA SENTUH</text><rect x="28" y="68" width="126" height="54" rx="10" fill="#0e3f82" class="wq-pulse"/><text x="91" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Otot · Gesek · Pegas</text><rect x="188" y="14" width="162" height="172" rx="14" fill="#f0fdfa" stroke="#5eead4"/><text x="269" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">TAK SENTUH</text><rect x="206" y="68" width="126" height="54" rx="10" fill="#0d9488" class="wq-pulse"/><text x="269" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Magnet · Gravitasi</text></svg>`
     }
   };
 
@@ -442,6 +479,7 @@
     robot:   ["robot_seq", "robot_turn", "robot_loop", "robot_cond", "robot_debug", "robot_star", "robot_grid"],
     tari:    ["tari_unsur", "tari_pola", "tari_level", "tari_arah", "tari_properti", "tari_tempo", "tari_transisi"],
     ai:      ["ai_knn", "ai_bias", "ai_acc", "ai_machine", "ai_ethics", "ai_privacy", "ai_daily"],
+    gaya:    ["gaya_push", "gaya_fric", "gaya_mag", "gaya_spring", "gaya_grav", "gaya_muscle", "gaya_compare"],
   };
 
   // Kunci domain khusus Optik & Akustik: soal Bunyi DILARANG mendapat gambar Cahaya/Kaca!

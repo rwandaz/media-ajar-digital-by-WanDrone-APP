@@ -262,6 +262,35 @@
         "Asisten suara & penerjemah — mengenali pola bahasa manusia dari jutaan contoh ucapan."
       ],
       conclusion: "Kekuatan AI ditentukan oleh <strong>data latih yang adil dan beragam</strong> serta <strong>penggunaan yang bijak oleh manusia</strong>. Empat sikap utama kita saat berinteraksi dengan KA adalah <em>kritis</em> (cek fakta), <em>jujur</em> (cantumkan sumber), <em>aman</em> (jaga privasi), dan <em>berempati</em>."
+    },
+    gaya: {
+      title: "Materi: Arena Laboratorium Gaya & Gerak",
+      meta: "IPAS · Fase B (Kelas 3–4 SD)",
+      goal: "Setelah membaca materi dan mencoba 4 stasiun virtual, kamu mampu membedakan gaya dorong/tarik, gesek, magnet, pegas/perubahan bentuk, serta gravitasi beserta pengaruhnya terhadap gerak, arah, dan bentuk benda.",
+      sections: [
+        {
+          heading: "1. Gaya Dorong, Tarik & Gaya Gesek",
+          body: "<strong>Gaya</strong> adalah tarikan atau dorongan (diukur dalam <strong>Newton / N</strong>). Saat benda bergerak di atas lantai, muncul <strong>gaya gesek</strong> yang arahnya selalu <em>melawan gerak</em>. Lantai licin (<em>es</em>) punya gaya gesek kecil sehingga balok meluncur cepat, sedangkan lantai kasar (<em>karpet</em>) menahan balok lebih kuat."
+        },
+        {
+          heading: "2. Gaya Magnet (Kutub U–S & Benda Magnetis)",
+          body: "Setiap magnet memiliki kutub <strong>Utara (U)</strong> dan <strong>Selatan (S)</strong>. Kutub berbeda (<em>U–S</em>) akan <strong>tarik-menarik</strong>, sedangkan kutub senama (<em>U–U / S–S</em>) akan <strong>tolak-menolak</strong>. Magnet hanya menarik benda <em>magnetis</em> seperti besi dan baja, bukan karet atau kayu."
+        },
+        {
+          heading: "3. Gaya Pegas & Perubahan Bentuk Benda",
+          body: "Gaya dapat mengubah bentuk benda dengan dua sifat berbeda: benda <strong>elastis</strong> (<em>pegas/karet</em>) mengalami perubahan <em>sementara</em> dan kembali ke bentuk semula saat gaya dilepas, sedangkan benda <strong>plastis</strong> (<em>plastisin/tanah liat</em>) berubah bentuk secara <em>permanen</em>."
+        },
+        {
+          heading: "4. Gaya Gravitasi & Hambatan Udara",
+          body: "<strong>Gravitasi Bumi</strong> menarik semua benda ke arah bawah. Di <em>udara normal</em>, bulu dan kertas jatuh lebih lambat daripada bola besi karena tertahan <strong>hambatan udara</strong>. Di <em>ruang hampa</em> (tanpa udara), ketiganya jatuh dan tiba di dasar secara <strong>bersamaan</strong>!"
+        }
+      ],
+      examples: [
+        "Rem sepeda & sepatu beralur — sengaja memperbesar gaya gesek agar berhenti aman dan tidak terpeleset.",
+        "Pintu kulkas & kompas — memanfaatkan gaya magnet untuk menutup rapat dan menunjukkan arah utara–selatan.",
+        "Parasut & suspensi sepeda — memanfaatkan hambatan udara untuk mendarat pelan dan pegas untuk meredam guncangan."
+      ],
+      conclusion: "Gaya (sentuh maupun tak sentuh) mengubah <strong>gerak, arah, kecepatan, dan bentuk benda</strong>. Dengan mengamati gaya gesek, magnet, pegas/plastisin, serta gravitasi secara langsung, kita bisa menjelaskan banyak peristiwa gerak di sekitar kita."
     }
   };
 
@@ -683,6 +712,21 @@
         </g>
         <g transform="translate(340,104)"><g class="wan-m-float"><rect x="-18" y="-18" width="36" height="36" rx="8" transform="rotate(45)" fill="#f59e0b" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">?</text></g></g>
         <text x="340" y="182" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="800">2 tetangga terdekat A vs 1 B → Ditebak Kelas A</text>
+      </svg>`
+    },
+    gaya: {
+      caption: "Gaya dorong ke kanan dilawan gaya gesek ke kiri; gaya magnet & gravitasi bekerja tanpa sentuhan.",
+      svg: `<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid meet" class="wan-m-svg">
+        <rect x="6" y="6" width="668" height="198" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+        <rect x="24" y="144" width="632" height="44" rx="10" fill="#94a3b8"/>
+        <g transform="translate(340,104)"><g class="wan-m-drift">
+          <rect x="-46" y="-36" width="92" height="72" rx="12" fill="#0e3f82" stroke="#fff" stroke-width="3"/>
+          <text y="5" text-anchor="middle" fill="#fff" font-size="16" font-weight="900">2 kg</text>
+        </g></g>
+        <path d="M126 104 H280" stroke="#059669" stroke-width="7" stroke-dasharray="10 6" class="wan-m-flow"/>
+        <text x="200" y="88" text-anchor="middle" fill="#065f46" font-size="13" font-weight="800">Gaya Dorong (50 N) →</text>
+        <path d="M396 144 H536" stroke="#dc2626" stroke-width="6" stroke-dasharray="8 6" class="wan-m-flow"/>
+        <text x="470" y="132" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">← Gaya Gesek</text>
       </svg>`
     }
   };
@@ -1277,6 +1321,58 @@
             <rect x="30" y="108" width="142" height="56" rx="10" fill="#059669"/><text x="101" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Jaga Data Pribadi</text>
             <rect x="188" y="108" width="142" height="56" rx="10" fill="#d97706"/><text x="259" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Empati &amp; Aman</text>
           </g>
+        </svg>`
+      }
+    ],
+    gaya: [
+      {
+        cap: "Gaya dorong searah gerak · Gaya gesek selalu melawan arah gerak benda",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="340" height="172" rx="14" fill="#e0f2fe" stroke="#7dd3fc"/>
+          <rect x="20" y="138" width="320" height="36" rx="8" fill="#94a3b8"/>
+          <g transform="translate(180,104)"><g class="wan-m-drift"><rect x="-32" y="-32" width="64" height="64" rx="10" fill="#0e3f82" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">2 kg</text></g></g>
+          <path d="M40 104 H136" stroke="#059669" stroke-width="6" stroke-dasharray="8 5" class="wan-m-flow"/><text x="86" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">Dorong →</text>
+          <path d="M224 138 H320" stroke="#dc2626" stroke-width="5" stroke-dasharray="7 5" class="wan-m-flow"/><text x="272" y="128" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">← Gesek</text>
+        </svg>`
+      },
+      {
+        cap: "Kutub berbeda (U–S) tarik-menarik · Kutub senama (U–U) tolak-menolak",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="340" height="172" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <g class="wan-m-pulse">
+            <rect x="34" y="72" width="54" height="48" rx="6" fill="#dc2626"/><text x="61" y="102" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">U</text>
+            <rect x="88" y="72" width="54" height="48" rx="6" fill="#0e3f82"/><text x="115" y="102" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">S</text>
+            <rect x="218" y="72" width="54" height="48" rx="6" fill="#dc2626"/><text x="245" y="102" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">U</text>
+            <rect x="272" y="72" width="54" height="48" rx="6" fill="#0e3f82"/><text x="299" y="102" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">S</text>
+          </g>
+          <path d="M148 96 H212" stroke="#059669" stroke-width="5" stroke-dasharray="6 5" class="wan-m-flow"/>
+          <text x="180" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">S ↔ U : Tarik-Menarik!</text>
+        </svg>`
+      },
+      {
+        cap: "Pegas bersifat elastis (sementara) · Plastisin bersifat plastis (permanen)",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="162" height="172" rx="14" fill="#ecfeff" stroke="#22d3ee"/>
+          <text x="91" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#0e7490">PEGAS (ELASTIS)</text>
+          <path d="M36 96 L52 72 L68 120 L84 72 L100 120 L116 72 L132 120 L146 96" fill="none" stroke="#0e3f82" stroke-width="4.5" stroke-linejoin="round" class="wan-m-drift"/>
+          <text x="91" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490">Kembali Semula</text>
+          <rect x="188" y="14" width="162" height="172" rx="14" fill="#fffbeb" stroke="#fcd34d"/>
+          <text x="269" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">PLASTISIN</text>
+          <ellipse cx="269" cy="108" rx="48" ry="22" fill="#0d9488" class="wan-m-pulse"/>
+          <text x="269" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Berubah Permanen</text>
+        </svg>`
+      },
+      {
+        cap: "Gravitasi menarik semua benda: di ruang hampa jatuh bersamaan!",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="340" height="172" rx="14" fill="#0f172a"/>
+          <rect x="44" y="28" width="272" height="142" rx="12" fill="rgba(56,189,248,0.1)" stroke="#7dd3fc" stroke-width="2"/>
+          <g class="wan-m-float">
+            <circle cx="110" cy="88" r="14" fill="#94a3b8" stroke="#fff" stroke-width="1.8"/>
+            <rect x="166" y="78" width="28" height="20" rx="3" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+            <ellipse cx="250" cy="88" rx="18" ry="7" fill="#fde047"/>
+          </g>
+          <text x="180" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#bae6fd">Ruang Hampa: Jatuh Bersamaan!</text>
         </svg>`
       }
     ]
