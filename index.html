@@ -2188,12 +2188,7 @@
       const icoExp = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>`;
       const icoExt = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>`;
       const isFs = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-      const syncPortalFs = () => {
-        const active = isFs();
-        btnPortalFs.innerHTML = active ? icoExt : icoExp;
-        btnPortalFs.title = active ? "Keluar Layar Penuh" : "Layar Penuh";
-      };
-      btnPortalFs.addEventListener("click", () => {
+      const togglePortalFs = () => {
         const el = document.documentElement;
         if (!isFs()) {
           const req = el.requestFullscreen || el.webkitRequestFullscreen;
@@ -2202,27 +2197,64 @@
           const ex = document.exitFullscreen || document.webkitExitFullscreen;
           if (ex) { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); }
         }
-      });
-      document.addEventListener("fullscreenchange", syncPortalFs);
-      document.addEventListener("webkitfullscreenchange", syncPortalFs);
+      };
 
       // Shell iframe agar mode Fullscreen tidak putus saat membuka simulasi lalu kembali ke Portal
       const fsShell = document.getElementById("wan-fs-shell");
       const fsFrame = document.getElementById("wan-fs-frame");
+      const fsLoading = document.getElementById("wan-fs-loading");
       let shellOpen = false;
+      let pushedShellHistory = false;
       const portalRootUrl = new URL("./", window.location.href);
 
       const normalizePath = (p) => p.replace(/index\.html$/i, "").replace(/\/+$/, "") || "/";
       const portalPath = normalizePath(portalRootUrl.pathname);
 
+      const syncFrameFsBtn = () => {
+        if (!shellOpen || !fsFrame) return;
+        try {
+          const doc = fsFrame.contentDocument;
+          if (!doc) return;
+          const btn = doc.getElementById("btn-fullscreen");
+          if (!btn) return;
+          const active = isFs();
+          btn.title = active ? "Keluar Layar Penuh" : "Layar Penuh";
+          btn.setAttribute("aria-pressed", String(active));
+          if (btn.querySelector("svg")) {
+            btn.innerHTML = active ? icoExt : icoExp;
+          }
+        } catch (_) {}
+      };
+
+      const syncPortalFs = () => {
+        const active = isFs();
+        btnPortalFs.innerHTML = active ? icoExt : icoExp;
+        btnPortalFs.title = active ? "Keluar Layar Penuh" : "Layar Penuh";
+        syncFrameFsBtn();
+      };
+
+      btnPortalFs.addEventListener("click", togglePortalFs);
+      document.addEventListener("fullscreenchange", syncPortalFs);
+      document.addEventListener("webkitfullscreenchange", syncPortalFs);
+
+      const setShellLoading = (on) => {
+        if (!fsLoading) return;
+        fsLoading.classList.toggle("opacity-0", !on);
+        fsLoading.classList.toggle("hidden", !on);
+      };
+
       const closeFsShell = (fromPopState = false) => {
         if (!shellOpen || !fsShell || !fsFrame) return;
         shellOpen = false;
         fsShell.classList.add("hidden");
+        setShellLoading(false);
         fsFrame.src = "about:blank";
         document.body.style.overflow = "";
-        if (!fromPopState && window.history.state && window.history.state.wanFsShell) {
-          window.history.back();
+        if (!fromPopState && pushedShellHistory) {
+          pushedShellHistory = false;
+          try { window.history.back(); } catch (_) {}
+        } else {
+          pushedShellHistory = false;
         }
       };
 
@@ -2230,11 +2262,49 @@
         if (!fsShell || !fsFrame) return false;
         closeDetailModal();
         shellOpen = true;
+        setShellLoading(true);
         fsFrame.src = url;
         fsShell.classList.remove("hidden");
         document.body.style.overflow = "hidden";
-        try { window.history.pushState({ wanFsShell: true }, "", window.location.href); } catch (_) {}
+        try {
+          window.history.pushState({ wanFsShell: true }, "", window.location.href);
+          pushedShellHistory = true;
+        } catch (_) {
+          pushedShellHistory = false;
+        }
         return true;
+      };
+
+      const wireFrameHandlers = () => {
+        try {
+          const doc = fsFrame.contentDocument;
+          if (!doc) return;
+          // Bug #1 fix: Cegat klik "← Portal" langsung di dalam iframe (0 ms, tanpa kedipan reload/boot splash)
+          doc.addEventListener("click", (e) => {
+            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const link = e.target.closest("a[href]");
+            if (link && link.target !== "_blank") {
+              try {
+                const targetUrl = new URL(link.getAttribute("href"), fsFrame.contentWindow.location.href);
+                if (targetUrl.origin === window.location.origin && normalizePath(targetUrl.pathname) === portalPath) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  closeFsShell();
+                  return;
+                }
+              } catch (_) {}
+            }
+            // Bug #2 fix: Hindari nested fullscreen di dalam iframe; arahkan ke toggle fullscreen induk
+            const fsBtn = e.target.closest("#btn-fullscreen");
+            if (fsBtn) {
+              e.preventDefault();
+              e.stopPropagation();
+              togglePortalFs();
+            }
+          }, true);
+
+          syncFrameFsBtn();
+        } catch (_) {}
       };
 
       if (fsFrame) {
@@ -2245,8 +2315,13 @@
             if (!loc || loc.href === "about:blank") return;
             if (loc.origin === window.location.origin && normalizePath(loc.pathname) === portalPath) {
               closeFsShell();
+              return;
             }
-          } catch (_) {}
+            setShellLoading(false);
+            wireFrameHandlers();
+          } catch (_) {
+            setShellLoading(false);
+          }
         });
       }
 
@@ -2321,7 +2396,11 @@
   </script>
   <!-- Fullscreen-Persistent Module Shell (aktif otomatis saat membuka modul dalam mode Layar Penuh) -->
   <div id="wan-fs-shell" class="hidden fixed inset-0 z-[120] bg-white">
-    <iframe id="wan-fs-frame" title="Simulasi Media Ajar Digital" class="w-full h-full border-0 bg-white block" allow="fullscreen; autoplay"></iframe>
+    <div id="wan-fs-loading" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#F8FAFC] text-[#0E3F82] transition-opacity duration-200 pointer-events-none">
+      <div class="w-9 h-9 rounded-full border-[3px] border-[#BFDBFE] border-t-[#0E3F82] animate-spin"></div>
+      <div class="text-xs font-bold tracking-wide">Memuat simulasi…</div>
+    </div>
+    <iframe id="wan-fs-frame" title="Simulasi Media Ajar Digital" class="relative z-0 w-full h-full border-0 bg-white block" allow="fullscreen; autoplay"></iframe>
   </div>
 </body>
 </html>
