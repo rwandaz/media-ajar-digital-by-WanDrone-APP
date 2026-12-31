@@ -492,7 +492,8 @@
       // Interpolate dancers during choreography playback
       let renderDancers = formations[activeForm].dancers;
       if (playing) {
-        const elapsed = (ts - playStart);
+        if (!playStart) playStart = ts;
+        const elapsed = Math.max(0, ts - playStart);
         const totalBeats = 8 * 2;
         const curBeatFloat = (elapsed / beatMs) % totalBeats;
         const bInt = Math.floor(curBeatFloat) + 1;
@@ -512,7 +513,6 @@
           x: d.x + (toF[i].x - d.x) * ease,
           y: d.y + (toF[i].y - d.y) * ease,
         }));
-        activeForm = seg;
       }
 
       ctx.save();
@@ -659,7 +659,7 @@
       playing = !playing;
       const lbl = document.getElementById("play-label");
       if (playing) {
-        playStart = performance.now(); lastBeat = 0; lbl.textContent = "Hentikan"; SFX.gong();
+        playStart = 0; lastBeat = 0; lbl.textContent = "Hentikan"; SFX.gong();
       } else {
         lbl.textContent = "Putar Koreografi"; document.getElementById("beat-badge").textContent = "Hitungan: 1 / 8"; SFX.click(); syncUI();
       }

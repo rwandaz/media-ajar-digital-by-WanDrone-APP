@@ -834,7 +834,7 @@
           setFeedback(`Mantap! Robot mencapai finis dengan ${collectedStars}/${totalStars} bintang dalam ${stepCount} langkah.`, "ok");
         }
       } else if (onFinish && collectedStars < totalStars) {
-        SFX.warn ? SFX.warn() : SFX.err();
+        SFX.err();
         elStatus.textContent = "Bintang Belum Lengkap";
         setFeedback(`Robot sudah di finis, tetapi masih ada ${totalStars - collectedStars} bintang yang belum diambil.`, "warn");
       } else {
