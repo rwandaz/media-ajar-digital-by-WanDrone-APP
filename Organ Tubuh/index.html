@@ -194,106 +194,136 @@
         <div class="p-2.5 sm:p-4 bg-gradient-to-b from-sky-50/35 via-white to-slate-50/60 flex justify-center">
           <svg id="svgNapas" viewBox="0 0 460 540" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[70dvh] select-none" aria-label="Diagram interaktif 2D sistem pernapasan">
             <defs>
-              <linearGradient id="gLungClean" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FDA4AF"/>
-                <stop offset="52%" stop-color="#F43F5E"/>
+              <linearGradient id="gSkinBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F8FAFC"/>
+                <stop offset="100%" stop-color="#EFF6FF"/>
+              </linearGradient>
+              <radialGradient id="gLungClean" cx="42%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FFE4E6"/>
+                <stop offset="45%" stop-color="#FB7185"/>
                 <stop offset="100%" stop-color="#BE123C"/>
-              </linearGradient>
-              <linearGradient id="gLungSmoke" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#94A3B8"/>
-                <stop offset="52%" stop-color="#64748B"/>
+              </radialGradient>
+              <radialGradient id="gLungSmoke" cx="42%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#CBD5E1"/>
+                <stop offset="50%" stop-color="#64748B"/>
                 <stop offset="100%" stop-color="#334155"/>
-              </linearGradient>
+              </radialGradient>
               <linearGradient id="gDia" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#EA580C"/>
-                <stop offset="100%" stop-color="#9A3412"/>
+                <stop offset="0%" stop-color="#F97316"/>
+                <stop offset="55%" stop-color="#C2410C"/>
+                <stop offset="100%" stop-color="#7C2D12"/>
               </linearGradient>
+              <linearGradient id="gTrachWall" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#F43F5E"/>
+                <stop offset="50%" stop-color="#FECDD3"/>
+                <stop offset="100%" stop-color="#E11D48"/>
+              </linearGradient>
+              <filter id="softDrop" x="-12%" y="-12%" width="124%" height="128%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.14"/>
+              </filter>
             </defs>
 
-            <!-- Siluet kepala & rongga dada anatomis -->
-            <path d="M174 28 C174 10 266 10 266 28 L266 84 C266 112 246 124 242 140 L242 158 C326 174 374 234 374 344 L374 468 C374 484 362 496 346 496 L94 496 C78 496 66 484 66 468 L66 344 C66 234 114 174 198 158 L198 140 C194 124 174 112 174 84 Z" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="2.2"/>
-
-            <!-- 1. Hidung & Faring -->
-            <g class="organ-hit" data-organ="hidung">
-              <path d="M196 42 Q220 30 244 42 L244 82 Q244 96 230 98 L230 120 L210 120 L210 98 Q196 96 196 82 Z" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
-              <path d="M210 66 Q216 54 220 66 Q224 54 230 66" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="214" cy="76" r="2.6" fill="#92400E"/><circle cx="226" cy="76" r="2.6" fill="#92400E"/>
-              <circle cx="176" cy="60" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
-              <text x="176" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+            <!-- Siluet kepala, bahu & rongga dada (proporsi konsisten dgn Pencernaan) -->
+            <path d="M178 24 C178 8 262 8 262 24 L262 82 C262 110 246 122 242 138 L242 154 C324 166 368 206 368 286 L368 474 C368 492 354 504 336 504 L104 504 C86 504 72 492 72 474 L72 286 C72 206 116 166 198 154 L198 138 C194 122 178 110 178 82 Z" fill="url(#gSkinBody)" stroke="#CBD5E1" stroke-width="2"/>
+            <!-- Lengkungan tulang rusuk tipis (konteks anatomis) -->
+            <g fill="none" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" opacity="0.45">
+              <path d="M108 246 Q220 226 332 246"/>
+              <path d="M98 292 Q220 272 342 292"/>
+              <path d="M94 338 Q220 320 346 338"/>
+              <path d="M96 382 Q220 368 344 382"/>
             </g>
 
-            <!-- 2. Trakea bercincin + Bronkus -->
-            <g class="organ-hit" data-organ="trakea">
-              <rect x="206" y="114" width="28" height="106" rx="10" fill="#FECDD3" stroke="#9F1239" stroke-width="2"/>
-              <g stroke="#F8FAFC" stroke-width="4" stroke-linecap="round">
-                <line x1="208" y1="128" x2="232" y2="128"/><line x1="208" y1="142" x2="232" y2="142"/>
-                <line x1="208" y1="156" x2="232" y2="156"/><line x1="208" y1="170" x2="232" y2="170"/>
-                <line x1="208" y1="184" x2="232" y2="184"/><line x1="208" y1="198" x2="232" y2="198"/>
+            <!-- 1. Hidung & Rongga Faring -->
+            <g class="organ-hit" data-organ="hidung" filter="url(#softDrop)">
+              <path d="M196 42 C196 28 244 28 244 42 L244 76 C244 92 232 98 228 102 L228 122 L212 122 L212 102 C208 98 196 92 196 76 Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.8"/>
+              <path d="M206 46 Q220 38 234 46" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+              <ellipse cx="213" cy="75" rx="4.2" ry="3.2" fill="#92400E"/>
+              <ellipse cx="227" cy="75" rx="4.2" ry="3.2" fill="#92400E"/>
+              <circle cx="174" cy="58" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
+              <text x="174" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+            </g>
+
+            <!-- 2. Laring, Trakea bercincin C & Bronkus asimetris -->
+            <g class="organ-hit" data-organ="trakea" filter="url(#softDrop)">
+              <path d="M203 114 Q220 106 237 114 L234 134 Q220 140 206 134 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+              <rect x="208" y="128" width="24" height="92" rx="9" fill="url(#gTrachWall)" stroke="#9F1239" stroke-width="1.8"/>
+              <g stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" opacity="0.92">
+                <line x1="210" y1="142" x2="230" y2="142"/><line x1="210" y1="155" x2="230" y2="155"/>
+                <line x1="210" y1="168" x2="230" y2="168"/><line x1="210" y1="181" x2="230" y2="181"/>
+                <line x1="210" y1="194" x2="230" y2="194"/><line x1="210" y1="207" x2="230" y2="207"/>
               </g>
-              <path d="M216 216 Q178 240 144 274" fill="none" stroke="#9F1239" stroke-width="11" stroke-linecap="round"/>
-              <path d="M224 216 Q262 234 298 262" fill="none" stroke="#9F1239" stroke-width="9.5" stroke-linecap="round"/>
-              <path d="M216 216 Q178 240 144 274" fill="none" stroke="#FFE4E6" stroke-width="5" stroke-linecap="round"/>
-              <path d="M224 216 Q262 234 298 262" fill="none" stroke="#FFE4E6" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="262" cy="148" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
-              <text x="262" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
+              <!-- Bronkus kanan lebih lebar & curam; kiri lebih sempit & mendatar -->
+              <path d="M216 216 Q178 242 146 278" fill="none" stroke="#9F1239" stroke-width="11.5" stroke-linecap="round"/>
+              <path d="M224 216 Q262 232 296 260" fill="none" stroke="#9F1239" stroke-width="9.5" stroke-linecap="round"/>
+              <path d="M216 216 Q178 242 146 278" fill="none" stroke="#FFE4E6" stroke-width="5.2" stroke-linecap="round"/>
+              <path d="M224 216 Q262 232 296 260" fill="none" stroke="#FFE4E6" stroke-width="4.2" stroke-linecap="round"/>
+              <circle cx="262" cy="154" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
+              <text x="262" y="158" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
             </g>
 
             <!-- 3. Paru-Paru (Kanan 3 Lobus kiri layar | Kiri 2 Lobus + cardiac notch kanan layar) -->
-            <g id="lungsGroup" class="organ-hit" data-organ="paru">
+            <g id="lungsGroup" class="organ-hit" data-organ="paru" filter="url(#softDrop)">
               <g id="lungRightPivot">
-                <path id="lungRightPath" d="M196 206 C144 202 98 244 82 316 C70 368 78 408 102 414 C138 422 174 404 196 396 C202 332 202 260 196 206 Z" fill="url(#gLungClean)" stroke="#881337" stroke-width="2.6"/>
-                <!-- Fisura Horizontal & Oblik (3 lobus!) -->
-                <path d="M90 304 Q142 296 196 304" stroke="#881337" stroke-width="2" fill="none" opacity="0.68"/>
-                <path d="M94 374 Q144 342 196 312" stroke="#881337" stroke-width="2" fill="none" opacity="0.68"/>
-                <path d="M148 266 Q128 298 114 346 M148 266 Q158 314 156 370" stroke="#FFE4E6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.58"/>
-                <text x="142" y="286" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFF1F2">Lobus Atas</text>
+                <path id="lungRightPath" d="M196 206 C152 198 106 238 88 308 C74 362 80 404 104 412 C136 422 172 402 196 394 C204 334 202 260 196 206 Z" fill="url(#gLungClean)" stroke="#881337" stroke-width="2.2"/>
+                <path d="M114 274 Q124 242 152 222" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.28"/>
+                <!-- Pohon bronkiolus halus di dalam paru kanan -->
+                <g stroke="#FFE4E6" stroke-linecap="round" fill="none" opacity="0.52">
+                  <path d="M168 258 Q144 282 124 316" stroke-width="3.2"/>
+                  <path d="M148 286 Q160 326 158 368" stroke-width="2.8"/>
+                  <path d="M132 308 Q112 342 108 372" stroke-width="2.2"/>
+                </g>
+                <!-- Fisura Horizontal & Oblik -->
+                <path d="M90 302 Q144 294 198 302" stroke="#881337" stroke-width="1.8" fill="none" opacity="0.65"/>
+                <path d="M96 374 Q146 340 198 310" stroke="#881337" stroke-width="1.8" fill="none" opacity="0.65"/>
+                <text x="142" y="282" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFF1F2">Atas</text>
                 <text x="150" y="330" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFF1F2">Tengah</text>
                 <text x="136" y="388" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFF1F2">Bawah</text>
               </g>
               <g id="lungLeftPivot">
-                <path id="lungLeftPath" d="M244 204 C294 200 340 246 356 320 C368 372 358 412 332 420 C298 428 264 410 250 398 C264 374 274 354 264 328 C250 302 244 252 244 204 Z" fill="url(#gLungClean)" stroke="#881337" stroke-width="2.6"/>
-                <!-- Fisura Oblik (2 lobus + cardiac notch!) -->
-                <path d="M260 338 Q308 308 352 292" stroke="#881337" stroke-width="2" fill="none" opacity="0.68"/>
-                <path d="M292 264 Q314 298 328 344 M292 264 Q284 304 288 356" stroke="#FFE4E6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.58"/>
-                <text x="304" y="286" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFF1F2">Atas</text>
+                <path id="lungLeftPath" d="M244 204 C286 196 334 240 352 312 C364 366 356 408 330 416 C298 426 264 408 250 396 C264 372 276 352 266 324 C252 298 244 250 244 204 Z" fill="url(#gLungClean)" stroke="#881337" stroke-width="2.2"/>
+                <path d="M326 270 Q314 238 286 220" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.28"/>
+                <g stroke="#FFE4E6" stroke-linecap="round" fill="none" opacity="0.52">
+                  <path d="M276 254 Q304 282 324 316" stroke-width="3.2"/>
+                  <path d="M294 284 Q288 326 294 368" stroke-width="2.6"/>
+                  <path d="M312 308 Q330 342 334 372" stroke-width="2.2"/>
+                </g>
+                <path d="M262 334 Q310 306 350 290" stroke="#881337" stroke-width="1.8" fill="none" opacity="0.65"/>
+                <text x="304" y="282" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFF1F2">Atas</text>
                 <text x="312" y="378" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFF1F2">Bawah</text>
               </g>
               <circle cx="96" cy="236" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
               <text x="96" y="240" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
             </g>
 
-            <!-- 4. Zoom Alveolus (terhubung langsung ke bronkiolus!) -->
-            <line x1="330" y1="332" x2="366" y2="210" stroke="#0284C7" stroke-width="2.2" stroke-dasharray="4 4"/>
-            <g class="organ-hit" data-organ="alveolus" transform="translate(388, 134)">
-              <rect x="-62" y="-76" width="124" height="152" rx="16" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.4"/>
-              <text x="0" y="-56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0E3F82">Zoom Alveolus</text>
-              <path d="M0 -42 V-18" stroke="#94A3B8" stroke-width="7" stroke-linecap="round"/>
+            <!-- 4. Zoom Alveolus + Kapiler O2/CO2 -->
+            <line x1="330" y1="328" x2="364" y2="206" stroke="#0284C7" stroke-width="2" stroke-dasharray="4 4"/>
+            <g class="organ-hit" data-organ="alveolus" transform="translate(388, 134)" filter="url(#softDrop)">
+              <rect x="-60" y="-74" width="120" height="148" rx="18" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
+              <text x="0" y="-54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0E3F82">Zoom Alveolus</text>
+              <path d="M0 -42 V-18" stroke="#94A3B8" stroke-width="7.5" stroke-linecap="round"/>
               <g id="alveoliCluster">
-                <circle cx="-20" cy="-6" r="15" fill="#FECDD3" stroke="#E11D48" stroke-width="2"/>
-                <circle cx="20" cy="-6" r="15" fill="#FECDD3" stroke="#E11D48" stroke-width="2"/>
-                <circle cx="-14" cy="18" r="14" fill="#FECDD3" stroke="#E11D48" stroke-width="2"/>
-                <circle cx="14" cy="18" r="14" fill="#FECDD3" stroke="#E11D48" stroke-width="2"/>
-                <circle cx="0" cy="4" r="16" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+                <circle cx="-19" cy="-6" r="14.5" fill="url(#gLungClean)" stroke="#9F1239" stroke-width="1.5" opacity="0.88"/>
+                <circle cx="19" cy="-6" r="14.5" fill="url(#gLungClean)" stroke="#9F1239" stroke-width="1.5" opacity="0.88"/>
+                <circle cx="-13" cy="17" r="13.5" fill="url(#gLungClean)" stroke="#9F1239" stroke-width="1.5" opacity="0.88"/>
+                <circle cx="13" cy="17" r="13.5" fill="url(#gLungClean)" stroke="#9F1239" stroke-width="1.5" opacity="0.88"/>
+                <circle cx="0" cy="4" r="15.5" fill="#FECDD3" stroke="#E11D48" stroke-width="1.6"/>
               </g>
-              <!-- Kapiler penukar O2 / CO2 -->
-              <path d="M-40 38 Q0 52 40 38" fill="none" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
-              <text x="0" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#0369A1">O₂ ↔ CO₂</text>
-              <circle cx="48" cy="-62" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
-              <text x="48" y="-58" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
+              <path d="M-40 36 Q-14 50 0 42 Q14 50 40 36" fill="none" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+              <path d="M-40 42 Q0 58 40 42" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+              <text x="0" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#0369A1">O₂ masuk · CO₂ keluar</text>
+              <circle cx="48" cy="-60" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
+              <text x="48" y="-56" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
             </g>
 
-            <!-- Partikel O2 / CO2 / Asap -->
             <g id="airParticles"></g>
-
-            <!-- Panah arah napas -->
             <path d="M220 82 V134" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
             <polygon id="breathArrowHead" points="220,142 211,126 229,126" fill="#0284C7"/>
 
-            <!-- 5. Diafragma kubah ganda terkunci di rusuk bawah + tendon putih tengah -->
-            <g class="organ-hit" data-organ="diafragma">
-              <path id="diaphragmPath" d="M84 432 Q152 394 220 422 Q288 402 356 432 L356 448 Q288 420 220 438 Q152 414 84 448 Z" fill="url(#gDia)" stroke="#7C2D12" stroke-width="2"/>
-              <ellipse id="diaphragmTendon" cx="220" cy="422" rx="34" ry="7" fill="#E2E8F0" opacity="0.9"/>
-              <text id="diaphragmLabel" x="220" y="476" text-anchor="middle" font-size="11" font-weight="800" fill="#9A3412">Diafragma (melengkung naik)</text>
+            <!-- 5. Diafragma kubah ganda halus + tendon tengah putih -->
+            <g class="organ-hit" data-organ="diafragma" filter="url(#softDrop)">
+              <path id="diaphragmPath" d="M84 432 Q152 394 220 422 Q288 402 356 432 L356 448 Q288 420 220 438 Q152 414 84 448 Z" fill="url(#gDia)" stroke="#7C2D12" stroke-width="1.8"/>
+              <ellipse id="diaphragmTendon" cx="220" cy="422" rx="36" ry="7.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+              <text id="diaphragmLabel" x="220" y="478" text-anchor="middle" font-size="11" font-weight="800" fill="#9A3412">Diafragma (melengkung naik)</text>
               <circle cx="72" cy="442" r="11" fill="#C2410C" stroke="#fff" stroke-width="2"/>
               <text x="72" y="446" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
             </g>
@@ -364,69 +394,78 @@
         <div class="p-2.5 sm:p-4 bg-gradient-to-b from-amber-50/35 via-white to-slate-50/60 flex justify-center">
           <svg id="svgCerna" viewBox="0 0 460 540" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[70dvh] select-none" aria-label="Diagram interaktif 2D sistem pencernaan">
             <defs>
-              <linearGradient id="gStom" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#EA580C"/></linearGradient>
-              <linearGradient id="gSmall" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#D97706"/></linearGradient>
-              <linearGradient id="gLarge" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6EE7B7"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+              <radialGradient id="gLiver" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#B91C1C"/><stop offset="65%" stop-color="#7F1D1D"/><stop offset="100%" stop-color="#450A0A"/></radialGradient>
+              <radialGradient id="gStom" cx="38%" cy="32%" r="70%"><stop offset="0%" stop-color="#FED7AA"/><stop offset="50%" stop-color="#F97316"/><stop offset="100%" stop-color="#C2410C"/></radialGradient>
+              <linearGradient id="gSmall" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDE68A"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/></linearGradient>
+              <linearGradient id="gLarge" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34D399"/><stop offset="60%" stop-color="#059669"/><stop offset="100%" stop-color="#065F46"/></linearGradient>
+              <linearGradient id="gBodyCerna" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="100%" stop-color="#F8FAFC"/></linearGradient>
+              <filter id="softDropCerna" x="-12%" y="-12%" width="124%" height="128%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.14"/></filter>
             </defs>
 
-            <!-- Siluet kepala & perut -->
-            <path d="M174 28 C174 10 286 10 286 28 L286 84 C286 112 268 124 262 140 L262 156 C334 170 364 216 364 294 L364 474 C364 492 350 504 332 504 L128 504 C110 504 96 492 96 474 L96 294 C96 216 126 170 198 156 L198 140 C192 124 174 112 174 84 Z" fill="#FFFBEB" stroke="#CBD5E1" stroke-width="2.2"/>
+            <!-- Siluet kepala, bahu & perut (rasio identik dgn Pernapasan!) -->
+            <path d="M188 24 C188 8 272 8 272 24 L272 82 C272 110 256 122 252 138 L252 154 C334 166 378 206 378 286 L378 474 C378 492 364 504 346 504 L114 504 C96 504 82 492 82 474 L82 286 C82 206 126 166 208 154 L208 138 C204 122 188 110 188 82 Z" fill="url(#gBodyCerna)" stroke="#CBD5E1" stroke-width="2"/>
 
-            <!-- Jalur bolus anatomis (Mulut -> Kerongkongan -> Lambung -> Usus Halus -> Usus Besar -> Anus) -->
             <path id="digestPath" d="M230 62 L230 162 Q230 192 266 202 Q304 218 286 260 Q268 286 226 280 Q180 296 228 318 Q282 332 230 352 Q180 370 232 388 Q186 406 146 398 L146 288 Q146 268 230 268 Q314 268 314 292 L314 402 Q314 434 230 438 L230 486" fill="none" stroke="none"/>
 
             <g id="digestOrgansGroup">
-              <!-- Hati & Empedu (organ penunjang) -->
-              <path d="M118 214 Q172 184 226 206 Q216 238 176 248 Q138 258 116 238 Z" fill="#7F1D1D" stroke="#450A0A" stroke-width="2"/>
-              <ellipse cx="148" cy="254" rx="11" ry="14" fill="#16A34A" stroke="#14532D" stroke-width="1.6"/>
-              <text x="168" y="228" text-anchor="middle" font-size="10" font-weight="800" fill="#FEE2E2">Hati</text>
-              <text x="114" y="266" text-anchor="end" font-size="9" font-weight="700" fill="#15803D">Empedu</text>
+              <!-- Hati 2 lobus mengilap + kantong empedu hijau -->
+              <g filter="url(#softDropCerna)">
+                <path d="M116 212 C142 186 196 184 232 202 C226 228 188 248 152 254 C122 258 106 238 116 212 Z" fill="url(#gLiver)" stroke="#450A0A" stroke-width="1.8"/>
+                <path d="M132 214 Q168 196 206 206" fill="none" stroke="#FCA5A5" stroke-width="3.5" stroke-linecap="round" opacity="0.32"/>
+                <ellipse cx="148" cy="256" rx="10.5" ry="13.5" fill="#16A34A" stroke="#14532D" stroke-width="1.5"/>
+                <text x="166" y="226" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FEE2E2">Hati</text>
+                <text x="114" y="268" text-anchor="end" font-size="8.5" font-weight="700" fill="#15803D">Empedu</text>
+              </g>
 
               <!-- 1. Mulut -->
-              <g class="organ-hit" data-organ="mulut">
-                <ellipse cx="230" cy="62" rx="40" ry="20" fill="#FDA4AF" stroke="#BE123C" stroke-width="2.4"/>
-                <path d="M204 58 H256" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-                <path d="M210 68 Q230 78 250 68" fill="none" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/>
+              <g class="organ-hit" data-organ="mulut" filter="url(#softDropCerna)">
+                <ellipse cx="230" cy="62" rx="38" ry="18.5" fill="#FB7185" stroke="#BE123C" stroke-width="2"/>
+                <path d="M206 58 H254" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M212 68 Q230 78 248 68" fill="none" stroke="#9F1239" stroke-width="3.8" stroke-linecap="round"/>
                 <circle cx="170" cy="62" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
                 <text x="170" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
               </g>
 
               <!-- 2. Kerongkongan -->
-              <g class="organ-hit" data-organ="kerongkongan">
-                <rect x="218" y="82" width="24" height="114" rx="10" fill="#FCA5A5" stroke="#B91C1C" stroke-width="2.2"/>
+              <g class="organ-hit" data-organ="kerongkongan" filter="url(#softDropCerna)">
+                <rect x="219" y="80" width="22" height="114" rx="10" fill="#FCA5A5" stroke="#B91C1C" stroke-width="1.8"/>
+                <line x1="226" y1="88" x2="226" y2="184" stroke="#FFFFFF" stroke-width="2.5" opacity="0.35" stroke-linecap="round"/>
                 <circle cx="272" cy="138" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
                 <text x="272" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
               </g>
 
-              <!-- 3. Lambung (bentuk J) -->
-              <g class="organ-hit" data-organ="lambung" id="stomachGroup">
-                <path d="M226 190 Q282 182 308 224 Q326 268 282 288 Q236 300 218 264 Q210 226 226 190 Z" fill="url(#gStom)" stroke="#9A3412" stroke-width="2.6"/>
-                <path d="M238 242 Q264 232 286 248 Q278 272 246 270 Z" fill="#FEF08A" opacity="0.52"/>
-                <circle cx="330" cy="236" r="11" fill="#EA580C" stroke="#fff" stroke-width="2"/>
-                <text x="330" y="240" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+              <!-- 3. Lambung huruf J mengilap -->
+              <g class="organ-hit" data-organ="lambung" id="stomachGroup" filter="url(#softDropCerna)">
+                <path d="M226 190 C272 178 308 212 312 248 C316 282 280 296 244 288 C216 282 208 232 226 190 Z" fill="url(#gStom)" stroke="#9A3412" stroke-width="2.2"/>
+                <path d="M242 206 Q278 202 294 232" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.34"/>
+                <path d="M240 246 Q266 238 286 252 Q276 274 246 272 Z" fill="#FEF08A" opacity="0.45"/>
+                <circle cx="332" cy="236" r="11" fill="#EA580C" stroke="#fff" stroke-width="2"/>
+                <text x="332" y="240" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
               </g>
 
-              <!-- 5. Usus Besar (Sekum + Usus Buntu -> Kolon -> Rektum) -->
-              <g class="organ-hit" data-organ="ususBesar">
+              <!-- 5. Usus Besar bersegmen (haustra) + sekum & usus buntu -->
+              <g class="organ-hit" data-organ="ususBesar" filter="url(#softDropCerna)">
                 <path d="M144 402 L144 292 Q144 268 170 268 L292 268 Q318 268 318 294 L318 398 Q318 432 282 436 L230 438 L230 486" fill="none" stroke="url(#gLarge)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M144 410 Q152 438 168 442" fill="none" stroke="#059669" stroke-width="8" stroke-linecap="round"/>
+                <!-- Aksen haustra segmen kolon -->
+                <path d="M144 402 L144 292 Q144 268 170 268 L292 268 Q318 268 318 294 L318 398 Q318 432 282 436 L230 438 L230 486" fill="none" stroke="#A7F3D0" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 18" opacity="0.28"/>
+                <path d="M144 410 Q152 438 168 442" fill="none" stroke="#059669" stroke-width="7.5" stroke-linecap="round"/>
                 <text x="174" y="458" font-size="8.5" font-weight="800" fill="#065F46">Usus Buntu</text>
-                <circle cx="336" cy="390" r="11" fill="#059669" stroke="#fff" stroke-width="2"/>
-                <text x="336" y="394" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
+                <circle cx="338" cy="390" r="11" fill="#059669" stroke="#fff" stroke-width="2"/>
+                <text x="338" y="394" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
               </g>
 
-              <!-- 4. Usus Halus -->
-              <g class="organ-hit" data-organ="ususHalus">
-                <path d="M180 302 Q230 290 280 306 Q292 320 270 330 Q228 340 184 334 Q170 346 190 356 Q236 364 278 360 Q292 374 268 384 Q224 394 184 386" fill="none" stroke="url(#gSmall)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="118" cy="346" r="11" fill="#D97706" stroke="#fff" stroke-width="2"/>
-                <text x="118" y="350" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
+              <!-- 4. Usus Halus berkelok halus -->
+              <g class="organ-hit" data-organ="ususHalus" filter="url(#softDropCerna)">
+                <path d="M180 302 Q230 290 280 306 Q292 320 270 330 Q228 340 184 334 Q170 346 190 356 Q236 364 278 360 Q292 374 268 384 Q224 394 184 386" fill="none" stroke="url(#gSmall)" stroke-width="18.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M180 302 Q230 290 280 306 Q292 320 270 330 Q228 340 184 334 Q170 346 190 356 Q236 364 278 360 Q292 374 268 384 Q224 394 184 386" fill="none" stroke="#FEF3C7" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                <circle cx="116" cy="346" r="11" fill="#D97706" stroke="#fff" stroke-width="2"/>
+                <text x="116" y="350" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
               </g>
             </g>
 
-            <!-- Kilau penyerapan sari makanan & bolus bergerak -->
             <g id="nutrientSparkles"></g>
             <g id="bolusGroup" transform="translate(230, 62)">
-              <circle r="16" fill="#84CC16" fill-opacity="0.25"/>
+              <circle r="16" fill="#84CC16" fill-opacity="0.28"/>
               <circle id="bolusOuter" r="10.5" fill="#84CC16" stroke="#FFFFFF" stroke-width="2.5"/>
             </g>
             <text x="230" y="520" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">Anus (pengeluaran sisa pencernaan)</text>
@@ -486,6 +525,8 @@
           <svg id="svgDarah" viewBox="0 0 460 520" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[66dvh] select-none" aria-label="Diagram interaktif 2D peredaran darah ganda">
             <defs>
               <linearGradient id="gHeart" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#BE123C"/></linearGradient>
+              <radialGradient id="gLungDarah" cx="42%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFE4E6"/><stop offset="45%" stop-color="#FB7185"/><stop offset="100%" stop-color="#BE123C"/></radialGradient>
+              <filter id="softDropDarah" x="-12%" y="-12%" width="124%" height="128%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.14"/></filter>
             </defs>
 
             <!-- Jalur Sirkulasi Ganda ANATOMIS -->
@@ -500,26 +541,27 @@
 
             <g id="bloodParticles"></g>
 
-            <!-- 1. Paru-Paru (asimetris, atas) -->
-            <g class="organ-hit" data-organ="darahParu">
-              <path d="M214 52 C176 48 148 76 146 116 C146 138 172 142 214 134 Z" fill="#FDA4AF" stroke="#BE123C" stroke-width="2"/>
-              <path d="M246 52 C284 48 312 76 314 116 C314 138 288 142 246 134 Z" fill="#FDA4AF" stroke="#BE123C" stroke-width="2"/>
+            <!-- 1. Paru-Paru (asimetris 3/2 lobus, atas) -->
+            <g class="organ-hit" data-organ="darahParu" filter="url(#softDropDarah)">
+              <path d="M214 50 C176 46 146 74 144 116 C144 138 172 142 214 134 Z" fill="url(#gLungDarah)" stroke="#881337" stroke-width="1.8"/>
+              <path d="M246 50 C284 46 314 74 316 116 C316 138 288 142 246 134 Z" fill="url(#gLungDarah)" stroke="#881337" stroke-width="1.8"/>
               <rect x="223" y="34" width="14" height="44" rx="5" fill="#FECDD3" stroke="#9F1239" stroke-width="1.6"/>
               <text x="230" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#9F1239">PARU-PARU (Lepas CO₂ · Ambil O₂)</text>
               <circle cx="136" cy="58" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
               <text x="136" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
             </g>
 
-            <!-- 2. Jantung 4 Ruang ANATOMIS (tengah) -->
-            <g class="organ-hit" data-organ="jantung" transform="translate(230, 250)">
+            <!-- 2. Jantung 4 Ruang ANATOMIS (tengah, dengan bayangan & kilau) -->
+            <g class="organ-hit" data-organ="jantung" transform="translate(230, 250)" filter="url(#softDropDarah)">
               <g id="heartBeatGroup">
                 <path d="M-26 -38 L-30 -66" stroke="#1D4ED8" stroke-width="12" stroke-linecap="round"/>
+                <path d="M-26 40 L-28 66" stroke="#1D4ED8" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
                 <path d="M4 -34 C0 -66 28 -70 36 -44" fill="none" stroke="#DC2626" stroke-width="12" stroke-linecap="round"/>
                 <path d="M6 -58 V-72 M19 -62 V-74 M32 -56 V-70" stroke="#DC2626" stroke-width="4.5" stroke-linecap="round"/>
-                <!-- Apex tilted down-right -->
-                <path d="M20 52 C-38 32 -64 -16 -42 -42 C-24 -58 -4 -44 2 -32 C12 -46 32 -56 50 -36 C70 -8 58 38 20 52 Z" fill="url(#gHeart)" stroke="#881337" stroke-width="3"/>
-                <line x1="-2" y1="-30" x2="14" y2="46" stroke="#FFFFFF" stroke-width="2.2" opacity="0.7"/>
-                <line x1="-46" y1="-4" x2="54" y2="-4" stroke="#FFFFFF" stroke-width="2.2" opacity="0.7"/>
+                <path d="M20 52 C-38 32 -64 -16 -42 -42 C-24 -58 -4 -44 2 -32 C12 -46 32 -56 50 -36 C70 -8 58 38 20 52 Z" fill="url(#gHeart)" stroke="#881337" stroke-width="2.6"/>
+                <path d="M-22 -24 Q-8 -36 10 -24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.32"/>
+                <line x1="-2" y1="-30" x2="14" y2="46" stroke="#FFFFFF" stroke-width="2.2" opacity="0.72"/>
+                <line x1="-46" y1="-4" x2="54" y2="-4" stroke="#FFFFFF" stroke-width="2.2" opacity="0.72"/>
                 <text x="-22" y="-14" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">S. Ka</text>
                 <text x="22" y="-14" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">S. Ki</text>
                 <text x="-16" y="20" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">B. Ka</text>
@@ -529,12 +571,14 @@
               <text x="72" y="-30" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
             </g>
 
-            <!-- 3. Seluruh Tubuh (siluet torso + lengan + kaki + kapiler!) -->
-            <g class="organ-hit" data-organ="tubuh" transform="translate(230, 424)">
-              <circle cx="0" cy="-36" r="13" fill="#64748B" opacity="0.8"/>
-              <rect x="-24" y="-20" width="48" height="44" rx="12" fill="#475569" opacity="0.85"/>
-              <path d="M-24 -14 L-44 16 M24 -14 L44 16 M-12 24 L-16 56 M12 24 L16 56" stroke="#475569" stroke-width="11" stroke-linecap="round" opacity="0.85"/>
-              <circle cx="0" cy="2" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="3 2"/>
+            <!-- 3. Seluruh Tubuh (siluet torso + lengan + kaki + pembuluh kapiler!) -->
+            <g class="organ-hit" data-organ="tubuh" transform="translate(230, 424)" filter="url(#softDropDarah)">
+              <circle cx="0" cy="-36" r="13" fill="#475569"/>
+              <rect x="-24" y="-20" width="48" height="44" rx="14" fill="#334155"/>
+              <path d="M-24 -14 L-46 18 M24 -14 L46 18 M-12 24 L-16 56 M12 24 L16 56" stroke="#334155" stroke-width="11" stroke-linecap="round"/>
+              <!-- Cabang arteri/vena di dalam tubuh -->
+              <path d="M0 -18 V20 M0 -6 L-28 12 M0 -6 L28 12 M0 16 L-12 44 M0 16 L12 44" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+              <circle cx="0" cy="2" r="10" fill="none" stroke="#FBBF24" stroke-width="2" stroke-dasharray="3 2"/>
               <text x="0" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#0E3F82">SELURUH TUBUH (Pakai O₂ · Hasil CO₂)</text>
               <circle cx="-62" cy="4" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
               <text x="-62" y="8" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
