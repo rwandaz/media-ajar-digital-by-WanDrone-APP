@@ -9,6 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -1434,12 +1442,19 @@
       try {
         const mod = await import('./organ-3d.mjs');
         organ3D = await mod.createOrgan3D(stage3dMount, {
+          onLoading: (flag, label) => {
+            stage3dLoading.textContent = label || 'Memuat model 3D anatomis...';
+            stage3dLoading.classList.toggle('hidden', !flag);
+          },
+          onError: () => {
+            showToast('Model 3D gagal dimuat — beralih otomatis ke tampilan 2D.');
+            use3D = false; sync3DVisibility();
+          },
           onContextLost: () => {
             use3D = false; sync3DVisibility();
             showToast('WebGL hilang — otomatis kembali ke tampilan 2D.');
           }
         });
-        stage3dLoading.classList.add('hidden');
       } catch (err) {
         console.warn('3D fallback to 2D:', err);
         use3D = false;
