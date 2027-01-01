@@ -165,7 +165,10 @@
           <span id="solar-hint-text" class="text-xs font-extrabold text-[#0E3F82]">Geser untuk putar 3D · Klik planet untuk fakta</span>
           <div class="flex items-center gap-1.5 sm:gap-2">
             <button id="btn-solar-reset" type="button" title="Reset sudut kamera 3D" class="hidden touch-tap h-8 px-2.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 text-xs font-bold">Reset Sudut</button>
-            <button id="btn-solar-3d" type="button" aria-pressed="false" title="Beralih tampilan 3D / 2D" class="touch-tap h-8 px-2.5 rounded-lg border border-[#0E3F82]/30 bg-blue-50 hover:bg-blue-100 text-[#0E3F82] text-xs font-extrabold">2D</button>
+            <div role="group" aria-label="Pilih mode tampilan 2D atau 3D Tata Surya" class="inline-flex items-center rounded-lg bg-slate-200/80 border border-slate-300/80 p-0.5">
+              <button id="btn-solar-2d" type="button" aria-pressed="true" class="touch-tap h-7 px-2.5 rounded-md bg-[#0E3F82] text-white text-xs font-extrabold transition-colors">2D</button>
+              <button id="btn-solar-3d" type="button" aria-pressed="false" class="touch-tap h-7 px-2.5 rounded-md text-slate-700 hover:text-[#0E3F82] text-xs font-extrabold transition-colors">3D</button>
+            </div>
             <button id="btn-play-solar" type="button" class="touch-tap h-8 px-3 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Jeda</button>
             <span id="solar-speed-val" class="font-mono text-xs font-bold text-slate-600 tabular-nums">1,0×</span>
           </div>
@@ -193,7 +196,10 @@
           </div>
           <div class="flex items-center gap-1.5">
             <button id="btn-earth-reset" type="button" title="Reset sudut kamera 3D" class="hidden touch-tap h-7 px-2.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 text-[11px] font-bold">Reset</button>
-            <button id="btn-earth-3d" type="button" aria-pressed="false" title="Beralih tampilan 3D / 2D" class="touch-tap h-7 px-2.5 rounded-lg border border-[#0E3F82]/30 bg-blue-50 hover:bg-blue-100 text-[#0E3F82] text-[11px] font-extrabold">Mode 3D</button>
+            <div role="group" aria-label="Pilih mode tampilan 2D atau 3D Bumi" class="inline-flex items-center rounded-lg bg-slate-200/80 border border-slate-300/80 p-0.5">
+              <button id="btn-earth-2d" type="button" aria-pressed="true" class="touch-tap h-6 px-2 rounded-md bg-[#0E3F82] text-white text-[11px] font-extrabold transition-colors">2D</button>
+              <button id="btn-earth-3d" type="button" aria-pressed="false" class="touch-tap h-6 px-2 rounded-md text-slate-700 hover:text-[#0E3F82] text-[11px] font-extrabold transition-colors">3D</button>
+            </div>
             <button id="btn-play-earth" type="button" class="touch-tap h-7 px-3 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-[11px] font-bold transition">Putar</button>
             <button id="btn-play-season" type="button" class="touch-tap h-7 px-2.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 text-[11px] font-bold transition">Musim</button>
           </div>
@@ -230,7 +236,10 @@
           </div>
           <div class="flex items-center gap-1.5">
             <button id="btn-moon-reset" type="button" title="Reset sudut kamera 3D" class="hidden touch-tap h-7 px-2.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 text-[11px] font-bold">Reset</button>
-            <button id="btn-moon-3d" type="button" aria-pressed="false" title="Beralih tampilan 3D / 2D" class="touch-tap h-7 px-2.5 rounded-lg border border-[#0E3F82]/30 bg-blue-50 hover:bg-blue-100 text-[#0E3F82] text-[11px] font-extrabold">Mode 3D</button>
+            <div role="group" aria-label="Pilih mode tampilan 2D atau 3D Bulan" class="inline-flex items-center rounded-lg bg-slate-200/80 border border-slate-300/80 p-0.5">
+              <button id="btn-moon-2d" type="button" aria-pressed="true" class="touch-tap h-6 px-2 rounded-md bg-[#0E3F82] text-white text-[11px] font-extrabold transition-colors">2D</button>
+              <button id="btn-moon-3d" type="button" aria-pressed="false" class="touch-tap h-6 px-2 rounded-md text-slate-700 hover:text-[#0E3F82] text-[11px] font-extrabold transition-colors">3D</button>
+            </div>
             <button id="btn-play-moon" type="button" class="touch-tap h-7 px-3 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-[11px] font-bold transition">Putar</button>
           </div>
         </div>
@@ -1119,6 +1128,7 @@
     let solar3D = null, solar3DMode = false, solar3DLoading = false, solar3DUnavailable = false;
     const sStage = document.getElementById("solar-stage");
     const sCanvas3D = document.getElementById("solar-canvas-3d");
+    const btnSolar2D = document.getElementById("btn-solar-2d");
     const btnSolar3D = document.getElementById("btn-solar-3d");
     const btnSolarReset = document.getElementById("btn-solar-reset");
     const solarHintText = document.getElementById("solar-hint-text");
@@ -1128,11 +1138,14 @@
       sCanvas3D.classList.toggle("hidden", !on3D);
       sCanvas.classList.toggle("hidden", on3D);
       btnSolarReset.classList.toggle("hidden", !on3D);
-      btnSolar3D.textContent = on3D ? "3D Aktif" : "Mode 3D";
       btnSolar3D.setAttribute("aria-pressed", on3D ? "true" : "false");
+      btnSolar2D.setAttribute("aria-pressed", !on3D ? "true" : "false");
       btnSolar3D.className = on3D
-        ? "touch-tap h-8 px-2.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-extrabold"
-        : "touch-tap h-8 px-2.5 rounded-lg border border-[#0E3F82]/30 bg-blue-50 hover:bg-blue-100 text-[#0E3F82] text-xs font-extrabold";
+        ? "touch-tap h-7 px-2.5 rounded-md bg-[#0E3F82] text-white text-xs font-extrabold transition-colors"
+        : "touch-tap h-7 px-2.5 rounded-md text-slate-700 hover:text-[#0E3F82] text-xs font-extrabold transition-colors";
+      btnSolar2D.className = !on3D
+        ? "touch-tap h-7 px-2.5 rounded-md bg-[#0E3F82] text-white text-xs font-extrabold transition-colors"
+        : "touch-tap h-7 px-2.5 rounded-md text-slate-700 hover:text-[#0E3F82] text-xs font-extrabold transition-colors";
       solarHintText.textContent = on3D
         ? "Geser untuk putar 3D · Scroll untuk zoom · Klik planet"
         : "Klik planet mana saja untuk menyorot & membaca faktanya";
@@ -1160,10 +1173,16 @@
       } catch (_) { solar3DUnavailable = true; }
       finally { solar3DLoading = false; updateSolarModeUI(); }
     }
-    btnSolar3D.addEventListener("click", () => {
+    btnSolar2D.addEventListener("click", () => {
+      if (!solar3DMode) return;
       playTab();
-      if (solar3DMode && solar3D) { solar3DMode = false; solar3D.setActive(false); updateSolarModeUI(); }
-      else { solar3DUnavailable = false; enableSolar3D(); }
+      if (solar3D) { solar3DMode = false; solar3D.setActive(false); }
+      updateSolarModeUI();
+    });
+    btnSolar3D.addEventListener("click", () => {
+      if (solar3DMode && solar3D) return;
+      playTab();
+      solar3DUnavailable = false; enableSolar3D();
     });
     btnSolarReset.addEventListener("click", () => { playTab(); if (solar3D) solar3D.resetView(); });
 
@@ -1171,6 +1190,7 @@
     let earth3D = null, earth3DMode = false, earth3DLoading = false, earth3DUnavailable = false;
     const eStage = document.getElementById("earth-stage");
     const eCanvas3D = document.getElementById("earth-canvas-3d");
+    const btnEarth2D = document.getElementById("btn-earth-2d");
     const btnEarth3D = document.getElementById("btn-earth-3d");
     const btnEarthReset = document.getElementById("btn-earth-reset");
 
@@ -1179,11 +1199,14 @@
       eCanvas3D.classList.toggle("hidden", !on3D);
       eCanvas.classList.toggle("hidden", on3D);
       btnEarthReset.classList.toggle("hidden", !on3D);
-      btnEarth3D.textContent = on3D ? "3D Aktif" : "Mode 3D";
       btnEarth3D.setAttribute("aria-pressed", on3D ? "true" : "false");
+      btnEarth2D.setAttribute("aria-pressed", !on3D ? "true" : "false");
       btnEarth3D.className = on3D
-        ? "touch-tap h-7 px-2.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-[11px] font-extrabold"
-        : "touch-tap h-7 px-2.5 rounded-lg border border-[#0E3F82]/30 bg-blue-50 hover:bg-blue-100 text-[#0E3F82] text-[11px] font-extrabold";
+        ? "touch-tap h-6 px-2 rounded-md bg-[#0E3F82] text-white text-[11px] font-extrabold transition-colors"
+        : "touch-tap h-6 px-2 rounded-md text-slate-700 hover:text-[#0E3F82] text-[11px] font-extrabold transition-colors";
+      btnEarth2D.className = !on3D
+        ? "touch-tap h-6 px-2 rounded-md bg-[#0E3F82] text-white text-[11px] font-extrabold transition-colors"
+        : "touch-tap h-6 px-2 rounded-md text-slate-700 hover:text-[#0E3F82] text-[11px] font-extrabold transition-colors";
     }
     function fallbackEarth2D() {
       earth3DMode = false; earth3DUnavailable = true;
@@ -1202,10 +1225,16 @@
       } catch (_) { earth3DUnavailable = true; }
       finally { earth3DLoading = false; updateEarthModeUI(); }
     }
-    btnEarth3D.addEventListener("click", () => {
+    btnEarth2D.addEventListener("click", () => {
+      if (!earth3DMode) return;
       playTab();
-      if (earth3DMode && earth3D) { earth3DMode = false; earth3D.setActive(false); updateEarthModeUI(); }
-      else { earth3DUnavailable = false; enableEarth3D(); }
+      if (earth3D) { earth3DMode = false; earth3D.setActive(false); }
+      updateEarthModeUI();
+    });
+    btnEarth3D.addEventListener("click", () => {
+      if (earth3DMode && earth3D) return;
+      playTab();
+      earth3DUnavailable = false; enableEarth3D();
     });
     btnEarthReset.addEventListener("click", () => { playTab(); if (earth3D) earth3D.resetView(); });
 
@@ -1213,6 +1242,7 @@
     let moon3D = null, moon3DMode = false, moon3DLoading = false, moon3DUnavailable = false;
     const mStage = document.getElementById("moon-stage");
     const mCanvas3D = document.getElementById("moon-canvas-3d");
+    const btnMoon2D = document.getElementById("btn-moon-2d");
     const btnMoon3D = document.getElementById("btn-moon-3d");
     const btnMoonReset = document.getElementById("btn-moon-reset");
 
@@ -1221,11 +1251,14 @@
       mCanvas3D.classList.toggle("hidden", !on3D);
       mCanvas.classList.toggle("hidden", on3D);
       btnMoonReset.classList.toggle("hidden", !on3D);
-      btnMoon3D.textContent = on3D ? "3D Aktif" : "Mode 3D";
       btnMoon3D.setAttribute("aria-pressed", on3D ? "true" : "false");
+      btnMoon2D.setAttribute("aria-pressed", !on3D ? "true" : "false");
       btnMoon3D.className = on3D
-        ? "touch-tap h-7 px-2.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-[11px] font-extrabold"
-        : "touch-tap h-7 px-2.5 rounded-lg border border-[#0E3F82]/30 bg-blue-50 hover:bg-blue-100 text-[#0E3F82] text-[11px] font-extrabold";
+        ? "touch-tap h-6 px-2 rounded-md bg-[#0E3F82] text-white text-[11px] font-extrabold transition-colors"
+        : "touch-tap h-6 px-2 rounded-md text-slate-700 hover:text-[#0E3F82] text-[11px] font-extrabold transition-colors";
+      btnMoon2D.className = !on3D
+        ? "touch-tap h-6 px-2 rounded-md bg-[#0E3F82] text-white text-[11px] font-extrabold transition-colors"
+        : "touch-tap h-6 px-2 rounded-md text-slate-700 hover:text-[#0E3F82] text-[11px] font-extrabold transition-colors";
     }
     function fallbackMoon2D() {
       moon3DMode = false; moon3DUnavailable = true;
@@ -1244,10 +1277,16 @@
       } catch (_) { moon3DUnavailable = true; }
       finally { moon3DLoading = false; updateMoonModeUI(); }
     }
-    btnMoon3D.addEventListener("click", () => {
+    btnMoon2D.addEventListener("click", () => {
+      if (!moon3DMode) return;
       playTab();
-      if (moon3DMode && moon3D) { moon3DMode = false; moon3D.setActive(false); updateMoonModeUI(); }
-      else { moon3DUnavailable = false; enableMoon3D(); }
+      if (moon3D) { moon3DMode = false; moon3D.setActive(false); }
+      updateMoonModeUI();
+    });
+    btnMoon3D.addEventListener("click", () => {
+      if (moon3DMode && moon3D) return;
+      playTab();
+      moon3DUnavailable = false; enableMoon3D();
     });
     btnMoonReset.addEventListener("click", () => { playTab(); if (moon3D) moon3D.resetView(); });
 

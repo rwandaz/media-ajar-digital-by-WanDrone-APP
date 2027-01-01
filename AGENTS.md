@@ -183,6 +183,8 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - **Alur Belajar Wajib Interaktif di Dalam Aplikasi:** untuk modul yang memiliki beberapa langkah (mis. susun `A → B → Putar`), **WAJIB** sediakan panduan langkah interaktif yang menyorot kontrol/tombol terkait di layar (bukan penjelasan panjang di luar aplikasi) serta kartu pratinjau visual bila ada perpindahan tahap.
     - **Dilarang Ada Label / Banner Ganda:** setiap informasi (status, nama barisan, petunjuk langkah) **hanya boleh tampil 1 kali** di tempat yang paling jelas — dilarang mengulang kalimat/badge yang sama di header panggung, di bawah tombol, maupun di bar panduan.
     - **Animasi Perpindahan/Perputaran Wajib Bertahap (Node Persisten):** untuk objek SVG yang berpindah, berputar, atau berubah pose, **wajib gunakan node DOM/SVG persisten** (perbarui `transform`/atribut, **bukan** menghapus & membuat ulang via `innerHTML`) agar transisi CSS/animasi berjalan halus di setiap interaksi.
+39. **Tombol `2D` dan `3D` Wajib Dipisah (Bukan 1 Tombol Toggle Tunggal):**
+    - Pada setiap modul yang menyediakan tampilan **2D** dan **3D** (seperti `Organ Tubuh/` dan `Planetarium/`), kontrol perpindahan **WAJIB menggunakan 2 tombol terpisah dalam wadah pill tersegmen** (`[ 3D | 2D ]` atau `[ 2D | 3D ]`, dengan `role="group"` dan `aria-pressed`) — **dilarang** menggabungkannya menjadi 1 tombol bolak-balik tunggal (`Mode 3D` / `3D Aktif`) agar siswa dan guru langsung tahu sejak awal bahwa tersedia **dua mode tampilan**.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -225,5 +227,6 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan header seluruh modul mengelompokkan tab menjadi **2 grup pill terpisah**: `(Mode Belajar)` dan `(Misi | Kuis)`.
 - [ ] Pastikan alur multi-langkah **interaktif di dalam aplikasi**, **bebas label/banner duplikat**, dan animasi perpindahan/perputaran memakai node persisten agar selalu halus.
 - [ ] Untuk modul yang memakai 3D, pastikan mengikuti skill [`.agents/skills/procedural-3d-web/SKILL.md`](./.agents/skills/procedural-3d-web/SKILL.md) (lazy-load `vendor/procedural-3d.mjs`, kanvas fleksibel responsif, tanpa aset `.glb`/gambar eksternal, fallback 2D aktif, `prefers-reduced-motion`, dan `destroy()` bersih).
+- [ ] Pastikan setiap modul yang punya tampilan 2D dan 3D memakai **2 tombol terpisah `[ 3D | 2D ]`** (bukan 1 tombol toggle tunggal).
 - [ ] Pastikan setiap masalah yang ditemukan selama pengerjaan/audit sudah langsung diperbaiki serta dilaporkan (Masalah → Solusi → Hasil Verifikasi).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.

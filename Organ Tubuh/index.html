@@ -200,10 +200,10 @@
         <span id="quickMisiText" class="text-xs font-semibold text-slate-700 truncate">Klik tombol <strong>Misi</strong> di atas untuk tantangan bertahap</span>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" id="btnToggle3D" class="touch-tap h-8 px-3 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z" fill="currentColor" fill-opacity="0.2"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
-          <span id="lblToggle3D">3D Aktif</span>
-        </button>
+        <div role="group" aria-label="Pilih mode tampilan 3D atau 2D" class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5">
+          <button type="button" id="btnMode3D" aria-pressed="true" class="touch-tap h-7 px-3 rounded-lg bg-[#0E3F82] text-white text-xs font-extrabold transition-colors">3D</button>
+          <button type="button" id="btnMode2D" aria-pressed="false" class="touch-tap h-7 px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-xs font-extrabold transition-colors">2D</button>
+        </div>
         <button type="button" id="btnReset3DView" class="touch-tap h-8 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors">Reset Sudut</button>
       </div>
     </div>
@@ -1318,8 +1318,8 @@
     const stage3dLoading = document.getElementById('stage3dLoading');
     const stage3dTitle = document.getElementById('stage3dTitle');
     const organChipRow = document.getElementById('organChipRow');
-    const lblToggle3D = document.getElementById('lblToggle3D');
-    const btnToggle3D = document.getElementById('btnToggle3D');
+    const btnMode3D = document.getElementById('btnMode3D');
+    const btnMode2D = document.getElementById('btnMode2D');
 
     const STAGE_TITLES = {
       napas: 'Model 3D Anatomis — Sistem Pernapasan',
@@ -1380,10 +1380,14 @@
         }
       });
       stage3dTitle.textContent = STAGE_TITLES[state.activeTab] || STAGE_TITLES.napas;
-      lblToggle3D.textContent = use3D ? '3D Aktif' : 'Mode 2D';
-      btnToggle3D.className = use3D
-        ? 'touch-tap h-8 px-3 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors'
-        : 'touch-tap h-8 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 transition-colors';
+      btnMode3D.setAttribute('aria-pressed', String(use3D));
+      btnMode2D.setAttribute('aria-pressed', String(!use3D));
+      btnMode3D.className = use3D
+        ? 'touch-tap h-7 px-3 rounded-lg bg-[#0E3F82] text-white text-xs font-extrabold transition-colors'
+        : 'touch-tap h-7 px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-xs font-extrabold transition-colors';
+      btnMode2D.className = !use3D
+        ? 'touch-tap h-7 px-3 rounded-lg bg-[#0E3F82] text-white text-xs font-extrabold transition-colors'
+        : 'touch-tap h-7 px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-xs font-extrabold transition-colors';
       renderOrganChips(state.activeTab === 'misi' ? 'napas' : state.activeTab);
     }
 
@@ -1413,10 +1417,16 @@
       }
     }
 
-    btnToggle3D.addEventListener('click', () => {
-      use3D = !use3D; sfxClick();
+    btnMode3D.addEventListener('click', () => {
+      if (use3D) return;
+      use3D = true; sfxClick();
       sync3DVisibility();
-      if (use3D) boot3D();
+      boot3D();
+    });
+    btnMode2D.addEventListener('click', () => {
+      if (!use3D) return;
+      use3D = false; sfxClick();
+      sync3DVisibility();
     });
     document.getElementById('btnReset3DView').addEventListener('click', () => {
       sfxClick();
