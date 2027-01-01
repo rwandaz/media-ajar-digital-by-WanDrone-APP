@@ -170,15 +170,19 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - **Tata Letak Header & Tombol Wajib Seragam:** ikuti susunan standar modul aktif (`← Portal` + ikon kotak + judul di kiri; pill tab termasuk `Misi` & `Kuis`, serta tombol ikon `Suara`, `Reset`, `?`, dan `Fullscreen` di kanan dalam 1 baris desktop).
     - **Hindari Jargon Berat Tanpa Penjelasan:** ganti istilah teknis/asing yang membingungkan (mis. `k-NN`, `dataset`, `bias`, `halusinasi`, `kompas 8 arah`) dengan bahasa sehari-hari yang konkret (mis. `contoh`, `tebakan`, `mesin biasa / pintar`, `bentuk barisan`, `pose`, `arah hadap`, `benda tari`, `sikap baik / kurang baik`), disertai alasan sebab-akibat yang jelas.
     - **Contoh Benda Nyata & Visual Ber-ikon:** gunakan tombol benda bergambar SVG nyata (apel, pisang, daun, botol, kipas angin, lampu sensor, selendang, piring) serta umpan balik langsung di simulasi — bukan grafik abstrak/scatter plot yang membingungkan.
-36. **Pengelompokan (*Grouping*) Tab Header Wajib: `(Mode Belajar)` dan `(Misi | Kuis)`:**
-    - Di header **SELURUH** media ajar digital, pill tab **WAJIB dipisah menjadi 2 grup visual yang jelas** dengan jarak `gap-1.5`:
-      - **Grup 1 (`role="tablist"`):** seluruh tab mode belajar/eksplorasi (mis. **`(Panggung | Tari Daerah)`**, **`(Ajari Robot | Mesin | Pilihan Bijak)`**, **`(Cahaya | Bunyi)`**, **`(Lab Bebas)`**).
-      - **Grup 2 (`role="group"`):** khusus **`(Misi | Kuis)`** dalam wadah pill terpisah (`rounded-xl bg-slate-100 border border-slate-200 p-0.5`).
-    - Wadah luar kedua grup memakai `flex items-center gap-1.5 min-w-0 max-w-full overflow-x-auto no-scrollbar` agar tetap rapi di desktop maupun layar ponsel (`360px–390px`).
 36. **Prioritas Visualisasi 3D Prosedural (Skill `procedural-3d-web`):**
     - Setiap media ajar digital yang memungkinkan untuk divisualisasikan secara ruang/objek 3D (mis. tata surya, globe, bangun ruang, labirin, rangkaian/benda fisik) **diutamakan menggunakan skill repositori `.agents/skills/procedural-3d-web/SKILL.md`** dan runtime bersama yang sudah tersedia di **`vendor/procedural-3d.mjs`** + **`vendor/lapisan-3d.mjs`**.
     - **Tanpa aset `.glb`/gambar eksternal & tanpa membebani portal:** muat runtime 3D secara *lazy* (`import()` hanya saat tab/modul 3D dibuka), gunakan model/tekstur prosedural (`InstancedMesh`, `DataTexture`/`CanvasTexture`), dan **wajib** menyediakan tombol toggle **`3D Aktif` / `Mode 3D`** serta fallback **2D** otomatis jika WebGL2 tidak tersedia, Save-Data aktif, atau konteks GPU hilang.
     - **Kanvas fleksibel, aksesibel & bersih:** wadah kanvas wajib menyesuaikan ukuran layar secara fleksibel (`flex-1`, `min-h`, `ResizeObserver`), mendukung *drag/touch* (Pointer Events) + zoom, menghormati `prefers-reduced-motion: reduce`, dan melepas resource GPU via `destroy()`.
+37. **Pengelompokan (*Grouping*) Tab Header Wajib: `(Mode Belajar)` dan `(Misi | Kuis)`:**
+    - Di header **SELURUH** media ajar digital, pill tab **WAJIB dipisah menjadi 2 grup visual yang jelas** dengan jarak `gap-1.5`:
+      - **Grup 1 (`role="tablist"`):** seluruh tab mode belajar/eksplorasi (mis. **`(Panggung | Tari Daerah)`**, **`(Ajari Robot | Mesin | Pilihan Bijak)`**, **`(Cahaya | Bunyi)`**, **`(Lab Bebas)`**).
+      - **Grup 2 (`role="group"`):** khusus **`(Misi | Kuis)`** dalam wadah pill terpisah (`rounded-xl bg-slate-100 border border-slate-200 p-0.5`).
+    - Wadah luar kedua grup memakai `flex items-center gap-1.5 min-w-0 max-w-full overflow-x-auto no-scrollbar` agar tetap rapi di desktop maupun layar ponsel (`360px–390px`).
+38. **Panduan Alur Interaktif, Anti-Duplikasi UI & Animasi Node Persisten:**
+    - **Alur Belajar Wajib Interaktif di Dalam Aplikasi:** untuk modul yang memiliki beberapa langkah (mis. susun `A → B → Putar`), **WAJIB** sediakan panduan langkah interaktif yang menyorot kontrol/tombol terkait di layar (bukan penjelasan panjang di luar aplikasi) serta kartu pratinjau visual bila ada perpindahan tahap.
+    - **Dilarang Ada Label / Banner Ganda:** setiap informasi (status, nama barisan, petunjuk langkah) **hanya boleh tampil 1 kali** di tempat yang paling jelas — dilarang mengulang kalimat/badge yang sama di header panggung, di bawah tombol, maupun di bar panduan.
+    - **Animasi Perpindahan/Perputaran Wajib Bertahap (Node Persisten):** untuk objek SVG yang berpindah, berputar, atau berubah pose, **wajib gunakan node DOM/SVG persisten** (perbarui `transform`/atribut, **bukan** menghapus & membuat ulang via `innerHTML`) agar transisi CSS/animasi berjalan halus di setiap interaksi.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -219,6 +223,7 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan search bar portal `index.html` tetap menempel di atas saat digulir dan panorama animasi SVG di-minimize mulus tanpa flicker pada desktop & HP.
 - [ ] Pastikan judul, bahasa, kontrol, dan alur bermain setiap modul **sederhana & langsung dipahami anak SD** (tanpa istilah teknis rumit, grafik abstrak membingungkan, atau panel kontrol berlebihan).
 - [ ] Pastikan header seluruh modul mengelompokkan tab menjadi **2 grup pill terpisah**: `(Mode Belajar)` dan `(Misi | Kuis)`.
+- [ ] Pastikan alur multi-langkah **interaktif di dalam aplikasi**, **bebas label/banner duplikat**, dan animasi perpindahan/perputaran memakai node persisten agar selalu halus.
 - [ ] Untuk modul yang memakai 3D, pastikan mengikuti skill [`.agents/skills/procedural-3d-web/SKILL.md`](./.agents/skills/procedural-3d-web/SKILL.md) (lazy-load `vendor/procedural-3d.mjs`, kanvas fleksibel responsif, tanpa aset `.glb`/gambar eksternal, fallback 2D aktif, `prefers-reduced-motion`, dan `destroy()` bersih).
 - [ ] Pastikan setiap masalah yang ditemukan selama pengerjaan/audit sudah langsung diperbaiki serta dilaporkan (Masalah → Solusi → Hasil Verifikasi).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
