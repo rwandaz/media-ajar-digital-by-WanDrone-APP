@@ -142,7 +142,7 @@
           </div>
           <!-- Grup 2: Misi | Kuis -->
           <div role="group" aria-label="Latihan dan Evaluasi" class="inline-flex items-center gap-0.5 rounded-xl bg-slate-100 border border-slate-200 p-0.5 shrink-0">
-            <button type="button" id="btnTabMisi" data-tab="misi" class="tab-pill touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-[11.5px] sm:text-xs font-bold whitespace-nowrap inline-flex items-center gap-1">
+            <button type="button" id="btnTabMisi" class="tab-pill touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-[11.5px] sm:text-xs font-bold whitespace-nowrap inline-flex items-center gap-1">
               <span>Misi</span>
               <span id="misiCountBadge" class="font-mono text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800">0/6</span>
             </button>
@@ -165,14 +165,39 @@
     </div>
   </header>
 
+  <!-- Banner Misi Standar WanDrone (sama persis seperti modul aktif lainnya) -->
+  <div id="mission-bar" class="hidden bg-amber-50/95 border-b border-amber-300 shrink-0">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-col gap-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-start sm:items-center gap-2 min-w-0">
+          <span id="mission-level-badge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-300 shrink-0">Dasar</span>
+          <div class="min-w-0">
+            <div id="mission-title" class="font-display font-extrabold text-sm text-slate-900">Misi 1</div>
+            <div id="mission-desc" class="text-xs text-slate-700 leading-snug"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+          <span id="mission-done-tag" class="hidden items-center px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold">Selesai</span>
+          <button id="btn-mission-prev" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-xs font-bold text-amber-900">←</button>
+          <span id="mission-num" class="font-mono text-xs font-extrabold text-amber-900 px-1">1/6</span>
+          <button id="btn-mission-next" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-xs font-bold text-amber-900">→</button>
+          <button id="btn-mission-hint" type="button" class="touch-tap h-8 px-3 rounded-lg border border-amber-400 bg-amber-200/80 hover:bg-amber-200 text-xs font-bold text-amber-950">Petunjuk</button>
+          <button id="btn-mission-check" type="button" class="touch-tap h-8 px-3 rounded-lg bg-[#059669] hover:bg-emerald-700 text-white text-xs font-bold">Cek Misi</button>
+        </div>
+      </div>
+      <div id="mission-case-box" class="hidden flex flex-wrap gap-1.5"></div>
+      <div id="mission-hint-box" class="hidden rounded-xl bg-white border border-amber-300 px-3 py-2 text-xs text-amber-950 leading-relaxed"></div>
+    </div>
+  </div>
+
   <!-- Konten Utama -->
   <main class="flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-4 space-y-3">
 
-    <!-- Bar Pengendali Mode 3D & Misi Aktif -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <!-- Bar Pengendali Mode 3D -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10.5px] font-bold shrink-0">Misi Berikutnya</span>
-        <span id="quickMisiText" class="text-xs font-semibold text-slate-700 truncate">Misi 1: Pastikan Udara Bersih lalu tekan Tarik Napas</span>
+        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+        <span id="quickMisiText" class="text-xs font-semibold text-slate-700 truncate">Klik tombol <strong>Misi</strong> di atas untuk tantangan bertahap</span>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button type="button" id="btnToggle3D" class="touch-tap h-8 px-3 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
@@ -1403,6 +1428,95 @@
     switchTab = function(tab) { origSwitchTab(tab); sync3DVisibility(); };
     const origUpdateMisiBadge = updateMisiBadge;
     updateMisiBadge = function() { origUpdateMisiBadge(); updateQuickMisiBanner(); };
+
+    // =========================================================================
+    // STANDARDIZED WANDRONE MISSION BAR (#mission-bar)
+    // =========================================================================
+    let missionOpen = false;
+    let missionIdx = 0;
+    const missionBar = document.getElementById('mission-bar');
+    const btnTabMisi = document.getElementById('btnTabMisi');
+
+    function renderMissionBar() {
+      const m = MISSIONS[missionIdx];
+      const done = state.misiDone.has(m.id);
+      const lvlBadge = document.getElementById('mission-level-badge');
+      lvlBadge.textContent = m.level;
+      lvlBadge.className = m.color === 'emerald'
+        ? 'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-300 shrink-0'
+        : m.color === 'blue'
+        ? 'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-blue-100 text-[#0E3F82] border border-blue-300 shrink-0'
+        : 'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-amber-100 text-amber-800 border border-amber-300 shrink-0';
+      document.getElementById('mission-title').textContent = `Misi ${m.id} — ${m.title}`;
+      document.getElementById('mission-desc').textContent = m.desc;
+      document.getElementById('mission-num').textContent = `${missionIdx + 1}/${MISSIONS.length}`;
+      const doneTag = document.getElementById('mission-done-tag');
+      doneTag.classList.toggle('hidden', !done);
+      doneTag.classList.toggle('inline-flex', done);
+      document.getElementById('mission-hint-box').classList.add('hidden');
+      document.getElementById('mission-hint-box').textContent = 'Petunjuk: ' + m.hint;
+
+      const caseBox = document.getElementById('mission-case-box');
+      const checkBtn = document.getElementById('btn-mission-check');
+      if (m.isCase) {
+        caseBox.classList.remove('hidden');
+        checkBtn.classList.add('hidden');
+        caseBox.innerHTML = '';
+        m.options.forEach((opt, oi) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'touch-tap px-3 py-1.5 rounded-xl border border-amber-300 bg-white hover:bg-emerald-50 hover:border-emerald-400 text-xs font-semibold text-slate-800';
+          b.textContent = opt;
+          b.addEventListener('click', () => {
+            if (oi === m.ans) {
+              state.misiDone.add(m.id); updateMisiBadge(); sfxOk();
+              showToast('Benar! ' + m.exp);
+              if (state.misiDone.size === MISSIONS.length) sfxFanfare();
+              renderMissionBar();
+            } else {
+              sfxErr(); showToast('Kurang tepat — coba pikirkan yang baik bagi lambung.');
+            }
+          });
+          caseBox.appendChild(b);
+        });
+      } else {
+        caseBox.classList.add('hidden');
+        checkBtn.classList.remove('hidden');
+      }
+      if (m.tab && state.activeTab !== m.tab) switchTab(m.tab);
+    }
+
+    btnTabMisi.addEventListener('click', () => {
+      missionOpen = !missionOpen;
+      missionBar.classList.toggle('hidden', !missionOpen);
+      btnTabMisi.classList.toggle('is-active', missionOpen);
+      sfxClick();
+      if (missionOpen) renderMissionBar();
+    });
+    document.getElementById('btn-mission-prev').addEventListener('click', () => {
+      missionIdx = (missionIdx - 1 + MISSIONS.length) % MISSIONS.length;
+      sfxClick(); renderMissionBar();
+    });
+    document.getElementById('btn-mission-next').addEventListener('click', () => {
+      missionIdx = (missionIdx + 1) % MISSIONS.length;
+      sfxClick(); renderMissionBar();
+    });
+    document.getElementById('btn-mission-hint').addEventListener('click', () => {
+      sfxClick();
+      document.getElementById('mission-hint-box').classList.toggle('hidden');
+    });
+    document.getElementById('btn-mission-check').addEventListener('click', () => {
+      const m = MISSIONS[missionIdx];
+      if (m.check && m.check()) {
+        state.misiDone.add(m.id); updateMisiBadge(); sfxOk();
+        showToast(`Hebat! Misi ${m.id} (${m.title}) berhasil!`);
+        if (state.misiDone.size === MISSIONS.length) sfxFanfare();
+        renderMissionBar();
+      } else {
+        sfxErr(); showToast('Belum selesai — coba lihat Petunjuk.');
+        document.getElementById('mission-hint-box').classList.remove('hidden');
+      }
+    });
 
     // Override switchTab listeners cleanly (direct click wrapper)
     document.querySelectorAll('[data-tab]').forEach(btn => {
