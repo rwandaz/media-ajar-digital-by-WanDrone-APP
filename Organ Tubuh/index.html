@@ -4,19 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Simulator Organ Tubuh: Napas, Cerna &amp; Darah — Media Ajar Digital by WanDrone APP</title>
-  <meta name="description" content="Simulasi interaktif sistem pernapasan, pencernaan, dan peredaran darah manusia untuk siswa SD Fase C." />
+  <meta name="description" content="Simulasi interaktif 2D sistem pernapasan, pencernaan, dan peredaran darah manusia untuk siswa SD Fase C." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -32,15 +24,7 @@
     };
   </script>
   <style>
-    :root {
-      --wan-blue: #0E3F82;
-      --wan-royal: #0F4593;
-      --wan-navy: #0A2F66;
-      --wan-bright: #1D4ED8;
-      --wan-amber: #F59E0B;
-      --wan-teal: #0D9488;
-      --wan-emerald: #059669;
-    }
+    :root { --wan-blue: #0E3F82; --wan-navy: #0A2F66; --wan-amber: #F59E0B; }
     html, body { height: 100%; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
@@ -60,21 +44,24 @@
       position: fixed; inset: 0; z-index: 99999;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
       background: linear-gradient(135deg, #0F4593 0%, #0E3F82 55%, #0A2F66 100%);
-      color: #fff;
-      transition: opacity 0.36s ease, visibility 0.36s ease;
+      color: #fff; transition: opacity 0.32s ease, visibility 0.32s ease;
     }
     .wan-boot-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .wan-boot-bar { width: 148px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden; }
     .wan-boot-bar > span { display: block; width: 42%; height: 100%; border-radius: 999px; background: #F59E0B; animation: wanSlide 1.15s ease-in-out infinite; }
     @keyframes wanSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(350%); } }
-
-    /* Header accent bar */
     .wan-accent-top { height: 4px; background: linear-gradient(90deg, #0F4593 0%, #1D4ED8 58%, #F59E0B 100%); }
 
-    /* Organ selection glow (Aturan #19) */
-    .organ-hit { cursor: pointer; transition: filter 0.22s ease, opacity 0.22s ease; }
+    /* Tab & organ interaction */
+    .tab-pill { transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease; }
+    .tab-pill.is-active { background: #0E3F82; color: #FFFFFF; box-shadow: 0 2px 8px -2px rgba(14, 63, 130, 0.45); }
+    .tab-pill:not(.is-active) { color: #334155; }
+    .tab-pill:not(.is-active):hover { background: rgba(255,255,255,0.75); color: #0E3F82; }
+
+    .organ-hit { cursor: pointer; transition: filter 0.2s ease, opacity 0.28s ease; }
     .organ-hit:hover { filter: drop-shadow(0 0 6px rgba(2, 132, 199, 0.55)); }
-    .organ-selected { filter: drop-shadow(0 0 9px #0284C7) drop-shadow(0 0 3px #38BDF8) !important; }
+    .organ-selected { filter: drop-shadow(0 0 10px #0284C7) drop-shadow(0 0 3px #38BDF8) !important; }
+    .digest-organs-dim { opacity: 0.44; }
 
     /* Toast */
     .wan-toast {
@@ -88,12 +75,6 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .wan-toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-    /* Tab button styles */
-    .tab-pill { transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease; }
-    .tab-pill.is-active { background: #0E3F82; color: #FFFFFF; box-shadow: 0 2px 8px -2px rgba(14, 63, 130, 0.45); }
-    .tab-pill:not(.is-active) { color: #334155; }
-    .tab-pill:not(.is-active):hover { background: rgba(255,255,255,0.75); color: #0E3F82; }
 
     @media (prefers-reduced-motion: reduce) {
       .wan-boot-bar > span { animation: none; width: 100%; }
@@ -139,41 +120,37 @@
         </div>
       </div>
 
-      <!-- Kanan: Grouping Tab (Aturan #36) + Tombol Utilitas -->
+      <!-- Kanan: Grouping Tab (Aturan #37) + Utilitas -->
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 max-w-full">
         <div class="flex items-center gap-1.5 min-w-0 max-w-full overflow-x-auto no-scrollbar">
-          <!-- Grup 1: Mode Belajar -->
-          <div role="tablist" aria-label="Mode Belajar Organ Tubuh" class="inline-flex items-center gap-0.5 rounded-xl bg-slate-100 border border-slate-200 p-0.5 shrink-0">
+          <div role="tablist" aria-label="Sistem Organ Tubuh" class="inline-flex items-center gap-0.5 rounded-xl bg-slate-100 border border-slate-200 p-0.5 shrink-0">
             <button type="button" role="tab" aria-selected="true" data-tab="napas" class="tab-pill is-active touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-[11.5px] sm:text-xs font-bold whitespace-nowrap">Pernapasan</button>
             <button type="button" role="tab" aria-selected="false" data-tab="cerna" class="tab-pill touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-[11.5px] sm:text-xs font-bold whitespace-nowrap">Pencernaan</button>
             <button type="button" role="tab" aria-selected="false" data-tab="darah" class="tab-pill touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-[11.5px] sm:text-xs font-bold whitespace-nowrap">Peredaran Darah</button>
           </div>
-          <!-- Grup 2: Misi | Kuis -->
-          <div role="group" aria-label="Latihan dan Evaluasi" class="inline-flex items-center gap-0.5 rounded-xl bg-slate-100 border border-slate-200 p-0.5 shrink-0">
+          <div role="group" aria-label="Misi dan Kuis" class="inline-flex items-center gap-0.5 rounded-xl bg-slate-100 border border-slate-200 p-0.5 shrink-0">
             <button type="button" id="btnTabMisi" class="tab-pill touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-[11.5px] sm:text-xs font-bold whitespace-nowrap inline-flex items-center gap-1">
               <span>Misi</span>
               <span id="misiCountBadge" class="font-mono text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800">0/6</span>
             </button>
-            <button type="button" id="tab-quiz" class="tab-pill touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-[11.5px] sm:text-xs font-bold whitespace-nowrap inline-flex items-center gap-1">Kuis</button>
+            <button type="button" id="tab-quiz" class="tab-pill touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-[11.5px] sm:text-xs font-bold whitespace-nowrap">Kuis</button>
           </div>
         </div>
-
-        <!-- Utilitas: (Materi disuntik otomatis sebelum #btn-help), Suara, Reset, Bantuan, Fullscreen -->
         <div class="flex items-center gap-1 shrink-0">
-          <button type="button" id="btn-sound" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center justify-center transition-colors" title="Nyalakan/Matikan Suara" aria-label="Suara" aria-pressed="true"></button>
-          <button type="button" id="btnReset" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center justify-center transition-colors" title="Ulangi Simulasi" aria-label="Reset">
+          <button type="button" id="btn-sound" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center justify-center" title="Nyalakan/Matikan Suara" aria-label="Suara" aria-pressed="true"></button>
+          <button type="button" id="btnReset" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center justify-center" title="Ulangi Simulasi" aria-label="Reset">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           </button>
-          <button type="button" id="btn-help" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center justify-center transition-colors" title="Panduan Singkat" aria-label="Bantuan">
+          <button type="button" id="btn-help" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center justify-center" title="Panduan Singkat" aria-label="Bantuan">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" fill="currentColor" fill-opacity="0.1"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
           </button>
-          <button type="button" id="btn-fullscreen" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center justify-center transition-colors" title="Layar Penuh" aria-label="Layar Penuh"></button>
+          <button type="button" id="btn-fullscreen" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center justify-center" title="Layar Penuh" aria-label="Layar Penuh"></button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Banner Misi Standar WanDrone (sama persis seperti modul aktif lainnya) -->
+  <!-- Banner Misi Standar WanDrone -->
   <div id="mission-bar" class="hidden bg-amber-50/95 border-b border-amber-300 shrink-0">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-col gap-2">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -198,213 +175,148 @@
     </div>
   </div>
 
-  <!-- Konten Utama -->
-  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-4 space-y-3">
+  <!-- Ruang Belajar Utama -->
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-4">
 
-    <!-- Bar Pengendali Mode 3D -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-        <span id="quickMisiText" class="text-xs font-semibold text-slate-700 truncate">Klik tombol <strong>Misi</strong> di atas untuk tantangan bertahap</span>
-      </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <div role="group" aria-label="Pilih mode tampilan 3D atau 2D" class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5">
-          <button type="button" id="btnMode3D" aria-pressed="true" class="touch-tap h-7 px-3 rounded-lg bg-[#0E3F82] text-white text-xs font-extrabold transition-colors">3D</button>
-          <button type="button" id="btnMode2D" aria-pressed="false" class="touch-tap h-7 px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-xs font-extrabold transition-colors">2D</button>
-        </div>
-        <button type="button" id="btnReset3DView" class="touch-tap h-8 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors">Reset Sudut</button>
-      </div>
-    </div>
-
-    <!-- Grid Utama Portrait-Friendly: Kiri Stage 3D/2D Tinggi (7 col), Kanan Kontrol (5 col) -->
-    <div id="mainWorkspaceGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-
-      <!-- Panggung 3D Prosedural Portrait Tinggi (Lazy-Loaded) -->
-      <div id="stage3dCard" class="lg:col-span-7 bg-white rounded-2xl border border-blue-200 shadow-sm overflow-hidden">
-        <div class="px-3.5 py-2 border-b border-slate-100 bg-gradient-to-r from-slate-50 via-white to-slate-50 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span id="stage3dTitle" class="font-display font-bold text-xs sm:text-sm text-[#0E3F82]">Model 3D Anatomis — Sistem Pernapasan</span>
-          </div>
-          <span class="text-[10.5px] font-semibold text-slate-500">Seret putar 360° · Gulir zoom</span>
-        </div>
-        <div class="relative bg-gradient-to-b from-slate-200/75 via-slate-100/85 to-slate-200/85">
-          <div id="stage3dMount" class="w-full h-[54dvh] min-h-[380px] sm:h-[62dvh] lg:h-[calc(100dvh-228px)] lg:min-h-[480px] max-h-[760px]"></div>
-          <div id="stage3dLoading" class="absolute inset-0 flex items-center justify-center bg-white/75 backdrop-blur-xs text-xs font-bold text-[#0E3F82]">Memuat model 3D anatomis...</div>
-        </div>
-        <!-- Chip Klik Organ (sinkron dengan info organ) -->
-        <div id="organChipRow" class="px-3 py-2 border-t border-slate-100 bg-white flex flex-wrap items-center gap-1.5"></div>
-      </div>
-
-      <div id="activePanelWrap" class="lg:col-span-5 min-w-0">
-
-    <!-- ============ PANEL 1: SISTEM PERNAPASAN ============ -->
+    <!-- ============ 1. SISTEM PERNAPASAN (5 ORGAN TERHUBUNG) ============ -->
     <section id="panel-napas" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div data-2d-stage class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-4 py-2.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Sistem Pernapasan Manusia</h2>
-            <p class="text-[11.5px] text-slate-500">Klik bagian organ untuk membaca fungsinya, lalu coba tarik dan hembus napas.</p>
+            <p class="text-[11px] text-slate-500">Klik organ bernomor 1–5 di gambar atau tombol di bawah untuk penjelasan.</p>
           </div>
-          <div class="flex items-center gap-2 text-[11px] font-bold">
+          <div class="flex items-center gap-1.5 text-[11px] font-bold">
             <span id="breathBadge" class="px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-[#0369A1]">Menarik Napas</span>
             <span id="airHealthBadge" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono tabular-nums">Paru Sehat 100%</span>
           </div>
         </div>
-        <div class="p-2.5 sm:p-4 bg-[#f8fafc]">
-          <!-- Ilustrasi Medis 2D Foto-Realistis + Overlay Animasi Live 60 FPS -->
-          <div id="plate2dNapas" class="relative mx-auto max-w-[490px] aspect-[3/4] max-h-[68dvh] rounded-2xl overflow-hidden bg-[#f8fafc] border border-slate-200/80 shadow-inner flex items-center justify-center">
-            <img id="img2dNapas" src="./images/napas_2d.jpg" alt="Ilustrasi anatomis sistem pernapasan manusia" class="w-full h-full object-contain transition-[filter] duration-300 select-none" draggable="false" />
-            <svg id="ovNapas" viewBox="0 0 300 400" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
-              <g id="ovNapasParticles"></g>
-              <path id="ovNapasDia" d="M58 316 Q104 288 150 306 Q196 294 242 316" fill="none" stroke="#EA580C" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
-              <path id="ovNapasArrow" d="M150 36 L150 86" stroke="#0284C7" stroke-width="4" stroke-linecap="round" opacity="0.88"/>
-              <polygon id="ovNapasArrowHead" points="150,96 141,80 159,80" fill="#0284C7" opacity="0.9"/>
-            </svg>
-            <button type="button" data-organ-pin="napas:trakea" class="touch-tap absolute left-[50%] top-[23%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0E3F82]/85 hover:bg-[#0284C7] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Trakea">1</button>
-            <button type="button" data-organ-pin="napas:paru" class="touch-tap absolute left-[30%] top-[49%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0E3F82]/85 hover:bg-[#0284C7] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Paru-Paru Kanan (3 Lobus)">2</button>
-            <button type="button" data-organ-pin="napas:alveolus" class="touch-tap absolute left-[72%] top-[53%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0E3F82]/85 hover:bg-[#0284C7] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Alveolus / Paru Kiri">3</button>
-            <button type="button" data-organ-pin="napas:diafragma" class="touch-tap absolute left-[50%] top-[80%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#C2410C]/90 hover:bg-[#EA580C] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Otot Diafragma">4</button>
-            <span id="plate2dNapasLabel" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-bold text-slate-700 shadow-sm whitespace-nowrap">Ketuk angka 1–4 · Partikel O₂ / CO₂ aktif</span>
-          </div>
-          <svg id="svgNapas" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid meet" class="hidden w-full h-auto max-h-[68dvh] select-none" aria-label="Diagram interaktif sistem pernapasan">
+        <div class="p-2.5 sm:p-4 bg-gradient-to-b from-sky-50/35 via-white to-slate-50/60 flex justify-center">
+          <svg id="svgNapas" viewBox="0 0 460 540" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[70dvh] select-none" aria-label="Diagram interaktif 2D sistem pernapasan">
             <defs>
               <linearGradient id="gLungClean" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#FDA4AF"/>
-                <stop offset="55%" stop-color="#FB7185"/>
-                <stop offset="100%" stop-color="#E11D48"/>
+                <stop offset="52%" stop-color="#F43F5E"/>
+                <stop offset="100%" stop-color="#BE123C"/>
               </linearGradient>
               <linearGradient id="gLungSmoke" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#94A3B8"/>
-                <stop offset="55%" stop-color="#64748B"/>
-                <stop offset="100%" stop-color="#475569"/>
+                <stop offset="52%" stop-color="#64748B"/>
+                <stop offset="100%" stop-color="#334155"/>
               </linearGradient>
-              <linearGradient id="gTrachea" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#CBD5E1"/>
-                <stop offset="50%" stop-color="#F1F5F9"/>
-                <stop offset="100%" stop-color="#94A3B8"/>
-              </linearGradient>
-              <linearGradient id="gDiaphragm" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#F97316"/>
-                <stop offset="100%" stop-color="#C2410C"/>
-              </linearGradient>
-              <linearGradient id="gChest" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.7"/>
-                <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.9"/>
+              <linearGradient id="gDia" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#EA580C"/>
+                <stop offset="100%" stop-color="#9A3412"/>
               </linearGradient>
             </defs>
 
-            <!-- Siluet kepala & dada halus -->
-            <path d="M270 18 C270 6 370 6 370 18 L370 62 C370 84 352 94 348 106 L348 122 C432 134 486 184 486 278 L486 382 C486 394 476 402 464 402 L176 402 C164 402 154 394 154 382 L154 278 C154 184 208 134 292 122 L292 106 C288 94 270 84 270 62 Z" fill="url(#gChest)" stroke="#94A3B8" stroke-width="2"/>
+            <!-- Siluet kepala & rongga dada anatomis -->
+            <path d="M174 28 C174 10 266 10 266 28 L266 84 C266 112 246 124 242 140 L242 158 C326 174 374 234 374 344 L374 468 C374 484 362 496 346 496 L94 496 C78 496 66 484 66 468 L66 344 C66 234 114 174 198 158 L198 140 C194 124 174 112 174 84 Z" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="2.2"/>
 
-            <!-- Hidung & Rongga Hidung -->
+            <!-- 1. Hidung & Faring -->
             <g class="organ-hit" data-organ="hidung">
-              <rect x="292" y="28" width="56" height="44" rx="18" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
-              <path d="M310 42 C310 34 330 34 330 42 L330 62 L310 62 Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
-              <circle cx="315" cy="52" r="2.2" fill="#B45309"/>
-              <circle cx="325" cy="52" r="2.2" fill="#B45309"/>
-              <text x="320" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="#0E3F82">Hidung</text>
+              <path d="M196 42 Q220 30 244 42 L244 82 Q244 96 230 98 L230 120 L210 120 L210 98 Q196 96 196 82 Z" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+              <path d="M210 66 Q216 54 220 66 Q224 54 230 66" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="214" cy="76" r="2.6" fill="#92400E"/><circle cx="226" cy="76" r="2.6" fill="#92400E"/>
+              <circle cx="176" cy="60" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
+              <text x="176" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
             </g>
 
-            <!-- Faring & Trakea -->
+            <!-- 2. Trakea bercincin + Bronkus -->
             <g class="organ-hit" data-organ="trakea">
-              <rect x="307" y="72" width="26" height="92" rx="10" fill="url(#gTrachea)" stroke="#64748B" stroke-width="2"/>
-              <g stroke="#64748B" stroke-width="2.2" stroke-linecap="round">
-                <line x1="309" y1="86" x2="331" y2="86"/>
-                <line x1="309" y1="100" x2="331" y2="100"/>
-                <line x1="309" y1="114" x2="331" y2="114"/>
-                <line x1="309" y1="128" x2="331" y2="128"/>
-                <line x1="309" y1="142" x2="331" y2="142"/>
+              <rect x="206" y="114" width="28" height="106" rx="10" fill="#FECDD3" stroke="#9F1239" stroke-width="2"/>
+              <g stroke="#F8FAFC" stroke-width="4" stroke-linecap="round">
+                <line x1="208" y1="128" x2="232" y2="128"/><line x1="208" y1="142" x2="232" y2="142"/>
+                <line x1="208" y1="156" x2="232" y2="156"/><line x1="208" y1="170" x2="232" y2="170"/>
+                <line x1="208" y1="184" x2="232" y2="184"/><line x1="208" y1="198" x2="232" y2="198"/>
               </g>
-              <line x1="335" y1="106" x2="392" y2="96" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
-              <rect x="392" y="84" width="90" height="22" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="437" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F172A">Trakea</text>
+              <path d="M216 216 Q178 240 144 274" fill="none" stroke="#9F1239" stroke-width="11" stroke-linecap="round"/>
+              <path d="M224 216 Q262 234 298 262" fill="none" stroke="#9F1239" stroke-width="9.5" stroke-linecap="round"/>
+              <path d="M216 216 Q178 240 144 274" fill="none" stroke="#FFE4E6" stroke-width="5" stroke-linecap="round"/>
+              <path d="M224 216 Q262 234 298 262" fill="none" stroke="#FFE4E6" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="262" cy="148" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
+              <text x="262" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
             </g>
 
-            <!-- Bronkus -->
-            <g stroke="#64748B" stroke-width="11" stroke-linecap="round" fill="none">
-              <path d="M318 158 Q285 182 252 212"/>
-              <path d="M322 158 Q355 182 388 212"/>
-            </g>
-            <g stroke="#E2E8F0" stroke-width="5" stroke-linecap="round" fill="none">
-              <path d="M318 158 Q285 182 252 212"/>
-              <path d="M322 158 Q355 182 388 212"/>
-            </g>
-
-            <!-- Paru-paru Kanan (kiri layar, 3 lobus) & Kiri (kanan layar, 2 lobus + cardiac notch) -->
+            <!-- 3. Paru-Paru (Kanan 3 Lobus kiri layar | Kiri 2 Lobus + cardiac notch kanan layar) -->
             <g id="lungsGroup" class="organ-hit" data-organ="paru">
-              <g id="lungLeftTransform">
-                <!-- Patient's RIGHT lung (wider, shorter, 3 lobes) -->
-                <path id="lungLeftPath" d="M294 156 C252 152 214 186 198 242 C186 286 190 320 208 328 C236 336 270 320 294 316 C298 264 298 202 294 156 Z" fill="url(#gLungClean)" stroke="#9F1239" stroke-width="2.4"/>
-                <!-- Horizontal & Oblique Fissures -->
-                <path d="M204 238 Q250 232 294 238" stroke="#9F1239" stroke-width="1.8" fill="none" opacity="0.65"/>
-                <path d="M208 294 Q252 268 294 246" stroke="#9F1239" stroke-width="1.8" fill="none" opacity="0.65"/>
-                <path d="M258 206 Q236 232 224 268 M258 206 Q266 244 264 292" stroke="#FFE4E6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.68"/>
+              <g id="lungRightPivot">
+                <path id="lungRightPath" d="M196 206 C144 202 98 244 82 316 C70 368 78 408 102 414 C138 422 174 404 196 396 C202 332 202 260 196 206 Z" fill="url(#gLungClean)" stroke="#881337" stroke-width="2.6"/>
+                <!-- Fisura Horizontal & Oblik (3 lobus!) -->
+                <path d="M90 304 Q142 296 196 304" stroke="#881337" stroke-width="2" fill="none" opacity="0.68"/>
+                <path d="M94 374 Q144 342 196 312" stroke="#881337" stroke-width="2" fill="none" opacity="0.68"/>
+                <path d="M148 266 Q128 298 114 346 M148 266 Q158 314 156 370" stroke="#FFE4E6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.58"/>
+                <text x="142" y="286" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFF1F2">Lobus Atas</text>
+                <text x="150" y="330" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFF1F2">Tengah</text>
+                <text x="136" y="388" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFF1F2">Bawah</text>
               </g>
-              <g id="lungRightTransform">
-                <!-- Patient's LEFT lung (narrower, taller, 2 lobes + cardiac notch!) -->
-                <path id="lungRightPath" d="M346 154 C386 152 424 188 440 246 C452 292 446 326 424 334 C394 342 362 326 350 318 C362 298 370 282 362 260 C350 238 346 194 346 154 Z" fill="url(#gLungClean)" stroke="#9F1239" stroke-width="2.4"/>
-                <!-- Oblique Fissure -->
-                <path d="M356 266 Q398 242 436 226" stroke="#9F1239" stroke-width="1.8" fill="none" opacity="0.65"/>
-                <path d="M382 204 Q404 230 416 268 M382 204 Q374 236 378 278" stroke="#FFE4E6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.68"/>
+              <g id="lungLeftPivot">
+                <path id="lungLeftPath" d="M244 204 C294 200 340 246 356 320 C368 372 358 412 332 420 C298 428 264 410 250 398 C264 374 274 354 264 328 C250 302 244 252 244 204 Z" fill="url(#gLungClean)" stroke="#881337" stroke-width="2.6"/>
+                <!-- Fisura Oblik (2 lobus + cardiac notch!) -->
+                <path d="M260 338 Q308 308 352 292" stroke="#881337" stroke-width="2" fill="none" opacity="0.68"/>
+                <path d="M292 264 Q314 298 328 344 M292 264 Q284 304 288 356" stroke="#FFE4E6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.58"/>
+                <text x="304" y="286" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFF1F2">Atas</text>
+                <text x="312" y="378" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFF1F2">Bawah</text>
               </g>
+              <circle cx="96" cy="236" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
+              <text x="96" y="240" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
             </g>
 
-            <!-- Label Paru-paru -->
-            <rect x="38" y="218" width="114" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
-            <text x="95" y="234" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">Paru-Paru Kanan</text>
-            <line x1="152" y1="230" x2="196" y2="236" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
-
-            <!-- Zoom Alveolus Interaktif -->
-            <g class="organ-hit" data-organ="alveolus" transform="translate(546, 224)">
-              <rect x="-78" y="-68" width="156" height="136" rx="16" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
-              <text x="0" y="-48" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0E3F82">Zoom Alveolus</text>
-              <path d="M0 -34 L0 -12" stroke="#94A3B8" stroke-width="7" stroke-linecap="round"/>
+            <!-- 4. Zoom Alveolus (terhubung langsung ke bronkiolus!) -->
+            <line x1="330" y1="332" x2="366" y2="210" stroke="#0284C7" stroke-width="2.2" stroke-dasharray="4 4"/>
+            <g class="organ-hit" data-organ="alveolus" transform="translate(388, 134)">
+              <rect x="-62" y="-76" width="124" height="152" rx="16" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.4"/>
+              <text x="0" y="-56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0E3F82">Zoom Alveolus</text>
+              <path d="M0 -42 V-18" stroke="#94A3B8" stroke-width="7" stroke-linecap="round"/>
               <g id="alveoliCluster">
-                <circle cx="-18" cy="-4" r="15" fill="#FECDD3" stroke="#E11D48" stroke-width="2"/>
-                <circle cx="18" cy="-4" r="15" fill="#FECDD3" stroke="#E11D48" stroke-width="2"/>
-                <circle cx="-12" cy="18" r="14" fill="#FECDD3" stroke="#E11D48" stroke-width="2"/>
+                <circle cx="-20" cy="-6" r="15" fill="#FECDD3" stroke="#E11D48" stroke-width="2"/>
+                <circle cx="20" cy="-6" r="15" fill="#FECDD3" stroke="#E11D48" stroke-width="2"/>
+                <circle cx="-14" cy="18" r="14" fill="#FECDD3" stroke="#E11D48" stroke-width="2"/>
                 <circle cx="14" cy="18" r="14" fill="#FECDD3" stroke="#E11D48" stroke-width="2"/>
-                <circle cx="0" cy="4" r="15" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+                <circle cx="0" cy="4" r="16" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
               </g>
-              <text x="0" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Tukar O₂ ↔ CO₂</text>
+              <!-- Kapiler penukar O2 / CO2 -->
+              <path d="M-40 38 Q0 52 40 38" fill="none" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+              <text x="0" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#0369A1">O₂ ↔ CO₂</text>
+              <circle cx="48" cy="-62" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
+              <text x="48" y="-58" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
             </g>
-            <line x1="422" y1="258" x2="468" y2="238" stroke="#0284C7" stroke-width="2" stroke-dasharray="4 4"/>
 
-            <!-- Partikel Udara (O2 segar / CO2 / Asap) dianimasikan JS -->
+            <!-- Partikel O2 / CO2 / Asap -->
             <g id="airParticles"></g>
 
-            <!-- Otot Diafragma (kubah ganda + tendon tengah putih seperti model 3D) -->
-            <g class="organ-hit" data-organ="diafragma">
-              <path id="diaphragmPath" d="M184 344 Q252 310 320 336 Q388 318 456 344 L456 356 Q388 334 320 350 Q252 326 184 356 Z" fill="url(#gDiaphragm)" stroke="#9A3412" stroke-width="2"/>
-              <ellipse id="diaphragmTendon" cx="320" cy="336" rx="34" ry="6" fill="#E2E8F0" opacity="0.85"/>
-              <text id="diaphragmLabel" x="320" y="388" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9A3412">Diafragma (melengkung ke atas)</text>
-            </g>
+            <!-- Panah arah napas -->
+            <path d="M220 82 V134" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+            <polygon id="breathArrowHead" points="220,142 211,126 229,126" fill="#0284C7"/>
 
-            <!-- Arah panah napas -->
-            <g id="breathArrowGroup" opacity="0.9">
-              <path id="breathArrow" d="M320 62 L320 120" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
-              <polygon id="breathArrowHead" points="320,128 312,114 328,114" fill="#0284C7"/>
+            <!-- 5. Diafragma kubah ganda terkunci di rusuk bawah + tendon putih tengah -->
+            <g class="organ-hit" data-organ="diafragma">
+              <path id="diaphragmPath" d="M84 432 Q152 394 220 422 Q288 402 356 432 L356 448 Q288 420 220 438 Q152 414 84 448 Z" fill="url(#gDia)" stroke="#7C2D12" stroke-width="2"/>
+              <ellipse id="diaphragmTendon" cx="220" cy="422" rx="34" ry="7" fill="#E2E8F0" opacity="0.9"/>
+              <text id="diaphragmLabel" x="220" y="476" text-anchor="middle" font-size="11" font-weight="800" fill="#9A3412">Diafragma (melengkung naik)</text>
+              <circle cx="72" cy="442" r="11" fill="#C2410C" stroke="#fff" stroke-width="2"/>
+              <text x="72" y="446" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
             </g>
           </svg>
         </div>
+        <div id="chipsNapas" class="px-3 py-2 border-t border-slate-100 bg-white flex flex-wrap items-center gap-1.5"></div>
       </div>
 
-      <!-- Kontrol & Info Organ Pernapasan -->
-      <div class="lg:col-span-4 space-y-3">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-3">
+      <!-- Kontrol & Info Pernapasan -->
+      <div class="lg:col-span-5 space-y-3">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
           <h3 class="font-display font-bold text-sm text-slate-900">Kendali Pernapasan</h3>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="btnInhale" class="touch-tap h-10 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            <button type="button" id="btnInhale" class="touch-tap h-10 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
               Tarik Napas
             </button>
-            <button type="button" id="btnExhale" class="touch-tap h-10 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+            <button type="button" id="btnExhale" class="touch-tap h-10 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
               Hembus Napas
             </button>
           </div>
-          <label class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+          <label class="flex items-center justify-between text-xs font-semibold text-slate-700 cursor-pointer">
             <span>Bernapas Otomatis</span>
             <input type="checkbox" id="chkAutoBreath" checked class="w-4 h-4 accent-[#0E3F82]" />
           </label>
@@ -417,167 +329,125 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
           <h3 class="font-display font-bold text-sm text-slate-900">Kualitas Udara</h3>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="btnAirClean" class="touch-tap h-10 px-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-xs font-bold inline-flex items-center justify-center gap-1.5">
-              <svg class="w-4 h-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" fill="currentColor" fill-opacity="0.2"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-              Udara Bersih
-            </button>
-            <button type="button" id="btnAirSmoke" class="touch-tap h-10 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold inline-flex items-center justify-center gap-1.5">
-              <svg class="w-4 h-4 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" fill="currentColor" fill-opacity="0.2"/><path d="M8 22h8" stroke="#F59E0B"/></svg>
-              Asap / Polusi
-            </button>
+            <button type="button" id="btnAirClean" class="touch-tap h-10 px-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-xs font-bold">Udara Bersih</button>
+            <button type="button" id="btnAirSmoke" class="touch-tap h-10 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold">Asap / Polusi</button>
           </div>
-          <p id="airEffectText" class="text-xs text-slate-600 bg-emerald-50/70 border border-emerald-100 rounded-xl p-2.5 leading-relaxed">
+          <p id="airEffectText" class="text-xs text-slate-600 bg-emerald-50/75 border border-emerald-100 rounded-xl p-2.5 leading-relaxed">
             <strong>Udara segar</strong> kaya oksigen (O₂) membuat alveolus tetap merah muda, lentur, dan mudah bertukar gas ke darah.
           </p>
         </div>
 
-        <div id="infoNapas" class="bg-white rounded-2xl border border-blue-200 shadow-sm p-3.5">
+        <div class="bg-white rounded-2xl border border-blue-200 shadow-sm p-4">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <h3 id="infoNapasTitle" class="font-display font-bold text-sm text-[#0E3F82]">Paru-Paru</h3>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#0E3F82]">Info Organ</span>
+            <h3 id="infoNapasTitle" class="font-display font-bold text-sm text-[#0E3F82]">3. Paru-Paru (3/2 Lobus)</h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#0E3F82]">Penjelasan Guru</span>
           </div>
-          <p id="infoNapasBody" class="text-xs text-slate-700 leading-relaxed">
-            Paru-paru mengembang saat kita menarik napas (oksigen masuk) dan mengempis saat menghembus napas (karbon dioksida keluar).
-          </p>
-          <p id="infoNapasTip" class="text-[11px] font-semibold text-emerald-700 mt-2 bg-emerald-50/80 rounded-lg px-2.5 py-1.5">
-            Cara menjaga: Rajin olahraga di tempat berudara segar dan hindari asap rokok.
-          </p>
+          <p id="infoNapasBody" class="text-xs text-slate-700 leading-relaxed">Paru kanan punya 3 lobus (lebih lebar), paru kiri punya 2 lobus dengan lekukan jantung (cardiac notch). Paru mengembang saat menarik napas dan mengempis saat menghembus.</p>
+          <p id="infoNapasTip" class="text-[11px] font-semibold text-emerald-700 mt-2 bg-emerald-50/80 rounded-lg px-2.5 py-1.5">Cara menjaga: Rajin olahraga di tempat berudara segar dan hindari asap rokok.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ PANEL 2: SISTEM PENCERNAAN ============ -->
+    <!-- ============ 2. SISTEM PENCERNAAN (5 ORGAN TERHUBUNG) ============ -->
     <section id="panel-cerna" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div data-2d-stage class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-4 py-2.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Perjalanan Makanan di Tubuh</h2>
-            <p class="text-[11.5px] text-slate-500">Pilih jenis makanan, lalu amati geraknya dari Mulut sampai Usus Besar.</p>
+            <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Sistem Pencernaan Manusia</h2>
+            <p class="text-[11px] text-slate-500">Pilih makanan &amp; tekan Mulai Makan — organ transparan agar bolus terlihat bergerak!</p>
           </div>
           <span id="digestStageBadge" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">Siap Makan</span>
         </div>
-        <div class="p-2.5 sm:p-4 bg-[#f8fafc]">
-          <!-- Ilustrasi Medis 2D Foto-Realistis + Overlay Bolus Animasi Live -->
-          <div id="plate2dCerna" class="relative mx-auto max-w-[490px] aspect-[3/4] max-h-[68dvh] rounded-2xl overflow-hidden bg-[#f8fafc] border border-slate-200/80 shadow-inner flex items-center justify-center">
-            <img id="img2dCerna" src="./images/cerna_2d.jpg" alt="Ilustrasi anatomis sistem pencernaan manusia" class="w-full h-full object-contain transition-opacity duration-300 select-none" draggable="false" />
-            <svg id="ovCerna" viewBox="0 0 300 400" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
-              <path id="ovDigestPath" d="M156 44 L156 98 Q156 124 186 134 Q212 146 196 172 Q178 190 148 186 Q116 202 152 222 Q188 234 148 250 Q112 264 152 278 Q122 292 88 286 L88 214 Q88 198 148 198 Q210 198 212 218 L212 292 Q212 316 154 320 L154 348" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.55"/>
-              <g id="ovCernaSparkles"></g>
-              <g id="ovBolus" transform="translate(156, 44)">
-                <circle r="11" fill="#84CC16" fill-opacity="0.28"/>
-                <circle id="ovBolusCore" r="7" fill="#84CC16" stroke="#FFFFFF" stroke-width="2"/>
-              </g>
-            </svg>
-            <button type="button" data-organ-pin="cerna:kerongkongan" class="touch-tap absolute left-[52%] top-[16%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0E3F82]/85 hover:bg-[#0284C7] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Kerongkongan">1</button>
-            <button type="button" data-organ-pin="cerna:lambung" class="touch-tap absolute left-[64%] top-[38%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#EA580C]/90 hover:bg-[#F97316] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Lambung">2</button>
-            <button type="button" data-organ-pin="cerna:ususHalus" class="touch-tap absolute left-[50%] top-[63%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#D97706]/90 hover:bg-[#F59E0B] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Usus Halus">3</button>
-            <button type="button" data-organ-pin="cerna:ususBesar" class="touch-tap absolute left-[28%] top-[72%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#059669]/90 hover:bg-[#10B981] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Usus Besar &amp; Usus Buntu">4</button>
-            <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-bold text-slate-700 shadow-sm whitespace-nowrap">Tekan Mulai Makan · Bolus bergerak di jalur</span>
-          </div>
-          <svg id="svgCerna" viewBox="0 0 640 430" preserveAspectRatio="xMidYMid meet" class="hidden w-full h-auto max-h-[68dvh] select-none" aria-label="Diagram interaktif sistem pencernaan">
+        <div class="p-2.5 sm:p-4 bg-gradient-to-b from-amber-50/35 via-white to-slate-50/60 flex justify-center">
+          <svg id="svgCerna" viewBox="0 0 460 540" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[70dvh] select-none" aria-label="Diagram interaktif 2D sistem pencernaan">
             <defs>
-              <linearGradient id="gStomach" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FDBA74"/>
-                <stop offset="100%" stop-color="#EA580C"/>
-              </linearGradient>
-              <linearGradient id="gSmallInt" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FDE68A"/>
-                <stop offset="100%" stop-color="#F59E0B"/>
-              </linearGradient>
-              <linearGradient id="gLargeInt" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#6EE7B7"/>
-                <stop offset="100%" stop-color="#059669"/>
-              </linearGradient>
+              <linearGradient id="gStom" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#EA580C"/></linearGradient>
+              <linearGradient id="gSmall" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#D97706"/></linearGradient>
+              <linearGradient id="gLarge" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6EE7B7"/><stop offset="100%" stop-color="#059669"/></linearGradient>
             </defs>
 
-            <!-- Siluet badan -->
-            <path d="M265 18 C265 6 375 6 375 18 L375 64 C375 84 358 94 352 106 L352 116 C420 128 452 162 452 224 L452 384 C452 398 442 406 428 406 L212 406 C198 406 188 398 188 384 L188 224 C188 162 220 128 288 116 L288 106 C282 94 265 84 265 64 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+            <!-- Siluet kepala & perut -->
+            <path d="M174 28 C174 10 286 10 286 28 L286 84 C286 112 268 124 262 140 L262 156 C334 170 364 216 364 294 L364 474 C364 492 350 504 332 504 L128 504 C110 504 96 492 96 474 L96 294 C96 216 126 170 198 156 L198 140 C192 124 174 112 174 84 Z" fill="#FFFBEB" stroke="#CBD5E1" stroke-width="2.2"/>
 
-            <!-- Jalur panduan tersembunyi untuk animasi bolus -->
-            <path id="digestPath" d="M312 48 L318 82 L318 148 Q318 176 346 182 Q382 192 368 224 Q352 246 312 242 Q262 244 268 272 Q368 272 368 292 Q272 292 272 312 Q368 312 368 326 Q396 326 396 286 Q396 244 334 244 Q244 244 244 294 L244 344 Q244 364 318 364 L318 390" fill="none" stroke="none"/>
+            <!-- Jalur bolus anatomis (Mulut -> Kerongkongan -> Lambung -> Usus Halus -> Usus Besar -> Anus) -->
+            <path id="digestPath" d="M230 62 L230 162 Q230 192 266 202 Q304 218 286 260 Q268 286 226 280 Q180 296 228 318 Q282 332 230 352 Q180 370 232 388 Q186 406 146 398 L146 288 Q146 268 230 268 Q314 268 314 292 L314 402 Q314 434 230 438 L230 486" fill="none" stroke="none"/>
 
-            <!-- 1. Mulut -->
-            <g class="organ-hit" data-organ="mulut">
-              <ellipse cx="316" cy="48" rx="34" ry="18" fill="#FECDD3" stroke="#E11D48" stroke-width="2.2"/>
-              <path d="M294 45 H338" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
-              <rect x="64" y="34" width="106" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="117" y="50" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">1. Mulut</text>
-              <line x1="170" y1="46" x2="282" y2="48" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <g id="digestOrgansGroup">
+              <!-- Hati & Empedu (organ penunjang) -->
+              <path d="M118 214 Q172 184 226 206 Q216 238 176 248 Q138 258 116 238 Z" fill="#7F1D1D" stroke="#450A0A" stroke-width="2"/>
+              <ellipse cx="148" cy="254" rx="11" ry="14" fill="#16A34A" stroke="#14532D" stroke-width="1.6"/>
+              <text x="168" y="228" text-anchor="middle" font-size="10" font-weight="800" fill="#FEE2E2">Hati</text>
+              <text x="114" y="266" text-anchor="end" font-size="9" font-weight="700" fill="#15803D">Empedu</text>
+
+              <!-- 1. Mulut -->
+              <g class="organ-hit" data-organ="mulut">
+                <ellipse cx="230" cy="62" rx="40" ry="20" fill="#FDA4AF" stroke="#BE123C" stroke-width="2.4"/>
+                <path d="M204 58 H256" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                <path d="M210 68 Q230 78 250 68" fill="none" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="170" cy="62" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
+                <text x="170" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+              </g>
+
+              <!-- 2. Kerongkongan -->
+              <g class="organ-hit" data-organ="kerongkongan">
+                <rect x="218" y="82" width="24" height="114" rx="10" fill="#FCA5A5" stroke="#B91C1C" stroke-width="2.2"/>
+                <circle cx="272" cy="138" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
+                <text x="272" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
+              </g>
+
+              <!-- 3. Lambung (bentuk J) -->
+              <g class="organ-hit" data-organ="lambung" id="stomachGroup">
+                <path d="M226 190 Q282 182 308 224 Q326 268 282 288 Q236 300 218 264 Q210 226 226 190 Z" fill="url(#gStom)" stroke="#9A3412" stroke-width="2.6"/>
+                <path d="M238 242 Q264 232 286 248 Q278 272 246 270 Z" fill="#FEF08A" opacity="0.52"/>
+                <circle cx="330" cy="236" r="11" fill="#EA580C" stroke="#fff" stroke-width="2"/>
+                <text x="330" y="240" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+              </g>
+
+              <!-- 5. Usus Besar (Sekum + Usus Buntu -> Kolon -> Rektum) -->
+              <g class="organ-hit" data-organ="ususBesar">
+                <path d="M144 402 L144 292 Q144 268 170 268 L292 268 Q318 268 318 294 L318 398 Q318 432 282 436 L230 438 L230 486" fill="none" stroke="url(#gLarge)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M144 410 Q152 438 168 442" fill="none" stroke="#059669" stroke-width="8" stroke-linecap="round"/>
+                <text x="174" y="458" font-size="8.5" font-weight="800" fill="#065F46">Usus Buntu</text>
+                <circle cx="336" cy="390" r="11" fill="#059669" stroke="#fff" stroke-width="2"/>
+                <text x="336" y="394" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
+              </g>
+
+              <!-- 4. Usus Halus -->
+              <g class="organ-hit" data-organ="ususHalus">
+                <path d="M180 302 Q230 290 280 306 Q292 320 270 330 Q228 340 184 334 Q170 346 190 356 Q236 364 278 360 Q292 374 268 384 Q224 394 184 386" fill="none" stroke="url(#gSmall)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="118" cy="346" r="11" fill="#D97706" stroke="#fff" stroke-width="2"/>
+                <text x="118" y="350" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
+              </g>
             </g>
 
-            <!-- 2. Kerongkongan -->
-            <g class="organ-hit" data-organ="kerongkongan">
-              <rect x="307" y="66" width="22" height="92" rx="9" fill="#FCA5A5" stroke="#DC2626" stroke-width="2"/>
-              <rect x="466" y="102" width="134" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="533" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">2. Kerongkongan</text>
-              <line x1="330" y1="114" x2="466" y2="114" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
-            </g>
-
-            <!-- Hati (kiri layar = kanan tubuh) + Kantong Empedu hijau seperti model 3D -->
-            <path d="M214 170 Q262 146 312 164 Q306 192 268 202 Q232 214 212 194 Z" fill="#7F1D1D" opacity="0.85" stroke="#450A0A" stroke-width="1.8"/>
-            <ellipse cx="242" cy="206" rx="10" ry="13" fill="#16A34A" stroke="#14532D" stroke-width="1.5"/>
-            <text x="256" y="184" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FEE2E2">Hati</text>
-            <text x="206" y="216" text-anchor="end" font-size="8.5" font-weight="700" fill="#15803D">Empedu</text>
-
-            <!-- 3. Lambung -->
-            <g class="organ-hit" data-organ="lambung" id="stomachGroup">
-              <path d="M312 152 Q364 148 386 184 Q404 222 368 238 Q326 248 308 218 Q298 184 312 152 Z" fill="url(#gStomach)" stroke="#9A3412" stroke-width="2.5"/>
-              <path d="M326 196 Q348 188 370 202 Q364 224 334 222 Z" fill="#FEF08A" opacity="0.55"/>
-              <rect x="466" y="186" width="122" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="527" y="202" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">3. Lambung</text>
-              <line x1="392" y1="198" x2="466" y2="198" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
-            </g>
-
-            <!-- 5. Usus Besar (Sekum + Usus Buntu di kanan-bawah tubuh / kiri-bawah layar!) -->
-            <g class="organ-hit" data-organ="ususBesar">
-              <path d="M242 348 L242 260 Q242 240 264 240 L378 240 Q400 240 400 262 L400 330 Q400 356 374 356 L328 356 Q318 356 318 372 L318 394" fill="none" stroke="url(#gLargeInt)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Appendix -->
-              <path d="M242 356 Q248 376 260 380" fill="none" stroke="#059669" stroke-width="7" stroke-linecap="round"/>
-              <path d="M242 348 L242 260 Q242 240 264 240 L378 240 Q400 240 400 262 L400 330 Q400 356 374 356 L328 356 Q318 356 318 372 L318 394" fill="none" stroke="#065F46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
-              <rect x="466" y="330" width="132" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="532" y="346" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">5. Usus Besar</text>
-              <line x1="408" y1="342" x2="466" y2="342" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
-            </g>
-
-            <!-- 4. Usus Halus -->
-            <g class="organ-hit" data-organ="ususHalus">
-              <path d="M276 266 Q320 256 364 268 Q376 280 356 288 Q318 296 278 290 Q264 300 282 310 Q324 316 362 312 Q376 322 356 330 Q314 336 276 328" fill="none" stroke="url(#gSmallInt)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="40" y="282" width="128" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="104" y="298" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">4. Usus Halus</text>
-              <line x1="168" y1="294" x2="268" y2="294" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
-            </g>
-
-            <!-- Partikel sari makanan yang diserap -->
+            <!-- Kilau penyerapan sari makanan & bolus bergerak -->
             <g id="nutrientSparkles"></g>
-
-            <!-- Bolus Makanan -->
-            <g id="bolusGroup" transform="translate(312, 48)">
-              <circle id="bolusOuter" r="12" fill="#84CC16" stroke="#FFFFFF" stroke-width="2.5"/>
-              <circle cx="-3" cy="-3" r="3" fill="#ECFCCB" opacity="0.8"/>
+            <g id="bolusGroup" transform="translate(230, 62)">
+              <circle r="16" fill="#84CC16" fill-opacity="0.25"/>
+              <circle id="bolusOuter" r="10.5" fill="#84CC16" stroke="#FFFFFF" stroke-width="2.5"/>
             </g>
-
-            <!-- Label sisa -->
-            <text x="318" y="418" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">Anus (pengeluaran sisa makanan)</text>
+            <text x="230" y="520" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">Anus (pengeluaran sisa pencernaan)</text>
           </svg>
         </div>
+        <div id="chipsCerna" class="px-3 py-2 border-t border-slate-100 bg-white flex flex-wrap items-center gap-1.5"></div>
       </div>
 
-      <div class="lg:col-span-4 space-y-3">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
+      <div class="lg:col-span-5 space-y-3">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
           <h3 class="font-display font-bold text-sm text-slate-900">1. Pilih Makanan</h3>
-          <div class="grid grid-cols-1 gap-1.5">
-            <button type="button" data-food="sehat" class="food-btn touch-tap h-11 px-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 text-xs font-bold flex items-center gap-2.5 text-left">
-              <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7.5" fill="#10B981" fill-opacity="0.2" stroke="#059669" stroke-width="1.9"/><path d="M12 5.5c1-2 3-2.5 4.5-2" stroke="#D97706" stroke-width="2" stroke-linecap="round"/><circle cx="9.5" cy="11.5" r="1.4" fill="#F59E0B"/></svg>
+          <div class="space-y-1.5">
+            <button type="button" data-food="sehat" class="food-btn touch-tap w-full h-11 px-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 text-xs font-bold flex items-center gap-2.5 text-left">
+              <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7.5" fill="#10B981" fill-opacity="0.2" stroke="#059669" stroke-width="1.9"/><path d="M12 5.5c1-2 3-2.5 4.5-2" stroke="#D97706" stroke-width="2" stroke-linecap="round"/></svg>
               <span>Nasi &amp; Sayur <span class="block text-[10.5px] font-medium text-emerald-700">Kaya serat · lancar dicerna</span></span>
             </button>
-            <button type="button" data-food="buah" class="food-btn touch-tap h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs font-bold flex items-center gap-2.5 text-left">
+            <button type="button" data-food="buah" class="food-btn touch-tap w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs font-bold flex items-center gap-2.5 text-left">
               <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 20c4.5 0 7-3.2 7-7s-2.5-6-5-6c-1 0-1.6.5-2 .5s-1-.5-2-.5c-2.5 0-5 2.2-5 6s2.5 7 7 7Z" fill="#EF4444" fill-opacity="0.2" stroke="#DC2626" stroke-width="1.9"/><path d="M12 7c0-2 1.2-3.5 3-4" stroke="#059669" stroke-width="2" stroke-linecap="round"/></svg>
               <span>Buah &amp; Air Putih <span class="block text-[10.5px] font-medium text-slate-500">Vitamin &amp; cairan · cerna segar</span></span>
             </button>
-            <button type="button" data-food="berat" class="food-btn touch-tap h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs font-bold flex items-center gap-2.5 text-left">
+            <button type="button" data-food="berat" class="food-btn touch-tap w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs font-bold flex items-center gap-2.5 text-left">
               <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="16" height="9" rx="4" fill="#F59E0B" fill-opacity="0.25" stroke="#B45309" stroke-width="1.9"/><path d="M6 12h12" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/></svg>
               <span>Gorengan / Pedas <span class="block text-[10.5px] font-medium text-slate-500">Berlemak · lambung bekerja lebih berat</span></span>
             </button>
@@ -591,159 +461,125 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-blue-200 shadow-sm p-3.5">
+        <div class="bg-white rounded-2xl border border-blue-200 shadow-sm p-4">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <h3 id="infoCernaTitle" class="font-display font-bold text-sm text-[#0E3F82]">Mulut</h3>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">Info Organ</span>
+            <h3 id="infoCernaTitle" class="font-display font-bold text-sm text-[#0E3F82]">1. Mulut</h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">Penjelasan Guru</span>
           </div>
-          <p id="infoCernaBody" class="text-xs text-slate-700 leading-relaxed">
-            Gigi mengunyah makanan menjadi potongan kecil, sementara air ludah membantu melembutkan makanan agar mudah ditelan.
-          </p>
-          <p id="infoCernaTip" class="text-[11px] font-semibold text-emerald-700 mt-2 bg-emerald-50/80 rounded-lg px-2.5 py-1.5">
-            Cara menjaga: Kunyah makanan perlahan dan gosok gigi setelah makan.
-          </p>
+          <p id="infoCernaBody" class="text-xs text-slate-700 leading-relaxed">Gigi mengunyah makanan menjadi potongan kecil, sementara air ludah membantu melembutkan makanan agar mudah ditelan.</p>
+          <p id="infoCernaTip" class="text-[11px] font-semibold text-emerald-700 mt-2 bg-emerald-50/80 rounded-lg px-2.5 py-1.5">Cara menjaga: Kunyah makanan perlahan dan gosok gigi setelah makan.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ PANEL 3: PEREDARAN DARAH ============ -->
+    <!-- ============ 3. PEREDARAN DARAH (3 KOMPONEN TERHUBUNG) ============ -->
     <section id="panel-darah" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div data-2d-stage class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-4 py-2.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Peredaran Darah Ganda</h2>
-            <p class="text-[11.5px] text-slate-500">Merah membawa oksigen (O₂) · Biru membawa karbon dioksida (CO₂).</p>
+            <p class="text-[11px] text-slate-500">Kiri layar: Kanan jantung (biru CO₂) · Kanan layar: Kiri jantung (merah O₂).</p>
           </div>
-          <div class="flex items-center gap-2">
-            <span id="bpmBadge" class="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-mono font-bold text-xs tabular-nums">60 BPM</span>
-          </div>
+          <span id="bpmBadge" class="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-mono font-bold text-xs tabular-nums">60 BPM</span>
         </div>
-        <div class="p-2.5 sm:p-4 bg-[#f8fafc]">
-          <!-- Ilustrasi Medis 2D Foto-Realistis + Overlay Aliran Darah Live -->
-          <div id="plate2dDarah" class="relative mx-auto max-w-[490px] aspect-[3/4] max-h-[64dvh] rounded-2xl overflow-hidden bg-[#f8fafc] border border-slate-200/80 shadow-inner flex items-center justify-center">
-            <img id="img2dDarah" src="./images/darah_2d.jpg" alt="Ilustrasi anatomis jantung dan pembuluh darah besar manusia" class="w-full h-full object-contain select-none will-change-transform" draggable="false" />
-            <svg id="ovDarah" viewBox="0 0 300 400" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
-              <path id="ovVeinPath" d="M104 42 C60 120 42 228 96 318" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-dasharray="6 6" opacity="0.58"/>
-              <path id="ovArtPath" d="M196 42 C240 120 258 228 204 318" fill="none" stroke="#DC2626" stroke-width="3.5" stroke-dasharray="6 6" opacity="0.58"/>
-              <g id="ovBloodParticles"></g>
-              <g id="ovPlaque" opacity="0">
-                <circle cx="242" cy="188" r="8" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/>
-                <circle cx="58" cy="212" r="7" fill="#D97706" stroke="#92400E" stroke-width="1.5"/>
-              </g>
-            </svg>
-            <button type="button" data-organ-pin="darah:jantung" class="touch-tap absolute left-[56%] top-[56%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#BE123C]/90 hover:bg-[#E11D48] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Jantung 4 Ruang">1</button>
-            <button type="button" data-organ-pin="darah:darahParu" class="touch-tap absolute left-[34%] top-[28%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#1D4ED8]/90 hover:bg-[#2563EB] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Vena Kava (CO₂ → Paru)">2</button>
-            <button type="button" data-organ-pin="darah:tubuh" class="touch-tap absolute left-[56%] top-[20%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#DC2626]/90 hover:bg-[#EF4444] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Aorta (O₂ → Tubuh)">3</button>
-            <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-bold text-slate-700 shadow-sm whitespace-nowrap">Biru: CO₂ (Vena) · Merah: O₂ (Aorta)</span>
-          </div>
-          <svg id="svgDarah" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" class="hidden w-full h-auto max-h-[64dvh] select-none" aria-label="Diagram animasi peredaran darah ganda">
+        <div class="p-2.5 sm:p-4 bg-gradient-to-b from-rose-50/30 via-white to-blue-50/35 flex justify-center">
+          <svg id="svgDarah" viewBox="0 0 460 520" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[66dvh] select-none" aria-label="Diagram interaktif 2D peredaran darah ganda">
             <defs>
-              <linearGradient id="gHeart" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FB7185"/>
-                <stop offset="100%" stop-color="#BE123C"/>
-              </linearGradient>
+              <linearGradient id="gHeart" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#BE123C"/></linearGradient>
             </defs>
 
-            <!-- Jalur pembuluh ANATOMIS (Kiri layar = Kanan tubuh = Vena CO2 Biru; Kanan layar = Kiri tubuh = Aorta O2 Merah!) -->
-            <!-- Tubuh -> Jantung Kanan (CO2, biru) -->
-            <path id="pathBodyToHeart" d="M290 332 C168 332 166 232 278 214" fill="none" stroke="#2563EB" stroke-width="14" stroke-linecap="round" opacity="0.2"/>
-            <path d="M290 332 C168 332 166 232 278 214" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6"/>
-            <!-- Jantung Kanan -> Paru (CO2, biru) -->
-            <path id="pathHeartToPulm" d="M278 196 C196 168 206 86 295 86" fill="none" stroke="#2563EB" stroke-width="14" stroke-linecap="round" opacity="0.2"/>
-            <path d="M278 196 C196 168 206 86 295 86" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6"/>
-            <!-- Paru -> Jantung Kiri (O2, merah) -->
-            <path id="pathPulmToHeart" d="M345 86 C434 86 444 168 362 196" fill="none" stroke="#EF4444" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
-            <path d="M345 86 C434 86 444 168 362 196" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6"/>
-            <!-- Jantung Kiri -> Tubuh (O2, merah) -->
-            <path id="pathHeartToBody" d="M362 214 C474 232 472 332 350 332" fill="none" stroke="#EF4444" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
-            <path d="M362 214 C474 232 472 332 350 332" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6"/>
+            <!-- Jalur Sirkulasi Ganda ANATOMIS -->
+            <path id="pathBodyToHeart" d="M188 418 C72 418 58 290 176 266" fill="none" stroke="#2563EB" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
+            <path d="M188 418 C72 418 58 290 176 266" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.7"/>
+            <path id="pathHeartToPulm" d="M178 232 C84 188 92 98 184 94" fill="none" stroke="#2563EB" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
+            <path d="M178 232 C84 188 92 98 184 94" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.7"/>
+            <path id="pathPulmToHeart" d="M276 94 C368 98 376 188 282 232" fill="none" stroke="#EF4444" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
+            <path d="M276 94 C368 98 376 188 282 232" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.7"/>
+            <path id="pathHeartToBody" d="M284 266 C402 290 388 418 272 418" fill="none" stroke="#EF4444" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
+            <path d="M284 266 C402 290 388 418 272 418" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.7"/>
 
-            <!-- Partikel sel darah merah & biru -->
             <g id="bloodParticles"></g>
 
-            <!-- Paru-paru (atas) -->
+            <!-- 1. Paru-Paru (asimetris, atas) -->
             <g class="organ-hit" data-organ="darahParu">
-              <rect x="242" y="34" width="156" height="62" rx="22" fill="#FFE4E6" stroke="#E11D48" stroke-width="2.5"/>
-              <text x="320" y="61" text-anchor="middle" font-size="13" font-weight="800" fill="#9F1239">PARU-PARU</text>
-              <text x="320" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#BE123C">Lepas CO₂ · Ambil O₂</text>
+              <path d="M214 52 C176 48 148 76 146 116 C146 138 172 142 214 134 Z" fill="#FDA4AF" stroke="#BE123C" stroke-width="2"/>
+              <path d="M246 52 C284 48 312 76 314 116 C314 138 288 142 246 134 Z" fill="#FDA4AF" stroke="#BE123C" stroke-width="2"/>
+              <rect x="223" y="34" width="14" height="44" rx="5" fill="#FECDD3" stroke="#9F1239" stroke-width="1.6"/>
+              <text x="230" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#9F1239">PARU-PARU (Lepas CO₂ · Ambil O₂)</text>
+              <circle cx="136" cy="58" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
+              <text x="136" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
             </g>
 
-            <!-- Jantung 4 Ruang ANATOMIS (kiri layar = S. Ka / B. Ka; kanan layar = S. Ki / B. Ki, apex miring ke kanan bawah!) -->
-            <g class="organ-hit" data-organ="jantung" transform="translate(320, 204)">
+            <!-- 2. Jantung 4 Ruang ANATOMIS (tengah) -->
+            <g class="organ-hit" data-organ="jantung" transform="translate(230, 250)">
               <g id="heartBeatGroup">
-                <!-- SVC (biru) & Aortic Arch (merah + 3 cabang) -->
-                <path d="M-24 -36 L-28 -62" stroke="#1D4ED8" stroke-width="12" stroke-linecap="round"/>
-                <path d="M4 -32 C0 -64 26 -68 34 -42" fill="none" stroke="#DC2626" stroke-width="12" stroke-linecap="round"/>
-                <path d="M6 -56 V-70 M18 -60 V-72 M30 -54 V-68" stroke="#DC2626" stroke-width="4.5" stroke-linecap="round"/>
-                <!-- Apex tilted downward toward viewer-right (patient's LEFT) -->
-                <path d="M18 46 C-34 28 -58 -16 -38 -40 C-22 -56 -4 -42 2 -32 C10 -44 28 -54 44 -36 C64 -10 52 34 18 46 Z" fill="url(#gHeart)" stroke="#881337" stroke-width="3"/>
-                <line x1="-2" y1="-28" x2="14" y2="42" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
-                <line x1="-42" y1="-4" x2="48" y2="-4" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
-                <text x="-20" y="-12" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">S. Ka</text>
-                <text x="20" y="-12" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">S. Ki</text>
-                <text x="-14" y="18" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">B. Ka</text>
-                <text x="22" y="18" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">B. Ki</text>
+                <path d="M-26 -38 L-30 -66" stroke="#1D4ED8" stroke-width="12" stroke-linecap="round"/>
+                <path d="M4 -34 C0 -66 28 -70 36 -44" fill="none" stroke="#DC2626" stroke-width="12" stroke-linecap="round"/>
+                <path d="M6 -58 V-72 M19 -62 V-74 M32 -56 V-70" stroke="#DC2626" stroke-width="4.5" stroke-linecap="round"/>
+                <!-- Apex tilted down-right -->
+                <path d="M20 52 C-38 32 -64 -16 -42 -42 C-24 -58 -4 -44 2 -32 C12 -46 32 -56 50 -36 C70 -8 58 38 20 52 Z" fill="url(#gHeart)" stroke="#881337" stroke-width="3"/>
+                <line x1="-2" y1="-30" x2="14" y2="46" stroke="#FFFFFF" stroke-width="2.2" opacity="0.7"/>
+                <line x1="-46" y1="-4" x2="54" y2="-4" stroke="#FFFFFF" stroke-width="2.2" opacity="0.7"/>
+                <text x="-22" y="-14" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">S. Ka</text>
+                <text x="22" y="-14" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">S. Ki</text>
+                <text x="-16" y="20" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">B. Ka</text>
+                <text x="26" y="20" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">B. Ki</text>
               </g>
+              <circle cx="72" cy="-34" r="11" fill="#BE123C" stroke="#fff" stroke-width="2"/>
+              <text x="72" y="-30" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
             </g>
 
-            <!-- Seluruh Tubuh (bawah) -->
-            <g class="organ-hit" data-organ="tubuh">
-              <rect x="230" y="302" width="180" height="62" rx="22" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-              <text x="320" y="329" text-anchor="middle" font-size="13" font-weight="800" fill="#0E3F82">SELURUH TUBUH</text>
-              <text x="320" y="348" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">Pakai O₂ · Hasilkan CO₂</text>
+            <!-- 3. Seluruh Tubuh (siluet torso + lengan + kaki + kapiler!) -->
+            <g class="organ-hit" data-organ="tubuh" transform="translate(230, 424)">
+              <circle cx="0" cy="-36" r="13" fill="#64748B" opacity="0.8"/>
+              <rect x="-24" y="-20" width="48" height="44" rx="12" fill="#475569" opacity="0.85"/>
+              <path d="M-24 -14 L-44 16 M24 -14 L44 16 M-12 24 L-16 56 M12 24 L16 56" stroke="#475569" stroke-width="11" stroke-linecap="round" opacity="0.85"/>
+              <circle cx="0" cy="2" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="3 2"/>
+              <text x="0" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#0E3F82">SELURUH TUBUH (Pakai O₂ · Hasil CO₂)</text>
+              <circle cx="-62" cy="4" r="11" fill="#0E3F82" stroke="#fff" stroke-width="2"/>
+              <text x="-62" y="8" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
             </g>
 
             <!-- Legenda -->
-            <g transform="translate(20, 18)">
-              <rect x="0" y="0" width="166" height="48" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <circle cx="16" cy="16" r="5.5" fill="#DC2626"/>
-              <text x="28" y="20" font-size="10.5" font-weight="700" fill="#0F172A">Darah kaya O₂</text>
-              <circle cx="16" cy="34" r="5.5" fill="#2563EB"/>
-              <text x="28" y="38" font-size="10.5" font-weight="700" fill="#0F172A">Darah kaya CO₂</text>
+            <g transform="translate(14, 14)">
+              <rect x="0" y="0" width="114" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+              <circle cx="14" cy="14" r="5" fill="#DC2626"/><text x="25" y="18" font-size="9.5" font-weight="700" fill="#0F172A">Kaya O₂</text>
+              <circle cx="14" cy="30" r="5" fill="#2563EB"/><text x="25" y="34" font-size="9.5" font-weight="700" fill="#0F172A">Kaya CO₂</text>
             </g>
 
-            <!-- Plak lemak saat kebiasaan kurang sehat -->
+            <!-- Plak lemak saat Berlemak -->
             <g id="plaqueOverlay" opacity="0">
-              <circle cx="204" cy="276" r="7" fill="#F59E0B"/>
-              <circle cx="218" cy="306" r="6" fill="#D97706"/>
-              <circle cx="436" cy="276" r="6.5" fill="#F59E0B"/>
-              <text x="108" y="290" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">Pembuluh menyempit!</text>
+              <circle cx="358" cy="336" r="8" fill="#F59E0B" stroke="#92400E" stroke-width="1.6"/>
+              <circle cx="342" cy="378" r="7" fill="#D97706" stroke="#92400E" stroke-width="1.6"/>
+              <circle cx="102" cy="340" r="7.5" fill="#F59E0B" stroke="#92400E" stroke-width="1.6"/>
             </g>
           </svg>
         </div>
-        <!-- Grafik EKG Live -->
         <div class="px-4 py-2.5 border-t border-slate-100 bg-slate-900 flex items-center gap-3">
           <span class="text-[10.5px] font-mono font-bold text-emerald-400 shrink-0">DETAK LIVE</span>
           <canvas id="ecgCanvas" width="520" height="44" class="flex-1 w-full h-11 rounded"></canvas>
         </div>
+        <div id="chipsDarah" class="px-3 py-2 border-t border-slate-100 bg-white flex flex-wrap items-center gap-1.5"></div>
       </div>
 
-      <div class="lg:col-span-4 space-y-3">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
+      <div class="lg:col-span-5 space-y-3">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
           <h3 class="font-display font-bold text-sm text-slate-900">Pilih Aktivitas Tubuh</h3>
           <div class="grid grid-cols-3 gap-1.5">
             <button type="button" data-act="tidur" class="act-btn touch-tap py-2.5 px-1.5 rounded-xl border-2 border-[#0E3F82] bg-blue-50 text-[#0E3F82] text-[11px] font-bold flex flex-col items-center gap-1">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" fill-opacity="0.2"/></svg>
-              Tidur
-              <span class="font-mono text-[10px] opacity-80">60 BPM</span>
+              Tidur <span class="font-mono text-[10px]">60 BPM</span>
             </button>
             <button type="button" data-act="jalan" class="act-btn touch-tap py-2.5 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-[11px] font-bold flex flex-col items-center gap-1">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13" cy="5" r="2" fill="#F59E0B"/><path d="M12 19l1-5-3-3 3-3 3 3 2 1M10 21l2-5"/></svg>
-              Jalan
-              <span class="font-mono text-[10px] opacity-80">85 BPM</span>
+              Jalan <span class="font-mono text-[10px]">85 BPM</span>
             </button>
             <button type="button" data-act="lari" class="act-btn touch-tap py-2.5 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-[11px] font-bold flex flex-col items-center gap-1">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="15" cy="5" r="2" fill="#EF4444"/><path d="M4 17l4-3 3 2 3-4 4 2M9 9l4-1 3 3"/></svg>
-              Lari
-              <span class="font-mono text-[10px] opacity-80">130 BPM</span>
+              Lari <span class="font-mono text-[10px]">130 BPM</span>
             </button>
           </div>
-          <p id="actExplain" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-2.5 leading-relaxed">
-            Saat <strong>tidur</strong>, otot beristirahat sehingga jantung memompa lebih pelan (sekitar <strong>60 kali/menit</strong>).
-          </p>
+          <p id="actExplain" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-2.5 leading-relaxed">Saat <strong>tidur</strong>, otot beristirahat sehingga jantung memompa lebih pelan (sekitar <strong>60 kali/menit</strong>).</p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
           <h3 class="font-display font-bold text-sm text-slate-900">Kondisi Pembuluh Darah</h3>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="btnVesselHealthy" class="touch-tap h-10 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-xs font-bold">Lancar &amp; Sehat</button>
@@ -751,76 +587,48 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-blue-200 shadow-sm p-3.5">
+        <div class="bg-white rounded-2xl border border-blue-200 shadow-sm p-4">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <h3 id="infoDarahTitle" class="font-display font-bold text-sm text-[#0E3F82]">Jantung</h3>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">Info Organ</span>
+            <h3 id="infoDarahTitle" class="font-display font-bold text-sm text-[#0E3F82]">2. Jantung 4 Ruang</h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">Penjelasan Guru</span>
           </div>
-          <p id="infoDarahBody" class="text-xs text-slate-700 leading-relaxed">
-            Jantung adalah pompa otot sebesar kepalan tangan. Bagian kiri memompa darah kaya O₂ ke seluruh tubuh, bagian kanan memompa darah kaya CO₂ ke paru-paru.
-          </p>
+          <p id="infoDarahBody" class="text-xs text-slate-700 leading-relaxed">Jantung adalah pompa otot sebesar kepalan tangan. Bagian kanan (S. Ka / B. Ka, biru) memompa darah kaya CO₂ ke paru-paru; bagian kiri (S. Ki / B. Ki, merah) memompa darah kaya O₂ ke seluruh tubuh.</p>
         </div>
       </div>
     </section>
-
-    <!-- ============ PANEL 4: MISI BERTAHAP (6 MISI) ============ -->
-    <section id="panel-misi" class="hidden space-y-3">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="font-display font-extrabold text-base text-slate-900">6 Tantangan Menjaga Organ Tubuh</h2>
-          <p class="text-xs text-slate-600 mt-0.5">Kerjakan dari tingkat <strong>Dasar → Menengah → Mahir</strong>. Coba langsung di tab simulasi atau jawab kasusnya!</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <span id="misiSummaryPill" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-xs font-mono tabular-nums">Selesai: 0 / 6</span>
-        </div>
-      </div>
-      <div id="misiGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-    </section>
-      </div>
-    </div>
   </main>
 
   <!-- Modal Bantuan -->
-  <div id="helpModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="helpModal" class="fixed inset-0 z-50 bg-slate-900/50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 bg-[#0E3F82] text-white flex items-center justify-between">
         <h2 class="font-display font-bold text-sm sm:text-base">Panduan Singkat</h2>
         <button type="button" id="closeHelp" class="touch-tap w-8 h-8 rounded-lg hover:bg-white/15 flex items-center justify-center font-bold">×</button>
       </div>
       <div class="p-5 space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-        <p><strong>1. Tab Pernapasan:</strong> Klik <em>Tarik Napas</em> / <em>Hembus Napas</em> dan bandingkan <em>Udara Bersih</em> vs <em>Asap / Polusi</em>.</p>
-        <p><strong>2. Tab Pencernaan:</strong> Pilih jenis makanan lalu tekan <em>Mulai Makan</em> untuk melihat perjalanannya dari Mulut ke Usus Besar.</p>
-        <p><strong>3. Tab Peredaran Darah:</strong> Ganti aktivitas (Tidur / Jalan / Lari) dan lihat perubahan detak jantung (BPM) serta grafik detak live.</p>
-        <p><strong>4. Misi &amp; Kuis:</strong> Selesaikan 6 tantangan bertahap di tab <em>Misi</em> dan uji pemahaman lewat <em>Kuis</em>.</p>
+        <p><strong>1. Pernapasan:</strong> Ikuti urutan <em>1. Hidung → 5. Diafragma</em>. Coba <em>Tarik/Hembus Napas</em> &amp; <em>Udara Bersih vs Asap</em>.</p>
+        <p><strong>2. Pencernaan:</strong> Pilih makanan lalu tekan <em>Mulai Makan</em> untuk melihat bolus bergerak transparan dari <em>1. Mulut → 5. Usus Besar</em>.</p>
+        <p><strong>3. Peredaran Darah:</strong> Ganti aktivitas (<em>Tidur / Jalan / Lari</em>) dan lihat detak jantung (BPM), sel darah O₂/CO₂, serta grafik detak live.</p>
+        <p><strong>4. Misi &amp; Kuis:</strong> Klik <em>Misi</em> di atas untuk membuka banner tantangan 1–6, dan <em>Kuis</em> untuk latihan slide.</p>
         <button type="button" id="okHelp" class="touch-tap mt-2 w-full h-10 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white font-bold text-xs sm:text-sm">Mengerti</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
   <div id="toast" class="wan-toast" role="status" aria-live="polite"></div>
 
   <script>
-    // =========================================================================
-    // AUDIO SFX (Web Audio API, volume lantang & ramah telinga anak 0.75-0.88)
-    // =========================================================================
-    let soundOn = true;
-    let audioCtx = null;
+    // AUDIO SFX (Web Audio API, volume lantang 0.72-0.88)
+    let soundOn = true, audioCtx = null;
     function getCtx() {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
-      }
+      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       return audioCtx;
     }
     function playTone(freq, dur = 0.09, type = 'sine', gainVal = 0.75, endFreq = null) {
-      if (!soundOn) return;
-      const ctx = getCtx(); if (!ctx) return;
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      if (!soundOn) return; const ctx = getCtx(); if (!ctx) return;
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, ctx.currentTime);
       if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + dur);
       g.gain.setValueAtTime(0.001, ctx.currentTime);
       g.gain.linearRampToValueAtTime(gainVal, ctx.currentTime + 0.015);
@@ -829,17 +637,17 @@
       osc.start(); osc.stop(ctx.currentTime + dur + 0.02);
     }
     const sfxClick = () => playTone(560, 0.06, 'triangle', 0.65);
-    const sfxBreath = (inhale) => playTone(inhale ? 280 : 380, 0.22, 'sine', 0.55, inhale ? 440 : 230);
+    const sfxBreath = (inh) => playTone(inh ? 280 : 380, 0.22, 'sine', 0.55, inh ? 440 : 230);
     const sfxOk = () => { playTone(659, 0.12, 'triangle', 0.82); setTimeout(() => playTone(988, 0.18, 'triangle', 0.86), 95); };
-    const sfxErr = () => { playTone(290, 0.16, 'sawtooth', 0.55, 205); };
+    const sfxErr = () => playTone(290, 0.16, 'sawtooth', 0.55, 205);
     const sfxFanfare = () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.16, 'triangle', 0.85), i * 95));
 
-    const icoSoundOn = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.16"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
-    const icoSoundOff = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+    const icoOn = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.16"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    const icoOff = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
     const btnSound = document.getElementById('btn-sound');
-    const syncSoundBtn = () => { btnSound.innerHTML = soundOn ? icoSoundOn : icoSoundOff; btnSound.setAttribute('aria-pressed', String(soundOn)); };
-    syncSoundBtn();
-    btnSound.addEventListener('click', () => { soundOn = !soundOn; syncSoundBtn(); if (soundOn) sfxClick(); });
+    const syncSound = () => { btnSound.innerHTML = soundOn ? icoOn : icoOff; btnSound.setAttribute('aria-pressed', String(soundOn)); };
+    syncSound();
+    btnSound.addEventListener('click', () => { soundOn = !soundOn; syncSound(); if (soundOn) sfxClick(); });
 
     let toastTimer = null;
     function showToast(msg) {
@@ -848,30 +656,28 @@
       clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    // =========================================================================
-    // DATA INFO ORGAN & BANK 50 SOAL UNIK
-    // =========================================================================
+    // DATA PENJELASAN GURU (13 Organ Lengkap)
     const INFO_NAPAS = {
-      hidung: { title: 'Hidung', body: 'Pintu masuk utama udara. Rambut halus dan lendir di hidung menyaring debu serta menghangatkan udara sebelum masuk ke paru-paru.', tip: 'Cara menjaga: Bernapaslah lewat hidung dan pakai masker saat berada di tempat berdebu.' },
-      trakea: { title: 'Trakea (Tenggorokan)', body: 'Saluran ber-cincin tulang rawan yang membawa udara dari hidung turun menuju bronkus dan paru-paru.', tip: 'Cara menjaga: Hindari menghirup asap berbahaya yang membuat tenggorokan gatal.' },
-      paru: { title: 'Paru-Paru', body: 'Sepasang organ spons yang mengembang saat menarik napas (O₂ masuk) dan mengempis saat menghembus napas (CO₂ keluar).', tip: 'Cara menjaga: Rajin olahraga di tempat berudara segar dan hindari asap rokok.' },
-      alveolus: { title: 'Alveolus (Gelembung Paru)', body: 'Jutaan kantung udara kecil di ujung bronkiolus. Di sinilah oksigen masuk ke darah dan karbon dioksida dilepas keluar.', tip: 'Cara menjaga: Asap dan polusi merusak dinding alveolus sehingga tubuh mudah sesak.' },
-      diafragma: { title: 'Otot Diafragma', body: 'Sekat otot di bawah paru-paru. Saat menarik napas diafragma turun/mendatar agar dada luas; saat menghembus napas diafragma melengkung naik.', tip: 'Cara menjaga: Duduk tegak dan berlatih napas dalam agar diafragma bekerja kuat.' }
+      hidung: { title: '1. Hidung', body: 'Pintu masuk utama udara. Rambut halus dan lendir menyaring debu serta menghangatkan udara sebelum masuk ke trakea.', tip: 'Cara menjaga: Bernapaslah lewat hidung dan pakai masker saat di jalan berdebu.' },
+      trakea: { title: '2. Trakea (Tenggorokan)', body: 'Saluran bercincin tulang rawan yang membawa udara dari hidung turun menuju cabang bronkus kiri dan kanan.', tip: 'Cara menjaga: Hindari asap berbahaya yang membuat tenggorokan gatal.' },
+      paru: { title: '3. Paru-Paru (3/2 Lobus)', body: 'Paru kanan punya 3 lobus (lebih lebar), paru kiri punya 2 lobus dengan lekukan jantung (cardiac notch). Paru mengembang saat menarik napas dan mengempis saat menghembus.', tip: 'Cara menjaga: Rajin olahraga di tempat berudara segar dan hindari asap rokok.' },
+      alveolus: { title: '4. Alveolus', body: 'Jutaan kantung udara kecil di ujung bronkiolus. Di sinilah oksigen (O₂) masuk ke kapiler darah dan karbon dioksida (CO₂) dilepas keluar.', tip: 'Cara menjaga: Asap dan polusi merusak dinding alveolus sehingga tubuh mudah sesak.' },
+      diafragma: { title: '5. Diafragma', body: 'Sekat otot kubah ganda di bawah paru-paru dengan tendon tengah putih. Saat menarik napas diafragma mendatar turun; saat menghembus melengkung naik.', tip: 'Cara menjaga: Duduk tegak dan berlatih napas dalam agar diafragma kuat.' }
     };
     const INFO_CERNA = {
-      mulut: { title: 'Mulut', body: 'Gigi mengunyah makanan menjadi potongan kecil, sementara air ludah membantu melembutkan makanan agar mudah ditelan.', tip: 'Cara menjaga: Kunyah makanan perlahan dan gosok gigi setelah makan.' },
-      kerongkongan: { title: 'Kerongkongan', body: 'Pipa berotot yang mendorong makanan turun menuju lambung memakai gerakan meremas bergelombang (peristaltik).', tip: 'Cara menjaga: Jangan berbicara sambil menelan agar tidak tersedak.' },
-      lambung: { title: 'Lambung', body: 'Kantung berotot yang mengaduk makanan dan mengurainya menjadi bubur halus dengan bantuan cairan asam lambung.', tip: 'Cara menjaga: Makan teratur dan kurangi jajanan terlalu pedas atau berminyak.' },
-      ususHalus: { title: 'Usus Halus', body: 'Saluran panjang berkelok tempat sari makanan (zat gizi) diserap masuk ke pembuluh darah untuk memberi tenaga.', tip: 'Cara menjaga: Perbanyak makan sayur, buah, dan makanan bersih.' },
-      ususBesar: { title: 'Usus Besar', body: 'Menyerap kembali air dari sisa makanan sebelum dikeluarkan dari tubuh melalui anus.', tip: 'Cara menjaga: Minum cukup air putih dan makan serat agar buang air besar lancar.' }
+      mulut: { title: '1. Mulut', body: 'Gigi mengunyah makanan menjadi potongan kecil, sementara air ludah melembutkan makanan agar mudah ditelan.', tip: 'Cara menjaga: Kunyah makanan perlahan dan gosok gigi setelah makan.' },
+      kerongkongan: { title: '2. Kerongkongan', body: 'Pipa berotot yang mendorong makanan turun ke lambung dengan gerakan meremas bergelombang (peristaltik).', tip: 'Cara menjaga: Jangan berbicara sambil menelan agar tidak tersedak.' },
+      lambung: { title: '3. Lambung', body: 'Kantung berbentuk J yang mengaduk makanan menjadi bubur halus dengan cairan asam lambung dan enzim (dibantu hati & empedu).', tip: 'Cara menjaga: Makan teratur dan kurangi jajanan terlalu pedas/berminyak.' },
+      ususHalus: { title: '4. Usus Halus', body: 'Saluran panjang berkelok tempat sari makanan (zat gizi) diserap masuk ke pembuluh darah untuk tenaga tubuh.', tip: 'Cara menjaga: Perbanyak makan sayur, buah, dan makanan bersih.' },
+      ususBesar: { title: '5. Usus Besar', body: 'Bermula di sekum (dengan usus buntu), usus besar menyerap air dari sisa makanan sebelum dibuang melalui anus.', tip: 'Cara menjaga: Minum cukup air putih dan makan serat agar lancar.' }
     };
     const INFO_DARAH = {
-      jantung: { title: 'Jantung (4 Ruang)', body: 'Pompa otot sebesar kepalan tangan. Bagian kiri memompa darah kaya O₂ ke seluruh tubuh; bagian kanan memompa darah kaya CO₂ ke paru-paru.' },
-      darahParu: { title: 'Paru-Paru (Sirkulasi Kecil)', body: 'Darah biru yang membawa CO₂ dilepas ke udara saat kita menghembus napas, lalu darah mengambil O₂ segar dan kembali menjadi merah terang.' },
-      tubuh: { title: 'Seluruh Tubuh (Sirkulasi Besar)', body: 'Darah merah mengantarkan oksigen dan sari makanan ke otak, tangan, serta kaki agar kita kuat bermain dan belajar.' }
+      darahParu: { title: '1. Paru-Paru', body: 'Darah biru kaya CO₂ dari jantung kanan mengalir ke paru-paru untuk melepas CO₂, lalu mengambil O₂ segar dan kembali menjadi merah.' },
+      jantung: { title: '2. Jantung 4 Ruang', body: 'Jantung adalah pompa otot sebesar kepalan tangan. Bagian kanan (S. Ka / B. Ka, biru) memompa CO₂ ke paru-paru; bagian kiri (S. Ki / B. Ki, merah) memompa O₂ ke seluruh tubuh.' },
+      tubuh: { title: '3. Seluruh Tubuh', body: 'Darah merah mengantarkan O₂ dan sari makanan ke kepala, tangan, kaki, dan seluruh organ agar kita kuat belajar dan bermain.' }
     };
 
-    const QUIZ_BANK_ORGAN = [
+        const QUIZ_BANK_ORGAN = [
       // Pernapasan (13)
       { topic: "Hidung", q: "Mengapa sebaiknya kita bernapas lewat hidung daripada mulut?", opts: ["Karena hidung punya rambut halus & lendir untuk menyaring debu", "Karena mulut tidak terhubung ke tubuh", "Karena hidung membuat suara lebih keras", "Karena udara tidak bisa masuk lewat mulut"], ans: 0, exp: "Hidung memiliki rambut halus dan lendir yang menyaring debu serta menghangatkan udara sebelum masuk ke paru-paru." },
       { topic: "Trakea", q: "Saluran bercincin yang menghubungkan hidung dengan bronkus dan paru-paru disebut...", opts: ["Kerongkongan", "Trakea", "Usus halus", "Pembuluh balik"], ans: 1, exp: "Trakea (batang tenggorokan) adalah jalur udara menuju paru-paru." },
@@ -938,89 +744,102 @@
       explain: x.exp
     }));
 
-    // =========================================================================
-    // STATE & TAB NAVIGATION (Aturan #33 isolasi ketat 1 panel aktif)
-    // =========================================================================
+
+
+    // STATE
     const state = {
-      activeTab: 'napas',
-      breathPhase: 0,
-      breathDir: 1, // 1=inhale, -1=exhale
-      autoBreath: true,
-      breathRate: 16,
-      airQuality: 'clean', // clean | smoke
-      didInhaleClean: false,
-      didExhale: false,
-      didSeeSmoke: false,
-      food: 'sehat',
-      digestProgress: 0,
-      digestRunning: false,
-      didDigestHealthy: false,
-      activity: 'tidur',
-      bpm: 60,
-      vesselHealthy: true,
-      didHighBpm: false,
-      misiDone: new Set(),
-      caseSolved: false
+      activeTab: 'napas', breathPhase: 0, breathDir: 1, autoBreath: true, breathRate: 16, airQuality: 'clean',
+      didInhaleClean: false, didExhale: false, didSeeSmoke: false,
+      food: 'sehat', digestProgress: 0, digestRunning: false, didDigestHealthy: false,
+      activity: 'tidur', bpm: 60, vesselHealthy: true, didHighBpm: false, misiDone: new Set()
     };
 
-    const PANELS = ['napas', 'cerna', 'darah', 'misi'];
     function switchTab(tab) {
       state.activeTab = tab;
-      PANELS.forEach(p => {
-        const el = document.getElementById('panel-' + p);
-        if (el) el.classList.toggle('hidden', p !== tab);
-      });
-      document.querySelectorAll('[data-tab]').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.classList.toggle('is-active', active);
-        if (btn.getAttribute('role') === 'tab') btn.setAttribute('aria-selected', String(active));
+      ['napas', 'cerna', 'darah'].forEach(p => document.getElementById('panel-' + p).classList.toggle('hidden', p !== tab));
+      document.querySelectorAll('[data-tab]').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
       });
       sfxClick();
-      if (tab === 'misi') renderMisi();
     }
-    document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
-    // =========================================================================
-    // SISTEM PERNAPASAN INTERAKTIF
-    // =========================================================================
-    const airParticlesEl = document.getElementById('airParticles');
-    const AIR_PARTICLES = Array.from({ length: 14 }, (_, i) => ({
-      t: i / 14, side: i % 2 === 0 ? -1 : 1, jitter: (Math.random() - 0.5) * 10
-    }));
+    // Render Urutan Materi Chips + click SVG highlight
+    function selectOrgan(tab, key) {
+      sfxClick();
+      const map = tab === 'napas' ? INFO_NAPAS : tab === 'cerna' ? INFO_CERNA : INFO_DARAH;
+      const svg = document.getElementById(tab === 'napas' ? 'svgNapas' : tab === 'cerna' ? 'svgCerna' : 'svgDarah');
+      svg.querySelectorAll('.organ-hit').forEach(n => n.classList.toggle('organ-selected', n.dataset.organ === key));
+      const d = map[key];
+      if (!d) return;
+      if (tab === 'napas') {
+        document.getElementById('infoNapasTitle').textContent = d.title;
+        document.getElementById('infoNapasBody').textContent = d.body;
+        document.getElementById('infoNapasTip').textContent = d.tip;
+      } else if (tab === 'cerna') {
+        document.getElementById('infoCernaTitle').textContent = d.title;
+        document.getElementById('infoCernaBody').textContent = d.body;
+        document.getElementById('infoCernaTip').textContent = d.tip;
+      } else {
+        document.getElementById('infoDarahTitle').textContent = d.title;
+        document.getElementById('infoDarahBody').textContent = d.body;
+      }
+      const row = document.getElementById(tab === 'napas' ? 'chipsNapas' : tab === 'cerna' ? 'chipsCerna' : 'chipsDarah');
+      row.querySelectorAll('button').forEach(b => {
+        const active = b.dataset.key === key;
+        b.className = active
+          ? 'touch-tap h-7 px-2.5 rounded-full border border-[#0E3F82] bg-[#0E3F82] text-white text-[11px] font-bold whitespace-nowrap'
+          : 'touch-tap h-7 px-2.5 rounded-full border border-blue-200 bg-blue-50/70 hover:bg-[#0E3F82] hover:text-white text-[#0E3F82] text-[11px] font-bold whitespace-nowrap';
+      });
+    }
+    function buildChips(tab, elId, items) {
+      const row = document.getElementById(elId);
+      row.innerHTML = '<span class="text-[10.5px] font-bold text-slate-400 mr-1">Urutan Materi:</span>';
+      items.forEach(([key, label]) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.dataset.key = key; b.textContent = label;
+        b.className = 'touch-tap h-7 px-2.5 rounded-full border border-blue-200 bg-blue-50/70 hover:bg-[#0E3F82] hover:text-white text-[#0E3F82] text-[11px] font-bold whitespace-nowrap';
+        b.addEventListener('click', () => selectOrgan(tab, key));
+        row.appendChild(b);
+      });
+    }
+    buildChips('napas', 'chipsNapas', [['hidung','1. Hidung'],['trakea','2. Trakea'],['paru','3. Paru-Paru (3/2 Lobus)'],['alveolus','4. Alveolus'],['diafragma','5. Diafragma']]);
+    buildChips('cerna', 'chipsCerna', [['mulut','1. Mulut'],['kerongkongan','2. Kerongkongan'],['lambung','3. Lambung'],['ususHalus','4. Usus Halus'],['ususBesar','5. Usus Besar']]);
+    buildChips('darah', 'chipsDarah', [['darahParu','1. Paru-Paru'],['jantung','2. Jantung 4 Ruang'],['tubuh','3. Seluruh Tubuh']]);
+    ['napas', 'cerna', 'darah'].forEach(tab => {
+      const svg = document.getElementById(tab === 'napas' ? 'svgNapas' : tab === 'cerna' ? 'svgCerna' : 'svgDarah');
+      svg.querySelectorAll('.organ-hit').forEach(n => n.addEventListener('click', () => selectOrgan(tab, n.dataset.organ)));
+    });
 
+    // KONTROL PERNAPASAN
+    const AIR_PARTICLES = Array.from({ length: 14 }, (_, i) => ({ t: i / 14, side: i % 2 === 0 ? -1 : 1, jitter: (Math.random() - 0.5) * 8 }));
     function updateAirVisual() {
       const clean = state.airQuality === 'clean';
-      document.getElementById('lungLeftPath').setAttribute('fill', clean ? 'url(#gLungClean)' : 'url(#gLungSmoke)');
       document.getElementById('lungRightPath').setAttribute('fill', clean ? 'url(#gLungClean)' : 'url(#gLungSmoke)');
-      document.getElementById('lungLeftPath').setAttribute('stroke', clean ? '#9F1239' : '#334155');
-      document.getElementById('lungRightPath').setAttribute('stroke', clean ? '#9F1239' : '#334155');
+      document.getElementById('lungLeftPath').setAttribute('fill', clean ? 'url(#gLungClean)' : 'url(#gLungSmoke)');
       document.getElementById('airHealthBadge').textContent = clean ? 'Paru Sehat 100%' : 'Terpapar Asap 58%';
       document.getElementById('airHealthBadge').className = clean
         ? 'px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono tabular-nums'
         : 'px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-mono tabular-nums';
       document.getElementById('btnAirClean').className = clean
-        ? 'touch-tap h-10 px-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-xs font-bold inline-flex items-center justify-center gap-1.5'
-        : 'touch-tap h-10 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold inline-flex items-center justify-center gap-1.5';
+        ? 'touch-tap h-10 px-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-xs font-bold'
+        : 'touch-tap h-10 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold';
       document.getElementById('btnAirSmoke').className = !clean
-        ? 'touch-tap h-10 px-2.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-950 text-xs font-bold inline-flex items-center justify-center gap-1.5'
-        : 'touch-tap h-10 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold inline-flex items-center justify-center gap-1.5';
+        ? 'touch-tap h-10 px-2.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-950 text-xs font-bold'
+        : 'touch-tap h-10 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold';
       document.getElementById('airEffectText').innerHTML = clean
         ? '<strong>Udara segar</strong> kaya oksigen (O₂) membuat alveolus tetap merah muda, lentur, dan mudah bertukar gas ke darah.'
-        : '<strong>Asap dan polusi</strong> membawa debu berbahaya yang menempel di paru-paru sehingga paru kusam dan terasa lebih sesak.';
-      document.getElementById('airEffectText').className = clean
-        ? 'text-xs text-slate-600 bg-emerald-50/70 border border-emerald-100 rounded-xl p-2.5 leading-relaxed'
-        : 'text-xs text-amber-950 bg-amber-50/90 border border-amber-200 rounded-xl p-2.5 leading-relaxed';
+        : '<strong>Asap dan polusi</strong> membawa jelaga berbahaya sehingga paru berubah kusam dan napas terasa lebih sesak.';
     }
-
     document.getElementById('btnInhale').addEventListener('click', () => {
-      state.autoBreath = false; document.getElementById('chkAutoBreath').checked = false;
-      state.breathDir = 1; sfxBreath(true);
+      state.autoBreath = false; document.getElementById('chkAutoBreath').checked = false; state.breathDir = 1; sfxBreath(true);
       if (state.airQuality === 'clean') state.didInhaleClean = true;
-      showToast('Tarik napas: diafragma turun, paru-paru mengembang!');
+      showToast('Tarik napas: diafragma mendatar turun, paru mengembang!');
     });
     document.getElementById('btnExhale').addEventListener('click', () => {
-      state.autoBreath = false; document.getElementById('chkAutoBreath').checked = false;
-      state.breathDir = -1; sfxBreath(false); state.didExhale = true;
+      state.autoBreath = false; document.getElementById('chkAutoBreath').checked = false; state.breathDir = -1; sfxBreath(false); state.didExhale = true;
       showToast('Hembus napas: diafragma melengkung naik mendorong CO₂ keluar!');
     });
     document.getElementById('chkAutoBreath').addEventListener('change', (e) => { state.autoBreath = e.target.checked; sfxClick(); });
@@ -1028,61 +847,23 @@
       state.breathRate = Number(e.target.value);
       document.getElementById('breathRateLabel').textContent = `${state.breathRate} napas/mnt`;
     });
-    document.getElementById('btnAirClean').addEventListener('click', () => {
-      state.airQuality = 'clean'; updateAirVisual(); sfxOk();
-      if (state.didSeeSmoke) { showToast('Bagus! Paru-paru kembali menghirup udara segar.'); }
-    });
-    document.getElementById('btnAirSmoke').addEventListener('click', () => {
-      state.airQuality = 'smoke'; state.didSeeSmoke = true; updateAirVisual(); sfxErr();
-      showToast('Awas asap! Lihat paru-paru berubah kusam karena polusi.');
-    });
+    document.getElementById('btnAirClean').addEventListener('click', () => { state.airQuality = 'clean'; updateAirVisual(); sfxOk(); });
+    document.getElementById('btnAirSmoke').addEventListener('click', () => { state.airQuality = 'smoke'; state.didSeeSmoke = true; updateAirVisual(); sfxErr(); showToast('Awas asap! Lihat paru berubah kusam.'); });
 
-    // Klik organ (selection glow + info card)
-    function bindOrganClicks(svgId, infoMap, titleId, bodyId, tipId) {
-      const svg = document.getElementById(svgId);
-      svg.querySelectorAll('.organ-hit').forEach(node => {
-        node.addEventListener('click', () => {
-          svg.querySelectorAll('.organ-hit').forEach(n => n.classList.remove('organ-selected'));
-          node.classList.add('organ-selected');
-          const d = infoMap[node.dataset.organ];
-          if (d) {
-            document.getElementById(titleId).textContent = d.title;
-            document.getElementById(bodyId).textContent = d.body;
-            if (tipId && d.tip) document.getElementById(tipId).textContent = d.tip;
-            sfxClick();
-          }
-        });
-      });
-    }
-    bindOrganClicks('svgNapas', INFO_NAPAS, 'infoNapasTitle', 'infoNapasBody', 'infoNapasTip');
-    bindOrganClicks('svgCerna', INFO_CERNA, 'infoCernaTitle', 'infoCernaBody', 'infoCernaTip');
-    bindOrganClicks('svgDarah', INFO_DARAH, 'infoDarahTitle', 'infoDarahBody', null);
-
-    // =========================================================================
-    // SISTEM PENCERNAAN INTERAKTIF
-    // =========================================================================
-    const FOOD_META = {
-      sehat: { speed: 0.095, color: '#84CC16', label: 'Nasi & Sayur' },
-      buah:  { speed: 0.115, color: '#EF4444', label: 'Buah & Air' },
-      berat: { speed: 0.06,  color: '#D97706', label: 'Gorengan / Pedas' }
-    };
+    // KONTROL PENCERNAAN
+    const FOOD_META = { sehat: { speed: 0.095, color: '#84CC16' }, buah: { speed: 0.115, color: '#EF4444' }, berat: { speed: 0.06, color: '#D97706' } };
     const digestPathEl = document.getElementById('digestPath');
-    const bolusGroup = document.getElementById('bolusGroup');
-    const bolusOuter = document.getElementById('bolusOuter');
-    const digestProgressBar = document.getElementById('digestProgressBar');
-    const digestStageBadge = document.getElementById('digestStageBadge');
-    const nutrientSparkles = document.getElementById('nutrientSparkles');
-
+    const digestOrgansGroup = document.getElementById('digestOrgansGroup');
     document.querySelectorAll('.food-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.food = btn.dataset.food;
         document.querySelectorAll('.food-btn').forEach(b => {
           const active = b.dataset.food === state.food;
           b.className = active
-            ? 'food-btn touch-tap h-11 px-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 text-xs font-bold flex items-center gap-2.5 text-left'
-            : 'food-btn touch-tap h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs font-bold flex items-center gap-2.5 text-left';
+            ? 'food-btn touch-tap w-full h-11 px-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 text-xs font-bold flex items-center gap-2.5 text-left'
+            : 'food-btn touch-tap w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs font-bold flex items-center gap-2.5 text-left';
         });
-        bolusOuter.setAttribute('fill', FOOD_META[state.food].color);
+        document.getElementById('bolusOuter').setAttribute('fill', FOOD_META[state.food].color);
         sfxClick();
       });
     });
@@ -1095,23 +876,13 @@
     document.getElementById('btnDigestReset').addEventListener('click', () => {
       state.digestRunning = false; state.digestProgress = 0;
       document.getElementById('btnDigestStart').textContent = 'Mulai Makan';
-      digestStageBadge.textContent = 'Siap Makan';
-      nutrientSparkles.innerHTML = '';
+      document.getElementById('digestStageBadge').textContent = 'Siap Makan';
+      document.getElementById('nutrientSparkles').innerHTML = '';
       sfxClick();
     });
+    const stageForP = (p) => p < 0.08 ? '1. Mulut: Dikunyah gigi' : p < 0.22 ? '2. Kerongkongan: Peristaltik' : p < 0.4 ? '3. Lambung: Diaduk halus' : p < 0.72 ? '4. Usus Halus: Sari diserap!' : p < 0.96 ? '5. Usus Besar: Air diserap' : 'Selesai dicerna';
 
-    function stageForProgress(p) {
-      if (p < 0.08) return ['Mulut: Dikunyah gigi', 'mulut'];
-      if (p < 0.24) return ['Kerongkongan: Peristaltik', 'kerongkongan'];
-      if (p < 0.42) return ['Lambung: Diaduk halus', 'lambung'];
-      if (p < 0.72) return ['Usus Halus: Sari diserap!', 'ususHalus'];
-      if (p < 0.96) return ['Usus Besar: Air diserap', 'ususBesar'];
-      return ['Selesai dicerna', 'ususBesar'];
-    }
-
-    // =========================================================================
-    // PEREDARAN DARAH INTERAKTIF + EKG LIVE
-    // =========================================================================
+    // KONTROL PEREDARAN DARAH
     const ACT_META = {
       tidur: { bpm: 60, text: 'Saat <strong>tidur</strong>, otot beristirahat sehingga jantung memompa lebih pelan (sekitar <strong>60 kali/menit</strong>).' },
       jalan: { bpm: 85, text: 'Saat <strong>jalan santai</strong>, tubuh butuh sedikit lebih banyak oksigen (sekitar <strong>85 kali/menit</strong>).' },
@@ -1119,8 +890,7 @@
     };
     document.querySelectorAll('.act-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.activity = btn.dataset.act;
-        state.bpm = ACT_META[state.activity].bpm;
+        state.activity = btn.dataset.act; state.bpm = ACT_META[state.activity].bpm;
         if (state.bpm >= 110) state.didHighBpm = true;
         document.querySelectorAll('.act-btn').forEach(b => {
           const active = b.dataset.act === state.activity;
@@ -1134,147 +904,91 @@
       });
     });
     document.getElementById('btnVesselHealthy').addEventListener('click', () => {
-      state.vesselHealthy = true;
-      document.getElementById('plaqueOverlay').setAttribute('opacity', '0');
+      state.vesselHealthy = true; document.getElementById('plaqueOverlay').setAttribute('opacity', '0');
       document.getElementById('btnVesselHealthy').className = 'touch-tap h-10 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-xs font-bold';
       document.getElementById('btnVesselNarrow').className = 'touch-tap h-10 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold';
       sfxOk();
     });
     document.getElementById('btnVesselNarrow').addEventListener('click', () => {
-      state.vesselHealthy = false;
-      document.getElementById('plaqueOverlay').setAttribute('opacity', '1');
+      state.vesselHealthy = false; document.getElementById('plaqueOverlay').setAttribute('opacity', '1');
       document.getElementById('btnVesselNarrow').className = 'touch-tap h-10 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-950 text-xs font-bold';
       document.getElementById('btnVesselHealthy').className = 'touch-tap h-10 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold';
-      sfxErr(); showToast('Pembuluh menyempit oleh lemak sehingga aliran melambat!');
+      sfxErr(); showToast('Pembuluh menyempit oleh plak lemak!');
     });
 
-    const bloodPaths = [
-      { el: document.getElementById('pathPulmToHeart'), color: '#DC2626' },
-      { el: document.getElementById('pathHeartToBody'), color: '#DC2626' },
-      { el: document.getElementById('pathBodyToHeart'), color: '#2563EB' },
-      { el: document.getElementById('pathHeartToPulm'), color: '#2563EB' }
-    ];
     const bloodParticlesEl = document.getElementById('bloodParticles');
     const BLOOD_CELLS = [];
-    bloodPaths.forEach((bp, pi) => {
+    [['pathBodyToHeart', '#2563EB'], ['pathHeartToPulm', '#2563EB'], ['pathPulmToHeart', '#DC2626'], ['pathHeartToBody', '#DC2626']].forEach(([id, col]) => {
+      const pEl = document.getElementById(id);
       for (let i = 0; i < 4; i++) {
         const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        c.setAttribute('r', '6');
-        c.setAttribute('fill', bp.color);
-        c.setAttribute('stroke', '#FFFFFF');
-        c.setAttribute('stroke-width', '1.8');
+        c.setAttribute('r', '5.5'); c.setAttribute('fill', col); c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', '1.6');
         bloodParticlesEl.appendChild(c);
-        BLOOD_CELLS.push({ el: c, path: bp.el, t: i / 4 });
+        BLOOD_CELLS.push({ el: c, path: pEl, t: i / 4 });
       }
     });
+    const ecgCanvas = document.getElementById('ecgCanvas'), ecgCtx = ecgCanvas.getContext('2d');
+    const ecgHistory = new Array(130).fill(0); let ecgPhase = 0;
 
-    // EKG Canvas
-    const ecgCanvas = document.getElementById('ecgCanvas');
-    const ecgCtx = ecgCanvas.getContext('2d');
-    const ecgHistory = new Array(130).fill(0);
-    let ecgPhase = 0;
-
-    // =========================================================================
-    // 6 MISI BERTAHAP (Dasar -> Menengah -> Mahir)
-    // =========================================================================
+    // 6 MISI BERTAHAP (Banner Standar WanDrone #mission-bar)
     const MISSIONS = [
-      { id: 1, level: 'Dasar', color: 'emerald', title: 'Tarik Udara Bersih', desc: 'Pastikan kualitas udara "Udara Bersih" lalu tekan "Tarik Napas" di tab Pernapasan.', hint: 'Buka tab Pernapasan → klik Udara Bersih → klik Tarik Napas.', check: () => state.didInhaleClean && state.airQuality === 'clean', tab: 'napas' },
-      { id: 2, level: 'Dasar', color: 'emerald', title: 'Amati Diafragma Menghembus', desc: 'Tekan tombol "Hembus Napas" untuk melihat diafragma melengkung naik mendorong CO₂ keluar.', hint: 'Buka tab Pernapasan → tekan tombol hijau Hembus Napas.', check: () => state.didExhale, tab: 'napas' },
-      { id: 3, level: 'Menengah', color: 'blue', title: 'Antar Makanan Sehat', desc: 'Pilih "Nasi & Sayur" atau "Buah & Air Putih" lalu jalankan sampai ke Usus Halus (minimal 55%).', hint: 'Buka tab Pencernaan → pilih makanan sehat → klik Mulai Makan.', check: () => state.didDigestHealthy, tab: 'cerna' },
-      { id: 4, level: 'Menengah', color: 'blue', title: 'Latih Pompa Jantung', desc: 'Pilih aktivitas "Lari" agar detak jantung naik di atas 110 BPM dan amati aliran darah yang lebih cepat.', hint: 'Buka tab Peredaran Darah → klik Lari (130 BPM).', check: () => state.didHighBpm, tab: 'darah' },
-      { id: 5, level: 'Mahir', color: 'amber', title: 'Deteksi & Pulihkan Polusi', desc: 'Coba lihat dampak "Asap / Polusi" pada paru-paru, lalu kembalikan ke "Udara Bersih" untuk memulihkannya.', hint: 'Klik Asap/Polusi dulu, amati paru berubah kusam, lalu klik Udara Bersih lagi.', check: () => state.didSeeSmoke && state.airQuality === 'clean', tab: 'napas' },
-      { id: 6, level: 'Mahir', color: 'amber', title: 'Pilih Kebiasaan Sehat', desc: 'Kasus: Dina sering telat makan dan jajan gorengan pedas sehingga perut perih. Apa solusi paling tepat?', isCase: true, options: ['Sarapan teratur, makan sayur/buah & minum air putih', 'Makan lebih banyak cabai agar perut terbiasa', 'Menahan lapar seharian tanpa minum'], ans: 0, exp: 'Makan teratur, gizi berserat, dan air putih menjaga lambung dan usus tetap sehat.', hint: 'Pilih kebiasaan yang melindungi dinding lambung dan melancarkan pencernaan.' }
+      { id: 1, level: 'Dasar', color: 'emerald', title: 'Tarik Udara Bersih', desc: 'Pastikan kualitas udara "Udara Bersih" lalu tekan "Tarik Napas".', hint: 'Klik Udara Bersih → klik Tarik Napas.', check: () => state.didInhaleClean && state.airQuality === 'clean', tab: 'napas' },
+      { id: 2, level: 'Dasar', color: 'emerald', title: 'Amati Diafragma Menghembus', desc: 'Tekan "Hembus Napas" untuk melihat kubah diafragma melengkung naik.', hint: 'Tekan tombol hijau Hembus Napas.', check: () => state.didExhale, tab: 'napas' },
+      { id: 3, level: 'Menengah', color: 'blue', title: 'Antar Makanan Sehat', desc: 'Pilih makanan sehat lalu jalankan hingga ke Usus Halus (55%).', hint: 'Pilih Nasi & Sayur atau Buah → klik Mulai Makan.', check: () => state.didDigestHealthy, tab: 'cerna' },
+      { id: 4, level: 'Menengah', color: 'blue', title: 'Latih Pompa Jantung', desc: 'Pilih aktivitas "Lari" agar detak jantung naik di atas 110 BPM.', hint: 'Di tab Peredaran Darah → klik Lari (130 BPM).', check: () => state.didHighBpm, tab: 'darah' },
+      { id: 5, level: 'Mahir', color: 'amber', title: 'Deteksi & Pulihkan Polusi', desc: 'Uji dampak "Asap / Polusi" pada paru lalu pulihkan ke "Udara Bersih".', hint: 'Klik Asap / Polusi dulu → lalu klik Udara Bersih kembali.', check: () => state.didSeeSmoke && state.airQuality === 'clean', tab: 'napas' },
+      { id: 6, level: 'Mahir', color: 'amber', title: 'Pilih Kebiasaan Sehat', desc: 'Dina sering telat makan & jajan pedas sehingga perut perih. Solusi terbaik?', isCase: true, options: ['Sarapan teratur, makan sayur/buah & air putih', 'Makan lebih banyak cabai', 'Menahan lapar seharian'], ans: 0, exp: 'Makan teratur, serat, dan air putih melindungi lambung & usus.', hint: 'Pilih kebiasaan yang melindungi dinding lambung.' }
     ];
-
-    function updateMisiBadge() {
-      const n = state.misiDone.size;
-      document.getElementById('misiCountBadge').textContent = `${n}/6`;
-      document.getElementById('misiSummaryPill').textContent = `Selesai: ${n} / 6`;
-    }
-    function renderMisi() {
-      const grid = document.getElementById('misiGrid');
-      grid.innerHTML = '';
-      MISSIONS.forEach(m => {
-        const done = state.misiDone.has(m.id);
-        const badgeCls = m.color === 'emerald' ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-          : m.color === 'blue' ? 'bg-blue-50 text-[#0E3F82] border-blue-200'
-          : 'bg-amber-50 text-amber-800 border-amber-200';
-        const card = document.createElement('div');
-        card.className = `bg-white rounded-2xl border ${done ? 'border-emerald-400 ring-1 ring-emerald-200' : 'border-slate-200'} shadow-sm p-4 flex flex-col gap-2.5`;
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded-full border text-[10.5px] font-bold ${badgeCls}">${m.level}</span>
-            <span class="text-[11px] font-bold ${done ? 'text-emerald-700' : 'text-slate-400'}">${done ? 'Tercapai ✓' : 'Misi ' + m.id}</span>
-          </div>
-          <h3 class="font-display font-bold text-sm text-slate-900">${m.title}</h3>
-          <p class="text-xs text-slate-600 leading-relaxed flex-1">${m.desc}</p>
-        `;
-        if (m.isCase) {
-          const wrap = document.createElement('div');
-          wrap.className = 'space-y-1.5';
-          m.options.forEach((opt, oi) => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'touch-tap w-full text-left text-[11.5px] font-semibold px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 transition-colors';
-            b.textContent = opt;
-            b.addEventListener('click', () => {
-              if (oi === m.ans) {
-                state.misiDone.add(m.id); updateMisiBadge(); sfxOk();
-                showToast('Benar! ' + m.exp);
-                if (state.misiDone.size === 6) sfxFanfare();
-                renderMisi();
-              } else {
-                sfxErr(); showToast('Kurang tepat — coba pikirkan mana yang baik bagi lambung.');
-              }
-            });
-            wrap.appendChild(b);
+    let missionOpen = false, missionIdx = 0;
+    const missionBar = document.getElementById('mission-bar'), btnTabMisi = document.getElementById('btnTabMisi');
+    const updateBadge = () => { document.getElementById('misiCountBadge').textContent = `${state.misiDone.size}/6`; };
+    function renderMissionBar() {
+      const m = MISSIONS[missionIdx], done = state.misiDone.has(m.id);
+      const lb = document.getElementById('mission-level-badge');
+      lb.textContent = m.level;
+      lb.className = m.color === 'emerald' ? 'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 border border-emerald-300 shrink-0' : m.color === 'blue' ? 'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-blue-100 text-[#0E3F82] border border-blue-300 shrink-0' : 'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 border border-amber-300 shrink-0';
+      document.getElementById('mission-title').textContent = `Misi ${m.id} — ${m.title}`;
+      document.getElementById('mission-desc').textContent = m.desc;
+      document.getElementById('mission-num').textContent = `${missionIdx + 1}/${MISSIONS.length}`;
+      const dt = document.getElementById('mission-done-tag'); dt.classList.toggle('hidden', !done); dt.classList.toggle('inline-flex', done);
+      document.getElementById('mission-hint-box').classList.add('hidden');
+      document.getElementById('mission-hint-box').textContent = 'Petunjuk: ' + m.hint;
+      const cb = document.getElementById('mission-case-box'), chk = document.getElementById('btn-mission-check');
+      if (m.isCase) {
+        cb.classList.remove('hidden'); chk.classList.add('hidden'); cb.innerHTML = '';
+        m.options.forEach((opt, oi) => {
+          const b = document.createElement('button'); b.type = 'button'; b.textContent = opt;
+          b.className = 'touch-tap px-3 py-1.5 rounded-xl border border-amber-300 bg-white hover:bg-emerald-50 text-xs font-semibold text-slate-800';
+          b.addEventListener('click', () => {
+            if (oi === m.ans) { state.misiDone.add(m.id); updateBadge(); sfxOk(); showToast('Benar! ' + m.exp); if (state.misiDone.size === 6) sfxFanfare(); renderMissionBar(); }
+            else { sfxErr(); showToast('Kurang tepat — pikirkan yang baik bagi lambung.'); }
           });
-          card.appendChild(wrap);
-        } else {
-          const row = document.createElement('div');
-          row.className = 'flex items-center gap-2 pt-1';
-          const btnCheck = document.createElement('button');
-          btnCheck.type = 'button';
-          btnCheck.className = 'touch-tap flex-1 h-9 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold';
-          btnCheck.textContent = done ? 'Sudah Selesai' : 'Cek Misi';
-          btnCheck.addEventListener('click', () => {
-            if (m.check()) {
-              state.misiDone.add(m.id); updateMisiBadge(); sfxOk();
-              showToast(`Hebat! Misi ${m.id} (${m.title}) berhasil!`);
-              if (state.misiDone.size === 6) sfxFanfare();
-              renderMisi();
-            } else {
-              sfxErr(); showToast('Belum selesai — coba: ' + m.hint);
-            }
-          });
-          const btnGo = document.createElement('button');
-          btnGo.type = 'button';
-          btnGo.className = 'touch-tap h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold';
-          btnGo.textContent = 'Buka';
-          btnGo.addEventListener('click', () => switchTab(m.tab));
-          row.appendChild(btnCheck); row.appendChild(btnGo);
-          card.appendChild(row);
-        }
-        grid.appendChild(card);
-      });
+          cb.appendChild(b);
+        });
+      } else { cb.classList.add('hidden'); chk.classList.remove('hidden'); }
+      if (m.tab && state.activeTab !== m.tab) switchTab(m.tab);
     }
+    btnTabMisi.addEventListener('click', () => { missionOpen = !missionOpen; missionBar.classList.toggle('hidden', !missionOpen); btnTabMisi.classList.toggle('is-active', missionOpen); sfxClick(); if (missionOpen) renderMissionBar(); });
+    document.getElementById('btn-mission-prev').addEventListener('click', () => { missionIdx = (missionIdx - 1 + 6) % 6; sfxClick(); renderMissionBar(); });
+    document.getElementById('btn-mission-next').addEventListener('click', () => { missionIdx = (missionIdx + 1) % 6; sfxClick(); renderMissionBar(); });
+    document.getElementById('btn-mission-hint').addEventListener('click', () => { sfxClick(); document.getElementById('mission-hint-box').classList.toggle('hidden'); });
+    document.getElementById('btn-mission-check').addEventListener('click', () => {
+      const m = MISSIONS[missionIdx];
+      if (m.check && m.check()) { state.misiDone.add(m.id); updateBadge(); sfxOk(); showToast(`Hebat! Misi ${m.id} selesai!`); if (state.misiDone.size === 6) sfxFanfare(); renderMissionBar(); }
+      else { sfxErr(); showToast('Belum selesai — lihat Petunjuk.'); document.getElementById('mission-hint-box').classList.remove('hidden'); }
+    });
 
-    // Reset global
+    // Reset & Help
     document.getElementById('btnReset').addEventListener('click', () => {
       state.breathPhase = 0; state.breathDir = 1; state.autoBreath = true; state.airQuality = 'clean';
-      document.getElementById('chkAutoBreath').checked = true;
-      updateAirVisual();
-      state.digestProgress = 0; state.digestRunning = false;
-      document.getElementById('btnDigestStart').textContent = 'Mulai Makan';
-      nutrientSparkles.innerHTML = '';
+      document.getElementById('chkAutoBreath').checked = true; updateAirVisual();
+      state.digestProgress = 0; state.digestRunning = false; document.getElementById('btnDigestStart').textContent = 'Mulai Makan';
       state.activity = 'tidur'; state.bpm = 60; state.vesselHealthy = true;
       document.getElementById('plaqueOverlay').setAttribute('opacity', '0');
       document.getElementById('bpmBadge').textContent = '60 BPM';
       document.getElementById('actExplain').innerHTML = ACT_META.tidur.text;
       sfxClick(); showToast('Simulasi dikembalikan ke awal.');
     });
-
-    // Modal Bantuan
     const helpModal = document.getElementById('helpModal');
     document.getElementById('btn-help').addEventListener('click', () => { helpModal.classList.remove('hidden'); sfxClick(); });
     const closeHelp = () => helpModal.classList.add('hidden');
@@ -1283,476 +997,83 @@
     helpModal.addEventListener('click', (e) => { if (e.target === helpModal) closeHelp(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeHelp(); });
 
-    // =========================================================================
-    // MAIN 60 FPS ANIMATION LOOP (Smooth, uniform scaleX===scaleY, reduced-motion safe)
-    // =========================================================================
+    // MAIN 60 FPS ANIMATION LOOP
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let lastTs = performance.now();
     function tick(now) {
-      const dt = Math.min(0.05, (now - lastTs) / 1000);
-      lastTs = now;
+      const dt = Math.min(0.05, (now - lastTs) / 1000); lastTs = now;
 
-      // 1. Pernapasan
-      const rateHz = state.breathRate / 60;
-      if (state.autoBreath && !reduceMotion) {
-        state.breathPhase += dt * rateHz * 2 * Math.PI;
-      } else {
-        const target = state.breathDir === 1 ? Math.PI * 0.5 : Math.PI * 1.5;
-        state.breathPhase += (target - state.breathPhase) * Math.min(1, dt * 6);
-      }
-      const expand = (Math.sin(state.breathPhase) + 1) * 0.5; // 0..1
-      const imgN = document.getElementById('img2dNapas');
-      if (imgN) {
-        const ns = 0.965 + expand * 0.055;
-        imgN.style.transform = `scale(${ns.toFixed(3)})`;
-        imgN.style.filter = state.airQuality === 'clean' ? 'none' : 'grayscale(0.75) brightness(0.78) contrast(1.06)';
-      }
-      const s = 0.94 + expand * 0.1; // skala seragam!
-      document.getElementById('lungLeftTransform').setAttribute('transform', `translate(244, 240) scale(${s.toFixed(3)}) translate(-244, -240)`);
-      document.getElementById('lungRightTransform').setAttribute('transform', `translate(396, 240) scale(${s.toFixed(3)}) translate(-396, -240)`);
-      const as = 0.9 + expand * 0.18;
-      document.getElementById('alveoliCluster').setAttribute('transform', `scale(${as.toFixed(3)})`);
-      // Dual-dome diaphragm anchored at ribs (y=344); right dome slightly higher (liver beneath!)
-      const rPeak = 310 + expand * 32;
-      const lPeak = 318 + expand * 26;
-      document.getElementById('diaphragmPath').setAttribute('d', `M184 344 Q252 ${rPeak.toFixed(1)} 320 336 Q388 ${lPeak.toFixed(1)} 456 344 L456 356 Q388 ${(lPeak + 16).toFixed(1)} 320 350 Q252 ${(rPeak + 16).toFixed(1)} 184 356 Z`);
-      const tendon = document.getElementById('diaphragmTendon');
-      if (tendon) tendon.setAttribute('cy', (326 + expand * 18).toFixed(1));
-      const inhaling = Math.cos(state.breathPhase) >= 0;
-      document.getElementById('breathBadge').textContent = state.autoBreath ? (inhaling ? 'Menarik Napas' : 'Menghembus Napas') : (state.breathDir === 1 ? 'Menarik Napas' : 'Menghembus Napas');
-      document.getElementById('diaphragmLabel').textContent = (state.autoBreath ? inhaling : state.breathDir === 1) ? 'Diafragma (mendatar turun)' : 'Diafragma (melengkung naik)';
-      document.getElementById('breathArrowHead').setAttribute('points', (state.autoBreath ? inhaling : state.breathDir === 1) ? '320,130 312,116 328,116' : '320,56 312,70 328,70');
-
-      // Partikel udara
-      const clean = state.airQuality === 'clean';
-      const dir = (state.autoBreath ? (inhaling ? 1 : -1) : state.breathDir);
+      // 1. Pernapasan (paru mengembang + diafragma kubah ganda mendatar!)
+      if (state.autoBreath && !reduceMotion) state.breathPhase += dt * (state.breathRate / 60) * 2 * Math.PI;
+      else state.breathPhase += ((state.breathDir === 1 ? Math.PI * 0.5 : Math.PI * 1.5) - state.breathPhase) * Math.min(1, dt * 6);
+      const expand = (Math.sin(state.breathPhase) + 1) * 0.5;
+      const ls = 0.96 + expand * 0.075;
+      document.getElementById('lungRightPivot').setAttribute('transform', `translate(142,300) scale(${ls.toFixed(3)}) translate(-142,-300)`);
+      document.getElementById('lungLeftPivot').setAttribute('transform', `translate(298,300) scale(${ls.toFixed(3)}) translate(-298,-300)`);
+      document.getElementById('alveoliCluster').setAttribute('transform', `scale(${(0.92 + expand * 0.16).toFixed(3)})`);
+      const rPeak = 394 + expand * 34, lPeak = 402 + expand * 28;
+      document.getElementById('diaphragmPath').setAttribute('d', `M84 432 Q152 ${rPeak.toFixed(1)} 220 422 Q288 ${lPeak.toFixed(1)} 356 432 L356 448 Q288 ${(lPeak + 18).toFixed(1)} 220 438 Q152 ${(rPeak + 20).toFixed(1)} 84 448 Z`);
+      document.getElementById('diaphragmTendon').setAttribute('cy', (416 + expand * 16).toFixed(1));
+      const inh = state.autoBreath ? Math.cos(state.breathPhase) >= 0 : state.breathDir === 1;
+      document.getElementById('breathBadge').textContent = inh ? 'Menarik Napas' : 'Menghembus Napas';
+      document.getElementById('diaphragmLabel').textContent = inh ? 'Diafragma (mendatar turun)' : 'Diafragma (melengkung naik)';
+      document.getElementById('breathArrowHead').setAttribute('points', inh ? '220,142 211,126 229,126' : '220,74 211,90 229,90');
+      const clean = state.airQuality === 'clean', dir = inh ? 1 : -1;
       let pHtml = '';
       AIR_PARTICLES.forEach(p => {
         p.t = (p.t + dt * 0.42 * dir + 1) % 1;
-        const x = 320 + p.side * (p.t > 0.45 ? (p.t - 0.45) * 145 : 0) + p.jitter * 0.4;
-        const y = 52 + p.t * 210;
-        const col = clean ? (dir > 0 ? '#0284C7' : '#F59E0B') : '#64748B';
-        pHtml += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${clean ? 4.2 : 5}" fill="${col}" opacity="0.82"/>`;
+        const x = 220 + p.side * (p.t > 0.48 ? (p.t - 0.48) * 145 : 0) + p.jitter * 0.35;
+        const y = 78 + p.t * 255;
+        pHtml += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${clean ? 4.4 : 5.2}" fill="${clean ? (dir > 0 ? '#0284C7' : '#F59E0B') : '#475569'}" opacity="0.88" stroke="#fff" stroke-width="1"/>`;
       });
-      airParticlesEl.innerHTML = pHtml;
+      document.getElementById('airParticles').innerHTML = pHtml;
 
-      // Live animated overlay on photorealistic 2D respiratory plate!
-      const ovNapasP = document.getElementById('ovNapasParticles');
-      if (ovNapasP) {
-        let oh = '';
-        AIR_PARTICLES.forEach(p => {
-          const ox = 150 + p.side * (p.t > 0.45 ? (p.t - 0.45) * 95 : 0) + p.jitter * 0.25;
-          const oy = 68 + p.t * 170;
-          const oc = clean ? (dir > 0 ? '#0284C7' : '#F59E0B') : '#475569';
-          oh += `<circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="${clean ? 4.2 : 5}" fill="${oc}" opacity="0.88" stroke="#FFFFFF" stroke-width="1"/>`;
-        });
-        ovNapasP.innerHTML = oh;
-      }
-      const ovDia = document.getElementById('ovNapasDia');
-      if (ovDia) {
-        const dpR = 286 + expand * 28;
-        const dpL = 294 + expand * 22;
-        ovDia.setAttribute('d', `M58 318 Q104 ${dpR.toFixed(1)} 150 308 Q196 ${dpL.toFixed(1)} 242 318`);
-      }
-      const ovAH = document.getElementById('ovNapasArrowHead');
-      if (ovAH) {
-        const inh = state.autoBreath ? inhaling : (state.breathDir === 1);
-        ovAH.setAttribute('points', inh ? '150,96 141,80 159,80' : '150,28 141,44 159,44');
-      }
-
-      // 2. Pencernaan
+      // 2. Pencernaan (organ otomatis semi-transparan saat makanan berjalan!)
       if (state.digestRunning && !reduceMotion) {
-        const sp = FOOD_META[state.food].speed;
-        state.digestProgress = Math.min(1, state.digestProgress + dt * sp);
-        if (state.digestProgress >= 1) {
-          state.digestRunning = false;
-          document.getElementById('btnDigestStart').textContent = 'Ulangi';
-          sfxOk(); showToast('Selesai! Sari makanan sudah diserap dan sisanya keluar.');
-        }
+        state.digestProgress = Math.min(1, state.digestProgress + dt * FOOD_META[state.food].speed);
+        if (state.digestProgress >= 1) { state.digestRunning = false; document.getElementById('btnDigestStart').textContent = 'Ulangi'; sfxOk(); showToast('Selesai! Sari makanan sudah diserap dan sisanya keluar.'); }
       }
-      const totalLen = digestPathEl.getTotalLength();
-      const pt = digestPathEl.getPointAtLength(state.digestProgress * totalLen);
-      bolusGroup.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
-      const bolusScale = state.digestProgress > 0.68 ? 0.68 : 1;
-      bolusOuter.setAttribute('r', (11 * bolusScale).toFixed(1));
-      digestProgressBar.style.width = `${Math.round(state.digestProgress * 100)}%`;
-      const [stLabel] = stageForProgress(state.digestProgress);
-      digestStageBadge.textContent = stLabel;
-      if ((state.food === 'sehat' || state.food === 'buah') && state.digestProgress >= 0.55) {
-        state.didDigestHealthy = true;
-      }
-      if (state.digestProgress >= 0.44 && state.digestProgress <= 0.74) {
-        nutrientSparkles.innerHTML = `<circle cx="${(pt.x + 18).toFixed(1)}" cy="${(pt.y - 12).toFixed(1)}" r="4" fill="#F59E0B" opacity="0.9"/><circle cx="${(pt.x - 16).toFixed(1)}" cy="${(pt.y + 10).toFixed(1)}" r="3.5" fill="#10B981" opacity="0.9"/>`;
-      } else {
-        nutrientSparkles.innerHTML = '';
-      }
+      digestOrgansGroup.classList.toggle('digest-organs-dim', state.digestProgress > 0.01 && state.digestProgress < 0.99);
+      const dLen = digestPathEl.getTotalLength(), pt = digestPathEl.getPointAtLength(state.digestProgress * dLen);
+      document.getElementById('bolusGroup').setAttribute('transform', `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+      document.getElementById('bolusOuter').setAttribute('r', (state.digestProgress > 0.72 ? 7.5 : 10.5).toFixed(1));
+      document.getElementById('digestProgressBar').style.width = `${Math.round(state.digestProgress * 100)}%`;
+      document.getElementById('digestStageBadge').textContent = stageForP(state.digestProgress);
+      if ((state.food === 'sehat' || state.food === 'buah') && state.digestProgress >= 0.55) state.didDigestHealthy = true;
+      document.getElementById('nutrientSparkles').innerHTML = (state.digestProgress >= 0.42 && state.digestProgress <= 0.72)
+        ? `<circle cx="${(pt.x + 18).toFixed(1)}" cy="${(pt.y - 12).toFixed(1)}" r="4" fill="#F59E0B"/><circle cx="${(pt.x - 16).toFixed(1)}" cy="${(pt.y + 10).toFixed(1)}" r="3.5" fill="#10B981"/>` : '';
 
-      // Live animated bolus + transparency overlay on photorealistic 2D digestive plate!
-      const ovDP = document.getElementById('ovDigestPath');
-      const ovB = document.getElementById('ovBolus');
-      const ovBC = document.getElementById('ovBolusCore');
-      const imgC = document.getElementById('img2dCerna');
-      if (ovDP && ovB) {
-        const oLen = ovDP.getTotalLength();
-        const op = ovDP.getPointAtLength(state.digestProgress * oLen);
-        ovB.setAttribute('transform', `translate(${op.x.toFixed(1)}, ${op.y.toFixed(1)})`);
-        if (ovBC) ovBC.setAttribute('fill', FOOD_META[state.food].color);
-        if (imgC) imgC.style.opacity = (state.digestProgress > 0.01 && state.digestProgress < 0.99) ? '0.68' : '1';
-        const ovSp = document.getElementById('ovCernaSparkles');
-        if (ovSp) {
-          ovSp.innerHTML = (state.digestProgress >= 0.42 && state.digestProgress <= 0.72)
-            ? `<circle cx="${(op.x + 14).toFixed(1)}" cy="${(op.y - 10).toFixed(1)}" r="4" fill="#F59E0B"/><circle cx="${(op.x - 14).toFixed(1)}" cy="${(op.y + 8).toFixed(1)}" r="3.5" fill="#10B981"/>`
-            : '';
-        }
-      }
-
-      // 3. Peredaran darah
-      const speedFactor = (state.bpm / 60) * (state.vesselHealthy ? 0.34 : 0.16);
-      BLOOD_CELLS.forEach(cell => {
-        if (!reduceMotion) cell.t = (cell.t + dt * speedFactor) % 1;
-        const len = cell.path.getTotalLength();
-        const cp = cell.path.getPointAtLength(cell.t * len);
-        cell.el.setAttribute('cx', cp.x.toFixed(1));
-        cell.el.setAttribute('cy', cp.y.toFixed(1));
+      // 3. Peredaran Darah + EKG Live
+      const spd = (state.bpm / 60) * (state.vesselHealthy ? 0.34 : 0.16);
+      BLOOD_CELLS.forEach(c => {
+        if (!reduceMotion) c.t = (c.t + dt * spd) % 1;
+        const cp = c.path.getPointAtLength(c.t * c.path.getTotalLength());
+        c.el.setAttribute('cx', cp.x.toFixed(1)); c.el.setAttribute('cy', cp.y.toFixed(1));
       });
-      const beatFreq = state.bpm / 60;
-      ecgPhase = (ecgPhase + dt * beatFreq) % 1;
-      const hb = (ecgPhase > 0.08 && ecgPhase < 0.2) ? 1.09 : (ecgPhase > 0.22 && ecgPhase < 0.32 ? 1.04 : 1.0);
+      ecgPhase = (ecgPhase + dt * (state.bpm / 60)) % 1;
+      const hb = (ecgPhase > 0.08 && ecgPhase < 0.2) ? 1.08 : (ecgPhase > 0.22 && ecgPhase < 0.32 ? 1.03 : 1.0);
       document.getElementById('heartBeatGroup').setAttribute('transform', `scale(${hb.toFixed(3)})`);
-      const imgD = document.getElementById('img2dDarah');
-      if (imgD) imgD.style.transform = `scale(${(0.97 + (hb - 1) * 0.72).toFixed(3)})`;
-
-      // Live animated blood cells + cholesterol plaques on photorealistic 2D heart plate!
-      const ovBP = document.getElementById('ovBloodParticles');
-      const ovVP = document.getElementById('ovVeinPath');
-      const ovAP = document.getElementById('ovArtPath');
-      if (ovBP && ovVP && ovAP) {
-        const vLen = ovVP.getTotalLength();
-        const aLen = ovAP.getTotalLength();
-        let bh = '';
-        for (let i = 0; i < 4; i++) {
-          const tv = (ecgPhase * 0.25 + i / 4 + now * 0.00018 * (state.bpm / 60) * (state.vesselHealthy ? 1 : 0.45)) % 1;
-          const pv = ovVP.getPointAtLength((1 - tv) * vLen);
-          const pa = ovAP.getPointAtLength(tv * aLen);
-          bh += `<circle cx="${pv.x.toFixed(1)}" cy="${pv.y.toFixed(1)}" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>`;
-          bh += `<circle cx="${pa.x.toFixed(1)}" cy="${pa.y.toFixed(1)}" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>`;
-        }
-        ovBP.innerHTML = bh;
-      }
-      const ovPl = document.getElementById('ovPlaque');
-      if (ovPl) ovPl.setAttribute('opacity', state.vesselHealthy ? '0' : '1');
-
-      // EKG waveform
       let v = 0;
       if (ecgPhase > 0.08 && ecgPhase < 0.11) v = -0.3;
       else if (ecgPhase >= 0.11 && ecgPhase < 0.15) v = 1.0;
       else if (ecgPhase >= 0.15 && ecgPhase < 0.19) v = -0.45;
       else if (ecgPhase >= 0.25 && ecgPhase < 0.34) v = 0.25;
-      ecgHistory.push(v);
-      ecgHistory.shift();
+      ecgHistory.push(v); ecgHistory.shift();
       ecgCtx.clearRect(0, 0, ecgCanvas.width, ecgCanvas.height);
-      ecgCtx.strokeStyle = '#34D399';
-      ecgCtx.lineWidth = 2.2;
-      ecgCtx.beginPath();
-      ecgHistory.forEach((val, idx) => {
-        const x = (idx / (ecgHistory.length - 1)) * ecgCanvas.width;
-        const y = 26 - val * 16;
-        if (idx === 0) ecgCtx.moveTo(x, y); else ecgCtx.lineTo(x, y);
+      ecgCtx.strokeStyle = '#34D399'; ecgCtx.lineWidth = 2.2; ecgCtx.beginPath();
+      ecgHistory.forEach((val, i) => {
+        const x = (i / (ecgHistory.length - 1)) * ecgCanvas.width, y = 26 - val * 16;
+        if (i === 0) ecgCtx.moveTo(x, y); else ecgCtx.lineTo(x, y);
       });
       ecgCtx.stroke();
-
       requestAnimationFrame(tick);
     }
 
-    // =========================================================================
-    // INTEGRASI PANGGUNG 3D PROSEDURAL (Lazy-Loaded + Fallback 2D)
-    // =========================================================================
-    let use3D = true;
-    let organ3D = null;
-    const stage3dCard = document.getElementById('stage3dCard');
-    const stage3dMount = document.getElementById('stage3dMount');
-    const stage3dLoading = document.getElementById('stage3dLoading');
-    const stage3dTitle = document.getElementById('stage3dTitle');
-    const organChipRow = document.getElementById('organChipRow');
-    const btnMode3D = document.getElementById('btnMode3D');
-    const btnMode2D = document.getElementById('btnMode2D');
-
-    const STAGE_TITLES = {
-      napas: 'Model 3D Anatomis — Sistem Pernapasan',
-      cerna: 'Model 3D Anatomis — Sistem Pencernaan',
-      darah: 'Model 3D Anatomis — Peredaran Darah & Jantung',
-      misi: 'Model 3D Anatomis — Misi & Eksperimen'
-    };
-    const ORGAN_CHIPS = {
-      napas: [['hidung','1. Hidung'],['trakea','2. Trakea'],['paru','3. Paru-Paru (3/2 Lobus)'],['alveolus','4. Alveolus'],['diafragma','5. Diafragma']],
-      cerna: [['mulut','1. Mulut'],['kerongkongan','2. Kerongkongan'],['lambung','3. Lambung'],['ususHalus','4. Usus Halus'],['ususBesar','5. Usus Besar']],
-      darah: [['darahParu','1. Paru-Paru'],['jantung','2. Jantung 4 Ruang'],['tubuh','3. Seluruh Tubuh']]
-    };
-
-    function renderOrganChips(tab) {
-      const list = ORGAN_CHIPS[tab] || ORGAN_CHIPS.napas;
-      organChipRow.innerHTML = '<span class="text-[10.5px] font-bold text-slate-400 shrink-0 mr-1">Urutan Materi:</span>';
-      list.forEach(([key, label]) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'touch-tap h-7 px-2.5 rounded-full border border-blue-200 bg-blue-50/70 hover:bg-[#0E3F82] hover:text-white text-[#0E3F82] text-[11px] font-bold whitespace-nowrap transition-colors shrink-0';
-        b.textContent = label;
-        b.addEventListener('click', () => {
-          sfxClick();
-          organChipRow.querySelectorAll('button').forEach(x => {
-            x.className = 'touch-tap h-7 px-2.5 rounded-full border border-blue-200 bg-blue-50/70 hover:bg-[#0E3F82] hover:text-white text-[#0E3F82] text-[11px] font-bold whitespace-nowrap transition-colors shrink-0';
-          });
-          b.className = 'touch-tap h-7 px-2.5 rounded-full border border-[#0E3F82] bg-[#0E3F82] text-white text-[11px] font-bold whitespace-nowrap transition-colors shrink-0 shadow-sm';
-          if (organ3D && organ3D.highlightOrgan) organ3D.highlightOrgan(tab, key);
-          if (tab === 'cerna' && INFO_CERNA[key]) {
-            document.getElementById('infoCernaTitle').textContent = INFO_CERNA[key].title;
-            document.getElementById('infoCernaBody').textContent = INFO_CERNA[key].body;
-            document.getElementById('infoCernaTip').textContent = INFO_CERNA[key].tip;
-          } else if (tab === 'darah' && INFO_DARAH[key]) {
-            document.getElementById('infoDarahTitle').textContent = INFO_DARAH[key].title;
-            document.getElementById('infoDarahBody').textContent = INFO_DARAH[key].body;
-          } else if (INFO_NAPAS[key]) {
-            document.getElementById('infoNapasTitle').textContent = INFO_NAPAS[key].title;
-            document.getElementById('infoNapasBody').textContent = INFO_NAPAS[key].body;
-            document.getElementById('infoNapasTip').textContent = INFO_NAPAS[key].tip;
-          }
-          showToast(`${label} dipilih — baca penjelasannya di panel Info Organ.`);
-        });
-        organChipRow.appendChild(b);
-      });
-    }
-
-    function sync3DVisibility() {
-      const showCard = use3D && state.activeTab !== 'misi';
-      stage3dCard.classList.toggle('hidden', !showCard);
-      document.getElementById('btnReset3DView').classList.toggle('hidden', !showCard);
-      document.querySelectorAll('[data-2d-stage]').forEach(el => {
-        el.classList.toggle('hidden', showCard);
-      });
-      const wrap = document.getElementById('activePanelWrap');
-      if (wrap) {
-        wrap.className = showCard ? 'lg:col-span-5 min-w-0' : 'lg:col-span-12 min-w-0';
-      }
-      ['panel-napas', 'panel-cerna', 'panel-darah'].forEach(pid => {
-        const sec = document.getElementById(pid);
-        if (!sec) return;
-        const ctrl = sec.querySelector(':scope > div:last-child');
-        if (ctrl) {
-          ctrl.className = showCard
-            ? 'lg:col-span-12 space-y-3'
-            : 'lg:col-span-4 space-y-3';
-        }
-      });
-      stage3dTitle.textContent = STAGE_TITLES[state.activeTab] || STAGE_TITLES.napas;
-      btnMode3D.setAttribute('aria-pressed', String(use3D));
-      btnMode2D.setAttribute('aria-pressed', String(!use3D));
-      btnMode3D.className = use3D
-        ? 'touch-tap h-7 px-3 rounded-lg bg-[#0E3F82] text-white text-xs font-extrabold transition-colors'
-        : 'touch-tap h-7 px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-xs font-extrabold transition-colors';
-      btnMode2D.className = !use3D
-        ? 'touch-tap h-7 px-3 rounded-lg bg-[#0E3F82] text-white text-xs font-extrabold transition-colors'
-        : 'touch-tap h-7 px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-xs font-extrabold transition-colors';
-      renderOrganChips(state.activeTab === 'misi' ? 'napas' : state.activeTab);
-    }
-
-    function updateQuickMisiBanner() {
-      const next = MISSIONS.find(m => !state.misiDone.has(m.id));
-      const el = document.getElementById('quickMisiText');
-      if (!el) return;
-      el.textContent = next ? `Misi ${next.id} (${next.level}): ${next.title} — ${next.hint}` : 'Hebat! Semua 6 Misi Organ Tubuh selesai!';
-    }
-
-    async function boot3D() {
-      if (organ3D) return;
-      try {
-        const mod = await import('./organ-3d.mjs');
-        organ3D = await mod.createOrgan3D(stage3dMount, {
-          onLoading: (flag, label) => {
-            stage3dLoading.textContent = label || 'Memuat model 3D anatomis...';
-            stage3dLoading.classList.toggle('hidden', !flag);
-          },
-          onError: () => {
-            showToast('Model 3D gagal dimuat — beralih otomatis ke tampilan 2D.');
-            use3D = false; sync3DVisibility();
-          },
-          onContextLost: () => {
-            use3D = false; sync3DVisibility();
-            showToast('WebGL hilang — otomatis kembali ke tampilan 2D.');
-          }
-        });
-      } catch (err) {
-        console.warn('3D fallback to 2D:', err);
-        use3D = false;
-        stage3dLoading.classList.add('hidden');
-        sync3DVisibility();
-      }
-    }
-
-    btnMode3D.addEventListener('click', () => {
-      if (use3D) return;
-      use3D = true; sfxClick();
-      sync3DVisibility();
-      boot3D();
-    });
-    btnMode2D.addEventListener('click', () => {
-      if (!use3D) return;
-      use3D = false; sfxClick();
-      sync3DVisibility();
-    });
-    document.getElementById('btnReset3DView').addEventListener('click', () => {
-      sfxClick();
-      if (organ3D) organ3D.resetView();
-    });
-
-    // Hook switchTab & updateMisiBadge untuk sinkronisasi 3D + Misi banner
-    const origSwitchTab = switchTab;
-    switchTab = function(tab) { origSwitchTab(tab); sync3DVisibility(); };
-    const origUpdateMisiBadge = updateMisiBadge;
-    updateMisiBadge = function() { origUpdateMisiBadge(); updateQuickMisiBanner(); };
-
-    // =========================================================================
-    // STANDARDIZED WANDRONE MISSION BAR (#mission-bar)
-    // =========================================================================
-    let missionOpen = false;
-    let missionIdx = 0;
-    const missionBar = document.getElementById('mission-bar');
-    const btnTabMisi = document.getElementById('btnTabMisi');
-
-    function renderMissionBar() {
-      const m = MISSIONS[missionIdx];
-      const done = state.misiDone.has(m.id);
-      const lvlBadge = document.getElementById('mission-level-badge');
-      lvlBadge.textContent = m.level;
-      lvlBadge.className = m.color === 'emerald'
-        ? 'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-300 shrink-0'
-        : m.color === 'blue'
-        ? 'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-blue-100 text-[#0E3F82] border border-blue-300 shrink-0'
-        : 'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-amber-100 text-amber-800 border border-amber-300 shrink-0';
-      document.getElementById('mission-title').textContent = `Misi ${m.id} — ${m.title}`;
-      document.getElementById('mission-desc').textContent = m.desc;
-      document.getElementById('mission-num').textContent = `${missionIdx + 1}/${MISSIONS.length}`;
-      const doneTag = document.getElementById('mission-done-tag');
-      doneTag.classList.toggle('hidden', !done);
-      doneTag.classList.toggle('inline-flex', done);
-      document.getElementById('mission-hint-box').classList.add('hidden');
-      document.getElementById('mission-hint-box').textContent = 'Petunjuk: ' + m.hint;
-
-      const caseBox = document.getElementById('mission-case-box');
-      const checkBtn = document.getElementById('btn-mission-check');
-      if (m.isCase) {
-        caseBox.classList.remove('hidden');
-        checkBtn.classList.add('hidden');
-        caseBox.innerHTML = '';
-        m.options.forEach((opt, oi) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'touch-tap px-3 py-1.5 rounded-xl border border-amber-300 bg-white hover:bg-emerald-50 hover:border-emerald-400 text-xs font-semibold text-slate-800';
-          b.textContent = opt;
-          b.addEventListener('click', () => {
-            if (oi === m.ans) {
-              state.misiDone.add(m.id); updateMisiBadge(); sfxOk();
-              showToast('Benar! ' + m.exp);
-              if (state.misiDone.size === MISSIONS.length) sfxFanfare();
-              renderMissionBar();
-            } else {
-              sfxErr(); showToast('Kurang tepat — coba pikirkan yang baik bagi lambung.');
-            }
-          });
-          caseBox.appendChild(b);
-        });
-      } else {
-        caseBox.classList.add('hidden');
-        checkBtn.classList.remove('hidden');
-      }
-      if (m.tab && state.activeTab !== m.tab) switchTab(m.tab);
-    }
-
-    btnTabMisi.addEventListener('click', () => {
-      missionOpen = !missionOpen;
-      missionBar.classList.toggle('hidden', !missionOpen);
-      btnTabMisi.classList.toggle('is-active', missionOpen);
-      sfxClick();
-      if (missionOpen) renderMissionBar();
-    });
-    document.getElementById('btn-mission-prev').addEventListener('click', () => {
-      missionIdx = (missionIdx - 1 + MISSIONS.length) % MISSIONS.length;
-      sfxClick(); renderMissionBar();
-    });
-    document.getElementById('btn-mission-next').addEventListener('click', () => {
-      missionIdx = (missionIdx + 1) % MISSIONS.length;
-      sfxClick(); renderMissionBar();
-    });
-    document.getElementById('btn-mission-hint').addEventListener('click', () => {
-      sfxClick();
-      document.getElementById('mission-hint-box').classList.toggle('hidden');
-    });
-    document.getElementById('btn-mission-check').addEventListener('click', () => {
-      const m = MISSIONS[missionIdx];
-      if (m.check && m.check()) {
-        state.misiDone.add(m.id); updateMisiBadge(); sfxOk();
-        showToast(`Hebat! Misi ${m.id} (${m.title}) berhasil!`);
-        if (state.misiDone.size === MISSIONS.length) sfxFanfare();
-        renderMissionBar();
-      } else {
-        sfxErr(); showToast('Belum selesai — coba lihat Petunjuk.');
-        document.getElementById('mission-hint-box').classList.remove('hidden');
-      }
-    });
-
-    // Override switchTab listeners cleanly (direct click wrapper)
-    document.querySelectorAll('[data-tab]').forEach(btn => {
-      btn.addEventListener('click', () => { sync3DVisibility(); updateQuickMisiBanner(); });
-    });
-
-    // Init
-    document.querySelectorAll('[data-organ-pin]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const [grp, key] = btn.dataset.organPin.split(':');
-        sfxClick();
-        if (grp === 'napas' && INFO_NAPAS[key]) {
-          document.getElementById('infoNapasTitle').textContent = INFO_NAPAS[key].title;
-          document.getElementById('infoNapasBody').textContent = INFO_NAPAS[key].body;
-          document.getElementById('infoNapasTip').textContent = INFO_NAPAS[key].tip;
-        } else if (grp === 'cerna' && INFO_CERNA[key]) {
-          document.getElementById('infoCernaTitle').textContent = INFO_CERNA[key].title;
-          document.getElementById('infoCernaBody').textContent = INFO_CERNA[key].body;
-          document.getElementById('infoCernaTip').textContent = INFO_CERNA[key].tip;
-        } else if (grp === 'darah' && INFO_DARAH[key]) {
-          document.getElementById('infoDarahTitle').textContent = INFO_DARAH[key].title;
-          document.getElementById('infoDarahBody').textContent = INFO_DARAH[key].body;
-        }
-      });
-    });
-    updateAirVisual();
-    updateMisiBadge();
-    sync3DVisibility();
-    boot3D();
-    // Patch single loop cleanly by replacing the tail call via wrapper
-    const _realRAF = window.requestAnimationFrame.bind(window);
-    window.addEventListener('load', () => setTimeout(() => document.getElementById('wan-boot-splash').classList.add('is-hidden'), 240));
-    function loop3D(now) {
-      if (organ3D && use3D && state.activeTab !== 'misi') {
-        const expand = (Math.sin(state.breathPhase) + 1) * 0.5;
-        const inhaling = state.autoBreath ? (Math.cos(state.breathPhase) >= 0) : (state.breathDir === 1);
-        const hb = (ecgPhase > 0.08 && ecgPhase < 0.2) ? 1.09 : (ecgPhase > 0.22 && ecgPhase < 0.32 ? 1.04 : 1.0);
-        organ3D.update({
-          tab: state.activeTab,
-          expand,
-          inhaling,
-          airQuality: state.airQuality,
-          digestProgress: state.digestProgress,
-          foodColor: FOOD_META[state.food].color,
-          bpm: state.bpm,
-          vesselHealthy: state.vesselHealthy,
-          heartBeat: hb
-        });
-      }
-      _realRAF(loop3D);
-    }
-    _realRAF(tick);
-    _realRAF(loop3D);
+    updateAirVisual(); updateBadge();
+    requestAnimationFrame(tick);
+    window.addEventListener('load', () => setTimeout(() => document.getElementById('wan-boot-splash').classList.add('is-hidden'), 200));
   </script>
-  <script src="../materi-modal.js?v=20270101organ" data-modul="organ"></script>
-  <script src="../quiz-slide.js?v=20270101organ" data-quiz-modul="organ" data-quiz-bank="QUIZ_BANK_ORGAN"></script>
+  <script src="../materi-modal.js?v=20270101organ2d" data-modul="organ"></script>
+  <script src="../quiz-slide.js?v=20270101organ2d" data-quiz-modul="organ" data-quiz-bank="QUIZ_BANK_ORGAN"></script>
 </body>
 </html>
