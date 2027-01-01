@@ -252,14 +252,20 @@
           </div>
         </div>
         <div class="p-2.5 sm:p-4 bg-[#f8fafc]">
-          <!-- Ilustrasi Medis 2D Foto-Realistis (Default Mode 2D) -->
+          <!-- Ilustrasi Medis 2D Foto-Realistis + Overlay Animasi Live 60 FPS -->
           <div id="plate2dNapas" class="relative mx-auto max-w-[490px] aspect-[3/4] max-h-[68dvh] rounded-2xl overflow-hidden bg-[#f8fafc] border border-slate-200/80 shadow-inner flex items-center justify-center">
             <img id="img2dNapas" src="./images/napas_2d.jpg" alt="Ilustrasi anatomis sistem pernapasan manusia" class="w-full h-full object-contain transition-[filter] duration-300 select-none" draggable="false" />
+            <svg id="ovNapas" viewBox="0 0 300 400" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+              <g id="ovNapasParticles"></g>
+              <path id="ovNapasDia" d="M58 316 Q104 288 150 306 Q196 294 242 316" fill="none" stroke="#EA580C" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+              <path id="ovNapasArrow" d="M150 36 L150 86" stroke="#0284C7" stroke-width="4" stroke-linecap="round" opacity="0.88"/>
+              <polygon id="ovNapasArrowHead" points="150,96 141,80 159,80" fill="#0284C7" opacity="0.9"/>
+            </svg>
             <button type="button" data-organ-pin="napas:trakea" class="touch-tap absolute left-[50%] top-[23%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0E3F82]/85 hover:bg-[#0284C7] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Trakea">1</button>
             <button type="button" data-organ-pin="napas:paru" class="touch-tap absolute left-[30%] top-[49%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0E3F82]/85 hover:bg-[#0284C7] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Paru-Paru Kanan (3 Lobus)">2</button>
             <button type="button" data-organ-pin="napas:alveolus" class="touch-tap absolute left-[72%] top-[53%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0E3F82]/85 hover:bg-[#0284C7] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Alveolus / Paru Kiri">3</button>
             <button type="button" data-organ-pin="napas:diafragma" class="touch-tap absolute left-[50%] top-[80%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#C2410C]/90 hover:bg-[#EA580C] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Otot Diafragma">4</button>
-            <span id="plate2dNapasLabel" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-bold text-slate-700 shadow-sm whitespace-nowrap">Ketuk angka 1–4 untuk info organ</span>
+            <span id="plate2dNapasLabel" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-bold text-slate-700 shadow-sm whitespace-nowrap">Ketuk angka 1–4 · Partikel O₂ / CO₂ aktif</span>
           </div>
           <svg id="svgNapas" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid meet" class="hidden w-full h-auto max-h-[68dvh] select-none" aria-label="Diagram interaktif sistem pernapasan">
             <defs>
@@ -454,14 +460,22 @@
           <span id="digestStageBadge" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">Siap Makan</span>
         </div>
         <div class="p-2.5 sm:p-4 bg-[#f8fafc]">
-          <!-- Ilustrasi Medis 2D Foto-Realistis (Default Mode 2D) -->
+          <!-- Ilustrasi Medis 2D Foto-Realistis + Overlay Bolus Animasi Live -->
           <div id="plate2dCerna" class="relative mx-auto max-w-[490px] aspect-[3/4] max-h-[68dvh] rounded-2xl overflow-hidden bg-[#f8fafc] border border-slate-200/80 shadow-inner flex items-center justify-center">
-            <img id="img2dCerna" src="./images/cerna_2d.jpg" alt="Ilustrasi anatomis sistem pencernaan manusia" class="w-full h-full object-contain select-none" draggable="false" />
+            <img id="img2dCerna" src="./images/cerna_2d.jpg" alt="Ilustrasi anatomis sistem pencernaan manusia" class="w-full h-full object-contain transition-opacity duration-300 select-none" draggable="false" />
+            <svg id="ovCerna" viewBox="0 0 300 400" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+              <path id="ovDigestPath" d="M156 44 L156 98 Q156 124 186 134 Q212 146 196 172 Q178 190 148 186 Q116 202 152 222 Q188 234 148 250 Q112 264 152 278 Q122 292 88 286 L88 214 Q88 198 148 198 Q210 198 212 218 L212 292 Q212 316 154 320 L154 348" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.55"/>
+              <g id="ovCernaSparkles"></g>
+              <g id="ovBolus" transform="translate(156, 44)">
+                <circle r="11" fill="#84CC16" fill-opacity="0.28"/>
+                <circle id="ovBolusCore" r="7" fill="#84CC16" stroke="#FFFFFF" stroke-width="2"/>
+              </g>
+            </svg>
             <button type="button" data-organ-pin="cerna:kerongkongan" class="touch-tap absolute left-[52%] top-[16%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0E3F82]/85 hover:bg-[#0284C7] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Kerongkongan">1</button>
             <button type="button" data-organ-pin="cerna:lambung" class="touch-tap absolute left-[64%] top-[38%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#EA580C]/90 hover:bg-[#F97316] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Lambung">2</button>
             <button type="button" data-organ-pin="cerna:ususHalus" class="touch-tap absolute left-[50%] top-[63%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#D97706]/90 hover:bg-[#F59E0B] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Usus Halus">3</button>
             <button type="button" data-organ-pin="cerna:ususBesar" class="touch-tap absolute left-[28%] top-[72%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#059669]/90 hover:bg-[#10B981] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Usus Besar &amp; Usus Buntu">4</button>
-            <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-bold text-slate-700 shadow-sm whitespace-nowrap">Ketuk angka 1–4 untuk info organ</span>
+            <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-bold text-slate-700 shadow-sm whitespace-nowrap">Tekan Mulai Makan · Bolus bergerak di jalur</span>
           </div>
           <svg id="svgCerna" viewBox="0 0 640 430" preserveAspectRatio="xMidYMid meet" class="hidden w-full h-auto max-h-[68dvh] select-none" aria-label="Diagram interaktif sistem pencernaan">
             <defs>
@@ -605,13 +619,22 @@
           </div>
         </div>
         <div class="p-2.5 sm:p-4 bg-[#f8fafc]">
-          <!-- Ilustrasi Medis 2D Foto-Realistis (Default Mode 2D) -->
+          <!-- Ilustrasi Medis 2D Foto-Realistis + Overlay Aliran Darah Live -->
           <div id="plate2dDarah" class="relative mx-auto max-w-[490px] aspect-[3/4] max-h-[64dvh] rounded-2xl overflow-hidden bg-[#f8fafc] border border-slate-200/80 shadow-inner flex items-center justify-center">
             <img id="img2dDarah" src="./images/darah_2d.jpg" alt="Ilustrasi anatomis jantung dan pembuluh darah besar manusia" class="w-full h-full object-contain select-none will-change-transform" draggable="false" />
+            <svg id="ovDarah" viewBox="0 0 300 400" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+              <path id="ovVeinPath" d="M104 42 C60 120 42 228 96 318" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-dasharray="6 6" opacity="0.58"/>
+              <path id="ovArtPath" d="M196 42 C240 120 258 228 204 318" fill="none" stroke="#DC2626" stroke-width="3.5" stroke-dasharray="6 6" opacity="0.58"/>
+              <g id="ovBloodParticles"></g>
+              <g id="ovPlaque" opacity="0">
+                <circle cx="242" cy="188" r="8" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/>
+                <circle cx="58" cy="212" r="7" fill="#D97706" stroke="#92400E" stroke-width="1.5"/>
+              </g>
+            </svg>
             <button type="button" data-organ-pin="darah:jantung" class="touch-tap absolute left-[56%] top-[56%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#BE123C]/90 hover:bg-[#E11D48] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Jantung 4 Ruang">1</button>
             <button type="button" data-organ-pin="darah:darahParu" class="touch-tap absolute left-[34%] top-[28%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#1D4ED8]/90 hover:bg-[#2563EB] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Vena Kava (CO₂ → Paru)">2</button>
             <button type="button" data-organ-pin="darah:tubuh" class="touch-tap absolute left-[56%] top-[20%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#DC2626]/90 hover:bg-[#EF4444] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Aorta (O₂ → Tubuh)">3</button>
-            <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-bold text-slate-700 shadow-sm whitespace-nowrap">Biru: CO₂ (Vena Kava) · Merah: O₂ (Aorta)</span>
+            <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-bold text-slate-700 shadow-sm whitespace-nowrap">Biru: CO₂ (Vena) · Merah: O₂ (Aorta)</span>
           </div>
           <svg id="svgDarah" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" class="hidden w-full h-auto max-h-[64dvh] select-none" aria-label="Diagram animasi peredaran darah ganda">
             <defs>
@@ -1313,6 +1336,30 @@
       });
       airParticlesEl.innerHTML = pHtml;
 
+      // Live animated overlay on photorealistic 2D respiratory plate!
+      const ovNapasP = document.getElementById('ovNapasParticles');
+      if (ovNapasP) {
+        let oh = '';
+        AIR_PARTICLES.forEach(p => {
+          const ox = 150 + p.side * (p.t > 0.45 ? (p.t - 0.45) * 95 : 0) + p.jitter * 0.25;
+          const oy = 68 + p.t * 170;
+          const oc = clean ? (dir > 0 ? '#0284C7' : '#F59E0B') : '#475569';
+          oh += `<circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="${clean ? 4.2 : 5}" fill="${oc}" opacity="0.88" stroke="#FFFFFF" stroke-width="1"/>`;
+        });
+        ovNapasP.innerHTML = oh;
+      }
+      const ovDia = document.getElementById('ovNapasDia');
+      if (ovDia) {
+        const dpR = 286 + expand * 28;
+        const dpL = 294 + expand * 22;
+        ovDia.setAttribute('d', `M58 318 Q104 ${dpR.toFixed(1)} 150 308 Q196 ${dpL.toFixed(1)} 242 318`);
+      }
+      const ovAH = document.getElementById('ovNapasArrowHead');
+      if (ovAH) {
+        const inh = state.autoBreath ? inhaling : (state.breathDir === 1);
+        ovAH.setAttribute('points', inh ? '150,96 141,80 159,80' : '150,28 141,44 159,44');
+      }
+
       // 2. Pencernaan
       if (state.digestRunning && !reduceMotion) {
         const sp = FOOD_META[state.food].speed;
@@ -1340,6 +1387,25 @@
         nutrientSparkles.innerHTML = '';
       }
 
+      // Live animated bolus + transparency overlay on photorealistic 2D digestive plate!
+      const ovDP = document.getElementById('ovDigestPath');
+      const ovB = document.getElementById('ovBolus');
+      const ovBC = document.getElementById('ovBolusCore');
+      const imgC = document.getElementById('img2dCerna');
+      if (ovDP && ovB) {
+        const oLen = ovDP.getTotalLength();
+        const op = ovDP.getPointAtLength(state.digestProgress * oLen);
+        ovB.setAttribute('transform', `translate(${op.x.toFixed(1)}, ${op.y.toFixed(1)})`);
+        if (ovBC) ovBC.setAttribute('fill', FOOD_META[state.food].color);
+        if (imgC) imgC.style.opacity = (state.digestProgress > 0.01 && state.digestProgress < 0.99) ? '0.68' : '1';
+        const ovSp = document.getElementById('ovCernaSparkles');
+        if (ovSp) {
+          ovSp.innerHTML = (state.digestProgress >= 0.42 && state.digestProgress <= 0.72)
+            ? `<circle cx="${(op.x + 14).toFixed(1)}" cy="${(op.y - 10).toFixed(1)}" r="4" fill="#F59E0B"/><circle cx="${(op.x - 14).toFixed(1)}" cy="${(op.y + 8).toFixed(1)}" r="3.5" fill="#10B981"/>`
+            : '';
+        }
+      }
+
       // 3. Peredaran darah
       const speedFactor = (state.bpm / 60) * (state.vesselHealthy ? 0.34 : 0.16);
       BLOOD_CELLS.forEach(cell => {
@@ -1355,6 +1421,26 @@
       document.getElementById('heartBeatGroup').setAttribute('transform', `scale(${hb.toFixed(3)})`);
       const imgD = document.getElementById('img2dDarah');
       if (imgD) imgD.style.transform = `scale(${(0.97 + (hb - 1) * 0.72).toFixed(3)})`;
+
+      // Live animated blood cells + cholesterol plaques on photorealistic 2D heart plate!
+      const ovBP = document.getElementById('ovBloodParticles');
+      const ovVP = document.getElementById('ovVeinPath');
+      const ovAP = document.getElementById('ovArtPath');
+      if (ovBP && ovVP && ovAP) {
+        const vLen = ovVP.getTotalLength();
+        const aLen = ovAP.getTotalLength();
+        let bh = '';
+        for (let i = 0; i < 4; i++) {
+          const tv = (ecgPhase * 0.25 + i / 4 + now * 0.00018 * (state.bpm / 60) * (state.vesselHealthy ? 1 : 0.45)) % 1;
+          const pv = ovVP.getPointAtLength((1 - tv) * vLen);
+          const pa = ovAP.getPointAtLength(tv * aLen);
+          bh += `<circle cx="${pv.x.toFixed(1)}" cy="${pv.y.toFixed(1)}" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>`;
+          bh += `<circle cx="${pa.x.toFixed(1)}" cy="${pa.y.toFixed(1)}" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>`;
+        }
+        ovBP.innerHTML = bh;
+      }
+      const ovPl = document.getElementById('ovPlaque');
+      if (ovPl) ovPl.setAttribute('opacity', state.vesselHealthy ? '0' : '1');
 
       // EKG waveform
       let v = 0;
