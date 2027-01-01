@@ -58,8 +58,12 @@
     }
     .touch-tap { touch-action: manipulation; }
     .stage-svg { touch-action: none; user-select: none; -webkit-user-select: none; }
-    .dancer-node { cursor: grab; transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .dancer-node { cursor: grab; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
     .dancer-node.dragging { transition: none !important; cursor: grabbing; }
+    .dancer-dir { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .dancer-body { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .dancer-shadow { transition: rx 0.3s ease, ry 0.3s ease, opacity 0.3s ease; }
+    .dancer-prop { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
     .dancer-selected { filter: drop-shadow(0 0 8px #0284C7); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -623,38 +627,81 @@
         transLayer.innerHTML = '';
       }
 
-      // Dancers
+      // Dancers — REUSE DOM nodes keyed by data-id so CSS transitions smoothly animate moves, rotations, poses & bounces!
       const amp = state.energy === 'kuat' ? 1.35 : 0.7;
       const isBounce = state.isPlaying && state.beat % 2 === 1;
       const swing = state.isPlaying ? (state.beat % 2 === 0 ? 6 * amp : -6 * amp) : 0;
 
       const layer = document.getElementById('dancersLayer');
-      layer.innerHTML = dancers.map((d, idx) => {
+      const wantedIds = new Set(dancers.map(d => String(d.id)));
+      [...layer.children].forEach(el => {
+        if (!wantedIds.has(el.dataset.id)) el.remove();
+      });
+
+      dancers.forEach((d, idx) => {
         const isSel = idx === state.selectedIdx;
         const dirObj = DIRS.find(x => x.id === d.dir) || DIRS[0];
         const poseScaleY = d.pose === 'jongkok' ? 0.78 : d.pose === 'melompat' ? 1.07 : 1;
         const lift = (d.pose === 'melompat' ? -10 : 0) + (isBounce ? -8 * amp : 0);
         const shScale = (d.pose === 'melompat' || isBounce) ? 0.78 : d.pose === 'jongkok' ? 1.12 : 1;
-        return `
-          <g class="dancer-node ${isSel ? 'dancer-selected' : ''}" data-idx="${idx}" transform="translate(${d.x}, ${d.y})">
-            <ellipse cx="0" cy="26" rx="${22 * shScale}" ry="${7 * shScale}" fill="#0F172A" opacity="0.14"/>
-            ${isSel ? `<circle cx="0" cy="0" r="36" fill="#38BDF8" fill-opacity="0.18" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="5 4"/>` : ''}
-            <g transform="rotate(${dirObj.angle}) translate(0, -34)">
-              <polygon points="0,-10 7,2 -7,2" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5"/>
+        const poseLabel = d.pose === 'jongkok' ? 'Jongkok' : d.pose === 'melompat' ? 'Lompat' : 'Berdiri';
+
+        let node = layer.querySelector(`[data-id="${d.id}"]`);
+        if (!node) {
+          node = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          node.dataset.id = String(d.id);
+          node.dataset.idx = String(idx);
+          node.setAttribute('class', 'dancer-node');
+          node.setAttribute('transform', `translate(${d.x}, ${d.y})`);
+          node.innerHTML = `
+            <ellipse class="dancer-shadow" cx="0" cy="26" rx="22" ry="7" fill="#0F172A" opacity="0.14"/>
+            <circle class="dancer-ring" cx="0" cy="0" r="36" fill="#38BDF8" fill-opacity="0.18" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="5 4" style="display:none"/>
+            <g class="dancer-dir" transform="rotate(${dirObj.angle})">
+              <polygon points="0,-44 7,-32 -7,-32" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5"/>
             </g>
-            <g transform="translate(0, ${lift}) scale(1, ${poseScaleY})">
-              ${propStageSvg(d.prop, swing)}
+            <g class="dancer-body" transform="translate(0, ${lift}) scale(1, ${poseScaleY})">
+              <g class="dancer-prop"></g>
               <circle cx="0" cy="0" r="22" fill="${d.color}" stroke="#FFFFFF" stroke-width="3"/>
               <text x="0" y="6" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="800">${d.id}</text>
             </g>
             <g transform="translate(0, 38)">
               <rect x="-25" y="-8" width="50" height="16" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-              <text x="0" y="3" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="9" font-weight="700">${d.pose === 'jongkok' ? 'Jongkok' : d.pose === 'melompat' ? 'Lompat' : 'Berdiri'}</text>
-            </g>
-          </g>`;
-      }).join('');
+              <text class="dancer-pose-txt" x="0" y="3" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="9" font-weight="700">${poseLabel}</text>
+            </g>`;
+          node.addEventListener('pointerdown', onDancerDown);
+          layer.appendChild(node);
+        }
 
-      layer.querySelectorAll('.dancer-node').forEach(node => node.addEventListener('pointerdown', onDancerDown));
+        // Smooth attribute updates (no DOM destruction!)
+        node.dataset.idx = String(idx);
+        node.classList.toggle('dancer-selected', isSel);
+        node.style.transform = `translate(${d.x}px, ${d.y}px)`;
+        node.setAttribute('transform', `translate(${d.x}, ${d.y})`);
+
+        const sh = node.querySelector('.dancer-shadow');
+        sh.setAttribute('rx', (22 * shScale).toFixed(1));
+        sh.setAttribute('ry', (7 * shScale).toFixed(1));
+
+        node.querySelector('.dancer-ring').style.display = isSel ? '' : 'none';
+
+        const dirEl = node.querySelector('.dancer-dir');
+        dirEl.style.transform = `rotate(${dirObj.angle}deg)`;
+        dirEl.setAttribute('transform', `rotate(${dirObj.angle})`);
+
+        const bodyEl = node.querySelector('.dancer-body');
+        bodyEl.style.transform = `translate(0px, ${lift}px) scale(1, ${poseScaleY})`;
+        bodyEl.setAttribute('transform', `translate(0, ${lift}) scale(1, ${poseScaleY})`);
+
+        const propEl = node.querySelector('.dancer-prop');
+        const propKey = `${d.prop}`;
+        if (propEl.dataset.prop !== propKey) {
+          propEl.dataset.prop = propKey;
+          propEl.innerHTML = propStageSvg(d.prop, 0);
+        }
+        propEl.style.transform = d.prop !== 'none' ? `rotate(${(swing * 1.4).toFixed(1)}deg)` : '';
+
+        node.querySelector('.dancer-pose-txt').textContent = poseLabel;
+      });
 
       const pObj = PATTERNS.find(p => p.id === patId);
       document.getElementById('formasiLabel').textContent = `${state.activeSeq === 0 ? 'Posisi Awal' : 'Posisi Pindah'}: ${pObj ? pObj.name : 'Bebas'}`;
@@ -819,6 +866,7 @@
         d.x = Math.max(92, Math.min(708, Math.round(p.x + offsetX)));
         d.y = Math.max(105, Math.min(395, Math.round(p.y + offsetY)));
         state.seqPattern[state.activeSeq] = 'bebas';
+        node.style.transform = `translate(${d.x}px, ${d.y}px)`;
         node.setAttribute('transform', `translate(${d.x}, ${d.y})`);
       };
       const onUp = () => {
