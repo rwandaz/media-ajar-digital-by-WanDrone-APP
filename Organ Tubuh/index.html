@@ -166,11 +166,43 @@
   </header>
 
   <!-- Konten Utama -->
-  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-4 space-y-3">
+
+    <!-- Bar Pengendali Mode 3D & Misi Aktif -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10.5px] font-bold shrink-0">Misi Berikutnya</span>
+        <span id="quickMisiText" class="text-xs font-semibold text-slate-700 truncate">Misi 1: Pastikan Udara Bersih lalu tekan Tarik Napas</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="btnToggle3D" class="touch-tap h-8 px-3 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z" fill="currentColor" fill-opacity="0.2"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          <span id="lblToggle3D">3D Aktif</span>
+        </button>
+        <button type="button" id="btnReset3DView" class="touch-tap h-8 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors">Reset Sudut</button>
+      </div>
+    </div>
+
+    <!-- Panggung 3D Prosedural Bersama (Lazy-Loaded) -->
+    <div id="stage3dCard" class="bg-white rounded-2xl border border-blue-200 shadow-sm overflow-hidden">
+      <div class="px-3.5 py-2 border-b border-slate-100 bg-gradient-to-r from-sky-50/80 via-white to-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="stage3dTitle" class="font-display font-bold text-xs sm:text-sm text-[#0E3F82]">Model 3D Anatomis — Sistem Pernapasan</span>
+        </div>
+        <span class="text-[10.5px] font-semibold text-slate-500">Seret putar 360° · Gulir zoom</span>
+      </div>
+      <div class="relative bg-gradient-to-b from-slate-100/80 via-sky-50/35 to-slate-100/90">
+        <div id="stage3dMount" class="w-full h-[300px] sm:h-[360px] lg:h-[390px]"></div>
+        <div id="stage3dLoading" class="absolute inset-0 flex items-center justify-center bg-white/75 backdrop-blur-xs text-xs font-bold text-[#0E3F82]">Memuat model 3D anatomis...</div>
+      </div>
+      <!-- Chip Klik Organ (sinkron dengan info organ) -->
+      <div id="organChipRow" class="px-3 py-2 border-t border-slate-100 bg-white flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+    </div>
 
     <!-- ============ PANEL 1: SISTEM PERNAPASAN ============ -->
     <section id="panel-napas" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div data-2d-stage class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-4 py-2.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
           <div>
             <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Sistem Pernapasan Manusia</h2>
@@ -358,7 +390,7 @@
 
     <!-- ============ PANEL 2: SISTEM PENCERNAAN ============ -->
     <section id="panel-cerna" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div data-2d-stage class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-4 py-2.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
           <div>
             <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Perjalanan Makanan di Tubuh</h2>
@@ -494,7 +526,7 @@
 
     <!-- ============ PANEL 3: PEREDARAN DARAH ============ -->
     <section id="panel-darah" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div data-2d-stage class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-4 py-2.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
           <div>
             <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Peredaran Darah Ganda</h2>
@@ -1251,11 +1283,161 @@
       requestAnimationFrame(tick);
     }
 
+    // =========================================================================
+    // INTEGRASI PANGGUNG 3D PROSEDURAL (Lazy-Loaded + Fallback 2D)
+    // =========================================================================
+    let use3D = true;
+    let organ3D = null;
+    const stage3dCard = document.getElementById('stage3dCard');
+    const stage3dMount = document.getElementById('stage3dMount');
+    const stage3dLoading = document.getElementById('stage3dLoading');
+    const stage3dTitle = document.getElementById('stage3dTitle');
+    const organChipRow = document.getElementById('organChipRow');
+    const lblToggle3D = document.getElementById('lblToggle3D');
+    const btnToggle3D = document.getElementById('btnToggle3D');
+
+    const STAGE_TITLES = {
+      napas: 'Model 3D Anatomis — Sistem Pernapasan',
+      cerna: 'Model 3D Anatomis — Sistem Pencernaan',
+      darah: 'Model 3D Anatomis — Peredaran Darah & Jantung',
+      misi: 'Model 3D Anatomis — Misi & Eksperimen'
+    };
+    const ORGAN_CHIPS = {
+      napas: [['hidung','Hidung'],['trakea','Trakea'],['paru','Paru-Paru (3/2 Lobus)'],['alveolus','Alveolus'],['diafragma','Diafragma']],
+      cerna: [['mulut','Mulut'],['kerongkongan','Kerongkongan'],['lambung','Lambung'],['ususHalus','Usus Halus'],['ususBesar','Usus Besar']],
+      darah: [['darahParu','Paru-Paru'],['jantung','Jantung 4 Ruang'],['tubuh','Seluruh Tubuh']]
+    };
+
+    function renderOrganChips(tab) {
+      const list = ORGAN_CHIPS[tab] || ORGAN_CHIPS.napas;
+      organChipRow.innerHTML = '<span class="text-[10.5px] font-bold text-slate-400 shrink-0 mr-1">Bagian:</span>';
+      list.forEach(([key, label]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'touch-tap h-7 px-2.5 rounded-full border border-blue-200 bg-blue-50/70 hover:bg-[#0E3F82] hover:text-white text-[#0E3F82] text-[11px] font-bold whitespace-nowrap transition-colors shrink-0';
+        b.textContent = label;
+        b.addEventListener('click', () => {
+          sfxClick();
+          if (tab === 'cerna' && INFO_CERNA[key]) {
+            document.getElementById('infoCernaTitle').textContent = INFO_CERNA[key].title;
+            document.getElementById('infoCernaBody').textContent = INFO_CERNA[key].body;
+            document.getElementById('infoCernaTip').textContent = INFO_CERNA[key].tip;
+          } else if (tab === 'darah' && INFO_DARAH[key]) {
+            document.getElementById('infoDarahTitle').textContent = INFO_DARAH[key].title;
+            document.getElementById('infoDarahBody').textContent = INFO_DARAH[key].body;
+          } else if (INFO_NAPAS[key]) {
+            document.getElementById('infoNapasTitle').textContent = INFO_NAPAS[key].title;
+            document.getElementById('infoNapasBody').textContent = INFO_NAPAS[key].body;
+            document.getElementById('infoNapasTip').textContent = INFO_NAPAS[key].tip;
+          }
+          showToast(`${label} dipilih — baca penjelasannya di panel Info Organ.`);
+        });
+        organChipRow.appendChild(b);
+      });
+    }
+
+    function sync3DVisibility() {
+      const showCard = use3D && state.activeTab !== 'misi';
+      stage3dCard.classList.toggle('hidden', !showCard);
+      document.getElementById('btnReset3DView').classList.toggle('hidden', !showCard);
+      document.querySelectorAll('[data-2d-stage]').forEach(el => {
+        el.classList.toggle('hidden', showCard);
+      });
+      // When 3D stage is shown, widen the control column smoothly to 3-col grid on desktop
+      ['panel-napas', 'panel-cerna', 'panel-darah'].forEach(pid => {
+        const sec = document.getElementById(pid);
+        if (!sec) return;
+        const ctrl = sec.querySelector(':scope > div:last-child');
+        if (ctrl) {
+          ctrl.className = showCard
+            ? 'lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-3'
+            : 'lg:col-span-4 space-y-3';
+        }
+      });
+      stage3dTitle.textContent = STAGE_TITLES[state.activeTab] || STAGE_TITLES.napas;
+      lblToggle3D.textContent = use3D ? '3D Aktif' : 'Mode 2D';
+      btnToggle3D.className = use3D
+        ? 'touch-tap h-8 px-3 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors'
+        : 'touch-tap h-8 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 transition-colors';
+      renderOrganChips(state.activeTab === 'misi' ? 'napas' : state.activeTab);
+    }
+
+    function updateQuickMisiBanner() {
+      const next = MISSIONS.find(m => !state.misiDone.has(m.id));
+      const el = document.getElementById('quickMisiText');
+      if (!el) return;
+      el.textContent = next ? `Misi ${next.id} (${next.level}): ${next.title} — ${next.hint}` : 'Hebat! Semua 6 Misi Organ Tubuh selesai!';
+    }
+
+    async function boot3D() {
+      if (organ3D) return;
+      try {
+        const mod = await import('./organ-3d.mjs');
+        organ3D = await mod.createOrgan3D(stage3dMount, {
+          onContextLost: () => {
+            use3D = false; sync3DVisibility();
+            showToast('WebGL hilang — otomatis kembali ke tampilan 2D.');
+          }
+        });
+        stage3dLoading.classList.add('hidden');
+      } catch (err) {
+        console.warn('3D fallback to 2D:', err);
+        use3D = false;
+        stage3dLoading.classList.add('hidden');
+        sync3DVisibility();
+      }
+    }
+
+    btnToggle3D.addEventListener('click', () => {
+      use3D = !use3D; sfxClick();
+      sync3DVisibility();
+      if (use3D) boot3D();
+    });
+    document.getElementById('btnReset3DView').addEventListener('click', () => {
+      sfxClick();
+      if (organ3D) organ3D.resetView();
+    });
+
+    // Hook switchTab & updateMisiBadge untuk sinkronisasi 3D + Misi banner
+    const origSwitchTab = switchTab;
+    switchTab = function(tab) { origSwitchTab(tab); sync3DVisibility(); };
+    const origUpdateMisiBadge = updateMisiBadge;
+    updateMisiBadge = function() { origUpdateMisiBadge(); updateQuickMisiBanner(); };
+
+    // Override switchTab listeners cleanly (direct click wrapper)
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => { sync3DVisibility(); updateQuickMisiBanner(); });
+    });
+
     // Init
     updateAirVisual();
     updateMisiBadge();
-    requestAnimationFrame(tick);
+    sync3DVisibility();
+    boot3D();
+    // Patch single loop cleanly by replacing the tail call via wrapper
+    const _realRAF = window.requestAnimationFrame.bind(window);
     window.addEventListener('load', () => setTimeout(() => document.getElementById('wan-boot-splash').classList.add('is-hidden'), 240));
+    function loop3D(now) {
+      if (organ3D && use3D && state.activeTab !== 'misi') {
+        const expand = (Math.sin(state.breathPhase) + 1) * 0.5;
+        const inhaling = state.autoBreath ? (Math.cos(state.breathPhase) >= 0) : (state.breathDir === 1);
+        const hb = (ecgPhase > 0.08 && ecgPhase < 0.2) ? 1.09 : (ecgPhase > 0.22 && ecgPhase < 0.32 ? 1.04 : 1.0);
+        organ3D.update({
+          tab: state.activeTab,
+          expand,
+          inhaling,
+          airQuality: state.airQuality,
+          digestProgress: state.digestProgress,
+          foodColor: FOOD_META[state.food].color,
+          bpm: state.bpm,
+          vesselHealthy: state.vesselHealthy,
+          heartBeat: hb
+        });
+      }
+      _realRAF(loop3D);
+    }
+    _realRAF(tick);
+    _realRAF(loop3D);
   </script>
   <script src="../materi-modal.js?v=20270101organ" data-modul="organ"></script>
   <script src="../quiz-slide.js?v=20270101organ" data-quiz-modul="organ" data-quiz-bank="QUIZ_BANK_ORGAN"></script>
