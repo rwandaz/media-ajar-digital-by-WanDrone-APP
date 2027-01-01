@@ -251,8 +251,17 @@
             <span id="airHealthBadge" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono tabular-nums">Paru Sehat 100%</span>
           </div>
         </div>
-        <div class="p-2.5 sm:p-4 bg-gradient-to-b from-sky-50/40 via-white to-slate-50/60">
-          <svg id="svgNapas" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[68dvh] select-none" aria-label="Diagram interaktif sistem pernapasan">
+        <div class="p-2.5 sm:p-4 bg-[#f8fafc]">
+          <!-- Ilustrasi Medis 2D Foto-Realistis (Default Mode 2D) -->
+          <div id="plate2dNapas" class="relative mx-auto max-w-[490px] aspect-[3/4] max-h-[68dvh] rounded-2xl overflow-hidden bg-[#f8fafc] border border-slate-200/80 shadow-inner flex items-center justify-center">
+            <img id="img2dNapas" src="./images/napas_2d.jpg" alt="Ilustrasi anatomis sistem pernapasan manusia" class="w-full h-full object-contain transition-[filter] duration-300 select-none" draggable="false" />
+            <button type="button" data-organ-pin="napas:trakea" class="touch-tap absolute left-[50%] top-[23%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0E3F82]/85 hover:bg-[#0284C7] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Trakea">1</button>
+            <button type="button" data-organ-pin="napas:paru" class="touch-tap absolute left-[30%] top-[49%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0E3F82]/85 hover:bg-[#0284C7] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Paru-Paru Kanan (3 Lobus)">2</button>
+            <button type="button" data-organ-pin="napas:alveolus" class="touch-tap absolute left-[72%] top-[53%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0E3F82]/85 hover:bg-[#0284C7] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Alveolus / Paru Kiri">3</button>
+            <button type="button" data-organ-pin="napas:diafragma" class="touch-tap absolute left-[50%] top-[80%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#C2410C]/90 hover:bg-[#EA580C] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Otot Diafragma">4</button>
+            <span id="plate2dNapasLabel" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-bold text-slate-700 shadow-sm whitespace-nowrap">Ketuk angka 1–4 untuk info organ</span>
+          </div>
+          <svg id="svgNapas" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid meet" class="hidden w-full h-auto max-h-[68dvh] select-none" aria-label="Diagram interaktif sistem pernapasan">
             <defs>
               <linearGradient id="gLungClean" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#FDA4AF"/>
@@ -444,8 +453,17 @@
           </div>
           <span id="digestStageBadge" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">Siap Makan</span>
         </div>
-        <div class="p-2.5 sm:p-4 bg-gradient-to-b from-amber-50/35 via-white to-slate-50/60">
-          <svg id="svgCerna" viewBox="0 0 640 430" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[68dvh] select-none" aria-label="Diagram interaktif sistem pencernaan">
+        <div class="p-2.5 sm:p-4 bg-[#f8fafc]">
+          <!-- Ilustrasi Medis 2D Foto-Realistis (Default Mode 2D) -->
+          <div id="plate2dCerna" class="relative mx-auto max-w-[490px] aspect-[3/4] max-h-[68dvh] rounded-2xl overflow-hidden bg-[#f8fafc] border border-slate-200/80 shadow-inner flex items-center justify-center">
+            <img id="img2dCerna" src="./images/cerna_2d.jpg" alt="Ilustrasi anatomis sistem pencernaan manusia" class="w-full h-full object-contain select-none" draggable="false" />
+            <button type="button" data-organ-pin="cerna:kerongkongan" class="touch-tap absolute left-[52%] top-[16%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0E3F82]/85 hover:bg-[#0284C7] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Kerongkongan">1</button>
+            <button type="button" data-organ-pin="cerna:lambung" class="touch-tap absolute left-[64%] top-[38%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#EA580C]/90 hover:bg-[#F97316] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Lambung">2</button>
+            <button type="button" data-organ-pin="cerna:ususHalus" class="touch-tap absolute left-[50%] top-[63%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#D97706]/90 hover:bg-[#F59E0B] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Usus Halus">3</button>
+            <button type="button" data-organ-pin="cerna:ususBesar" class="touch-tap absolute left-[28%] top-[72%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#059669]/90 hover:bg-[#10B981] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Usus Besar &amp; Usus Buntu">4</button>
+            <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-bold text-slate-700 shadow-sm whitespace-nowrap">Ketuk angka 1–4 untuk info organ</span>
+          </div>
+          <svg id="svgCerna" viewBox="0 0 640 430" preserveAspectRatio="xMidYMid meet" class="hidden w-full h-auto max-h-[68dvh] select-none" aria-label="Diagram interaktif sistem pencernaan">
             <defs>
               <linearGradient id="gStomach" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#FDBA74"/>
@@ -586,8 +604,16 @@
             <span id="bpmBadge" class="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-mono font-bold text-xs tabular-nums">60 BPM</span>
           </div>
         </div>
-        <div class="p-2.5 sm:p-4 bg-gradient-to-b from-rose-50/35 via-white to-blue-50/35">
-          <svg id="svgDarah" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[64dvh] select-none" aria-label="Diagram animasi peredaran darah ganda">
+        <div class="p-2.5 sm:p-4 bg-[#f8fafc]">
+          <!-- Ilustrasi Medis 2D Foto-Realistis (Default Mode 2D) -->
+          <div id="plate2dDarah" class="relative mx-auto max-w-[490px] aspect-[3/4] max-h-[64dvh] rounded-2xl overflow-hidden bg-[#f8fafc] border border-slate-200/80 shadow-inner flex items-center justify-center">
+            <img id="img2dDarah" src="./images/darah_2d.jpg" alt="Ilustrasi anatomis jantung dan pembuluh darah besar manusia" class="w-full h-full object-contain select-none will-change-transform" draggable="false" />
+            <button type="button" data-organ-pin="darah:jantung" class="touch-tap absolute left-[56%] top-[56%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#BE123C]/90 hover:bg-[#E11D48] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Jantung 4 Ruang">1</button>
+            <button type="button" data-organ-pin="darah:darahParu" class="touch-tap absolute left-[34%] top-[28%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#1D4ED8]/90 hover:bg-[#2563EB] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Vena Kava (CO₂ → Paru)">2</button>
+            <button type="button" data-organ-pin="darah:tubuh" class="touch-tap absolute left-[56%] top-[20%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#DC2626]/90 hover:bg-[#EF4444] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-bold text-white" title="Aorta (O₂ → Tubuh)">3</button>
+            <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-bold text-slate-700 shadow-sm whitespace-nowrap">Biru: CO₂ (Vena Kava) · Merah: O₂ (Aorta)</span>
+          </div>
+          <svg id="svgDarah" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" class="hidden w-full h-auto max-h-[64dvh] select-none" aria-label="Diagram animasi peredaran darah ganda">
             <defs>
               <linearGradient id="gHeart" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#FB7185"/>
@@ -1252,6 +1278,12 @@
         state.breathPhase += (target - state.breathPhase) * Math.min(1, dt * 6);
       }
       const expand = (Math.sin(state.breathPhase) + 1) * 0.5; // 0..1
+      const imgN = document.getElementById('img2dNapas');
+      if (imgN) {
+        const ns = 0.965 + expand * 0.055;
+        imgN.style.transform = `scale(${ns.toFixed(3)})`;
+        imgN.style.filter = state.airQuality === 'clean' ? 'none' : 'grayscale(0.75) brightness(0.78) contrast(1.06)';
+      }
       const s = 0.94 + expand * 0.1; // skala seragam!
       document.getElementById('lungLeftTransform').setAttribute('transform', `translate(244, 240) scale(${s.toFixed(3)}) translate(-244, -240)`);
       document.getElementById('lungRightTransform').setAttribute('transform', `translate(396, 240) scale(${s.toFixed(3)}) translate(-396, -240)`);
@@ -1321,6 +1353,8 @@
       ecgPhase = (ecgPhase + dt * beatFreq) % 1;
       const hb = (ecgPhase > 0.08 && ecgPhase < 0.2) ? 1.09 : (ecgPhase > 0.22 && ecgPhase < 0.32 ? 1.04 : 1.0);
       document.getElementById('heartBeatGroup').setAttribute('transform', `scale(${hb.toFixed(3)})`);
+      const imgD = document.getElementById('img2dDarah');
+      if (imgD) imgD.style.transform = `scale(${(0.97 + (hb - 1) * 0.72).toFixed(3)})`;
 
       // EKG waveform
       let v = 0;
@@ -1580,6 +1614,24 @@
     });
 
     // Init
+    document.querySelectorAll('[data-organ-pin]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [grp, key] = btn.dataset.organPin.split(':');
+        sfxClick();
+        if (grp === 'napas' && INFO_NAPAS[key]) {
+          document.getElementById('infoNapasTitle').textContent = INFO_NAPAS[key].title;
+          document.getElementById('infoNapasBody').textContent = INFO_NAPAS[key].body;
+          document.getElementById('infoNapasTip').textContent = INFO_NAPAS[key].tip;
+        } else if (grp === 'cerna' && INFO_CERNA[key]) {
+          document.getElementById('infoCernaTitle').textContent = INFO_CERNA[key].title;
+          document.getElementById('infoCernaBody').textContent = INFO_CERNA[key].body;
+          document.getElementById('infoCernaTip').textContent = INFO_CERNA[key].tip;
+        } else if (grp === 'darah' && INFO_DARAH[key]) {
+          document.getElementById('infoDarahTitle').textContent = INFO_DARAH[key].title;
+          document.getElementById('infoDarahBody').textContent = INFO_DARAH[key].body;
+        }
+      });
+    });
     updateAirVisual();
     updateMisiBadge();
     sync3DVisibility();
