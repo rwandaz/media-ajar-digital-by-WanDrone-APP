@@ -190,7 +190,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 
 ### #09 — Simulator Organ Tubuh: Napas, Cerna & Darah
 
-- **Status:** Segera Hadir (Gelombang 3)
+- **Status:** LIVE (`Organ Tubuh/`)
 - **Fase:** Fase C
 - **Elemen CP:** Pemahaman IPAS
 - **Kode CP:** `CP-C-IPAS-01`

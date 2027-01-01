@@ -503,6 +503,43 @@
       kw: ["komunikasi", "daring", "sopan", "kapital", "hoaks", "cyberbullying", "perundungan", "literasi"],
       cap: "Etika komunikasi daring: sopan, cek fakta sebelum kirim, anti perundungan",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#fffbeb" stroke="#fcd34d"/><g class="wq-pulse"><rect x="30" y="42" width="140" height="60" rx="12" fill="#0e3f82"/><text x="100" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Sopan &amp; Ramah</text><rect x="190" y="42" width="140" height="60" rx="12" fill="#059669"/><text x="260" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Cek Fakta Dulu</text></g><text x="180" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Tolak Perundungan Siber</text></svg>`
+    },
+
+    // === ORGAN TUBUH: NAPAS, CERNA & DARAH (7) ===
+    organ_lung: {
+      kw: ["paru", "alveolus", "diafragma", "trakea", "hidung", "bronkus", "napas", "oksigen"],
+      cap: "Paru-paru & diafragma bekerja bersama menghirup O₂ dan mengeluarkan CO₂",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#f0f9ff" stroke="#7dd3fc"/><rect x="170" y="28" width="20" height="44" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><path d="M162 66 C126 70 106 96 104 128 C104 148 122 156 144 152 C158 150 166 138 166 120 Z" fill="#fb7185" stroke="#9f1239" stroke-width="2" class="wq-pulse"/><path d="M198 66 C234 70 254 96 256 128 C256 148 238 156 216 152 C202 150 194 138 194 120 Z" fill="#fb7185" stroke="#9f1239" stroke-width="2" class="wq-pulse"/><path d="M96 164 Q180 148 264 164" fill="none" stroke="#ea580c" stroke-width="8" stroke-linecap="round"/><text x="180" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9a3412">Diafragma &amp; Paru-Paru</text></svg>`
+    },
+    organ_air: {
+      kw: ["polusi", "asap", "masker", "debu", "asma", "pohon", "pengap", "jendela", "batuk"],
+      cap: "Udara bersih & masker melindungi alveolus dari asap serta debu berbahaya",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="160" height="172" rx="14" fill="#ecfdf5" stroke="#34d399"/><circle cx="90" cy="88" r="34" fill="#10b981" class="wq-pulse"/><text x="90" y="93" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">O₂</text><text x="90" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Udara Segar</text><rect x="190" y="14" width="160" height="172" rx="14" fill="#f1f5f9" stroke="#94a3b8"/><circle cx="270" cy="88" r="34" fill="#64748b"/><text x="270" y="93" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">ASAP</text><text x="270" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">Polusi Berbahaya</text></svg>`
+    },
+    organ_digest: {
+      kw: ["pencernaan", "mulut", "kerongkongan", "peristaltik", "usus halus", "usus besar", "anus", "sari makanan", "karbohidrat"],
+      cap: "Jalur pencernaan berurutan: Mulut → Kerongkongan → Lambung → Usus Halus → Usus Besar",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#fffbeb" stroke="#fcd34d"/><path d="M40 96 H320" stroke="#f59e0b" stroke-width="4" stroke-dasharray="6 5" class="wq-flow"/><rect x="26" y="72" width="56" height="48" rx="10" fill="#e11d48"/><rect x="92" y="72" width="56" height="48" rx="10" fill="#dc2626"/><rect x="158" y="72" width="56" height="48" rx="10" fill="#ea580c"/><rect x="224" y="72" width="56" height="48" rx="10" fill="#d97706"/><rect x="290" y="72" width="50" height="48" rx="10" fill="#059669"/><g fill="#fff" font-size="9" font-weight="800" text-anchor="middle"><text x="54" y="100">Mulut</text><text x="120" y="100">Kerong.</text><text x="186" y="100">Lambung</text><text x="252" y="100">U. Halus</text><text x="315" y="100">U. Besar</text></g><text x="180" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Sari makanan diserap ke darah</text></svg>`
+    },
+    organ_stomach: {
+      kw: ["lambung", "asam", "maag", "pedas", "serat", "sembelit", "diare", "kunyah", "gigi"],
+      cap: "Lambung mengaduk makanan halus dengan bantuan asam lambung & enzim",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#fff7ed" stroke="#fdba74"/><g transform="translate(180,98)"><g class="wq-pulse"><path d="M-24 -50 Q32 -54 52 -16 Q68 24 32 42 Q-12 52 -28 22 Q-38 -16 -24 -50 Z" fill="#f97316" stroke="#9a3412" stroke-width="3"/><text x="10" y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">Lambung</text></g></g><text x="180" y="168" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9a3412">Makan teratur &amp; kunyah perlahan</text></svg>`
+    },
+    organ_heart: {
+      kw: ["jantung", "bpm", "detak", "nadi", "ruang", "bilik", "serambi", "olahraga", "tidur"],
+      cap: "Jantung 4 ruang memompa darah tanpa henti sesuai aktivitas tubuh (BPM)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#fef2f2" stroke="#fca5a5"/><g transform="translate(180,96)"><g class="wq-pulse"><path d="M0 44 C-46 18 -64 -24 -38 -42 C-20 -54 -4 -40 0 -30 C4 -40 20 -54 38 -42 C64 -24 46 18 0 44 Z" fill="#e11d48" stroke="#881337" stroke-width="3"/><text y="2" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">4 Ruang</text></g></g><text x="180" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">60 BPM (Tidur) · 130 BPM (Lari)</text></svg>`
+    },
+    organ_blood: {
+      kw: ["pembuluh", "arteri", "vena", "peredaran darah", "sel darah", "lemak", "merah", "biru", "co₂"],
+      cap: "Peredaran darah ganda: Arteri bawa O₂ (merah) · Vena bawa CO₂ (biru)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd"/><path d="M60 72 H300" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/><path d="M60 128 H300" stroke="#2563eb" stroke-width="10" stroke-linecap="round"/><g class="wq-drift"><circle cx="130" cy="72" r="8" fill="#fff"/><circle cx="230" cy="128" r="8" fill="#fff"/></g><text x="180" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">Arteri: Kaya Oksigen (O₂)</text><text x="180" y="160" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">Vena: Kaya Karbon Dioksida (CO₂)</text></svg>`
+    },
+    organ_healthy: {
+      kw: ["kebiasaan sehat", "gizi", "seimbang", "pemanasan", "cuci tangan", "bugar", "air putih", "sarapan", "gosok gigi"],
+      cap: "Empat pilar tubuh sehat: Udara segar, Gizi seimbang, Air putih, dan Olahraga",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#ecfdf5" stroke="#6ee7b7"/><g class="wq-pulse"><rect x="30" y="34" width="140" height="56" rx="12" fill="#0284c7"/><text x="100" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Udara Bersih</text><rect x="190" y="34" width="140" height="56" rx="12" fill="#059669"/><text x="260" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Gizi &amp; Serat</text><rect x="30" y="108" width="140" height="56" rx="12" fill="#0d9488"/><text x="100" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Air Putih</text><rect x="190" y="108" width="140" height="56" rx="12" fill="#d97706"/><text x="260" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Olahraga</text></g></svg>`
     }
   };
 
@@ -518,6 +555,7 @@
     ai:      ["ai_knn", "ai_bias", "ai_acc", "ai_machine", "ai_ethics", "ai_privacy", "ai_daily"],
     gaya:    ["gaya_push", "gaya_fric", "gaya_mag", "gaya_spring", "gaya_grav", "gaya_muscle", "gaya_compare"],
     pc:      ["pc_ipo", "pc_hw", "pc_data", "pc_phish", "pc_pass", "pc_health", "pc_ethics"],
+    organ:   ["organ_lung", "organ_air", "organ_digest", "organ_stomach", "organ_heart", "organ_blood", "organ_healthy"],
   };
 
   // Kunci domain khusus Optik & Akustik: soal Bunyi DILARANG mendapat gambar Cahaya/Kaca!

@@ -264,6 +264,35 @@
       ],
       conclusion: "Robot dan mesin pintar bekerja dengan baik bila diberi <strong>contoh yang lengkap</strong> serta dipakai oleh manusia dengan sikap <strong>jujur</strong>, <strong>cek ulang</strong>, <strong>aman</strong>, dan <strong>sopan</strong>."
     },
+    organ: {
+      title: "Materi: Organ Tubuh (Napas, Cerna & Darah)",
+      meta: "IPAS · Fase C (Kelas 5–6 SD)",
+      goal: "Setelah mempelajari materi dan mencoba simulasi Organ Tubuh, kamu dapat menjelaskan cara kerja sistem pernapasan, pencernaan, dan peredaran darah manusia serta hubungannya dengan kebiasaan hidup sehat.",
+      sections: [
+        {
+          heading: "1. Sistem Pernapasan & Peran Diafragma",
+          body: "Udara masuk lewat <strong>hidung</strong> (disaring rambut halus &amp; lendir), melewati <strong>trakea</strong> dan bronkus, lalu sampai di <strong>paru-paru</strong>. Di ujungnya terdapat <strong>alveolus</strong> tempat oksigen (O₂) masuk ke darah dan karbon dioksida (CO₂) dibuang keluar. Saat menarik napas, <strong>otot diafragma mendatar turun</strong>; saat menghembus napas, diafragma <strong>melengkung naik</strong>."
+        },
+        {
+          heading: "2. Sistem Pencernaan dari Mulut ke Anus",
+          body: "Makanan dicerna berurutan: di <strong>mulut</strong> dikunyah gigi &amp; air ludah; di <strong>kerongkongan</strong> didorong dengan gerak meremas (<em>peristaltik</em>); di <strong>lambung</strong> diaduk menjadi bubur halus dengan cairan asam; di <strong>usus halus</strong> sari makanan diserap ke darah; di <strong>usus besar</strong> air diserap sebelum sisa dikeluarkan melalui anus."
+        },
+        {
+          heading: "3. Peredaran Darah Ganda & Detak Jantung",
+          body: "<strong>Jantung</strong> memiliki 4 ruang (2 serambi, 2 bilik) yang terus memompa darah. Darah <strong>merah</strong> membawa oksigen (O₂) dari paru-paru ke seluruh tubuh lewat <em>arteri</em>; darah <strong>biru</strong> membawa karbon dioksida (CO₂) kembali ke paru-paru lewat <em>vena</em>. Saat berlari atau olahraga, detak jantung (<strong>BPM</strong>) meningkat agar O₂ cepat sampai ke otot."
+        },
+        {
+          heading: "4. Kerja Sama Tiga Sistem & Hidup Sehat",
+          body: "<strong>Usus halus</strong> menyerap sari makanan, <strong>paru-paru</strong> mengambil oksigen, lalu <strong>darah</strong> mengantarkan keduanya ke seluruh tubuh untuk menghasilkan energi. Karena itu, hindari asap/polusi, makan makanan bergizi berserat, cukup minum air putih, tidur cukup, dan rutin berolahraga."
+        }
+      ],
+      examples: [
+        "Memakai masker di jalanan berdebu — melindungi hidung, trakea, dan alveolus dari partikel asap.",
+        "Sarapan nasi, lauk, sayur, buah, dan air putih — meringankan kerja lambung dan melancarkan usus besar.",
+        "Lari pagi atau bersepeda — melatih otot jantung memompa kuat dan paru-paru tetap lega."
+      ],
+      conclusion: "Sistem <strong>pernapasan</strong>, <strong>pencernaan</strong>, dan <strong>peredaran darah</strong> bekerja bersama memberi tenaga bagi seluruh tubuh. Menjaga udara bersih, gizi seimbang, air putih, dan olahraga adalah kunci tubuh tetap bugar."
+    },
     gaya: {
       title: "Materi: Arena Laboratorium Gaya & Gerak",
       meta: "IPAS · Fase B (Kelas 3–4 SD)",
@@ -742,6 +771,17 @@
         </g>
         <g transform="translate(340,104)"><g class="wan-m-float"><rect x="-18" y="-18" width="36" height="36" rx="8" transform="rotate(45)" fill="#f59e0b" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">?</text></g></g>
         <text x="340" y="182" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="800">2 tetangga terdekat A vs 1 B → Ditebak Kelas A</text>
+      </svg>`
+    },
+    organ: {
+      caption: "Tiga sistem organ utama bekerja sama: Paru-paru menyerap O₂, Usus menyerap gizi, dan Jantung memompanya ke seluruh tubuh.",
+      svg: `<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid meet" class="wan-m-svg">
+        <rect x="6" y="6" width="668" height="198" rx="16" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+        <g transform="translate(130,104)"><rect x="-82" y="-56" width="164" height="112" rx="16" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.2"/><text y="-16" text-anchor="middle" fill="#9f1239" font-size="14" font-weight="900">PERNAPASAN</text><text y="8" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="700">Paru-paru &amp; Diafragma</text><text y="30" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="800">Ambil O₂ · Buang CO₂</text></g>
+        <path d="M214 104 H254" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 5" class="wan-m-flow"/>
+        <g transform="translate(340,104)"><rect x="-82" y="-56" width="164" height="112" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/><text y="-16" text-anchor="middle" fill="#92400e" font-size="14" font-weight="900">PENCERNAAN</text><text y="8" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="700">Lambung &amp; Usus</text><text y="30" text-anchor="middle" fill="#92400e" font-size="11" font-weight="800">Serap Sari Makanan</text></g>
+        <path d="M424 104 H464" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 5" class="wan-m-flow"/>
+        <g transform="translate(550,104)"><rect x="-82" y="-56" width="164" height="112" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/><text y="-16" text-anchor="middle" fill="#0e3f82" font-size="14" font-weight="900">PEREDARAN DARAH</text><text y="8" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="700">Jantung 4 Ruang</text><text y="30" text-anchor="middle" fill="#0e3f82" font-size="11" font-weight="800">Antar O₂ &amp; Gizi</text></g>
       </svg>`
     },
     gaya: {
@@ -1362,6 +1402,58 @@
             <rect x="188" y="34" width="142" height="56" rx="10" fill="#0d9488"/><text x="259" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Cek Ulang Fakta</text>
             <rect x="30" y="108" width="142" height="56" rx="10" fill="#059669"/><text x="101" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Jaga Data Pribadi</text>
             <rect x="188" y="108" width="142" height="56" rx="10" fill="#d97706"/><text x="259" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Empati &amp; Aman</text>
+          </g>
+        </svg>`
+      }
+    ],
+    organ: [
+      {
+        cap: "Saat menarik napas, diafragma mendatar turun sehingga paru-paru mengembang",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="340" height="172" rx="14" fill="#f0f9ff" stroke="#7dd3fc"/>
+          <rect x="170" y="28" width="20" height="44" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+          <path d="M162 66 C126 70 106 96 104 128 C104 148 122 156 144 152 C158 150 166 138 166 120 Z" fill="#fb7185" stroke="#9f1239" stroke-width="2" class="wan-m-pulse"/>
+          <path d="M198 66 C234 70 254 96 256 128 C256 148 238 156 216 152 C202 150 194 138 194 120 Z" fill="#fb7185" stroke="#9f1239" stroke-width="2" class="wan-m-pulse"/>
+          <path d="M96 164 Q180 148 264 164" fill="none" stroke="#ea580c" stroke-width="8" stroke-linecap="round"/>
+          <text x="180" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9a3412">Otot Diafragma &amp; Paru-paru</text>
+        </svg>`
+      },
+      {
+        cap: "Urutan pencernaan: Mulut → Kerongkongan → Lambung → Usus Halus → Usus Besar",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="340" height="172" rx="14" fill="#fffbeb" stroke="#fcd34d"/>
+          <path d="M40 100 H320" stroke="#f59e0b" stroke-width="4" stroke-dasharray="6 5" class="wan-m-flow"/>
+          <g fill="#0e3f82" stroke="#fff" stroke-width="2">
+            <rect x="24" y="76" width="54" height="48" rx="10" fill="#e11d48"/><rect x="88" y="76" width="54" height="48" rx="10" fill="#dc2626"/><rect x="152" y="76" width="54" height="48" rx="10" fill="#ea580c"/><rect x="216" y="76" width="54" height="48" rx="10" fill="#d97706"/><rect x="280" y="76" width="54" height="48" rx="10" fill="#059669"/>
+          </g>
+          <g fill="#fff" font-size="9" font-weight="800" text-anchor="middle">
+            <text x="51" y="104">Mulut</text><text x="115" y="104">Kerong.</text><text x="179" y="104">Lambung</text><text x="243" y="104">U. Halus</text><text x="307" y="104">U. Besar</text>
+          </g>
+          <text x="180" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">Sari makanan diserap di Usus Halus</text>
+        </svg>`
+      },
+      {
+        cap: "Jantung 4 ruang memompa darah kaya O₂ (merah) & darah kaya CO₂ (biru)",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="340" height="172" rx="14" fill="#fef2f2" stroke="#fca5a5"/>
+          <path d="M180 54 C96 54 96 146 180 146" fill="none" stroke="#dc2626" stroke-width="5" stroke-dasharray="7 6" class="wan-m-flow"/>
+          <path d="M180 146 C264 146 264 54 180 54" fill="none" stroke="#2563eb" stroke-width="5" stroke-dasharray="7 6" class="wan-m-flow"/>
+          <g transform="translate(180,100)"><g class="wan-m-pulse"><circle r="30" fill="#e11d48" stroke="#fff" stroke-width="3"/><text y="4" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">Jantung</text></g></g>
+          <text x="68" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">O₂</text>
+          <text x="292" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">CO₂</text>
+          <text x="180" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">Paru-Paru</text>
+          <text x="180" y="168" text-anchor="middle" font-size="10" font-weight="800" fill="#0e3f82">Seluruh Tubuh</text>
+        </svg>`
+      },
+      {
+        cap: "4 kebiasaan sehat utama: Udara bersih, Gizi seimbang, Air putih, dan Olahraga",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="340" height="172" rx="14" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <g class="wan-m-pulse">
+            <rect x="30" y="34" width="142" height="56" rx="10" fill="#0284c7"/><text x="101" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Udara Bersih</text>
+            <rect x="188" y="34" width="142" height="56" rx="10" fill="#059669"/><text x="259" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Gizi &amp; Serat</text>
+            <rect x="30" y="108" width="142" height="56" rx="10" fill="#0d9488"/><text x="101" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Air Putih Cukup</text>
+            <rect x="188" y="108" width="142" height="56" rx="10" fill="#d97706"/><text x="259" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Olahraga Rutin</text>
           </g>
         </svg>`
       }
