@@ -675,15 +675,15 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 
 ## Seni Tari (1)
 
-### #34 — Panggung Koreografi & Pola Lantai Digital
+### #34 — Belajar Pola Tari
 
-- **Status:** Segera Hadir (Gelombang 2)
+- **Status:** Tersedia (Gelombang 2)
 - **Fase:** Fase A–C
 - **Elemen CP:** Mengalami, Merefleksikan & Menciptakan
 - **Kode CP:** `CP-A/B/C-SBD_TARI-01/02/04`
 - **Bunyi CP:** Unsur utama tari (gerak, ruang, tenaga, waktu), level, arah hadap, pola lantai & unsur pendukung tari tradisi.
 
-**Deskripsi:** Atur posisi dan jumlah penari untuk membentuk pola lantai, arah hadap, level gerak, serta properti tari dalam hitungan 1–8.
+**Deskripsi:** Susun 2–6 penari menjadi garis lurus, lingkaran, huruf V, atau zig-zag. Atur pose, arah hadap, dan benda tari sambil mengenal tari daerah!
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>
@@ -755,15 +755,15 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 
 </details>
 
-### #38 — Lab Latih AI Sederhana & Detektif Etika
+### #38 — Kenali Mesin & Robot Pintar
 
-- **Status:** Segera Hadir (Gelombang 2)
+- **Status:** Tersedia (Gelombang 2)
 - **Fase:** Fase C
 - **Elemen CP:** Literasi, Etika & Pemanfaatan KA
 - **Kode CP:** `kka.json — 1.3 & 1.4`
 - **Bunyi CP:** Perbedaan mesin cerdas vs non-cerdas, etika penggunaan KA, serta simulasi kerja KA mengenali pola & mengklasifikasi benda konkret.
 
-**Deskripsi:** Latih robot sederhana mengelompokkan benda lewat contoh data. Amati bagaimana data yang adil dan beragam membuat tebakannya lebih tepat.
+**Deskripsi:** Ajari robot menebak buah dari contoh sederhana, bedakan mesin biasa dan mesin pintar, lalu pilih sikap bijak saat memakai teknologi.
 
 <details>
 <summary>Prompt Lengkap (Siap Salin)</summary>

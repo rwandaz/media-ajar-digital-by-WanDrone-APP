@@ -206,62 +206,63 @@
       conclusion: "Empat pilar <strong>Berpikir Komputasional</strong> — <em>dekomposisi</em> (memecah masalah), <em>pengenalan pola</em> (Ulangi), <em>abstraksi</em> (fokus pada inti peta), dan <em>algoritma</em> (urutan blok logis) — membantu kamu menyusun solusi yang aman, tepat, dan efisien untuk robot maupun masalah sehari-hari."
     },
     tari: {
-      title: "Materi: Panggung Koreografi & Pola Lantai",
+      title: "Materi: Belajar Pola Tari",
       meta: "Seni Tari · Fase A–C (Kelas 1–6 SD)",
-      goal: "Setelah membaca materi dan mencoba Panggung Koreografi Digital, kamu memahami 4 unsur utama tari (gerak, ruang, tenaga, waktu), ragam pola lantai tradisi, level gerak, arah hadap, serta penggunaan properti dalam hitungan 1–8.",
+      goal: "Setelah membaca materi dan mencoba Belajar Pola Tari, kamu bisa menyusun bentuk barisan penari, mengatur pose, arah hadap, benda tari, serta mengenal tari daerah Indonesia.",
       sections: [
         {
-          heading: "1. Empat Unsur Utama Tari",
-          body: "Seni tari dibangun oleh empat unsur yang saling terikat: <strong>Gerak</strong> (bahasa tubuh penari), <strong>Ruang</strong> (luas panggung, jarak, dan pola lantai), <strong>Tenaga</strong> (kuat–lemah dan tegas–halus), serta <strong>Waktu</strong> (tempo pelan–sedang–cepat mengikuti hitungan 1–8)."
+          heading: "1. Bentuk Barisan di Panggung",
+          body: "Penari di panggung bisa berdiri membentuk berbagai barisan rapi seperti <strong>Garis Lurus</strong> ke samping, <strong>Berbaris</strong> ke belakang, <strong>Lingkaran</strong>, <strong>Huruf V</strong>, <strong>Diagonal</strong> (miring), dan <strong>Zig-Zag</strong> (selang-seling). Setiap bentuk membuat tarian terlihat indah dari kursi penonton."
         },
         {
-          heading: "2. Ragam Pola Lantai Panggung",
-          body: "<strong>Pola lantai</strong> adalah garis atau formasi yang dibentuk para penari saat dilihat dari atas panggung: garis lurus (<em>Horizontal</em>, <em>Vertikal</em>, <em>Diagonal</em>, <em>Huruf V</em>, <em>Zig-Zag</em>) memberi kesan tegas dan rapi, sedangkan garis lengkung (<em>Lingkaran</em>) terasa luwes, akrab, dan menyatukan."
+          heading: "2. Pose Gerak & Arah Hadap",
+          body: "Penari bisa berganti pose: <strong>Jongkok</strong> (posisi rendah), <strong>Berdiri</strong> (posisi sedang), dan <strong>Melompat</strong> (posisi tinggi). Supaya wajah penari terlihat jelas, arah hadap diatur kompak — misalnya ke <em>Depan</em> (arah penonton), <em>Kiri</em>, <em>Kanan</em>, atau <em>Belakang</em>."
         },
         {
-          heading: "3. Level Gerak & Arah Hadap",
-          body: "Ada tiga <strong>level gerak</strong>: <em>Rendah</em> (duduk/jongkok, mis. Tari Saman), <em>Sedang</em> (berdiri normal), dan <em>Tinggi</em> (berjinjit/melompat). Menggabungkan level serta mengatur <strong>8 arah hadap</strong> secara kompak membuat seluruh penari terlihat jelas dan dinamis dari kursi penonton."
+          heading: "3. Benda Tari Tradisional",
+          body: "Banyak tarian daerah memakai benda khas seperti <strong>Selendang</strong>, <strong>Kipas</strong>, dan <strong>Piring</strong>. Benda tari membantu memperindah gerakan tangan dan menunjukkan ciri khas tarian."
         },
         {
-          heading: "4. Properti Tari & Transisi Hitungan 1–8",
-          body: "<strong>Properti tari</strong> seperti <em>Selendang</em>, <em>Kipas</em>, <em>Piring</em>, dan <em>Payung</em> memperkuat karakter dan cerita tari tradisi Indonesia. Atur perpindahan <strong>Formasi 1 → 2 → 3</strong> mengikuti garis transisi yang mulus dalam <strong>8 ketukan</strong> agar penari tidak saling bertabrakan."
+          heading: "4. Hitungan 1 sampai 8",
+          body: "Agar semua penari bergerak serempak, guru biasanya menghitung <strong>1–2–3–4–5–6–7–8</strong> secara teratur. Kita juga bisa mengatur kecepatan gerak: <em>Pelan</em>, <em>Sedang</em>, atau <em>Cepat</em>."
         }
       ],
       examples: [
-        "Tari Saman (Aceh) — menggunakan pola lantai Horizontal rapat dan dominan level Rendah (duduk berlutut).",
-        "Tari Kecak (Bali) — terkenal dengan pola Lingkaran besar yang menciptakan kesan akrab dan magis.",
-        "Tari Piring & Tari Payung (Sumatra Barat) — menonjolkan properti khas untuk mendukung cerita dan keindahan gerak."
+        "Tari Saman (Aceh) — duduk berjajar membentuk Garis Lurus dan bergerak cepat serta kompak.",
+        "Tari Kecak (Bali) — duduk melingkar besar membentuk Lingkaran sambil menyerukan 'cak-cak-cak'.",
+        "Tari Piring (Sumatra Barat) — mengayunkan piring dengan lincah membentuk barisan rapi.",
+        "Tari Kipas Pakarena (Sulawesi Selatan) — bergerak pelan dan anggun sambil memegang kipas."
       ],
-      conclusion: "Tari kelompok yang memukau lahir dari keseimbangan <strong>gerak, ruang, tenaga, dan waktu</strong>. Dengan memadukan pola lantai bervariasi, level bertingkat, arah hadap kompak, properti tradisi, dan transisi teratur dalam hitungan 1–8, pertunjukan menjadi harmonis dan bercerita."
+      conclusion: "Tarian kelompok akan terlihat rapi, seru, dan kompak bila kita mengatur <strong>barisan</strong>, <strong>pose gerak</strong>, <strong>arah hadap</strong>, <strong>benda tari</strong>, dan bergerak bersama mengikuti <strong>hitungan 1–8</strong>."
     },
     ai: {
-      title: "Materi: Lab Latih AI Sederhana & Detektif Etika",
+      title: "Materi: Kenali Mesin & Robot Pintar",
       meta: "Koding & KA · Fase C (Kelas 5–6 SD)",
-      goal: "Setelah membaca materi dan mencoba Lab Latih AI, kamu memahami cara kerja AI sederhana mengenali pola dari data latih, dampak data bias vs adil, perbedaan mesin biasa vs cerdas, serta etika dan keamanan memakai KA.",
+      goal: "Setelah membaca materi dan mencoba Kenali Mesin & Robot Pintar, kamu paham bagaimana robot belajar dari contoh, perbedaan mesin biasa dan mesin pintar, serta sikap bijak saat memakai teknologi.",
       sections: [
         {
-          heading: "1. Bagaimana AI Belajar dari Data Latih?",
-          body: "Kecerdasan Artifisial (KA / AI) tidak langsung pintar begitu saja. Ia belajar dari <strong>data latih</strong> — kumpulan contoh benda beserta labelnya (mis. <em>Organik</em> vs <em>Anorganik</em>). Saat diberi benda baru, AI membandingkan ciri terdekatnya (seperti <strong>3 tetangga terdekat / k-NN</strong>) lalu menebak kelasnya."
+          heading: "1. Bagaimana Robot Belajar Mengenali Benda?",
+          body: "Robot pintar tidak langsung tahu segalanya. Ia belajar dari <strong>contoh-contoh</strong> yang kita berikan — misalnya contoh buah <em>Apel</em> dan <em>Pisang</em>. Saat diberi buah baru, robot membandingkan <strong>warna dan bentuknya</strong> dengan contoh yang sudah ada."
         },
         {
-          heading: "2. Data Bias vs Data Adil & Beragam",
-          body: "Jika contoh di keranjang berat sebelah (<strong>bias</strong>) — misalnya semua apel berwarna merah saja — robot bisa salah menebak apel hijau! Semakin <strong>adil dan beragam</strong> data latih yang diberikan, semakin akurat dan adil pula tebakan AI pada kondisi nyata."
+          heading: "2. Mengapa Contoh Harus Lengkap?",
+          body: "Kalau kamu hanya memberi contoh <em>Apel Merah</em> (tanpa Apel Hijau), robot bisa salah menebak saat bertemu <strong>Apel Hijau</strong>! Semakin <strong>lengkap dan beragam</strong> contohnya, semakin tepat pula tebakan robot."
         },
         {
-          heading: "3. Mesin Biasa vs Mesin Cerdas (KA)",
-          body: "<strong>Mesin biasa</strong> (kipas angin tombol, jam dinding, kalkulator) bekerja dengan aturan tetap tanpa belajar dari pengalaman baru. Sebaliknya, <strong>mesin cerdas</strong> (lampu sensor gerak, asisten suara, mobil otonom, rekomendasi video) menggunakan sensor/data untuk mengenali pola dan beradaptasi."
+          heading: "3. Mesin Biasa vs Mesin Pintar",
+          body: "<strong>Mesin biasa</strong> (kipas angin tombol, senter tangan, jam dinding, kalkulator sederhana) hanya bekerja sesuai tombol yang kita tekan. <strong>Mesin pintar</strong> (lampu sensor otomatis, asisten suara HP, robot penyedot debu, peta penunjuk jalan macet) bisa melihat, mendengar, atau membaca keadaan sekitar."
         },
         {
-          heading: "4. Etika, Kejujuran & Keamanan Privasi",
-          body: "Pakai AI sebagai <strong>alat bantu belajar</strong>, bukan untuk menyontek PR, mengejek teman, atau menyebarkan hoaks suara tiruan. Selalu <strong>cek ulang fakta</strong> dari buku/guru (karena AI bisa berhalusinasi) dan <strong>jangan bagikan data pribadi</strong> seperti alamat atau password."
+          heading: "4. Sikap Bijak Memakai Teknologi",
+          body: "Gunakan teknologi untuk <strong>membantu belajar</strong>, bukan untuk menyontek PR atau mengejek teman. Selalu <strong>cek ulang jawaban</strong> dari buku atau guru, serta <strong>jaga data pribadi</strong> seperti kata sandi dan alamat rumah."
         }
       ],
       examples: [
-        "Pemilah sampah otomatis — memakai kamera dan model klasifikasi untuk mengenali organik vs plastik.",
-        "Peta navigasi pintar — membaca pola kepadatan lalu lintas untuk menyarankan rute tercepat.",
-        "Asisten suara & penerjemah — mengenali pola bahasa manusia dari jutaan contoh ucapan."
+        "Lampu sensor otomatis — menyala sendiri saat ada orang lewat di dekatnya.",
+        "Peta penunjuk jalan di HP — melihat jalan macet dan mencarikan jalan lain yang lebih cepat.",
+        "Asisten suara — mengenali ucapan kita lalu membantu mencari informasi."
       ],
-      conclusion: "Kekuatan AI ditentukan oleh <strong>data latih yang adil dan beragam</strong> serta <strong>penggunaan yang bijak oleh manusia</strong>. Empat sikap utama kita saat berinteraksi dengan KA adalah <em>kritis</em> (cek fakta), <em>jujur</em> (cantumkan sumber), <em>aman</em> (jaga privasi), dan <em>berempati</em>."
+      conclusion: "Robot dan mesin pintar bekerja dengan baik bila diberi <strong>contoh yang lengkap</strong> serta dipakai oleh manusia dengan sikap <strong>jujur</strong>, <strong>cek ulang</strong>, <strong>aman</strong>, dan <strong>sopan</strong>."
     },
     gaya: {
       title: "Materi: Arena Laboratorium Gaya & Gerak",
