@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Organ Tubuh: Napas, Cerna &amp; Darah — Media Ajar Digital by WanDrone APP</title>
+  <title>Simulator Organ Tubuh: Napas, Cerna &amp; Darah — Media Ajar Digital by WanDrone APP</title>
   <meta name="description" content="Simulasi interaktif sistem pernapasan, pencernaan, dan peredaran darah manusia untuk siswa SD Fase C." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -103,7 +103,7 @@
       </svg>
     </div>
     <div class="text-center">
-      <div class="font-display font-extrabold text-xl tracking-tight">Organ Tubuh</div>
+      <div class="font-display font-extrabold text-xl tracking-tight">Simulator Organ Tubuh</div>
       <div class="text-xs font-bold tracking-wider uppercase text-amber-300 mt-0.5">by WanDrone APP</div>
     </div>
     <div class="wan-boot-bar"><span></span></div>
@@ -126,7 +126,7 @@
           </svg>
         </div>
         <div class="min-w-0 leading-tight">
-          <h1 class="font-display font-extrabold text-sm sm:text-base text-slate-900 truncate">Organ Tubuh</h1>
+          <h1 class="font-display font-extrabold text-xs sm:text-sm lg:text-[15px] text-slate-900 truncate">Simulator Organ Tubuh: Napas, Cerna &amp; Darah</h1>
           <p class="text-[10.5px] sm:text-[11px] font-semibold text-slate-500 truncate">IPAS · Fase C (Kelas 5–6)</p>
         </div>
       </div>
@@ -208,22 +208,27 @@
       </div>
     </div>
 
-    <!-- Panggung 3D Prosedural Bersama (Lazy-Loaded) -->
-    <div id="stage3dCard" class="bg-white rounded-2xl border border-blue-200 shadow-sm overflow-hidden">
-      <div class="px-3.5 py-2 border-b border-slate-100 bg-gradient-to-r from-sky-50/80 via-white to-slate-50 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="stage3dTitle" class="font-display font-bold text-xs sm:text-sm text-[#0E3F82]">Model 3D Anatomis — Sistem Pernapasan</span>
+    <!-- Grid Utama Portrait-Friendly: Kiri Stage 3D/2D Tinggi (7 col), Kanan Kontrol (5 col) -->
+    <div id="mainWorkspaceGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Panggung 3D Prosedural Portrait Tinggi (Lazy-Loaded) -->
+      <div id="stage3dCard" class="lg:col-span-7 bg-white rounded-2xl border border-blue-200 shadow-sm overflow-hidden">
+        <div class="px-3.5 py-2 border-b border-slate-100 bg-gradient-to-r from-slate-50 via-white to-slate-50 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="stage3dTitle" class="font-display font-bold text-xs sm:text-sm text-[#0E3F82]">Model 3D Anatomis — Sistem Pernapasan</span>
+          </div>
+          <span class="text-[10.5px] font-semibold text-slate-500">Seret putar 360° · Gulir zoom</span>
         </div>
-        <span class="text-[10.5px] font-semibold text-slate-500">Seret putar 360° · Gulir zoom</span>
+        <div class="relative bg-gradient-to-b from-slate-200/75 via-slate-100/85 to-slate-200/85">
+          <div id="stage3dMount" class="w-full h-[54dvh] min-h-[380px] sm:h-[62dvh] lg:h-[calc(100dvh-228px)] lg:min-h-[480px] max-h-[760px]"></div>
+          <div id="stage3dLoading" class="absolute inset-0 flex items-center justify-center bg-white/75 backdrop-blur-xs text-xs font-bold text-[#0E3F82]">Memuat model 3D anatomis...</div>
+        </div>
+        <!-- Chip Klik Organ (sinkron dengan info organ) -->
+        <div id="organChipRow" class="px-3 py-2 border-t border-slate-100 bg-white flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
       </div>
-      <div class="relative bg-gradient-to-b from-slate-200/75 via-slate-100/80 to-slate-200/85">
-        <div id="stage3dMount" class="w-full h-[300px] sm:h-[360px] lg:h-[390px]"></div>
-        <div id="stage3dLoading" class="absolute inset-0 flex items-center justify-center bg-white/75 backdrop-blur-xs text-xs font-bold text-[#0E3F82]">Memuat model 3D anatomis...</div>
-      </div>
-      <!-- Chip Klik Organ (sinkron dengan info organ) -->
-      <div id="organChipRow" class="px-3 py-2 border-t border-slate-100 bg-white flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-    </div>
+
+      <div id="activePanelWrap" class="lg:col-span-5 min-w-0">
 
     <!-- ============ PANEL 1: SISTEM PERNAPASAN ============ -->
     <section id="panel-napas" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
@@ -239,7 +244,7 @@
           </div>
         </div>
         <div class="p-2.5 sm:p-4 bg-gradient-to-b from-sky-50/40 via-white to-slate-50/60">
-          <svg id="svgNapas" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[500px] select-none" aria-label="Diagram interaktif sistem pernapasan">
+          <svg id="svgNapas" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[68dvh] select-none" aria-label="Diagram interaktif sistem pernapasan">
             <defs>
               <linearGradient id="gLungClean" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#FDA4AF"/>
@@ -346,9 +351,10 @@
             <!-- Partikel Udara (O2 segar / CO2 / Asap) dianimasikan JS -->
             <g id="airParticles"></g>
 
-            <!-- Otot Diafragma -->
+            <!-- Otot Diafragma (kubah ganda + tendon tengah putih seperti model 3D) -->
             <g class="organ-hit" data-organ="diafragma">
-              <path id="diaphragmPath" d="M180 344 Q320 318 460 344 L460 364 Q320 340 180 364 Z" fill="url(#gDiaphragm)" stroke="#9A3412" stroke-width="2"/>
+              <path id="diaphragmPath" d="M184 344 Q252 310 320 336 Q388 318 456 344 L456 356 Q388 334 320 350 Q252 326 184 356 Z" fill="url(#gDiaphragm)" stroke="#9A3412" stroke-width="2"/>
+              <ellipse id="diaphragmTendon" cx="320" cy="336" rx="34" ry="6" fill="#E2E8F0" opacity="0.85"/>
               <text id="diaphragmLabel" x="320" y="388" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9A3412">Diafragma (melengkung ke atas)</text>
             </g>
 
@@ -431,7 +437,7 @@
           <span id="digestStageBadge" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">Siap Makan</span>
         </div>
         <div class="p-2.5 sm:p-4 bg-gradient-to-b from-amber-50/35 via-white to-slate-50/60">
-          <svg id="svgCerna" viewBox="0 0 640 430" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[500px] select-none" aria-label="Diagram interaktif sistem pencernaan">
+          <svg id="svgCerna" viewBox="0 0 640 430" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[68dvh] select-none" aria-label="Diagram interaktif sistem pencernaan">
             <defs>
               <linearGradient id="gStomach" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#FDBA74"/>
@@ -470,9 +476,11 @@
               <line x1="330" y1="114" x2="466" y2="114" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
             </g>
 
-            <!-- Hati (pendamping) -->
-            <path d="M228 168 Q268 150 300 170 Q296 202 246 206 Q220 202 228 168 Z" fill="#9A3412" opacity="0.28" stroke="#9A3412" stroke-width="1.5"/>
-            <text x="258" y="186" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7C2D12">Hati</text>
+            <!-- Hati (kiri layar = kanan tubuh) + Kantong Empedu hijau seperti model 3D -->
+            <path d="M214 170 Q262 146 312 164 Q306 192 268 202 Q232 214 212 194 Z" fill="#7F1D1D" opacity="0.85" stroke="#450A0A" stroke-width="1.8"/>
+            <ellipse cx="242" cy="206" rx="10" ry="13" fill="#16A34A" stroke="#14532D" stroke-width="1.5"/>
+            <text x="256" y="184" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FEE2E2">Hati</text>
+            <text x="206" y="216" text-anchor="end" font-size="8.5" font-weight="700" fill="#15803D">Empedu</text>
 
             <!-- 3. Lambung -->
             <g class="organ-hit" data-organ="lambung" id="stomachGroup">
@@ -571,7 +579,7 @@
           </div>
         </div>
         <div class="p-2.5 sm:p-4 bg-gradient-to-b from-rose-50/35 via-white to-blue-50/35">
-          <svg id="svgDarah" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[460px] select-none" aria-label="Diagram animasi peredaran darah ganda">
+          <svg id="svgDarah" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[64dvh] select-none" aria-label="Diagram animasi peredaran darah ganda">
             <defs>
               <linearGradient id="gHeart" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#FB7185"/>
@@ -711,6 +719,8 @@
       </div>
       <div id="misiGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
+      </div>
+    </div>
   </main>
 
   <!-- Modal Bantuan -->
@@ -1243,6 +1253,8 @@
       const rPeak = 310 + expand * 32;
       const lPeak = 318 + expand * 26;
       document.getElementById('diaphragmPath').setAttribute('d', `M184 344 Q252 ${rPeak.toFixed(1)} 320 336 Q388 ${lPeak.toFixed(1)} 456 344 L456 356 Q388 ${(lPeak + 16).toFixed(1)} 320 350 Q252 ${(rPeak + 16).toFixed(1)} 184 356 Z`);
+      const tendon = document.getElementById('diaphragmTendon');
+      if (tendon) tendon.setAttribute('cy', (326 + expand * 18).toFixed(1));
       const inhaling = Math.cos(state.breathPhase) >= 0;
       document.getElementById('breathBadge').textContent = state.autoBreath ? (inhaling ? 'Menarik Napas' : 'Menghembus Napas') : (state.breathDir === 1 ? 'Menarik Napas' : 'Menghembus Napas');
       document.getElementById('diaphragmLabel').textContent = (state.autoBreath ? inhaling : state.breathDir === 1) ? 'Diafragma (mendatar turun)' : 'Diafragma (melengkung naik)';
@@ -1384,14 +1396,17 @@
       document.querySelectorAll('[data-2d-stage]').forEach(el => {
         el.classList.toggle('hidden', showCard);
       });
-      // When 3D stage is shown, widen the control column smoothly to 3-col grid on desktop
+      const wrap = document.getElementById('activePanelWrap');
+      if (wrap) {
+        wrap.className = showCard ? 'lg:col-span-5 min-w-0' : 'lg:col-span-12 min-w-0';
+      }
       ['panel-napas', 'panel-cerna', 'panel-darah'].forEach(pid => {
         const sec = document.getElementById(pid);
         if (!sec) return;
         const ctrl = sec.querySelector(':scope > div:last-child');
         if (ctrl) {
           ctrl.className = showCard
-            ? 'lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-3'
+            ? 'lg:col-span-12 space-y-3'
             : 'lg:col-span-4 space-y-3';
         }
       });
