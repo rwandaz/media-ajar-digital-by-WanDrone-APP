@@ -852,23 +852,75 @@
     // DATA INFO ORGAN & BANK 50 SOAL UNIK
     // =========================================================================
     const INFO_NAPAS = {
-      hidung: { title: 'Hidung', body: 'Pintu masuk utama udara. Rambut halus dan lendir di hidung menyaring debu serta menghangatkan udara sebelum masuk ke paru-paru.', tip: 'Cara menjaga: Bernapaslah lewat hidung dan pakai masker saat berada di tempat berdebu.' },
-      trakea: { title: 'Trakea (Tenggorokan)', body: 'Saluran ber-cincin tulang rawan yang membawa udara dari hidung turun menuju bronkus dan paru-paru.', tip: 'Cara menjaga: Hindari menghirup asap berbahaya yang membuat tenggorokan gatal.' },
-      paru: { title: 'Paru-Paru', body: 'Sepasang organ spons yang mengembang saat menarik napas (O₂ masuk) dan mengempis saat menghembus napas (CO₂ keluar).', tip: 'Cara menjaga: Rajin olahraga di tempat berudara segar dan hindari asap rokok.' },
-      alveolus: { title: 'Alveolus (Gelembung Paru)', body: 'Jutaan kantung udara kecil di ujung bronkiolus. Di sinilah oksigen masuk ke darah dan karbon dioksida dilepas keluar.', tip: 'Cara menjaga: Asap dan polusi merusak dinding alveolus sehingga tubuh mudah sesak.' },
-      diafragma: { title: 'Otot Diafragma', body: 'Sekat otot di bawah paru-paru. Saat menarik napas diafragma turun/mendatar agar dada luas; saat menghembus napas diafragma melengkung naik.', tip: 'Cara menjaga: Duduk tegak dan berlatih napas dalam agar diafragma bekerja kuat.' }
+      hidung: {
+        title: 'Hidung',
+        body: 'Bayangkan hidung seperti pos penjaga sekaligus AC alami tubuhmu! Di dalamnya ada rambut halus dan lendir yang menyaring debu serta menghangatkan udara sebelum masuk ke paru-paru.',
+        tip: 'Pesan Bu/Pak Guru: Biasakan bernapas lewat hidung, ya. Kalau lewat jalan berdebu atau berasap, pakai masker supaya paru-parumu tetap bersih.'
+      },
+      trakea: {
+        title: 'Trakea (Tenggorokan)',
+        body: 'Trakea adalah jalan tol udara menuju paru-paru. Coba raba lehermu — terasa bergelombang? Nah, itu cincin tulang rawan yang menjaga saluran napas tetap terbuka lebar seperti selang kuat.',
+        tip: 'Pesan Bu/Pak Guru: Hindari asap rokok dan debu tebal yang bikin tenggorokan gatal dan batuk.'
+      },
+      paru: {
+        title: 'Paru-Paru (3/2 Lobus)',
+        body: 'Paru-paru itu seperti dua spons lembut yang terus bekerja siang-malam. Paru kanan punya 3 bagian (lebih lebar & pendek karena di bawahnya ada hati), sedangkan paru kiri punya 2 bagian dengan sedikit lekukan agar ada ruang untuk jantungmu!',
+        tip: 'Pesan Bu/Pak Guru: Yuk rutin olahraga di udara segar supaya paru-parumu kuat dan napasmu tidak mudah terengah-engah.'
+      },
+      alveolus: {
+        title: 'Alveolus (Gelembung Paru)',
+        body: 'Di ujung cabang paru-paru, ada jutaan gelembung mungil seperti gerombolan buah anggur — itulah alveolus. Di sinilah "pasar pertukaran gas" berlangsung: oksigen (O₂) masuk ke darah, sedangkan karbon dioksida (CO₂) dibuang keluar.',
+        tip: 'Pesan Bu/Pak Guru: Asap berbahaya bisa melukai gelembung mungil ini, jadi jaga udara sekitarmu tetap bersih, ya!'
+      },
+      diafragma: {
+        title: 'Otot Diafragma',
+        body: 'Diafragma adalah otot berbentuk kubah tepat di bawah paru-paru. Coba tarik napas dalam: diafragma mendatar turun sehingga dadamu lapang dan udara masuk. Saat menghembus napas, diafragma melengkung naik membantu mendorong udara keluar.',
+        tip: 'Pesan Bu/Pak Guru: Duduklah tegak saat belajar agar diafragma leluasa bergerak dan otakmu selalu segar mendapat oksigen.'
+      }
     };
     const INFO_CERNA = {
-      mulut: { title: 'Mulut', body: 'Gigi mengunyah makanan menjadi potongan kecil, sementara air ludah membantu melembutkan makanan agar mudah ditelan.', tip: 'Cara menjaga: Kunyah makanan perlahan dan gosok gigi setelah makan.' },
-      kerongkongan: { title: 'Kerongkongan', body: 'Pipa berotot yang mendorong makanan turun menuju lambung memakai gerakan meremas bergelombang (peristaltik).', tip: 'Cara menjaga: Jangan berbicara sambil menelan agar tidak tersedak.' },
-      lambung: { title: 'Lambung', body: 'Kantung berotot yang mengaduk makanan dan mengurainya menjadi bubur halus dengan bantuan cairan asam lambung.', tip: 'Cara menjaga: Makan teratur dan kurangi jajanan terlalu pedas atau berminyak.' },
-      ususHalus: { title: 'Usus Halus', body: 'Saluran panjang berkelok tempat sari makanan (zat gizi) diserap masuk ke pembuluh darah untuk memberi tenaga.', tip: 'Cara menjaga: Perbanyak makan sayur, buah, dan makanan bersih.' },
-      ususBesar: { title: 'Usus Besar', body: 'Menyerap kembali air dari sisa makanan sebelum dikeluarkan dari tubuh melalui anus.', tip: 'Cara menjaga: Minum cukup air putih dan makan serat agar buang air besar lancar.' }
+      mulut: {
+        title: 'Mulut',
+        body: 'Di sinilah petualangan makanan dimulai! Gigi bertugas mengunyah makanan jadi potongan kecil seperti mesin pemotong, sementara air ludah melembutkannya supaya gampang ditelan dan tidak melukai tenggorokan.',
+        tip: 'Pesan Bu/Pak Guru: Jangan buru-buru menelan — kunyah perlahan, lalu sikat gigi setelah sarapan dan sebelum tidur.'
+      },
+      kerongkongan: {
+        title: 'Kerongkongan',
+        body: 'Kerongkongan adalah pipa berotot yang menghubungkan mulut ke lambung. Hebatnya, ototnya bisa meremas bergelombang (disebut gerak peristaltik) seperti saat kamu memencet odol dari bawah — jadi makanan tetap turun meski tidak ada gaya tarik berat!',
+        tip: 'Pesan Bu/Pak Guru: Saat mengunyah dan menelan, fokus dulu dan jangan bercanda bicara agar tidak tersedak.'
+      },
+      lambung: {
+        title: 'Lambung',
+        body: 'Lambung berbentuk seperti huruf J dan bekerja layaknya blender di dapur. Ototnya mengaduk makanan sambil mencampurnya dengan cairan asam khusus sampai berubah jadi bubur halus sekaligus membantu membasmi kuman.',
+        tip: 'Pesan Bu/Pak Guru: Makanlah teratur setiap hari dan kurangi jajan terlalu pedas atau berminyak supaya dinding lambungmu tidak perih.'
+      },
+      ususHalus: {
+        title: 'Usus Halus',
+        body: 'Meski namanya "halus", usus ini panjang sekali dan berkelok-kelok rapi di perutmu! Di sinilah semua sari makanan — karbohidrat, protein, vitamin — diserap masuk ke darah untuk menjadi tenaga bermain dan belajar.',
+        tip: 'Pesan Bu/Pak Guru: Pilih makanan bersih dan bergizi supaya usus halusmu bisa menyerap banyak tenaga baik untuk tubuh.'
+      },
+      ususBesar: {
+        title: 'Usus Besar',
+        body: 'Setelah sari makanan diambil, sisanya masuk ke usus besar (yang di ujung bawahnya punya cabang mungil bernama usus buntu). Tugasnya menyerap kelebihan air supaya sisa makanan tidak terlalu encer sebelum dibuang lewat anus.',
+        tip: 'Pesan Bu/Pak Guru: Perbanyak makan sayur, buah, dan minum air putih setiap hari agar buang air besarmu selalu lancar!'
+      }
     };
     const INFO_DARAH = {
-      jantung: { title: 'Jantung (4 Ruang)', body: 'Pompa otot sebesar kepalan tangan. Bagian kiri memompa darah kaya O₂ ke seluruh tubuh; bagian kanan memompa darah kaya CO₂ ke paru-paru.' },
-      darahParu: { title: 'Paru-Paru (Sirkulasi Kecil)', body: 'Darah biru yang membawa CO₂ dilepas ke udara saat kita menghembus napas, lalu darah mengambil O₂ segar dan kembali menjadi merah terang.' },
-      tubuh: { title: 'Seluruh Tubuh (Sirkulasi Besar)', body: 'Darah merah mengantarkan oksigen dan sari makanan ke otak, tangan, serta kaki agar kita kuat bermain dan belajar.' }
+      darahParu: {
+        title: 'Paru-Paru (Sirkulasi Kecil)',
+        body: 'Anggap paru-paru seperti "stasiun isi ulang oksigen". Darah berwarna biru yang membawa gas sisa (CO₂) datang ke sini untuk membuangnya saat kamu menghembus napas, lalu mengisi ulang oksigen (O₂) segar sehingga warnanya kembali merah terang!',
+        tip: 'Pesan Bu/Pak Guru: Tarik napas dalam di tempat penuh pepohonan — pohon adalah teman terbaik paru-parumu.'
+      },
+      jantung: {
+        title: 'Jantung 4 Ruang',
+        body: 'Jantungmu hanya sebesar kepalan tangan, tapi ia pompa super kuat yang tak pernah libur! Ada 4 ruang: sisi kanan (biru) memompa darah kotor ke paru-paru, sisi kiri (merah) memompa darah kaya oksigen ke seluruh tubuh, lengkap dengan 4 katup agar darah tidak mengalir balik.',
+        tip: 'Pesan Bu/Pak Guru: Saat berlari jantung berdetak lebih cepat (BPM naik) karena otot butuh pasokan oksigen lebih banyak. Itu tanda jantungmu bekerja hebat!'
+      },
+      tubuh: {
+        title: 'Seluruh Tubuh (Sirkulasi Besar)',
+        body: 'Darah merah mengalir lewat pembuluh arteri seperti kurir pengantar paket — mengantar oksigen dan sari makanan ke otak, tangan, serta kaki agar kamu kuat berlari dan berpikir. Setelah dipakai, gas sisanya (CO₂) dibawa pulang ke jantung lewat vena biru.',
+        tip: 'Pesan Bu/Pak Guru: Kurangi makanan berlemak berlebih dan rajinlah bergerak agar jalan darah (pembuluhmu) tetap bersih dan lancar!'
+      }
     };
 
     const QUIZ_BANK_ORGAN = [
