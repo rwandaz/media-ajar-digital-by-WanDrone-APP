@@ -165,6 +165,11 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 34. **Search Bar Portal Selalu Tampil (*Sticky*) & Panorama Animasi Di-Minimize Saat Scroll (Desktop & HP):**
     - Pada halaman utama portal (`index.html`), **search bar** wajib tetap menempel di atas layar tepat di bawah header (`position: sticky; top: var(--wan-header-offset)`) baik di **desktop maupun ponsel**.
     - Saat pengguna menggulir halaman ke bawah, **gambar panorama animasi SVG** wajib **di-minimize secara mulus 1:1 mengikuti scroll menggunakan animasi GPU (`transform: translate3d(...) scale(...)` + `opacity`)** — **dilarang** menganimasikan `height`/`padding`/`grid-template-rows` pada kontainer sticky yang memicu *layout reflow* & patah-patah. Menghormati `prefers-reduced-motion: reduce`.
+35. **Sederhana & Mudah Dipahami Anak SD (Dilarang Rumit / Penuh Istilah Teknis):**
+    - Setiap judul modul, tab, tombol, petunjuk, dan interaksi **WAJIB sederhana, konkret, dan langsung dimengerti anak SD (Fase A–C)** maupun guru sekali lihat, tanpa membuat pengguna bingung atau harus membaca penjelasan panjang.
+    - **Dilarang memakai istilah teknis/ilmiah/asing yang berat** di antarmuka publik (mis. `k-NN`, `dataset`, `data latih`, `klasifikasi`, `bias`, `halusinasi`, `koreografi`, `kompas 8 arah`, `properti`, `transisi`). Ganti dengan kata sehari-hari yang akrab bagi anak (mis. `contoh`, `tebakan`, `mesin biasa / pintar`, `bentuk barisan`, `pose`, `arah hadap`, `benda tari`, `sikap baik / kurang baik`).
+    - **Antarmuka Wajib Ringkas & Tidak Penuh Kontrol:** batasi kontrol pada hal inti yang benar-benar dibutuhkan, gunakan tombol besar yang jelas, kalimat petunjuk pendek (1 kalimat), dan contoh benda nyata sehari-hari (apel, pisang, kipas angin, lampu sensor, selendang, piring) — **dilarang** menampilkan grafik abstrak/scatter plot atau panel kontrol yang terlalu padat.
+    - Bila sebuah modul terasa membingungkan atau terlalu rumit untuk anak SD, **sederhanakan alur dan tampilannya**, bukan malah menambah teks panduan yang panjang.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -202,5 +207,6 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan seluruh **tombol benda/alat menampilkan ikon SVG benda aslinya**, **berefek langsung ke kanvas simulasi** (bukan hanya notifikasi teks), dan setiap perubahan gerak/bentuk **beranimasi bertahap secara mulus** (bukan lompat instan).
 - [ ] Pastikan pada setiap modul multi-tab **hanya 1 tab yang tampil** di semua ukuran layar (`section[id^="panel-"].hidden { display: none !important; }`) — tidak boleh ada dua tab bertumpuk bersamaan.
 - [ ] Pastikan search bar portal `index.html` tetap menempel di atas saat digulir dan panorama animasi SVG di-minimize mulus tanpa flicker pada desktop & HP.
+- [ ] Pastikan judul, bahasa, kontrol, dan alur bermain setiap modul **sederhana & langsung dipahami anak SD** (tanpa istilah teknis rumit, grafik abstrak membingungkan, atau panel kontrol berlebihan).
 - [ ] Pastikan setiap masalah yang ditemukan selama pengerjaan/audit sudah langsung diperbaiki serta dilaporkan (Masalah → Solusi → Hasil Verifikasi).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
