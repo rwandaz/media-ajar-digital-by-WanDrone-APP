@@ -153,19 +153,22 @@
     </div>
   </div>
 
-  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-5 safe-pb">
+  <main class="flex-1 w-full max-w-[1680px] mx-auto px-3 sm:px-5 lg:px-6 py-3 sm:py-3.5 safe-pb flex flex-col min-h-0">
     <!-- TAB 1: TATA SURYA -->
-    <section id="panel-solar" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden">
+    <section id="panel-solar" class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch min-h-0">
+      <div class="lg:col-span-8 flex flex-col bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden min-h-0">
         <div class="px-3.5 sm:px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-extrabold text-[#0E3F82]">Klik planet mana saja untuk menyorot &amp; membaca faktanya</span>
-          <div class="flex items-center gap-2">
+          <span id="solar-hint-text" class="text-xs font-extrabold text-[#0E3F82]">Geser untuk putar 3D · Klik planet untuk fakta</span>
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <button id="btn-solar-reset" type="button" title="Reset sudut kamera 3D" class="hidden touch-tap h-8 px-2.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 text-xs font-bold">Reset Sudut</button>
+            <button id="btn-solar-3d" type="button" aria-pressed="false" title="Beralih tampilan 3D / 2D" class="touch-tap h-8 px-2.5 rounded-lg border border-[#0E3F82]/30 bg-blue-50 hover:bg-blue-100 text-[#0E3F82] text-xs font-extrabold">2D</button>
             <button id="btn-play-solar" type="button" class="touch-tap h-8 px-3 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Jeda</button>
             <span id="solar-speed-val" class="font-mono text-xs font-bold text-slate-600 tabular-nums">1,0×</span>
           </div>
         </div>
-        <div class="relative w-full h-[320px] sm:h-[420px] bg-[#040B1F] touch-none">
+        <div id="solar-stage" class="relative w-full flex-1 min-h-[300px] h-[48dvh] sm:h-[58dvh] lg:h-[calc(100dvh-235px)] bg-[#040B1F] touch-none overflow-hidden">
           <canvas id="solar-canvas" class="block w-full h-full cursor-pointer"></canvas>
+          <canvas id="solar-canvas-3d" class="hidden absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></canvas>
         </div>
         <div class="px-4 py-3 border-t border-slate-200/80 flex items-center gap-3">
           <span class="text-xs font-bold text-slate-700 shrink-0">Kecepatan Orbit</span>
@@ -173,24 +176,27 @@
         </div>
       </div>
 
-      <aside id="planet-card" class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow p-4 space-y-3"></aside>
+      <aside id="planet-card" class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow p-4 space-y-3 overflow-y-auto"></aside>
     </section>
 
     <!-- TAB 2: ROTASI & REVOLUSI BUMI -->
-    <section id="panel-earth" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden">
+    <section id="panel-earth" class="hidden flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch min-h-0">
+      <div class="lg:col-span-8 flex flex-col bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden min-h-0">
         <div class="px-3.5 sm:px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <span id="earth-status" class="inline-flex items-center rounded-full bg-blue-50 border border-blue-200 text-[#0E3F82] px-3 py-0.5 text-[11px] font-extrabold">Indonesia: Siang (12.00 WIB)</span>
             <span id="season-status" class="font-mono text-xs font-bold text-amber-700">Bulan: Juni</span>
           </div>
           <div class="flex items-center gap-1.5">
+            <button id="btn-earth-reset" type="button" title="Reset sudut kamera 3D" class="hidden touch-tap h-7 px-2.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 text-[11px] font-bold">Reset</button>
+            <button id="btn-earth-3d" type="button" aria-pressed="false" title="Beralih tampilan 3D / 2D" class="touch-tap h-7 px-2.5 rounded-lg border border-[#0E3F82]/30 bg-blue-50 hover:bg-blue-100 text-[#0E3F82] text-[11px] font-extrabold">Mode 3D</button>
             <button id="btn-play-earth" type="button" class="touch-tap h-7 px-3 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-[11px] font-bold transition">Putar</button>
             <button id="btn-play-season" type="button" class="touch-tap h-7 px-2.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 text-[11px] font-bold transition">Musim</button>
           </div>
         </div>
-        <div class="relative w-full h-[320px] sm:h-[390px] bg-[#050D26]">
+        <div id="earth-stage" class="relative w-full flex-1 min-h-[300px] h-[48dvh] sm:h-[58dvh] lg:h-[calc(100dvh-250px)] bg-[#050D26] touch-none overflow-hidden">
           <canvas id="earth-canvas" class="block w-full h-full"></canvas>
+          <canvas id="earth-canvas-3d" class="hidden absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></canvas>
         </div>
         <div class="p-4 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="space-y-1.5">
@@ -204,24 +210,29 @@
         </div>
       </div>
 
-      <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow p-4 space-y-2.5 text-xs leading-relaxed">
+      <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow p-4 space-y-2.5 text-xs leading-relaxed overflow-y-auto">
         <h2 class="font-display font-extrabold text-sm text-wan-ink">Data Gerak Bumi</h2>
         <div id="earth-readout" class="space-y-2"></div>
       </aside>
     </section>
 
     <!-- TAB 3: FASE BULAN & GERHANA -->
-    <section id="panel-moon" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden">
+    <section id="panel-moon" class="hidden flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch min-h-0">
+      <div class="lg:col-span-8 flex flex-col bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden min-h-0">
         <div class="px-3.5 sm:px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <span id="moon-phase-name" class="inline-flex items-center rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 px-3 py-0.5 text-[11px] font-extrabold">Bulan Purnama</span>
             <span id="eclipse-badge" class="hidden inline-flex items-center rounded-full bg-rose-100 border border-rose-300 text-rose-800 px-3 py-0.5 text-[11px] font-extrabold">Gerhana Terdeteksi!</span>
           </div>
-          <button id="btn-play-moon" type="button" class="touch-tap h-7 px-3 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-[11px] font-bold transition">Putar</button>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-moon-reset" type="button" title="Reset sudut kamera 3D" class="hidden touch-tap h-7 px-2.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 text-[11px] font-bold">Reset</button>
+            <button id="btn-moon-3d" type="button" aria-pressed="false" title="Beralih tampilan 3D / 2D" class="touch-tap h-7 px-2.5 rounded-lg border border-[#0E3F82]/30 bg-blue-50 hover:bg-blue-100 text-[#0E3F82] text-[11px] font-extrabold">Mode 3D</button>
+            <button id="btn-play-moon" type="button" class="touch-tap h-7 px-3 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-[11px] font-bold transition">Putar</button>
+          </div>
         </div>
-        <div class="relative w-full h-[320px] sm:h-[380px] bg-[#050D26]">
+        <div id="moon-stage" class="relative w-full flex-1 min-h-[300px] h-[48dvh] sm:h-[58dvh] lg:h-[calc(100dvh-268px)] bg-[#050D26] touch-none overflow-hidden">
           <canvas id="moon-canvas" class="block w-full h-full"></canvas>
+          <canvas id="moon-canvas-3d" class="hidden absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></canvas>
         </div>
         <div class="p-4 border-t border-slate-200/80 space-y-1.5">
           <div class="flex justify-between text-xs font-bold"><span>Posisi Orbit Bulan (0° = Baru, 180° = Purnama)</span><span id="moon-angle-val" class="font-mono text-[#0E3F82]">180°</span></div>
@@ -235,7 +246,7 @@
         </div>
       </div>
 
-      <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow p-4 space-y-3 text-center">
+      <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 wan-card-shadow p-4 space-y-3 text-center overflow-y-auto">
         <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Tampilan Bulan dari Bumi</div>
         <canvas id="moon-view-canvas" width="160" height="160" class="mx-auto rounded-full bg-[#040B1F] border-2 border-slate-200 shadow-inner"></canvas>
         <p id="moon-explain" class="text-xs text-slate-600 leading-relaxed text-left"></p>
@@ -327,16 +338,16 @@
     function playWinChime() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.14, "triangle", 0.05), i * 85)); }
     window.addEventListener("pointerdown", () => { if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); }, { once: true });
 
-    // Data 8 Planet
+    // Data 8 Planet lengkap
     const PLANETS = [
-      { id: "merkurius", name: "Merkurius", order: 1, r: 6, orbit: 58, speed: 1.6, color: "#94A3B8", color2: "#475569", rot: "58,6 hari", rev: "88 hari", fact: "Planet terkecil dan terdekat dengan Matahari. Suhu siang sangat panas dan malam sangat dingin." },
-      { id: "venus", name: "Venus", order: 2, r: 8.5, orbit: 82, speed: 1.18, color: "#FCD34D", color2: "#B45309", rot: "243 hari (mundur)", rev: "225 hari", fact: "Planet terpanas di Tata Surya karena atmosfer CO₂ tebal memerangkap panas Matahari." },
-      { id: "bumi", name: "Bumi", order: 3, r: 9.5, orbit: 110, speed: 0.95, color: "#38BDF8", color2: "#0369A1", rot: "24 jam", rev: "365¼ hari", fact: "Satu-satunya planet yang diketahui memiliki kehidupan, air cair melimpah, dan atmosfer beroksigen." },
-      { id: "mars", name: "Mars", order: 4, r: 7.5, orbit: 138, speed: 0.78, color: "#F87171", color2: "#991B1B", rot: "24,6 jam", rev: "687 hari", fact: "Dijuluki Planet Merah karena debu oksida besi di permukaannya." },
-      { id: "jupiter", name: "Jupiter", order: 5, r: 17, orbit: 176, speed: 0.45, color: "#FDBA74", color2: "#9A3412", rot: "9,9 jam", rev: "11,9 tahun", fact: "Planet gas raksasa terbesar di Tata Surya dengan Bintik Merah Besar." },
-      { id: "saturnus", name: "Saturnus", order: 6, r: 14.5, orbit: 218, speed: 0.34, color: "#FDE68A", color2: "#A16207", rot: "10,7 jam", rev: "29,5 tahun", ring: true, fact: "Memiliki sistem cincin es dan debu paling besar dan terang." },
-      { id: "uranus", name: "Uranus", order: 7, r: 11, orbit: 256, speed: 0.25, color: "#67E8F9", color2: "#0E7490", rot: "17,2 jam", rev: "84 tahun", fact: "Sumbu rotasinya miring hampir rebah (~98°), tampak seperti menggelinding di orbit." },
-      { id: "neptunus", name: "Neptunus", order: 8, r: 10.5, orbit: 288, speed: 0.19, color: "#60A5FA", color2: "#1E3A8A", rot: "16,1 jam", rev: "165 tahun", fact: "Planet terjauh dari Matahari dengan angin super kencang berwarna biru tua." },
+      { id: "merkurius", name: "Merkurius", order: 1, type: "Planet Berbatu", r: 6, orbit: 58, speed: 1.6, color: "#94A3B8", color2: "#475569", diam: "4.879 km", dist: "58 juta km", temp: "-180° s/d 430°C", rot: "58,6 hari", rev: "88 hari", moons: "0 bulan", moonNames: "Tidak punya bulan", fact: "Planet terkecil dan terdekat dengan Matahari. Karena atmosfernya sangat tipis, suhu siang sangat panas dan malam membeku." },
+      { id: "venus", name: "Venus", order: 2, type: "Planet Berbatu", r: 8.5, orbit: 82, speed: 1.18, color: "#FCD34D", color2: "#B45309", diam: "12.104 km", dist: "108 juta km", temp: "±465°C", rot: "243 hari (mundur)", rev: "225 hari", moons: "0 bulan", moonNames: "Tidak punya bulan", fact: "Planet terpanas di Tata Surya karena atmosfer CO₂ tebal memerangkap panas Matahari (efek rumah kaca)." },
+      { id: "bumi", name: "Bumi", order: 3, type: "Planet Berbatu", r: 9.5, orbit: 110, speed: 0.95, color: "#38BDF8", color2: "#0369A1", diam: "12.742 km", dist: "150 juta km", temp: "±15°C", rot: "24 jam", rev: "365¼ hari", moons: "1 bulan", moonNames: "Bulan", fact: "Satu-satunya planet yang diketahui memiliki kehidupan, air cair melimpah, dan atmosfer beroksigen." },
+      { id: "mars", name: "Mars", order: 4, type: "Planet Berbatu", r: 7.5, orbit: 138, speed: 0.78, color: "#F87171", color2: "#991B1B", diam: "6.779 km", dist: "228 juta km", temp: "±-63°C", rot: "24,6 jam", rev: "687 hari", moons: "2 bulan", moonNames: "Phobos, Deimos", fact: "Dijuluki Planet Merah karena debu oksida besi (karat) di permukaannya. Memiliki gunung tertinggi di Tata Surya (Olympus Mons)." },
+      { id: "jupiter", name: "Jupiter", order: 5, type: "Raksasa Gas", r: 17, orbit: 176, speed: 0.45, color: "#FDBA74", color2: "#9A3412", diam: "139.820 km", dist: "778 juta km", temp: "±-110°C", rot: "9,9 jam", rev: "11,9 tahun", moons: "95 bulan", moonNames: "Io, Europa, Ganymede, Callisto", fact: "Planet terbesar di Tata Surya dengan badai raksasa Bintik Merah Besar dan sabuk awan warna-warni." },
+      { id: "saturnus", name: "Saturnus", order: 6, type: "Raksasa Gas", r: 14.5, orbit: 218, speed: 0.34, color: "#FDE68A", color2: "#A16207", diam: "116.460 km", dist: "1,43 miliar km", temp: "±-140°C", rot: "10,7 jam", rev: "29,5 tahun", ring: true, moons: "146 bulan", moonNames: "Titan, Enceladus, Rhea", fact: "Memiliki sistem cincin es dan batuan paling besar dan terang, serta paling banyak bulan di Tata Surya." },
+      { id: "uranus", name: "Uranus", order: 7, type: "Raksasa Es", r: 11, orbit: 256, speed: 0.25, color: "#67E8F9", color2: "#0E7490", diam: "50.724 km", dist: "2,87 miliar km", temp: "±-195°C", rot: "17,2 jam", rev: "84 tahun", moons: "28 bulan", moonNames: "Titania, Oberon, Miranda", fact: "Sumbu rotasinya miring hampir rebah (~98°), tampak seperti menggelinding di orbitnya dengan cincin tipis tegak." },
+      { id: "neptunus", name: "Neptunus", order: 8, type: "Raksasa Es", r: 10.5, orbit: 288, speed: 0.19, color: "#60A5FA", color2: "#1E3A8A", diam: "49.244 km", dist: "4,50 miliar km", temp: "±-200°C", rot: "16,1 jam", rev: "165 tahun", moons: "16 bulan", moonNames: "Triton, Proteus", fact: "Planet terjauh dari Matahari berwarna biru tua dengan angin tercepat di Tata Surya (>2.000 km/jam)." },
     ];
     const MONTHS = ["", "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
     const STARS = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + 0.4, a: Math.random() * 0.65 + 0.25 }));
@@ -362,25 +373,129 @@
       { id: 8, tab: "moon", level: "Mahir", title: "Temukan Fase Kuartal (Separuh)", desc: "Atur posisi orbit Bulan hingga tepat separuh bagiannya terlihat terang dari Bumi (90° atau 270°)!", hints: ["Posisi ini membentuk sudut siku-siku antara Matahari, Bumi, dan Bulan.", "Geser slider ke 90° atau 270°."], explain: "Pada sudut 90° dan 270°, separuh permukaan Bulan yang menghadap Bumi tersinari Matahari (Bulan Kuartal).", check: () => activeTab === "moon" && (Math.abs(moonAngle - 90) <= 5 || Math.abs(moonAngle - 270) <= 5) },
     ];
 
+    function renderPlanetSVG(p) {
+      const gid = `plg-${p.id}`;
+      let detail = "";
+      let backRing = "";
+      let frontRing = "";
+      let moonsSvg = "";
+
+      if (p.id === "bumi") {
+        detail = `
+          <g clip-path="url(#clip-${gid})">
+            <path d="M58 46 Q68 38 82 44 Q90 54 78 62 Q65 60 58 52 Z" fill="#22c55e" opacity="0.92"/>
+            <path d="M72 68 Q82 65 92 70 Q94 78 86 80 Q76 78 72 72 Z" fill="#16a34a" opacity="0.95"/>
+            <path d="M98 66 Q110 64 114 72 Q108 78 98 76 Z" fill="#16a34a" opacity="0.95"/>
+            <path d="M92 84 Q108 82 110 96 Q98 104 88 94 Z" fill="#d99a4e" opacity="0.88"/>
+            <ellipse cx="80" cy="34" rx="22" ry="6" fill="#f1f5f9" opacity="0.9"/>
+            <ellipse cx="80" cy="108" rx="24" ry="7" fill="#f1f5f9" opacity="0.9"/>
+            <ellipse cx="70" cy="58" rx="18" ry="3.5" fill="#fff" opacity="0.45"/>
+            <ellipse cx="96" cy="78" rx="14" ry="3" fill="#fff" opacity="0.38"/>
+          </g>`;
+        moonsSvg = `<circle cx="132" cy="48" r="7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><circle cx="130" cy="46" r="2" fill="#94a3b8" opacity="0.6"/>`;
+      } else if (p.id === "saturnus") {
+        backRing = `<ellipse cx="80" cy="70" rx="68" ry="18" fill="none" stroke="#fde68a" stroke-width="9" opacity="0.72" transform="rotate(-16 80 70)"/>
+                    <ellipse cx="80" cy="70" rx="54" ry="14" fill="none" stroke="#d97706" stroke-width="4" opacity="0.58" transform="rotate(-16 80 70)"/>`;
+        detail = `<g clip-path="url(#clip-${gid})">
+                    <rect x="35" y="48" width="90" height="7" fill="#d9a857" opacity="0.45"/>
+                    <rect x="35" y="64" width="90" height="9" fill="#b47b33" opacity="0.38"/>
+                    <rect x="35" y="82" width="90" height="6" fill="#e8c37a" opacity="0.42"/>
+                  </g>`;
+        frontRing = `<path d="M15 88 A68 18 -16 0 0 145 52" fill="none" stroke="#fde68a" stroke-width="9" opacity="0.9"/>
+                     <path d="M28 84 A54 14 -16 0 0 132 56" fill="none" stroke="#d97706" stroke-width="4" opacity="0.65"/>`;
+        moonsSvg = `<circle cx="24" cy="38" r="5" fill="#fbbf24"/><circle cx="138" cy="96" r="3.5" fill="#f8fafc"/><circle cx="144" cy="36" r="3.8" fill="#cbd5e1"/>`;
+      } else if (p.id === "jupiter") {
+        detail = `<g clip-path="url(#clip-${gid})">
+                    <rect x="35" y="44" width="90" height="8" fill="#c46f3b" opacity="0.55"/>
+                    <rect x="35" y="58" width="90" height="7" fill="#f8e0c2" opacity="0.52"/>
+                    <rect x="35" y="70" width="90" height="10" fill="#a65127" opacity="0.58"/>
+                    <rect x="35" y="86" width="90" height="7" fill="#d98c54" opacity="0.52"/>
+                    <ellipse cx="94" cy="78" rx="11" ry="6" fill="#b9381c" stroke="#fcd34d" stroke-width="1.2"/>
+                  </g>`;
+        moonsSvg = `<circle cx="20" cy="64" r="4" fill="#fde047"/><circle cx="138" cy="54" r="3.8" fill="#e0f2fe"/><circle cx="144" cy="84" r="5" fill="#cbd5e1"/><circle cx="26" cy="96" r="4.2" fill="#94a3b8"/>`;
+      } else if (p.id === "mars") {
+        detail = `<g clip-path="url(#clip-${gid})">
+                    <ellipse cx="80" cy="35" rx="16" ry="5" fill="#f1f5f9" opacity="0.82"/>
+                    <circle cx="68" cy="66" r="8" fill="#7c2d12" opacity="0.36"/>
+                    <circle cx="96" cy="76" r="10" fill="#9a3412" opacity="0.3"/>
+                  </g>`;
+        moonsSvg = `<circle cx="132" cy="50" r="3.8" fill="#cbd5e1"/><circle cx="28" cy="90" r="3" fill="#a8a29e"/>`;
+      } else if (p.id === "uranus") {
+        backRing = `<ellipse cx="80" cy="70" rx="16" ry="58" fill="none" stroke="#a5f3fc" stroke-width="2.6" opacity="0.6" transform="rotate(14 80 70)"/>`;
+        moonsSvg = `<circle cx="130" cy="44" r="3.8" fill="#e2e8f0"/><circle cx="30" cy="98" r="3.4" fill="#94a3b8"/>`;
+      } else if (p.id === "neptunus") {
+        detail = `<g clip-path="url(#clip-${gid})">
+                    <rect x="35" y="54" width="90" height="7" fill="#1d4ed8" opacity="0.45"/>
+                    <ellipse cx="70" cy="74" rx="10" ry="5" fill="#1e3a8a" opacity="0.6"/>
+                    <ellipse cx="94" cy="52" rx="12" ry="2.5" fill="#bae6fd" opacity="0.5"/>
+                  </g>`;
+        moonsSvg = `<circle cx="132" cy="58" r="4.5" fill="#bae6fd"/>`;
+      } else if (p.id === "merkurius") {
+        detail = `<g clip-path="url(#clip-${gid})">
+                    <circle cx="68" cy="58" r="6" fill="#475569" opacity="0.45"/>
+                    <circle cx="94" cy="72" r="8" fill="#334155" opacity="0.4"/>
+                    <circle cx="72" cy="86" r="5" fill="#475569" opacity="0.38"/>
+                  </g>`;
+      } else if (p.id === "venus") {
+        detail = `<g clip-path="url(#clip-${gid})">
+                    <path d="M40 58 Q80 48 120 62" stroke="#fef3c7" stroke-width="4" fill="none" opacity="0.4"/>
+                    <path d="M40 78 Q80 88 120 74" stroke="#b45309" stroke-width="4" fill="none" opacity="0.3"/>
+                  </g>`;
+      }
+
+      return `
+        <svg viewBox="0 0 160 140" class="w-full h-[186px] sm:h-[204px] rounded-2xl bg-[#040B1F] border border-slate-700/60" preserveAspectRatio="xMidYMid meet" aria-label="Bentuk planet ${p.name}">
+          <defs>
+            <radialGradient id="${gid}" cx="36%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="${p.color}"/>
+              <stop offset="72%" stop-color="${p.color2}"/>
+              <stop offset="100%" stop-color="#020617"/>
+            </radialGradient>
+            <clipPath id="clip-${gid}"><circle cx="80" cy="70" r="38"/></clipPath>
+          </defs>
+          <circle cx="22" cy="24" r="1.2" fill="#fff" opacity="0.7"/>
+          <circle cx="136" cy="20" r="1" fill="#fde68a" opacity="0.75"/>
+          <circle cx="18" cy="116" r="1.1" fill="#bae6fd" opacity="0.65"/>
+          <circle cx="142" cy="122" r="1.3" fill="#fff" opacity="0.6"/>
+          <g transform="translate(80 70) scale(1.22) translate(-80 -70)">
+            ${backRing}
+            <circle cx="80" cy="70" r="38" fill="url(#${gid})"/>
+            ${detail}
+            ${frontRing}
+            <circle cx="80" cy="70" r="38" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+            ${moonsSvg}
+          </g>
+        </svg>`;
+    }
+
     function renderPlanetCard() {
       const p = PLANETS.find(x => x.id === selectedPlanetId) || PLANETS[2];
       document.getElementById("planet-card").innerHTML = `
-        <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-full shrink-0 border-2 border-[#38BDF8] shadow-[0_0_12px_rgba(56,189,248,0.45)] flex items-center justify-center" style="background:radial-gradient(circle at 35% 30%, ${p.color}, ${p.color2});"></div>
-          <div>
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#0E3F82]">Urutan ke-${p.order} dari Matahari</div>
-            <h2 class="font-display font-extrabold text-lg text-wan-ink leading-tight">${p.name}</h2>
+        <div class="space-y-2.5">
+          ${renderPlanetSVG(p)}
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#0E3F82]">Urutan ke-${p.order} dari Matahari · ${p.type}</div>
+              <h2 class="font-display font-extrabold text-xl text-wan-ink leading-tight">${p.name}</h2>
+            </div>
+            <span class="shrink-0 inline-flex items-center rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 px-2.5 py-0.5 text-[10px] font-extrabold">${p.moons}</span>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5"><div class="text-[10px] font-bold text-slate-500">Kala Rotasi</div><div class="font-mono font-extrabold text-[#0E3F82]">${p.rot}</div></div>
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5"><div class="text-[10px] font-bold text-slate-500">Kala Revolusi</div><div class="font-mono font-extrabold text-[#0E3F82]">${p.rev}</div></div>
+        <div class="grid grid-cols-2 gap-1.5 text-xs">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2"><div class="text-[10px] font-bold text-slate-500">Diameter</div><div class="font-mono font-extrabold text-[#0E3F82] text-[11px]">${p.diam}</div></div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2"><div class="text-[10px] font-bold text-slate-500">Jarak ke Matahari</div><div class="font-mono font-extrabold text-[#0E3F82] text-[11px]">${p.dist}</div></div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2"><div class="text-[10px] font-bold text-slate-500">Suhu Rata-rata</div><div class="font-mono font-extrabold text-amber-700 text-[11px]">${p.temp}</div></div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2"><div class="text-[10px] font-bold text-slate-500">Kala Rotasi</div><div class="font-mono font-extrabold text-[#0E3F82] text-[11px]">${p.rot}</div></div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2"><div class="text-[10px] font-bold text-slate-500">Kala Revolusi</div><div class="font-mono font-extrabold text-[#0E3F82] text-[11px]">${p.rev}</div></div>
+          <div class="rounded-xl bg-indigo-50/70 border border-indigo-200/80 p-2"><div class="text-[10px] font-bold text-indigo-700">Bulan Utama</div><div class="font-bold text-indigo-900 text-[10.5px] leading-snug">${p.moonNames}</div></div>
         </div>
-        <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">${p.fact}</p>
-        <div class="flex flex-wrap gap-1.5 pt-1">${PLANETS.map(pl => `<button type="button" data-pid="${pl.id}" class="planet-chip touch-tap px-2.5 py-1 rounded-xl border text-[11px] font-bold ${pl.id === p.id ? 'bg-[#0E3F82] text-white border-[#0E3F82] shadow-[0_0_10px_rgba(2,132,199,0.4)]' : 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50'}">${pl.name}</button>`).join("")}</div>
+        <p class="text-xs text-slate-600 leading-relaxed bg-blue-50/50 border border-blue-100 rounded-xl p-2.5">${p.fact}</p>
+        <div class="flex flex-wrap gap-1.5 pt-0.5">${PLANETS.map(pl => `<button type="button" data-pid="${pl.id}" class="planet-chip touch-tap px-2.5 py-1 rounded-xl border text-[11px] font-bold ${pl.id === p.id ? 'bg-[#0E3F82] text-white border-[#0E3F82] shadow-[0_0_10px_rgba(2,132,199,0.4)]' : 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50'}">${pl.name}</button>`).join("")}</div>
       `;
       document.querySelectorAll(".planet-chip").forEach(b => b.addEventListener("click", () => {
-        selectedPlanetId = b.dataset.pid; playTone(560, 0.06, "triangle", 0.04); renderPlanetCard();
+        selectedPlanetId = b.dataset.pid;
+        if (solar3D) solar3D.setSelected(selectedPlanetId);
+        playTone(560, 0.06, "triangle", 0.04); renderPlanetCard();
       }));
     }
 
@@ -989,11 +1104,253 @@
         confetti.push({ x: window.innerWidth / 2 + (Math.random() - 0.5) * 180, y: window.innerHeight * 0.3, vx: (Math.random() - 0.5) * 7, vy: -Math.random() * 5 - 1.5, r: Math.random() * 4 + 3, c: ["#F59E0B", "#10B981", "#38BDF8", "#F43F5E", "#A78BFA"][i % 5], life: 90 });
       }
     }
+    let planetModPromise = null;
+    function loadPlanet3D() {
+      if (!planetModPromise) planetModPromise = import("./tata-surya-3d.mjs?v=20270101f");
+      return planetModPromise;
+    }
+    const saveDataOn = () => !!(navigator.connection && navigator.connection.saveData);
+
+    // Tab 1: Solar 3D
+    let solar3D = null, solar3DMode = false, solar3DLoading = false, solar3DUnavailable = false;
+    const sStage = document.getElementById("solar-stage");
+    const sCanvas3D = document.getElementById("solar-canvas-3d");
+    const btnSolar3D = document.getElementById("btn-solar-3d");
+    const btnSolarReset = document.getElementById("btn-solar-reset");
+    const solarHintText = document.getElementById("solar-hint-text");
+
+    function updateSolarModeUI() {
+      const on3D = solar3DMode && !!solar3D;
+      sCanvas3D.classList.toggle("hidden", !on3D);
+      sCanvas.classList.toggle("hidden", on3D);
+      btnSolarReset.classList.toggle("hidden", !on3D);
+      btnSolar3D.textContent = on3D ? "3D Aktif" : "Mode 3D";
+      btnSolar3D.setAttribute("aria-pressed", on3D ? "true" : "false");
+      btnSolar3D.className = on3D
+        ? "touch-tap h-8 px-2.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-extrabold"
+        : "touch-tap h-8 px-2.5 rounded-lg border border-[#0E3F82]/30 bg-blue-50 hover:bg-blue-100 text-[#0E3F82] text-xs font-extrabold";
+      solarHintText.textContent = on3D
+        ? "Geser untuk putar 3D · Scroll untuk zoom · Klik planet"
+        : "Klik planet mana saja untuk menyorot & membaca faktanya";
+    }
+    function fallbackSolar2D() {
+      solar3DMode = false; solar3DUnavailable = true;
+      if (solar3D) { solar3D.destroy(); solar3D = null; }
+      updateSolarModeUI();
+    }
+    async function enableSolar3D() {
+      if (solar3DUnavailable || solar3DLoading || saveDataOn()) { updateSolarModeUI(); return; }
+      if (solar3D) {
+        solar3DMode = true; solar3D.setActive(activeTab === "solar"); solar3D.setSelected(selectedPlanetId);
+        updateSolarModeUI(); return;
+      }
+      solar3DLoading = true;
+      try {
+        const mod = await loadPlanet3D();
+        solar3D = mod.createSolar3D(sStage, sCanvas3D, PLANETS, {
+          onSelectPlanet(id) { selectedPlanetId = id; playTone(600, 0.06, "triangle", 0.045); renderPlanetCard(); },
+          onFallback: fallbackSolar2D
+        });
+        if (solar3D) { solar3DMode = true; solar3D.setSelected(selectedPlanetId); solar3D.setActive(activeTab === "solar"); }
+        else solar3DUnavailable = true;
+      } catch (_) { solar3DUnavailable = true; }
+      finally { solar3DLoading = false; updateSolarModeUI(); }
+    }
+    btnSolar3D.addEventListener("click", () => {
+      playTab();
+      if (solar3DMode && solar3D) { solar3DMode = false; solar3D.setActive(false); updateSolarModeUI(); }
+      else { solar3DUnavailable = false; enableSolar3D(); }
+    });
+    btnSolarReset.addEventListener("click", () => { playTab(); if (solar3D) solar3D.resetView(); });
+
+    // Tab 2: Earth 3D
+    let earth3D = null, earth3DMode = false, earth3DLoading = false, earth3DUnavailable = false;
+    const eStage = document.getElementById("earth-stage");
+    const eCanvas3D = document.getElementById("earth-canvas-3d");
+    const btnEarth3D = document.getElementById("btn-earth-3d");
+    const btnEarthReset = document.getElementById("btn-earth-reset");
+
+    function updateEarthModeUI() {
+      const on3D = earth3DMode && !!earth3D;
+      eCanvas3D.classList.toggle("hidden", !on3D);
+      eCanvas.classList.toggle("hidden", on3D);
+      btnEarthReset.classList.toggle("hidden", !on3D);
+      btnEarth3D.textContent = on3D ? "3D Aktif" : "Mode 3D";
+      btnEarth3D.setAttribute("aria-pressed", on3D ? "true" : "false");
+      btnEarth3D.className = on3D
+        ? "touch-tap h-7 px-2.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-[11px] font-extrabold"
+        : "touch-tap h-7 px-2.5 rounded-lg border border-[#0E3F82]/30 bg-blue-50 hover:bg-blue-100 text-[#0E3F82] text-[11px] font-extrabold";
+    }
+    function fallbackEarth2D() {
+      earth3DMode = false; earth3DUnavailable = true;
+      if (earth3D) { earth3D.destroy(); earth3D = null; }
+      updateEarthModeUI();
+    }
+    async function enableEarth3D() {
+      if (earth3DUnavailable || earth3DLoading || saveDataOn()) { updateEarthModeUI(); return; }
+      if (earth3D) { earth3DMode = true; earth3D.setActive(activeTab === "earth"); updateEarthModeUI(); return; }
+      earth3DLoading = true;
+      try {
+        const mod = await loadPlanet3D();
+        earth3D = mod.createEarth3D(eStage, eCanvas3D, { onFallback: fallbackEarth2D });
+        if (earth3D) { earth3DMode = true; earth3D.setActive(activeTab === "earth"); }
+        else earth3DUnavailable = true;
+      } catch (_) { earth3DUnavailable = true; }
+      finally { earth3DLoading = false; updateEarthModeUI(); }
+    }
+    btnEarth3D.addEventListener("click", () => {
+      playTab();
+      if (earth3DMode && earth3D) { earth3DMode = false; earth3D.setActive(false); updateEarthModeUI(); }
+      else { earth3DUnavailable = false; enableEarth3D(); }
+    });
+    btnEarthReset.addEventListener("click", () => { playTab(); if (earth3D) earth3D.resetView(); });
+
+    // Tab 3: Moon 3D
+    let moon3D = null, moon3DMode = false, moon3DLoading = false, moon3DUnavailable = false;
+    const mStage = document.getElementById("moon-stage");
+    const mCanvas3D = document.getElementById("moon-canvas-3d");
+    const btnMoon3D = document.getElementById("btn-moon-3d");
+    const btnMoonReset = document.getElementById("btn-moon-reset");
+
+    function updateMoonModeUI() {
+      const on3D = moon3DMode && !!moon3D;
+      mCanvas3D.classList.toggle("hidden", !on3D);
+      mCanvas.classList.toggle("hidden", on3D);
+      btnMoonReset.classList.toggle("hidden", !on3D);
+      btnMoon3D.textContent = on3D ? "3D Aktif" : "Mode 3D";
+      btnMoon3D.setAttribute("aria-pressed", on3D ? "true" : "false");
+      btnMoon3D.className = on3D
+        ? "touch-tap h-7 px-2.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-[11px] font-extrabold"
+        : "touch-tap h-7 px-2.5 rounded-lg border border-[#0E3F82]/30 bg-blue-50 hover:bg-blue-100 text-[#0E3F82] text-[11px] font-extrabold";
+    }
+    function fallbackMoon2D() {
+      moon3DMode = false; moon3DUnavailable = true;
+      if (moon3D) { moon3D.destroy(); moon3D = null; }
+      updateMoonModeUI();
+    }
+    async function enableMoon3D() {
+      if (moon3DUnavailable || moon3DLoading || saveDataOn()) { updateMoonModeUI(); return; }
+      if (moon3D) { moon3DMode = true; moon3D.setActive(activeTab === "moon"); updateMoonModeUI(); return; }
+      moon3DLoading = true;
+      try {
+        const mod = await loadPlanet3D();
+        moon3D = mod.createMoon3D(mStage, mCanvas3D, { onFallback: fallbackMoon2D });
+        if (moon3D) { moon3DMode = true; moon3D.setActive(activeTab === "moon"); }
+        else moon3DUnavailable = true;
+      } catch (_) { moon3DUnavailable = true; }
+      finally { moon3DLoading = false; updateMoonModeUI(); }
+    }
+    btnMoon3D.addEventListener("click", () => {
+      playTab();
+      if (moon3DMode && moon3D) { moon3DMode = false; moon3D.setActive(false); updateMoonModeUI(); }
+      else { moon3DUnavailable = false; enableMoon3D(); }
+    });
+    btnMoonReset.addEventListener("click", () => { playTab(); if (moon3D) moon3D.resetView(); });
+
+    function updateEarthUI() {
+      if (earthPlaying) {
+        earthHour = (earthHour + 0.045) % 24;
+        document.getElementById("hour-slider").value = String(Math.round(earthHour * 2) / 2);
+      }
+      if (seasonPlaying) {
+        earthMonth = ((earthMonth - 1 + 0.012) % 12) + 1;
+        document.getElementById("month-slider").value = String(Math.round(earthMonth));
+      }
+      const monthIdx = Math.max(1, Math.min(12, Math.round(earthMonth)));
+      const isDay = earthHour >= 6 && earthHour <= 18;
+      const half = (earthHour % 1) >= 0.25 && (earthHour % 1) < 0.75 ? "30" : "00";
+      const hrStr = `${String(Math.floor(earthHour) % 24).padStart(2, "0")}.${half} WIB`;
+      document.getElementById("earth-status").textContent = `Indonesia: ${isDay ? "Siang" : "Malam"} (${hrStr})`;
+      document.getElementById("hour-val").textContent = hrStr;
+      document.getElementById("month-val").textContent = MONTHS[monthIdx];
+      document.getElementById("season-status").textContent = `Bulan: ${MONTHS[monthIdx]}`;
+      const northSeason = [12, 1, 2].includes(monthIdx) ? "Dingin" : [3, 4, 5].includes(monthIdx) ? "Semi" : [6, 7, 8].includes(monthIdx) ? "Panas" : "Gugur";
+      const southSeason = northSeason === "Panas" ? "Dingin" : northSeason === "Dingin" ? "Panas" : northSeason === "Semi" ? "Gugur" : "Semi";
+      const wib = Math.floor(earthHour) % 24;
+      const wita = (wib + 1) % 24;
+      const wit = (wib + 2) % 24;
+      const fmt = (h) => `${String(h).padStart(2, "0")}.${half}`;
+      document.getElementById("earth-readout").innerHTML = `
+        <div class="rounded-xl bg-blue-50 border border-blue-200 p-2.5"><strong>Waktu Indonesia:</strong> ${hrStr} (${isDay ? "Menghadap Matahari" : "Membelakangi Matahari"})</div>
+        <div class="rounded-xl bg-sky-50 border border-sky-200 p-2.5 font-mono text-[11px]"><strong>Zona Waktu:</strong> WIB ${fmt(wib)} · WITA ${fmt(wita)} · WIT ${fmt(wit)}</div>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5"><strong>Musim Utara:</strong> ${northSeason} · <strong>Selatan:</strong> ${southSeason}</div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5"><strong>Indonesia (Khatulistiwa):</strong> hanya 2 musim utama (hujan &amp; kemarau) karena sinar Matahari merata sepanjang tahun.</div>
+      `;
+    }
+
+    function updateMoonUI() {
+      if (moonPlaying) {
+        moonAngle = (moonAngle + 0.45) % 360;
+        document.getElementById("moon-slider").value = String(Math.round(moonAngle));
+      }
+      const solarEc = moonAngle <= 10 || moonAngle >= 350;
+      const lunarEc = Math.abs(moonAngle - 180) <= 10;
+      mvctx.clearRect(0, 0, 160, 160);
+      const mvg = mvctx.createRadialGradient(64, 62, 10, 80, 80, 58);
+      if (lunarEc) { mvg.addColorStop(0, "#EF4444"); mvg.addColorStop(0.65, "#991B1B"); mvg.addColorStop(1, "#450A0A"); }
+      else { mvg.addColorStop(0, "#F8FAFC"); mvg.addColorStop(0.68, "#CBD5E1"); mvg.addColorStop(1, "#64748B"); }
+      mvctx.fillStyle = mvg;
+      mvctx.beginPath(); mvctx.arc(80, 80, 56, 0, Math.PI * 2); mvctx.fill();
+      mvctx.save(); mvctx.beginPath(); mvctx.arc(80, 80, 56, 0, Math.PI * 2); mvctx.clip();
+      MOON_CRATERS.forEach(([cxp, cyp, rxp, ryp]) => {
+        const kx = 80 + cxp * 56, ky = 80 + cyp * 56, kr = Math.max(rxp, ryp) * 58;
+        const kg = mvctx.createRadialGradient(kx - kr * 0.18, ky - kr * 0.18, kr * 0.08, kx, ky, kr);
+        if (lunarEc) {
+          kg.addColorStop(0, "rgba(69,10,10,0.45)");
+          kg.addColorStop(0.7, "rgba(127,29,29,0.22)");
+          kg.addColorStop(1, "rgba(127,29,29,0)");
+        } else {
+          kg.addColorStop(0, "rgba(71,85,105,0.34)");
+          kg.addColorStop(0.7, "rgba(100,116,139,0.16)");
+          kg.addColorStop(1, "rgba(100,116,139,0)");
+        }
+        mvctx.fillStyle = kg;
+        mvctx.beginPath(); mvctx.arc(kx, ky, kr, 0, Math.PI * 2); mvctx.fill();
+      });
+      const illum = (1 - Math.cos((moonAngle * Math.PI) / 180)) / 2;
+      if (illum < 0.98) {
+        mvctx.fillStyle = "rgba(4, 11, 31, 0.92)";
+        mvctx.beginPath();
+        mvctx.arc(80, 80, 56, Math.PI * 0.5, Math.PI * 1.5, moonAngle > 180);
+        mvctx.ellipse(80, 80, Math.abs(56 * Math.cos((moonAngle * Math.PI) / 180)), 56, 0, Math.PI * 1.5, Math.PI * 0.5, illum > 0.5);
+        mvctx.fill();
+      }
+      mvctx.restore();
+
+      const roundedAng = Math.round(moonAngle) % 360;
+      const phase = solarEc ? "Bulan Baru (Gerhana Matahari)" : lunarEc ? "Purnama (Gerhana Bulan)" :
+        roundedAng < 80 ? "Bulan Sabit Awal" : roundedAng <= 100 ? "Kuartal Awal (Separuh)" :
+        roundedAng < 170 ? "Cembung Awal" : roundedAng < 260 ? "Cembung Akhir" :
+        roundedAng <= 280 ? "Kuartal Akhir (Separuh)" : "Bulan Sabit Akhir";
+      document.getElementById("moon-phase-name").textContent = phase;
+      document.getElementById("moon-angle-val").textContent = `${roundedAng}°`;
+      const eb = document.getElementById("eclipse-badge");
+      eb.classList.toggle("hidden", !(solarEc || lunarEc));
+      eb.classList.toggle("inline-flex", solarEc || lunarEc);
+      eb.textContent = solarEc ? "Gerhana Matahari!" : lunarEc ? "Gerhana Bulan!" : "";
+      document.getElementById("moon-explain").textContent = solarEc
+        ? "Bulan berada tepat di antara Matahari dan Bumi sehingga menghalangi sinar Matahari ke sebagian Bumi."
+        : lunarEc
+        ? "Bumi berada di antara Matahari dan Bulan sehingga bayangan Bumi menutupi Bulan dan tampak kemerahan."
+        : `Sekitar ${Math.round(illum * 100)}% permukaan Bulan yang menghadap Bumi tampak terkena sinar Matahari.`;
+    }
+
     function loop() {
       animTick += 0.016;
-      if (activeTab === "solar") drawSolar();
-      else if (activeTab === "earth") drawEarth();
-      else drawMoon();
+      if (activeTab === "solar") {
+        if (solar3DMode && solar3D) {
+          if (solarPlaying) solarTime += 0.012 * solarSpeed;
+          solar3D.render(solarTime, animTick);
+        } else {
+          drawSolar();
+        }
+      } else if (activeTab === "earth") {
+        if (earth3DMode && earth3D) { updateEarthUI(); earth3D.render(earthHour, earthMonth, animTick); }
+        else drawEarth();
+      } else {
+        if (moon3DMode && moon3D) { updateMoonUI(); moon3D.render(moonAngle, animTick); }
+        else drawMoon();
+      }
       if (missionMode) checkMission();
       const w = window.innerWidth, h = window.innerHeight;
       if (cCanvas.width !== w || cCanvas.height !== h) { cCanvas.width = w; cCanvas.height = h; }
@@ -1012,6 +1369,11 @@
           ? "touch-tap h-8 px-2 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap"
           : "touch-tap h-8 px-2 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold whitespace-nowrap";
       });
+      if (solar3D) solar3D.setActive(solar3DMode && tab === "solar");
+      if (earth3D) earth3D.setActive(earth3DMode && tab === "earth");
+      if (moon3D) moon3D.setActive(moon3DMode && tab === "moon");
+      if (tab === "earth" && !earth3D && !earth3DUnavailable) enableEarth3D();
+      if (tab === "moon" && !moon3D && !moon3DUnavailable) enableMoon3D();
       playTab();
     }
 
@@ -1137,7 +1499,8 @@
       });
     });
 
-    renderPlanetCard(); renderMissionUI(); requestAnimationFrame(loop);
+    renderPlanetCard(); renderMissionUI(); updateSolarModeUI(); requestAnimationFrame(loop);
+    enableSolar3D();
     (function hideSplash() {
       const splash = document.getElementById("wan-boot-splash"); if (!splash) return;
       const done = () => { splash.classList.add("is-hidden"); setTimeout(() => splash.remove(), 360); };
