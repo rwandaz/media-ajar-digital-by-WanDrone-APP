@@ -65,6 +65,11 @@
     .dancer-shadow { transition: rx 0.3s ease, ry 0.3s ease, opacity 0.3s ease; }
     .dancer-prop { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
     .dancer-selected { filter: drop-shadow(0 0 8px #0284C7); }
+    .step-glow {
+      box-shadow: 0 0 0 3px #38BDF8, 0 0 18px rgba(2, 132, 199, 0.35) !important;
+      border-color: #0284C7 !important;
+      transition: box-shadow 0.28s ease, border-color 0.28s ease;
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .wan-toast {
@@ -174,7 +179,33 @@
   <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-4">
 
     <!-- PANEL 1: PANGGUNG -->
-    <section id="panel-panggung" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    <section id="panel-panggung" class="space-y-3">
+      <!-- Interactive 4-Step Guided Workflow Bar -->
+      <div id="guideBar" class="bg-white rounded-2xl border border-blue-200 shadow-sm p-3 flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0 max-w-full">
+            <button type="button" data-guide-step="1" class="guide-step-btn touch-tap h-8 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">1. Pilih Penari &amp; Barisan</button>
+            <span class="text-slate-300 text-xs shrink-0">→</span>
+            <button type="button" data-guide-step="2" class="guide-step-btn touch-tap h-8 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">2. Pose, Arah &amp; Benda</button>
+            <span class="text-slate-300 text-xs shrink-0">→</span>
+            <button type="button" data-guide-step="3" class="guide-step-btn touch-tap h-8 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">3. Posisi Pindah</button>
+            <span class="text-slate-300 text-xs shrink-0">→</span>
+            <button type="button" data-guide-step="4" class="guide-step-btn touch-tap h-8 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">4. Putar Tari</button>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnGuideNext" type="button" class="touch-tap h-8 px-3 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold transition-colors">Lanjut →</button>
+            <button id="btnGuideHide" type="button" class="touch-tap h-8 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 text-xs font-semibold transition-colors" title="Sembunyikan alur">Tutup</button>
+          </div>
+        </div>
+        <div id="guideHintText" class="text-xs text-slate-700 bg-blue-50/75 border border-blue-100 rounded-xl px-3 py-1.5">
+          Mulai dari <strong>Langkah 1</strong>: atur jumlah penari (2–6) lalu pilih bentuk barisan untuk <strong>Posisi Awal</strong>!
+        </div>
+      </div>
+      <div class="flex justify-end hidden" id="guideReopenWrap">
+        <button id="btnGuideShow" type="button" class="touch-tap h-8 px-3 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[#0E3F82] text-xs font-bold">Tampilkan Alur 1–2–3–4</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
       <!-- Left: Panggung Interaktif -->
       <div class="lg:col-span-8 space-y-3">
@@ -246,7 +277,7 @@
       <!-- Right: Panel Kontrol Jelas & Ber-ikon Nyata -->
       <div class="lg:col-span-4 space-y-3">
         <!-- 1. Jumlah Penari -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 flex items-center justify-between gap-3">
+        <div id="cardStep1a" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 flex items-center justify-between gap-3">
           <div>
             <h3 class="font-display font-bold text-sm text-slate-800">1. Jumlah Penari</h3>
             <p class="text-[11px] text-slate-500">Pilih 2 sampai 6 penari</p>
@@ -259,14 +290,14 @@
         </div>
 
         <!-- 2. Bentuk Barisan (Pola Lantai) -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5">
+        <div id="cardStep1b" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5">
           <h3 class="font-display font-bold text-sm text-slate-800">2. Bentuk Barisan (Pola Lantai)</h3>
           <p class="text-[11px] text-slate-500 mb-2">Mengatur <strong>Ruang</strong> — garis yang dibentuk penari</p>
           <div id="patternBtns" class="grid grid-cols-2 gap-1.5"></div>
         </div>
 
         <!-- 3. Pose, Arah & Benda Tari -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-3">
+        <div id="cardStep2" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="font-display font-bold text-sm text-slate-800">3. Atur Penari</h3>
@@ -292,7 +323,7 @@
         </div>
 
         <!-- 4. Waktu & Tenaga -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 grid grid-cols-2 gap-3">
+        <div id="cardStep4" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 grid grid-cols-2 gap-3">
           <div>
             <div class="text-[11px] font-bold text-slate-700 mb-1.5">Kecepatan (Waktu)</div>
             <div id="speedBtns" class="flex flex-col gap-1"></div>
@@ -302,6 +333,7 @@
             <div id="energyBtns" class="flex flex-col gap-1"></div>
           </div>
         </div>
+      </div>
       </div>
     </section>
 
@@ -985,9 +1017,86 @@
       clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
+    // =========================================================================
+    // INTERACTIVE 4-STEP GUIDED WORKFLOW
+    // =========================================================================
+    const GUIDE_HINTS = {
+      1: '<strong>Langkah 1:</strong> Atur <strong>Jumlah Penari</strong> (2–6) dan pilih <strong>Bentuk Barisan</strong> untuk <em>Posisi Awal</em> (mis. Garis Lurus atau Lingkaran).',
+      2: '<strong>Langkah 2:</strong> Pilih <strong>Pose</strong> (Jongkok / Berdiri / Melompat), <strong>Arah Hadap</strong>, dan <strong>Benda Tari</strong>. Klik <em>Samakan Semua</em> agar kompak!',
+      3: '<strong>Langkah 3:</strong> Sekarang kamu ada di <strong>Posisi Pindah</strong>! Pilih bentuk barisan kedua — garis oranye putus-putus menunjukkan arah perpindahan penari.',
+      4: '<strong>Langkah 4:</strong> Atur <strong>Kecepatan &amp; Gaya</strong>, lalu tekan tombol hijau <strong>Putar Tari</strong> untuk melihat tarianmu bergerak mulus!'
+    };
+    let guideStep = 1;
+
+    function setGuideStep(step, doSwitchSeq = true) {
+      guideStep = step;
+      document.querySelectorAll('.guide-step-btn').forEach(b => {
+        const s = Number(b.dataset.guideStep);
+        const active = s === step;
+        const done = s < step;
+        b.className = active
+          ? 'guide-step-btn touch-tap h-8 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors bg-[#0E3F82] text-white shadow-sm'
+          : done
+          ? 'guide-step-btn touch-tap h-8 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
+          : 'guide-step-btn touch-tap h-8 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors bg-slate-100 text-slate-600 hover:bg-slate-200';
+      });
+      document.getElementById('guideHintText').innerHTML = GUIDE_HINTS[step];
+      document.getElementById('btnGuideNext').textContent = step === 4 ? 'Putar Tari ▶' : 'Lanjut →';
+
+      // Clear all glows
+      ['cardStep1a', 'cardStep1b', 'cardStep2', 'cardStep4', 'btnPlay'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('step-glow');
+      });
+      document.querySelectorAll('.seq-btn').forEach(b => b.classList.remove('step-glow'));
+
+      if (step === 1) {
+        if (doSwitchSeq) state.activeSeq = 0;
+        document.getElementById('cardStep1a')?.classList.add('step-glow');
+        document.getElementById('cardStep1b')?.classList.add('step-glow');
+      } else if (step === 2) {
+        document.getElementById('cardStep2')?.classList.add('step-glow');
+      } else if (step === 3) {
+        if (doSwitchSeq) state.activeSeq = 1;
+        document.getElementById('cardStep1b')?.classList.add('step-glow');
+        document.querySelector('.seq-btn[data-seq="1"]')?.classList.add('step-glow');
+      } else if (step === 4) {
+        document.getElementById('cardStep4')?.classList.add('step-glow');
+        document.getElementById('btnPlay')?.classList.add('step-glow');
+      }
+      renderAll();
+    }
+
+    document.querySelectorAll('.guide-step-btn').forEach(b => b.addEventListener('click', () => {
+      sfxClick();
+      setGuideStep(Number(b.dataset.guideStep));
+    }));
+    document.getElementById('btnGuideNext').addEventListener('click', () => {
+      if (guideStep < 4) {
+        sfxClick();
+        setGuideStep(guideStep + 1);
+      } else {
+        if (!state.isPlaying) startDance();
+        showToast('Mantap! Amati penari berpindah mulus mengikuti hitungan 1–8!');
+      }
+    });
+    document.getElementById('btnGuideHide').addEventListener('click', () => {
+      sfxClick();
+      document.getElementById('guideBar').classList.add('hidden');
+      document.getElementById('guideReopenWrap').classList.remove('hidden');
+      ['cardStep1a', 'cardStep1b', 'cardStep2', 'cardStep4', 'btnPlay'].forEach(id => document.getElementById(id)?.classList.remove('step-glow'));
+      document.querySelectorAll('.seq-btn').forEach(b => b.classList.remove('step-glow'));
+    });
+    document.getElementById('btnGuideShow').addEventListener('click', () => {
+      sfxClick();
+      document.getElementById('guideBar').classList.remove('hidden');
+      document.getElementById('guideReopenWrap').classList.add('hidden');
+      setGuideStep(guideStep, false);
+    });
+
     // Init
     state.seqs = [buildSeq(4, 'garis'), buildSeq(4, 'v')];
-    renderAll();
+    setGuideStep(1, false);
     window.addEventListener('load', () => setTimeout(() => document.getElementById('wan-boot-splash').classList.add('is-hidden'), 240));
   </script>
 </body>
