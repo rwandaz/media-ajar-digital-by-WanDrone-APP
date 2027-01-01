@@ -1,5 +1,5 @@
 // Bank 50 Soal Unik — Kenali Mesin & Robot Pintar (Koding & KA SD Fase C, Kelas 5–6)
-window.WAN_QUIZ_BANK = [
+window.QUIZ_BANK_AI = [
   { id: 1, topic: "Cara Robot Belajar", level: "Dasar", q: "Bagaimana robot pintar bisa mengenali sebuah buah seperti apel atau pisang?", options: ["Dari contoh-contoh yang diberikan kepadanya", "Dari tebakan acak", "Dari warna meja", "Tanpa melihat apa pun"], answer: 0, explain: "Robot pintar belajar mengenali benda dengan membandingkan ciri dari contoh yang kita berikan." },
   { id: 2, topic: "Cara Robot Belajar", level: "Dasar", q: "Jika kita hanya memberi contoh Apel Merah ke robot, apa yang mungkin terjadi saat diberi Apel Hijau?", options: ["Robot bisa bingung atau salah menebak", "Robot selalu benar 100%", "Robot langsung mati", "Apel hijau berubah merah"], answer: 0, explain: "Karena belum pernah melihat contoh apel hijau, robot bisa tertipu oleh warnanya." },
   { id: 3, topic: "Cara Robot Belajar", level: "Dasar", q: "Agar robot bisa menebak lebih tepat, contoh yang kita berikan sebaiknya...", options: ["Lengkap dan beragam", "Hanya satu warna saja", "Asal-asalan", "Kosong saja"], answer: 0, explain: "Contoh yang lengkap dan beragam membantu robot memahami ciri benda dengan benar." },

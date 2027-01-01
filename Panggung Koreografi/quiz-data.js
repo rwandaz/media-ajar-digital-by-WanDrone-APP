@@ -1,5 +1,5 @@
 // Bank 50 Soal Unik — Belajar Pola Tari (Seni Tari SD Fase A–C)
-window.WAN_QUIZ_BANK = [
+window.QUIZ_BANK_TARI = [
   { id: 1, topic: "Bentuk Barisan", level: "Dasar", q: "Barisan penari yang berjajar ke samping disebut barisan...", options: ["Garis Lurus", "Lingkaran", "Zig-Zag", "Acak"], answer: 0, explain: "Garis lurus ke samping membuat semua penari terlihat sejajar dari arah penonton." },
   { id: 2, topic: "Bentuk Barisan", level: "Dasar", q: "Bentuk barisan yang melengkung seperti roda atau bola disebut...", options: ["Diagonal", "Lingkaran", "Huruf V", "Berbaris"], answer: 1, explain: "Lingkaran membentuk garis bulat yang terlihat akrab dan menyatukan penari." },
   { id: 3, topic: "Bentuk Barisan", level: "Dasar", q: "Tari Kecak dari Bali terkenal dengan barisan penari berbentuk...", options: ["Garis miring", "Lingkaran besar", "Huruf Z", "Satu baris ke belakang"], answer: 1, explain: "Penari Tari Kecak duduk melingkar besar sambil berseru kompak." },

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kenali Mesin &amp; Robot Pintar — Media Ajar Digital by WanDrone APP</title>
-  <meta name="description" content="Media ajar interaktif SD untuk mengenal cara robot belajar dari contoh benda, membedakan mesin biasa dan mesin pintar, serta memilih sikap bijak saat memakai teknologi." />
+  <meta name="description" content="Media ajar interaktif SD untuk memahami secara menyeluruh cara robot belajar dari contoh benda, perbedaan mesin biasa dan mesin pintar, serta sikap bijak memakai teknologi lengkap dengan misi bertahap dan kuis." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,16 +35,13 @@
     };
   </script>
   <style>
-    :root {
-      --wan-accent-bar: linear-gradient(90deg, #0F4593 0%, #1D4ED8 55%, #F59E0B 100%);
-    }
     html, body {
       overflow-x: clip;
       background-color: #F8FAFC;
       background-image: radial-gradient(#CBD5E1 0.85px, transparent 0.85px);
       background-size: 18px 18px;
     }
-    .wan-top-bar { height: 4px; background: var(--wan-accent-bar); }
+    section[id^="panel-"].hidden { display: none !important; }
     .wan-boot-splash {
       position: fixed; inset: 0; z-index: 9999;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
@@ -52,20 +49,21 @@
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
     .wan-boot-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .wan-splash-track { width: 168px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; }
-    .wan-splash-fill { width: 42%; height: 100%; background: #F59E0B; border-radius: 999px; animation: wanSlide 1.05s ease-in-out infinite; }
+    .wan-boot-logo { width: 72px; height: 72px; border-radius: 20px; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px -8px rgba(0,0,0,0.35); }
+    .wan-boot-bar { width: 168px; height: 4px; background: rgba(255,255,255,0.22); border-radius: 999px; overflow: hidden; }
+    .wan-boot-bar-fill { width: 42%; height: 100%; background: #F59E0B; border-radius: 999px; animation: wanSlide 1.05s ease-in-out infinite; }
     @keyframes wanSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(350%); } }
     @keyframes popIn { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-    .pop-in { animation: popIn 0.25s ease-out; }
+    .pop-in { animation: popIn 0.22s ease-out; }
     @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
     .robot-bob { animation: bob 2.4s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .wan-splash-fill, .robot-bob, .pop-in { animation: none; }
+      .wan-boot-bar-fill, .robot-bob, .pop-in { animation: none; }
       * { transition-duration: 0.01ms !important; }
     }
+    .touch-tap { touch-action: manipulation; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .ctrl-btn { touch-action: manipulation; }
     .wan-toast {
       position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(16px);
       max-width: calc(100vw - 24px); white-space: normal; text-align: center;
@@ -76,222 +74,236 @@
     .wan-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
-<body class="font-sans text-slate-800 min-h-screen flex flex-col">
+<body class="min-h-dvh flex flex-col overflow-x-clip font-sans text-slate-800 antialiased">
 
   <!-- Boot Splash -->
-  <div id="bootSplash" class="wan-boot-splash" aria-hidden="true">
-    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 shadow-lg flex items-center justify-center ring-4 ring-white/20">
-      <svg viewBox="0 0 24 24" class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="4" y="7" width="16" height="12" rx="3.5" fill="currentColor" fill-opacity="0.22"/>
-        <path d="M12 7V4"/>
-        <circle cx="12" cy="3.2" r="1.5" fill="#F59E0B" stroke="none"/>
-        <circle cx="9.2" cy="13" r="1.3" fill="currentColor" stroke="none"/>
-        <circle cx="14.8" cy="13" r="1.3" fill="currentColor" stroke="none"/>
-        <path d="M9.5 16h5" stroke="#F59E0B"/>
-      </svg>
-    </div>
-    <div class="text-center">
+  <div id="wan-boot-splash" class="wan-boot-splash" role="status" aria-live="polite">
+    <div class="wan-boot-logo"><img src="../favicon.svg" alt="WanDrone APP" style="width:48px;height:48px;object-fit:contain;" /></div>
+    <div style="text-align:center;">
       <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px;color:#fff;">Kenali Mesin &amp; Robot Pintar</div>
-      <div style="font-size:12px;font-weight:600;color:#FCD34D;margin-top:2px;">by WanDrone APP</div>
+      <div style="font-size:12px;font-weight:700;color:#FBBF24;margin-top:2px;letter-spacing:0.04em;">by WanDrone APP</div>
     </div>
-    <div class="wan-splash-track"><div class="wan-splash-fill"></div></div>
+    <div class="wan-boot-bar"><div class="wan-boot-bar-fill"></div></div>
   </div>
 
-  <!-- Header -->
-  <div class="wan-top-bar"></div>
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/90 shadow-sm">
-    <div class="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <a href="../" class="ctrl-btn inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs sm:text-sm font-semibold transition shrink-0" title="Kembali ke Portal">
-          <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-          <span class="hidden min-[420px]:inline">Portal</span>
+  <!-- Garis Aksen Gradasi 4px -->
+  <div class="h-1 w-full bg-gradient-to-r from-[#0F4593] via-[#1D4ED8] to-[#F59E0B] shrink-0 sticky top-0 z-50"></div>
+
+  <!-- Header Standar WanDrone -->
+  <header class="sticky top-1 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm shrink-0">
+    <div class="max-w-[1440px] mx-auto w-full px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 w-full sm:w-auto sm:flex-1">
+        <a href="../" class="touch-tap inline-flex items-center justify-center gap-1 h-9 px-2.5 sm:px-3.5 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shrink-0 shadow-sm transition-colors active:scale-95" aria-label="Kembali ke Portal Media Ajar Digital">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Portal</span>
         </a>
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 shadow-[0_6px_14px_-5px_rgba(13,148,136,0.5)] flex items-center justify-center text-white shrink-0">
-          <svg viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 shadow-[0_6px_14px_-5px_rgba(13,148,136,0.5)] text-white hidden sm:flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="7" width="16" height="12" rx="3.5" fill="currentColor" fill-opacity="0.22"/>
-            <path d="M12 7V4"/>
-            <circle cx="12" cy="3.2" r="1.5" fill="#F59E0B" stroke="none"/>
+            <path d="M12 7V4"/><circle cx="12" cy="3.2" r="1.5" fill="#F59E0B" stroke="none"/>
             <circle cx="9.2" cy="13" r="1.3" fill="currentColor" stroke="none"/>
             <circle cx="14.8" cy="13" r="1.3" fill="currentColor" stroke="none"/>
             <path d="M9.5 16h5" stroke="#F59E0B"/>
           </svg>
         </div>
-        <div class="min-w-0">
-          <h1 class="font-display font-extrabold text-sm sm:text-base text-wan-ink leading-tight truncate">Kenali Mesin &amp; Robot Pintar</h1>
-          <p class="text-[11px] sm:text-xs text-slate-500 truncate">Koding &amp; KA · Fase C (Kelas 5–6 SD)</p>
+        <div class="min-w-0 flex-1">
+          <h1 class="font-display font-extrabold text-sm sm:text-[15px] text-wan-ink leading-tight truncate">Kenali Mesin &amp; Robot Pintar</h1>
+          <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-slate-500 whitespace-nowrap truncate">
+            <span class="text-[#0E3F82] font-bold">Koding &amp; KA · Fase C</span><span>·</span><span>by WanDrone APP</span>
+          </div>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-        <button id="btnSound" type="button" class="ctrl-btn h-9 px-2.5 sm:px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 transition" title="Nyalakan/Matikan Suara">
-          <svg id="soundIconOn" viewBox="0 0 24 24" class="w-4 h-4 text-[#0E3F82]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.18"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-          <svg id="soundIconOff" viewBox="0 0 24 24" class="w-4 h-4 text-slate-400 hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.12"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-          <span class="hidden sm:inline">Suara</span>
-        </button>
-        <button id="btnMateri" type="button" class="ctrl-btn h-9 px-2.5 sm:px-3 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-xs font-semibold text-[#0E3F82] inline-flex items-center gap-1.5 transition">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" fill="currentColor" fill-opacity="0.15"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" fill="currentColor" fill-opacity="0.15"/></svg>
-          <span>Materi</span>
-        </button>
-        <button id="btnQuiz" type="button" class="ctrl-btn h-9 px-2.5 sm:px-3 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-amber-800 inline-flex items-center gap-1.5 transition">
-          <svg viewBox="0 0 24 24" class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.16"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.6-2.4 2.1-2.4 3.7"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></svg>
-          <span>Kuis</span>
-        </button>
-        <button id="btnHelp" type="button" class="ctrl-btn h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 inline-flex items-center justify-center transition" title="Cara Main" aria-label="Cara Main">
-          <span class="font-display font-extrabold text-sm">?</span>
-        </button>
-      </div>
-    </div>
+      <div class="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0 sm:shrink-0 border-t border-slate-100 pt-2 sm:border-t-0 sm:pt-0">
+        <div class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5 min-w-0 max-w-full overflow-x-auto no-scrollbar" role="tablist">
+          <button id="tab-ajari" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg bg-[#0E3F82] text-white text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Ajari Robot</button>
+          <button id="tab-mesin" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Mesin</button>
+          <button id="tab-bijak" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-600 hover:text-[#0E3F82] text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Pilihan Bijak</button>
+          <button id="tab-missions" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-amber-800 hover:bg-amber-50 text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Misi <span id="mission-progress-pill" class="font-mono text-[10px] opacity-85 ml-0.5">0/6</span></button>
+          <button id="tab-quiz" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-emerald-700 hover:bg-emerald-50 text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors">Kuis</button>
+        </div>
 
-    <!-- Navigation Tabs -->
-    <div class="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 border-t border-slate-100">
-      <div role="tablist" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1.5 min-w-0 max-w-full">
-        <button role="tab" data-tab="ajari" aria-selected="true" class="tab-btn ctrl-btn shrink-0 h-9 px-3.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0E3F82] text-white transition">1. Ajari Robot</button>
-        <button role="tab" data-tab="mesin" aria-selected="false" class="tab-btn ctrl-btn shrink-0 h-9 px-3.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">2. Mesin Biasa vs Pintar</button>
-        <button role="tab" data-tab="bijak" aria-selected="false" class="tab-btn ctrl-btn shrink-0 h-9 px-3.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">3. Pilihan Bijak</button>
+        <div class="ml-auto sm:ml-0 flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <button id="btn-sound" type="button" title="Suara aktif" aria-label="Matikan atau nyalakan suara" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center transition-colors active:scale-95">
+            <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+          </button>
+          <button id="btn-reset" type="button" title="Reset simulasi" aria-label="Reset simulasi" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center transition-colors active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button id="btn-help" type="button" title="Petunjuk" aria-label="Petunjuk" class="touch-tap h-9 w-9 rounded-full border border-amber-300 bg-amber-100 hover:bg-amber-200 text-amber-900 inline-flex items-center justify-center transition-colors active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          </button>
+          <button id="btn-fullscreen" type="button" title="Layar Penuh" aria-label="Masuk atau keluar layar penuh" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center shrink-0 transition-colors active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-5">
+  <!-- Banner Misi Standar WanDrone -->
+  <div id="mission-bar" class="hidden bg-amber-50/95 border-b border-amber-300 shrink-0">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-col gap-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-start sm:items-center gap-2 min-w-0">
+          <span id="mission-level-badge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-300 shrink-0">Dasar</span>
+          <div class="min-w-0">
+            <div id="mission-title" class="font-display font-extrabold text-sm text-slate-900">Misi 1</div>
+            <div id="mission-desc" class="text-xs text-slate-700 leading-snug"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+          <span id="mission-done-tag" class="hidden items-center px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold">Selesai</span>
+          <button id="btn-mission-prev" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-xs font-bold text-amber-900">←</button>
+          <span id="mission-num" class="font-mono text-xs font-extrabold text-amber-900 px-1">1/6</span>
+          <button id="btn-mission-next" type="button" class="touch-tap h-8 px-2.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-xs font-bold text-amber-900">→</button>
+          <button id="btn-mission-hint" type="button" class="touch-tap h-8 px-3 rounded-lg border border-amber-400 bg-amber-200/80 hover:bg-amber-200 text-xs font-bold text-amber-950">Petunjuk</button>
+          <button id="btn-mission-check" type="button" class="touch-tap h-8 px-3 rounded-lg bg-[#059669] hover:bg-emerald-700 text-white text-xs font-bold">Cek Misi</button>
+        </div>
+      </div>
+      <div id="mission-hint-box" class="hidden rounded-xl bg-white border border-amber-300 px-3 py-2 text-xs text-amber-950 leading-relaxed"></div>
+    </div>
+  </div>
 
-    <!-- TAB 1: AJARI ROBOT -->
-    <section id="panel-ajari" class="space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="font-display font-extrabold text-base sm:text-lg text-[#0E3F82]">Ajari Robot Mengenali Benda</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Masukkan contoh buah ke keranjang robot. Setelah itu, uji apakah robot bisa menebak <strong>Buah Misteri</strong> dengan benar!</p>
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+
+    <!-- PANEL 1: AJARI ROBOT -->
+    <section id="panel-ajari" class="space-y-3.5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-extrabold text-[#0E3F82] bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg">Pilih Contoh:</span>
+          <div class="inline-flex bg-slate-100 border border-slate-200 p-0.5 rounded-xl">
+            <button type="button" data-theme="buah" class="theme-btn touch-tap h-8 px-3 rounded-lg bg-[#0E3F82] text-white text-xs font-bold transition">Buah (Apel / Pisang)</button>
+            <button type="button" data-theme="sampah" class="theme-btn touch-tap h-8 px-3 rounded-lg text-slate-600 text-xs font-bold transition">Sampah (Organik / Plastik)</button>
+          </div>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button id="btnPresetKurang" type="button" class="ctrl-btn h-9 px-3 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition">Coba Contoh Kurang Lengkap</button>
-          <button id="btnPresetLengkap" type="button" class="ctrl-btn h-9 px-3 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition">Coba Contoh Lengkap</button>
+          <button id="btnPresetKurang" type="button" class="touch-tap h-9 px-3 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold">Coba Contoh Kurang Lengkap</button>
+          <button id="btnPresetLengkap" type="button" class="touch-tap h-9 px-3 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold">Coba Contoh Lengkap</button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <!-- Left: Baskets -->
-        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Basket Apel -->
-          <div class="bg-white rounded-2xl border-2 border-teal-200 shadow-sm p-4">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-display font-extrabold text-sm text-teal-800">Keranjang Apel</h3>
-              <span id="countApel" class="font-mono text-xs font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">0 contoh</span>
+        <!-- Left: 2 Keranjang Contoh -->
+        <div class="lg:col-span-7 space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="bg-white rounded-2xl border-2 border-teal-200 shadow-sm p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 id="titleBasketA" class="font-display font-extrabold text-sm text-teal-800">Keranjang Apel</h3>
+                <span id="countA" class="font-mono text-xs font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">0 contoh</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mb-2.5">Tekan untuk memberi contoh ke robot:</p>
+              <div id="addBtnsA" class="flex flex-wrap gap-1.5 mb-3"></div>
+              <div id="basketA" class="min-h-[82px] rounded-xl bg-slate-50 border border-dashed border-teal-200 p-2 flex flex-wrap gap-1.5 items-center"></div>
             </div>
-            <p class="text-[11px] text-slate-500 mb-3">Ketuk tombol di bawah untuk memberi contoh apel ke robot:</p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <button type="button" data-add-basket="apel" data-item="apel_merah" class="ctrl-btn h-9 px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-bold text-rose-800">+ Apel Merah</button>
-              <button type="button" data-add-basket="apel" data-item="apel_hijau" class="ctrl-btn h-9 px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold text-emerald-800">+ Apel Hijau</button>
+
+            <div class="bg-white rounded-2xl border-2 border-amber-200 shadow-sm p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 id="titleBasketB" class="font-display font-extrabold text-sm text-amber-800">Keranjang Pisang</h3>
+                <span id="countB" class="font-mono text-xs font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">0 contoh</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mb-2.5">Tekan untuk memberi contoh ke robot:</p>
+              <div id="addBtnsB" class="flex flex-wrap gap-1.5 mb-3"></div>
+              <div id="basketB" class="min-h-[82px] rounded-xl bg-slate-50 border border-dashed border-amber-200 p-2 flex flex-wrap gap-1.5 items-center"></div>
             </div>
-            <div id="basketApel" class="min-h-[84px] rounded-xl bg-slate-50 border border-dashed border-teal-200 p-2.5 flex flex-wrap gap-2 items-center"></div>
           </div>
 
-          <!-- Basket Pisang -->
-          <div class="bg-white rounded-2xl border-2 border-amber-200 shadow-sm p-4">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-display font-extrabold text-sm text-amber-800">Keranjang Pisang</h3>
-              <span id="countPisang" class="font-mono text-xs font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">0 contoh</span>
+          <!-- Meteran Ketepatan Tebakan + Cara Kerja Jelas -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-sm text-slate-800">Ketepatan Tebakan Robot</h3>
+                <p class="text-[11px] text-slate-500">Seberapa tepat robot menebak semua 4 benda uji saat ini?</p>
+              </div>
+              <span id="accuracyLabel" class="font-mono text-sm font-extrabold text-[#0E3F82] tabular-nums">0%</span>
             </div>
-            <p class="text-[11px] text-slate-500 mb-3">Ketuk tombol di bawah untuk memberi contoh pisang ke robot:</p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <button type="button" data-add-basket="pisang" data-item="pisang_kuning" class="ctrl-btn h-9 px-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-800">+ Pisang Kuning</button>
-              <button type="button" data-add-basket="pisang" data-item="pisang_hijau" class="ctrl-btn h-9 px-2.5 rounded-xl bg-lime-50 hover:bg-lime-100 border border-lime-200 text-xs font-bold text-lime-800">+ Pisang Hijau</button>
+            <div class="w-full h-3.5 rounded-full bg-slate-100 border border-slate-200 overflow-hidden">
+              <div id="accuracyBar" class="h-full rounded-full bg-[#0D9488] transition-all duration-300" style="width: 0%;"></div>
             </div>
-            <div id="basketPisang" class="min-h-[84px] rounded-xl bg-slate-50 border border-dashed border-amber-200 p-2.5 flex flex-wrap gap-2 items-center"></div>
-          </div>
-
-          <!-- Lesson Banner -->
-          <div class="sm:col-span-2 bg-blue-50/80 border border-blue-200 rounded-2xl p-4 flex items-start gap-3">
-            <div class="w-9 h-9 rounded-xl bg-[#0E3F82] text-white flex items-center justify-center shrink-0">
-              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
-            </div>
-            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              <strong class="text-[#0E3F82]">Apa yang terjadi jika contohnya kurang lengkap?</strong><br/>
-              Kalau kamu cuma memberi contoh <em>Apel Merah</em> saja (tanpa Apel Hijau), robot bisa bingung saat melihat <strong>Apel Hijau</strong>! Itulah sebabnya robot butuh contoh yang <strong>lengkap dan beragam</strong>.
+            <div id="explainBox" class="rounded-xl bg-blue-50/70 border border-blue-200 px-3.5 py-2.5 text-xs text-slate-700 leading-relaxed">
+              Masukkan contoh ke kedua keranjang dulu, lalu lihat bagaimana contoh yang <strong>lengkap &amp; beragam</strong> membuat robot menebak lebih tepat!
             </div>
           </div>
         </div>
 
         <!-- Right: Robot Tester -->
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="font-display font-extrabold text-sm sm:text-base text-slate-800">Uji Tebakan Robot</h3>
-              <p class="text-[11px] text-slate-500">Pilih satu buah misteri untuk ditebak robot!</p>
+              <p class="text-[11px] text-slate-500">Pilih benda uji di bawah, atau uji semua sekaligus!</p>
             </div>
-            <button id="btnResetBasket" type="button" class="ctrl-btn h-8 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-600 transition">Kosongkan</button>
+            <button id="btnTestAll" type="button" class="touch-tap h-8 px-3 rounded-lg bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold">Uji Semua</button>
           </div>
 
-          <!-- Cute Robot Visual -->
-          <div class="rounded-2xl bg-gradient-to-b from-[#EFF6FF] to-[#F0FDFA] border border-slate-200 p-4 flex flex-col items-center text-center">
-            <div id="robotAvatar" class="robot-bob w-24 h-24"></div>
-            <div id="robotSpeech" class="mt-2 w-full rounded-xl bg-white border border-slate-200 px-3.5 py-2.5 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed shadow-sm">
-              Halo! Masukkan contoh apel dan pisang dulu, lalu tekan buah yang ingin aku tebak!
+          <div class="rounded-2xl bg-gradient-to-b from-[#EFF6FF] to-[#F0FDFA] border border-slate-200 p-3.5 flex flex-col items-center text-center">
+            <div id="robotAvatar" class="robot-bob w-20 h-20"></div>
+            <div id="robotSpeech" class="mt-2 w-full rounded-xl bg-white border border-slate-200 px-3 py-2.5 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed shadow-sm">
+              Halo! Beri aku contoh benda di sebelah kiri, lalu tekan tombol uji di bawah ini.
             </div>
           </div>
 
-          <div>
-            <div class="text-xs font-bold text-slate-600 mb-2">Pilih Buah untuk Ditebak:</div>
-            <div id="testItems" class="grid grid-cols-2 gap-2"></div>
-          </div>
+          <div id="testItems" class="grid grid-cols-2 gap-2"></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: MESIN BIASA VS PINTAR -->
-    <section id="panel-mesin" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+    <!-- PANEL 2: MESIN BIASA VS PINTAR -->
+    <section id="panel-mesin" class="hidden space-y-3.5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="font-display font-extrabold text-base sm:text-lg text-[#0E3F82]">Mesin Biasa vs Mesin Pintar</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5"><strong>Mesin Biasa</strong> hanya bekerja kalau ditekan tombolnya. <strong>Mesin Pintar</strong> bisa mendengar, melihat, atau belajar dari contoh!</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5"><strong>Mesin Biasa</strong> bekerja lewat perintah tombol tetap. <strong>Mesin Pintar</strong> punya sensor atau belajar dari contoh untuk mengambil keputusan!</p>
         </div>
         <div class="flex items-center gap-2">
           <span id="sortScore" class="font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums">Benar: 0 / 8</span>
-          <button id="btnResetSort" type="button" class="ctrl-btn h-9 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition">Ulangi</button>
+          <button id="btnResetSort" type="button" class="touch-tap h-9 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700">Ulangi</button>
         </div>
       </div>
-
       <div id="sortGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
 
-    <!-- TAB 3: PILIHAN BIJAK -->
-    <section id="panel-bijak" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+    <!-- PANEL 3: PILIHAN BIJAK -->
+    <section id="panel-bijak" class="hidden space-y-3.5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="font-display font-extrabold text-base sm:text-lg text-[#0E3F82]">Pilihan Bijak Memakai Teknologi</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Baca ceritanya, lalu tentukan apakah tindakan itu <strong>Baik</strong> atau <strong>Kurang Baik</strong>!</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Latih 4 kebiasaan penting: <strong>Jujur</strong>, <strong>Cek Ulang</strong>, <strong>Jaga Rahasia</strong>, dan <strong>Sopan kepada Teman</strong>.</p>
         </div>
-        <span id="ethicScore" class="font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-blue-50 text-[#0E3F82] border border-blue-200 tabular-nums">Selesai: 0 / 6</span>
+        <span id="ethicScore" class="font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-blue-50 text-[#0E3F82] border border-blue-200 tabular-nums">Benar: 0 / 6</span>
       </div>
-
-      <div id="ethicGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="ethicGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
 
   </main>
 
-  <!-- Help Modal -->
+  <!-- Modal Petunjuk -->
   <div id="helpModal" class="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-[#0F4593] to-[#0D9488] text-white flex items-center justify-between">
-        <h3 class="font-display font-extrabold text-base">Cara Bermain</h3>
+      <div class="px-5 py-3.5 bg-gradient-to-r from-[#0F4593] to-[#0D9488] text-white flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-base">Petunjuk Kenali Mesin &amp; Robot Pintar</h3>
         <button id="closeHelp" type="button" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold">×</button>
       </div>
-      <div class="p-5 space-y-3 text-sm text-slate-700 leading-relaxed">
-        <p><strong>1. Ajari Robot:</strong> Masukkan contoh apel dan pisang ke keranjang. Lalu klik buah uji untuk melihat bagaimana robot menebak dari contohmu.</p>
-        <p><strong>2. Mesin Biasa vs Pintar:</strong> Tebak mana alat yang hanya bekerja lewat tombol biasa, dan mana yang punya sensor/kecerdasan.</p>
-        <p><strong>3. Pilihan Bijak:</strong> Pilih tindakan yang jujur, aman, dan menghormati teman saat menggunakan aplikasi pintar.</p>
-        <button id="okHelp" type="button" class="w-full h-10 mt-2 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white font-bold text-sm transition">Mengerti</button>
+      <div class="p-5 space-y-2.5 text-sm text-slate-700 leading-relaxed">
+        <p><strong>1. Ajari Robot:</strong> Masukkan contoh benda ke 2 keranjang (tema <em>Buah</em> atau <em>Sampah</em>), lalu uji tebakan robot. Bandingkan hasil <strong>Contoh Kurang Lengkap</strong> vs <strong>Contoh Lengkap</strong>!</p>
+        <p><strong>2. Mesin Biasa vs Pintar:</strong> Pilah 8 benda sehari-hari agar paham mana yang memakai tombol biasa dan mana yang memakai sensor/kecerdasan.</p>
+        <p><strong>3. Pilihan Bijak:</strong> Pelajari 6 cerita nyata untuk memilih sikap jujur, aman, dan peduli saat menggunakan teknologi.</p>
+        <p><strong>4. Misi &amp; Kuis:</strong> Buka tab <strong>Misi</strong> untuk 6 tantangan bertahap (Dasar → Mahir) dan tab <strong>Kuis</strong> untuk latihan!</p>
+        <button id="okHelp" type="button" class="w-full h-10 mt-2 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white font-bold text-sm">Mengerti</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
   <div id="toast" class="wan-toast" role="status" aria-live="polite"></div>
 
-  <script src="../materi-modal.js"></script>
-  <script src="../quiz-slide.js"></script>
-  <script src="quiz-data.js"></script>
+  <script src="quiz-data.js?v=20270101"></script>
+  <script src="../materi-modal.js?v=20261231ag" data-modul="ai"></script>
+  <script src="../quiz-slide.js?v=20261231ag" data-quiz-modul="ai" data-quiz-bank="QUIZ_BANK_AI"></script>
   <script>
     // =========================================================================
-    // AUDIO SFX (Web Audio API - loud & clear)
+    // AUDIO SFX (Web Audio API)
     // =========================================================================
     let soundOn = true;
     let audioCtx = null;
@@ -304,7 +316,7 @@
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       return audioCtx;
     }
-    function playTone(freq, dur = 0.1, type = 'triangle', vol = 0.7) {
+    function playTone(freq, dur = 0.1, type = 'triangle', vol = 0.72) {
       const ctx = getAudio();
       if (!ctx) return;
       const now = ctx.currentTime;
@@ -320,54 +332,74 @@
       osc.start(now);
       osc.stop(now + dur + 0.02);
     }
-    function sfxClick() { playTone(560, 0.07, 'triangle', 0.55); }
-    function sfxRight() {
-      playTone(659, 0.11, 'triangle', 0.74);
-      setTimeout(() => playTone(988, 0.16, 'triangle', 0.76), 95);
-    }
-    function sfxWrong() {
-      playTone(290, 0.12, 'sawtooth', 0.48);
-      setTimeout(() => playTone(205, 0.18, 'sawtooth', 0.46), 110);
-    }
+    const sfxClick = () => playTone(560, 0.07, 'triangle', 0.58);
+    const sfxRight = () => { playTone(659, 0.11, 'triangle', 0.75); setTimeout(() => playTone(988, 0.16, 'triangle', 0.78), 95); };
+    const sfxWrong = () => { playTone(290, 0.12, 'sawtooth', 0.5); setTimeout(() => playTone(205, 0.18, 'sawtooth', 0.46), 110); };
 
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
     // =========================================================================
-    // SVG ILLUSTRATIONS (WanDrone Dual-Tone Style, No OS Emojis)
+    // THEMES & SVG REAL OBJECT ICONS (No OS Emojis!)
     // =========================================================================
-    const FRUITS = {
-      apel_merah:    { name: 'Apel Merah',    truth: 'apel',   color: 'merah',  shape: 'bulat' },
-      apel_hijau:    { name: 'Apel Hijau',    truth: 'apel',   color: 'hijau',  shape: 'bulat' },
-      pisang_kuning: { name: 'Pisang Kuning', truth: 'pisang', color: 'kuning', shape: 'panjang' },
-      pisang_hijau:  { name: 'Pisang Hijau',  truth: 'pisang', color: 'hijau',  shape: 'panjang' },
+    const THEMES = {
+      buah: {
+        nameA: 'Apel', nameB: 'Pisang',
+        presetKurang: { a: ['apel_merah', 'apel_merah', 'apel_merah'], b: ['pisang_hijau', 'pisang_hijau'] },
+        presetLengkap: { a: ['apel_merah', 'apel_hijau'], b: ['pisang_kuning', 'pisang_hijau'] },
+        items: {
+          apel_merah:    { name: 'Apel Merah',    short: 'Merah',  truth: 'a', color: 'merah',  shape: 'bulat' },
+          apel_hijau:    { name: 'Apel Hijau',    short: 'Hijau',  truth: 'a', color: 'hijau',  shape: 'bulat' },
+          pisang_kuning: { name: 'Pisang Kuning', short: 'Kuning', truth: 'b', color: 'kuning', shape: 'panjang' },
+          pisang_hijau:  { name: 'Pisang Hijau',  short: 'Hijau',  truth: 'b', color: 'hijau',  shape: 'panjang' },
+        }
+      },
+      sampah: {
+        nameA: 'Organik', nameB: 'Plastik',
+        presetKurang: { a: ['daun_hijau', 'daun_hijau', 'kulit_pisang'], b: ['botol_biru', 'botol_biru'] },
+        presetLengkap: { a: ['daun_hijau', 'kulit_pisang'], b: ['botol_biru', 'kantong_hijau'] },
+        items: {
+          daun_hijau:    { name: 'Daun Kering',   short: 'Daun',    truth: 'a', color: 'hijau',  shape: 'alami' },
+          kulit_pisang:  { name: 'Kulit Pisang',  short: 'Kulit',   truth: 'a', color: 'kuning', shape: 'alami' },
+          botol_biru:    { name: 'Botol Plastik', short: 'Botol',   truth: 'b', color: 'biru',   shape: 'plastik' },
+          kantong_hijau: { name: 'Kantong Hijau', short: 'Kantong', truth: 'b', color: 'hijau',  shape: 'plastik' },
+        }
+      }
     };
 
-    function fruitSvg(id, size = 36) {
+    function itemSvg(id, size = 34) {
       if (id === 'apel_merah' || id === 'apel_hijau') {
         const fill = id === 'apel_merah' ? '#EF4444' : '#22C55E';
         const stroke = id === 'apel_merah' ? '#B91C1C' : '#15803D';
-        return `<svg viewBox="0 0 40 40" width="${size}" height="${size}" class="shrink-0">
-          <path d="M20 11 C20 6 24 5 26 5" fill="none" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M21 9 C25 6 29 7 29 10 C26 11 23 11 21 9Z" fill="#16A34A"/>
-          <circle cx="16.5" cy="22" r="9.5" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
-          <circle cx="23.5" cy="22" r="9.5" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
-          <circle cx="20" cy="22.5" r="8.5" fill="${fill}"/>
-          <path d="M14 17 Q12 20 13 23" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-        </svg>`;
+        return `<svg viewBox="0 0 40 40" width="${size}" height="${size}" class="shrink-0"><path d="M20 11 C20 6 24 5 26 5" fill="none" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/><path d="M21 9 C25 6 29 7 29 10 C26 11 23 11 21 9Z" fill="#16A34A"/><circle cx="16.5" cy="22" r="9.5" fill="${fill}" stroke="${stroke}" stroke-width="2"/><circle cx="23.5" cy="22" r="9.5" fill="${fill}" stroke="${stroke}" stroke-width="2"/><circle cx="20" cy="22.5" r="8.5" fill="${fill}"/><path d="M14 17 Q12 20 13 23" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.65"/></svg>`;
       }
-      const fill = id === 'pisang_kuning' ? '#FACC15' : '#84CC16';
-      const stroke = id === 'pisang_kuning' ? '#CA8A04' : '#4D7C0F';
-      return `<svg viewBox="0 0 40 40" width="${size}" height="${size}" class="shrink-0">
-        <path d="M12 8 C12 20 19 30 32 30 C30 34 19 34 12 26 C6 19 7 11 10 8Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M10 8 L12 6" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>`;
+      if (id === 'pisang_kuning' || id === 'pisang_hijau') {
+        const fill = id === 'pisang_kuning' ? '#FACC15' : '#84CC16';
+        const stroke = id === 'pisang_kuning' ? '#CA8A04' : '#4D7C0F';
+        return `<svg viewBox="0 0 40 40" width="${size}" height="${size}" class="shrink-0"><path d="M12 8 C12 20 19 30 32 30 C30 34 19 34 12 26 C6 19 7 11 10 8Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/><path d="M10 8 L12 6" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+      }
+      if (id === 'daun_hijau') return `<svg viewBox="0 0 40 40" width="${size}" height="${size}" class="shrink-0"><path d="M8 31 C10 14 22 8 33 9 C32 21 24 31 8 31Z" fill="#22C55E" stroke="#15803D" stroke-width="2"/><path d="M10 29 L28 13" stroke="#DCFCE7" stroke-width="2" stroke-linecap="round"/></svg>`;
+      if (id === 'kulit_pisang') return `<svg viewBox="0 0 40 40" width="${size}" height="${size}" class="shrink-0"><path d="M20 9 C14 16 11 26 9 30 C16 28 19 25 20 20 C21 25 24 28 31 30 C29 26 26 16 20 9Z" fill="#FACC15" stroke="#A16207" stroke-width="2" stroke-linejoin="round"/></svg>`;
+      if (id === 'botol_biru') return `<svg viewBox="0 0 40 40" width="${size}" height="${size}" class="shrink-0"><rect x="16" y="5" width="8" height="5" rx="1.5" fill="#0E3F82"/><path d="M15 10 h10 l3 7 v14 a3 3 0 0 1 -3 3 H15 a3 3 0 0 1 -3 -3 V17 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="2"/><rect x="12.5" y="19" width="15" height="7" fill="#FFFFFF" fill-opacity="0.75"/></svg>`;
+      return `<svg viewBox="0 0 40 40" width="${size}" height="${size}" class="shrink-0"><path d="M13 13 C13 7 16 7 16 13 M24 13 C24 7 27 7 27 13" fill="none" stroke="#15803D" stroke-width="2.2"/><path d="M10 13 h20 l2 19 a2 2 0 0 1 -2 2 H10 a2 2 0 0 1 -2 -2 Z" fill="#86EFAC" stroke="#15803D" stroke-width="2"/></svg>`;
+    }
+
+    function machineSvg(id) {
+      const icons = {
+        kipas: `<circle cx="20" cy="20" r="14" fill="#E2E8F0" stroke="#475569" stroke-width="2"/><circle cx="20" cy="20" r="3" fill="#0E3F82"/><path d="M20 17c-4-7 4-9 3-2M23 20c7-4 9 4 2 3M20 23c4 7-4 9-3 2M17 20c-7 4-9-4-2-3" fill="#0284C7" opacity="0.8"/>`,
+        kalkulator: `<rect x="10" y="6" width="20" height="28" rx="4" fill="#CBD5E1" stroke="#475569" stroke-width="2"/><rect x="13" y="9" width="14" height="7" rx="1.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.2"/><circle cx="15" cy="22" r="2" fill="#475569"/><circle cx="20" cy="22" r="2" fill="#475569"/><circle cx="25" cy="22" r="2" fill="#F59E0B"/><circle cx="15" cy="28" r="2" fill="#475569"/><circle cx="20" cy="28" r="2" fill="#475569"/><circle cx="25" cy="28" r="2" fill="#059669"/>`,
+        jam: `<circle cx="20" cy="20" r="14" fill="#FFFBEB" stroke="#475569" stroke-width="2.2"/><path d="M20 12v8l5 4" fill="none" stroke="#0E3F82" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="20" r="2" fill="#F59E0B"/>`,
+        senter: `<rect x="8" y="15" width="16" height="10" rx="3" fill="#475569"/><path d="M24 14l8-4v20l-8-4Z" fill="#94A3B8" stroke="#334155" stroke-width="1.8"/><path d="M33 14l4-2M33 20h5M33 26l4 2" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>`,
+        lampu: `<path d="M14 23a8 8 0 1 1 12 0c-1 2-2 3-2 5h-8c0-2-1-3-2-5Z" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/><rect x="16" y="28" width="8" height="4" rx="1.5" fill="#475569"/><path d="M8 14a14 14 0 0 1 4-6M32 14a14 14 0 0 0-4-6" stroke="#0D9488" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+        suara: `<rect x="15" y="7" width="10" height="16" rx="5" fill="#0D9488" stroke="#0F766E" stroke-width="2"/><path d="M11 19a9 9 0 0 0 18 0M20 28v5M15 33h10" fill="none" stroke="#0E3F82" stroke-width="2.2" stroke-linecap="round"/>`,
+        robotpel: `<circle cx="20" cy="20" r="14" fill="#EFF6FF" stroke="#0E3F82" stroke-width="2.2"/><circle cx="20" cy="20" r="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/><circle cx="20" cy="14" r="2.2" fill="#F59E0B"/>`,
+        peta: `<path d="M8 11l8-3 8 3 8-3v21l-8 3-8-3-8 3Z" fill="#DBEAFE" stroke="#0E3F82" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="17" r="4" fill="#EF4444"/><circle cx="20" cy="17" r="1.6" fill="#FFFFFF"/>`,
+      };
+      return `<svg viewBox="0 0 40 40" class="w-10 h-10 shrink-0">${icons[id] || ''}</svg>`;
     }
 
     function robotSvg(mood = 'idle') {
@@ -377,313 +409,402 @@
         : mood === 'confused'
         ? '<path d="M38 66 Q48 59 58 66" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>'
         : '<line x1="38" y1="64" x2="58" y2="64" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/>';
-      return `<svg viewBox="0 0 96 96" class="w-full h-full">
-        <line x1="48" y1="24" x2="48" y2="12" stroke="#0E3F82" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="48" cy="10" r="6" fill="#F59E0B"/>
-        <rect x="14" y="42" width="10" height="20" rx="5" fill="#0D9488"/>
-        <rect x="72" y="42" width="10" height="20" rx="5" fill="#0D9488"/>
-        <rect x="22" y="24" width="52" height="52" rx="16" fill="#FFFFFF" stroke="#0E3F82" stroke-width="4"/>
-        <rect x="30" y="34" width="36" height="20" rx="8" fill="#EFF6FF"/>
-        <circle cx="40" cy="44" r="4.5" fill="${eyeColor}"/>
-        <circle cx="56" cy="44" r="4.5" fill="${eyeColor}"/>
-        ${mouth}
-        <rect x="36" y="76" width="24" height="10" rx="5" fill="#0F4593"/>
-      </svg>`;
+      return `<svg viewBox="0 0 96 96" class="w-full h-full"><line x1="48" y1="24" x2="48" y2="12" stroke="#0E3F82" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="10" r="6" fill="#F59E0B"/><rect x="14" y="42" width="10" height="20" rx="5" fill="#0D9488"/><rect x="72" y="42" width="10" height="20" rx="5" fill="#0D9488"/><rect x="22" y="24" width="52" height="52" rx="16" fill="#FFFFFF" stroke="#0E3F82" stroke-width="4"/><rect x="30" y="34" width="36" height="20" rx="8" fill="#EFF6FF"/><circle cx="40" cy="44" r="4.5" fill="${eyeColor}"/><circle cx="56" cy="44" r="4.5" fill="${eyeColor}"/>${mouth}<rect x="36" y="76" width="24" height="10" rx="5" fill="#0F4593"/></svg>`;
     }
 
     // =========================================================================
-    // TAB 1: AJARI ROBOT (Super Clear Example-Based Guessing)
+    // STATE
     // =========================================================================
-    const basketState = {
-      apel: [],
-      pisang: [],
+    const state = {
+      theme: 'buah',
+      basketA: [],
+      basketB: [],
+      triedKurang: false,
+      sortAnswers: {},
+      ethicAnswers: {},
+      inMissionMode: false,
+      missionIdx: 0,
+      doneMissions: new Set(),
     };
 
-    function renderBaskets() {
-      document.getElementById('countApel').textContent = `${basketState.apel.length} contoh`;
-      document.getElementById('countPisang').textContent = `${basketState.pisang.length} contoh`;
+    const MACHINES = [
+      { id: 'kipas', name: 'Kipas Angin Tombol', ans: 'biasa', reason: 'Hanya berputar saat tombol ditekan, tidak bisa merasakan ruangan sendiri.' },
+      { id: 'kalkulator', name: 'Kalkulator Sederhana', ans: 'biasa', reason: 'Hanya menghitung angka dan tombol yang kita pencet dengan aturan tetap.' },
+      { id: 'jam', name: 'Jam Dinding', ans: 'biasa', reason: 'Jarumnya terus berputar sama setiap hari tanpa belajar dari luar.' },
+      { id: 'senter', name: 'Senter Tangan', ans: 'biasa', reason: 'Menyala atau mati hanya bila saklar digeser tangan kita.' },
+      { id: 'lampu', name: 'Lampu Sensor Otomatis', ans: 'pintar', reason: 'Memiliki sensor gerak sehingga bisa menyala sendiri saat ada orang lewat.' },
+      { id: 'suara', name: 'Asisten Suara HP', ans: 'pintar', reason: 'Mengenali ucapan manusia lalu mencarikan jawabannya secara otomatis.' },
+      { id: 'robotpel', name: 'Robot Penyedot Debu', ans: 'pintar', reason: 'Membaca posisi dinding dengan sensor agar bisa berbelok sendiri.' },
+      { id: 'peta', name: 'Peta Penunjuk Jalan', ans: 'pintar', reason: 'Membaca kondisi jalan ramai dan memilihkan rute lain yang lebih cepat.' },
+    ];
 
-      const renderList = (id, basketName) => {
-        const arr = basketState[basketName];
-        const el = document.getElementById(id);
-        if (arr.length === 0) {
-          el.innerHTML = `<span class="text-xs text-slate-400 italic">Keranjang masih kosong...</span>`;
-          return;
-        }
-        el.innerHTML = arr.map((itemId, idx) => `
-          <button type="button" data-remove-basket="${basketName}" data-remove-idx="${idx}" title="Klik untuk hapus"
-            class="pop-in inline-flex items-center gap-1 pl-1.5 pr-2 py-1 rounded-xl bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-700 hover:border-rose-300">
-            ${fruitSvg(itemId, 24)}
-            <span>${FRUITS[itemId].name.split(' ')[1]}</span>
-            <span class="text-slate-300 ml-0.5">×</span>
+    const ETHICS = [
+      { id: 'e1', pillar: 'Jujur & Belajar', text: 'Budi meminta bantuan aplikasi pintar untuk menjelaskan cara menghitung pecahan yang sulit, lalu mengerjakan soalnya sendiri.', ans: 'baik', reason: 'Teknologi paling bermanfaat bila membantu kita mengerti pelajaran.' },
+      { id: 'e2', pillar: 'Jujur & Belajar', text: 'Siti langsung menyalin seluruh jawaban PR dari aplikasi pintar tanpa membaca dan tanpa memahaminya.', ans: 'buruk', reason: 'Menyontek membuat kita tidak benar-benar belajar dan tidak jujur.' },
+      { id: 'e3', pillar: 'Cek Ulang Fakta', text: 'Rani mengecek ulang informasi dari aplikasi pintar dengan membaca buku pelajaran atau bertanya kepada guru.', ans: 'baik', reason: 'Jawaban aplikasi pintar kadang bisa keliru, jadi wajib dicek ulang.' },
+      { id: 'e4', pillar: 'Sopan & Peduli', text: 'Dika membuat gambar lucu yang mengejek wajah temannya lalu mengirimkannya ke grup kelas.', ans: 'buruk', reason: 'Mengejek teman lewat teknologi menyakiti perasaan dan tidak sopan.' },
+      { id: 'e5', pillar: 'Jaga Rahasia', text: 'Lina tidak mau menuliskan alamat rumah dan kata sandinya di aplikasi obrolan asing.', ans: 'baik', reason: 'Menjaga data pribadi membuat kita tetap aman di dunia digital.' },
+      { id: 'e6', pillar: 'Jaga Rahasia', text: 'Tono menulis kata sandi akun belajarnya di kolom komentar umum agar tidak lupa.', ans: 'buruk', reason: 'Orang lain bisa menyalahgunakan akun kita jika kata sandi terlihat umum.' },
+    ];
+
+    const MISSIONS = [
+      {
+        level: 'Dasar', title: 'Misi 1 — Isi Kedua Keranjang Contoh',
+        desc: 'Masukkan minimal 2 contoh ke Keranjang A dan 2 contoh ke Keranjang B di tab Ajari Robot.',
+        hint: 'Tekan tombol "+ ..." di kedua keranjang sampai masing-masing berisi minimal 2 contoh.',
+        check: () => state.basketA.length >= 2 && state.basketB.length >= 2
+      },
+      {
+        level: 'Dasar', title: 'Misi 2 — Lihat Akibat Contoh Kurang Lengkap',
+        desc: 'Tekan tombol "Coba Contoh Kurang Lengkap" lalu uji salah satu benda yang bikin robot salah tebak!',
+        hint: 'Klik tombol kuning "Coba Contoh Kurang Lengkap" di atas, lalu tekan tombol "Uji Semua".',
+        check: () => state.triedKurang && getAccuracy().correct < 4
+      },
+      {
+        level: 'Menengah', title: 'Misi 3 — Capai Tebakan Robot 100%',
+        desc: 'Lengkapi contoh di kedua keranjang sehingga Ketepatan Tebakan Robot mencapai 100%.',
+        hint: 'Masukkan semua jenis warna/benda yang berbeda ke keranjang yang tepat, atau coba tombol "Coba Contoh Lengkap".',
+        check: () => getAccuracy().pct === 100
+      },
+      {
+        level: 'Menengah', title: 'Misi 4 — Coba Tema Sampah',
+        desc: 'Pindah ke tema "Sampah (Organik / Plastik)" dan capai ketepatan 100%.',
+        hint: 'Klik tombol "Sampah (Organik / Plastik)" di kiri atas, lalu isi contoh Daun, Kulit, Botol, dan Kantong.',
+        check: () => state.theme === 'sampah' && getAccuracy().pct === 100
+      },
+      {
+        level: 'Mahir', title: 'Misi 5 — Tuntaskan Sortir Mesin',
+        desc: 'Di tab "Mesin", kelompokkan seluruh 8 alat menjadi Mesin Biasa / Pintar dengan benar semua.',
+        hint: 'Ingat: alat yang hanya ikut tombol = Mesin Biasa; alat bersensor/mengenali pola = Mesin Pintar.',
+        check: () => MACHINES.every(m => state.sortAnswers[m.id] === m.ans)
+      },
+      {
+        level: 'Mahir', title: 'Misi 6 — Juara Pilihan Bijak',
+        desc: 'Di tab "Pilihan Bijak", jawab seluruh 6 cerita dengan pilihan yang tepat.',
+        hint: 'Pilih Sikap Baik untuk kebiasaan jujur, cek ulang, dan jaga rahasia. Pilih Kurang Baik untuk menyontek/mengejek.',
+        check: () => ETHICS.every(e => state.ethicAnswers[e.id] === e.ans)
+      }
+    ];
+
+    // =========================================================================
+    // LOGIC: PREDICT & ACCURACY
+    // =========================================================================
+    function predictItem(itemId) {
+      const th = THEMES[state.theme];
+      const target = th.items[itemId];
+      if (!state.basketA.length || !state.basketB.length) return { ready: false };
+      let scoreA = 0, scoreB = 0;
+      const tally = (list, isA) => list.forEach(id => {
+        const ex = th.items[id];
+        const sim = (ex.color === target.color ? 2 : 0) + (ex.shape === target.shape ? 1 : 0);
+        if (isA) scoreA += sim; else scoreB += sim;
+      });
+      tally(state.basketA, true);
+      tally(state.basketB, false);
+      const guess = scoreA >= scoreB ? 'a' : 'b';
+      return { ready: true, guess, correct: guess === target.truth, scoreA, scoreB };
+    }
+
+    function getAccuracy() {
+      const ids = Object.keys(THEMES[state.theme].items);
+      if (!state.basketA.length || !state.basketB.length) return { correct: 0, total: ids.length, pct: 0 };
+      let ok = 0;
+      ids.forEach(id => { if (predictItem(id).correct) ok++; });
+      return { correct: ok, total: ids.length, pct: Math.round((ok / ids.length) * 100) };
+    }
+
+    // =========================================================================
+    // RENDER
+    // =========================================================================
+    function renderAjari() {
+      const th = THEMES[state.theme];
+      document.getElementById('titleBasketA').textContent = `Keranjang ${th.nameA}`;
+      document.getElementById('titleBasketB').textContent = `Keranjang ${th.nameB}`;
+      document.getElementById('countA').textContent = `${state.basketA.length} contoh`;
+      document.getElementById('countB').textContent = `${state.basketB.length} contoh`;
+
+      const entries = Object.entries(th.items);
+      const itemsA = entries.filter(([, v]) => v.truth === 'a');
+      const itemsB = entries.filter(([, v]) => v.truth === 'b');
+
+      document.getElementById('addBtnsA').innerHTML = itemsA.map(([id, v]) => `
+        <button type="button" data-add="a" data-item="${id}" class="touch-tap h-9 pl-1.5 pr-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-[11px] font-bold text-teal-900 inline-flex items-center gap-1">${itemSvg(id, 22)}<span>+ ${v.short}</span></button>`).join('');
+      document.getElementById('addBtnsB').innerHTML = itemsB.map(([id, v]) => `
+        <button type="button" data-add="b" data-item="${id}" class="touch-tap h-9 pl-1.5 pr-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-bold text-amber-900 inline-flex items-center gap-1">${itemSvg(id, 22)}<span>+ ${v.short}</span></button>`).join('');
+
+      document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+        const key = b.dataset.add === 'a' ? 'basketA' : 'basketB';
+        if (state[key].length >= 8) { sfxWrong(); showToast('Keranjang sudah penuh!'); return; }
+        sfxClick();
+        state[key].push(b.dataset.item);
+        renderAjari(); checkMissionAuto();
+      }));
+
+      const renderChips = (elId, arr, key) => {
+        const el = document.getElementById(elId);
+        if (!arr.length) { el.innerHTML = `<span class="text-xs text-slate-400 italic">Keranjang masih kosong...</span>`; return; }
+        el.innerHTML = arr.map((id, i) => `
+          <button type="button" data-rm="${key}" data-idx="${i}" title="Klik untuk hapus" class="pop-in inline-flex items-center gap-1 pl-1 pr-1.5 py-0.5 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-slate-700 hover:border-rose-300">
+            ${itemSvg(id, 20)}<span>${th.items[id].short}</span><span class="text-slate-300">×</span>
           </button>`).join('');
       };
-      renderList('basketApel', 'apel');
-      renderList('basketPisang', 'pisang');
+      renderChips('basketA', state.basketA, 'basketA');
+      renderChips('basketB', state.basketB, 'basketB');
+      document.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => {
+        sfxClick(); state[b.dataset.rm].splice(Number(b.dataset.idx), 1); renderAjari();
+      }));
 
-      document.querySelectorAll('[data-remove-basket]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          sfxClick();
-          basketState[btn.dataset.removeBasket].splice(Number(btn.dataset.removeIdx), 1);
-          renderBaskets();
-        });
-      });
-    }
+      // Accuracy bar
+      const acc = getAccuracy();
+      document.getElementById('accuracyLabel').textContent = `${acc.pct}% (${acc.correct}/${acc.total} benar)`;
+      const bar = document.getElementById('accuracyBar');
+      bar.style.width = `${acc.pct}%`;
+      bar.className = `h-full rounded-full transition-all duration-300 ${acc.pct === 100 ? 'bg-emerald-500' : acc.pct >= 50 ? 'bg-amber-500' : 'bg-rose-500'}`;
 
-    function robotGuess(itemId) {
-      const target = FRUITS[itemId];
-      const allExamples = [
-        ...basketState.apel.map(id => ({ id, label: 'apel', ...FRUITS[id] })),
-        ...basketState.pisang.map(id => ({ id, label: 'pisang', ...FRUITS[id] })),
-      ];
-      const avatar = document.getElementById('robotAvatar');
-      const speech = document.getElementById('robotSpeech');
-
-      if (basketState.apel.length === 0 || basketState.pisang.length === 0) {
-        sfxWrong();
-        avatar.innerHTML = robotSvg('confused');
-        speech.innerHTML = `Aku belum bisa menebak <strong>${target.name}</strong>. Tolong isi <strong>kedua keranjang</strong> (Apel &amp; Pisang) minimal 1 contoh dulu ya!`;
-        return;
-      }
-
-      // Simple, transparent similarity: color match (+1), shape match (+1)
-      let scoreApel = 0, scorePisang = 0;
-      let matchColorApel = 0, matchColorPisang = 0;
-      allExamples.forEach(ex => {
-        const sim = (ex.color === target.color ? 2 : 0) + (ex.shape === target.shape ? 1 : 0);
-        if (ex.label === 'apel') { scoreApel += sim; if (ex.color === target.color) matchColorApel++; }
-        else { scorePisang += sim; if (ex.color === target.color) matchColorPisang++; }
-      });
-
-      const guess = scoreApel >= scorePisang ? 'apel' : 'pisang';
-      const isCorrect = guess === target.truth;
-
-      if (isCorrect) {
-        sfxRight();
-        avatar.innerHTML = robotSvg('happy');
-        speech.innerHTML = `Aku tebak ini <strong>${guess === 'apel' ? 'APEL' : 'PISANG'}</strong>! <span class="text-emerald-700 font-bold">Tebakanku BENAR!</span> Karena bentuk dan warnanya mirip dengan contoh yang kamu kasih.`;
+      const exp = document.getElementById('explainBox');
+      if (!state.basketA.length || !state.basketB.length) {
+        exp.innerHTML = `Masukkan contoh ke kedua keranjang dulu, lalu lihat bagaimana contoh yang <strong>lengkap &amp; beragam</strong> membuat robot menebak lebih tepat!`;
+      } else if (acc.pct === 100) {
+        exp.innerHTML = `<strong class="text-emerald-700">Luar biasa! (100% tepat)</strong> Robot bisa menebak semua benda dengan benar karena contoh di kedua keranjang sudah lengkap dan beragam.`;
       } else {
-        sfxWrong();
-        avatar.innerHTML = robotSvg('confused');
-        speech.innerHTML = `Aku tebak ini <strong>${guess === 'apel' ? 'APEL' : 'PISANG'}</strong>... <span class="text-rose-600 font-bold">Ups, SALAH!</span> Karena aku belum punya contoh <strong>${target.name}</strong> di keranjang, jadi aku tertipu warnanya!`;
+        exp.innerHTML = `<strong class="text-amber-800">Robot masih bingung!</strong> Ada benda yang salah ditebak karena contoh warnanya belum lengkap. Tambahkan contoh warna lain ke keranjang yang sesuai agar tebakan robot makin tepat!`;
       }
-    }
 
-    function renderTestItems() {
-      document.getElementById('testItems').innerHTML = Object.entries(FRUITS).map(([id, f]) => `
-        <button type="button" data-test-fruit="${id}" class="ctrl-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 flex items-center gap-2 text-left transition">
-          ${fruitSvg(id, 30)}
+      document.getElementById('testItems').innerHTML = entries.map(([id, v]) => `
+        <button type="button" data-test="${id}" class="touch-tap p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 flex items-center gap-2 text-left transition">
+          ${itemSvg(id, 30)}
           <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-800 leading-tight truncate">${f.name}</div>
+            <div class="text-xs font-bold text-slate-800 leading-tight truncate">${v.name}</div>
             <div class="text-[10px] text-slate-500">Uji tebakan</div>
           </div>
         </button>`).join('');
+      document.querySelectorAll('[data-test]').forEach(b => b.addEventListener('click', () => runSingleTest(b.dataset.test)));
 
-      document.querySelectorAll('[data-test-fruit]').forEach(btn => {
-        btn.addEventListener('click', () => robotGuess(btn.dataset.testFruit));
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        const active = b.dataset.theme === state.theme;
+        b.classList.toggle('bg-[#0E3F82]', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('text-slate-600', !active);
       });
     }
 
-    document.querySelectorAll('[data-add-basket]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const b = btn.dataset.addBasket;
-        if (basketState[b].length >= 8) { sfxWrong(); showToast('Keranjang sudah penuh!'); return; }
-        sfxClick();
-        basketState[b].push(btn.dataset.item);
-        renderBaskets();
-      });
-    });
-
-    document.getElementById('btnPresetKurang').addEventListener('click', () => {
-      basketState.apel = ['apel_merah', 'apel_merah', 'apel_merah'];
-      basketState.pisang = ['pisang_hijau', 'pisang_hijau'];
-      renderBaskets();
-      sfxClick();
-      document.getElementById('robotAvatar').innerHTML = robotSvg('idle');
-      document.getElementById('robotSpeech').innerHTML = `Sekarang coba uji <strong>Apel Hijau</strong>! Lihat apa yang terjadi kalau aku cuma dikasih contoh Apel Merah dan Pisang Hijau.`;
-      showToast('Contoh kurang lengkap dimuat! Coba tekan Apel Hijau.');
-    });
-
-    document.getElementById('btnPresetLengkap').addEventListener('click', () => {
-      basketState.apel = ['apel_merah', 'apel_hijau'];
-      basketState.pisang = ['pisang_kuning', 'pisang_hijau'];
-      renderBaskets();
-      sfxRight();
-      document.getElementById('robotAvatar').innerHTML = robotSvg('happy');
-      document.getElementById('robotSpeech').innerHTML = `Keren! Sekarang contoh di keranjang sudah <strong>lengkap</strong>. Coba uji semua buah di bawah!`;
-      showToast('Contoh lengkap dimuat! Tebakan robot jadi lebih pintar.');
-    });
-
-    document.getElementById('btnResetBasket').addEventListener('click', () => {
-      basketState.apel = [];
-      basketState.pisang = [];
-      renderBaskets();
-      sfxClick();
-      document.getElementById('robotAvatar').innerHTML = robotSvg('idle');
-      document.getElementById('robotSpeech').textContent = 'Keranjang sudah dikosongkan. Masukkan contoh lagi ya!';
-    });
-
-    // =========================================================================
-    // TAB 2: MESIN BIASA VS PINTAR
-    // =========================================================================
-    const MACHINES = [
-      { id: 'kipas', name: 'Kipas Angin Tombol', ans: 'biasa', reason: 'Hanya berputar kalau tombol ditekan, tidak bisa berpikir sendiri.' },
-      { id: 'kalkulator', name: 'Kalkulator Sederhana', ans: 'biasa', reason: 'Hanya menghitung sesuai angka dan tombol yang kita pencet.' },
-      { id: 'jam', name: 'Jam Dinding', ans: 'biasa', reason: 'Jarumnya terus berputar sama saja setiap hari tanpa belajar.' },
-      { id: 'senter', name: 'Senter Tangan', ans: 'biasa', reason: 'Hanya menyala atau mati saat saklar digeser oleh tangan kita.' },
-      { id: 'lampu', name: 'Lampu Sensor Otomatis', ans: 'pintar', reason: 'Bisa tahu saat ada orang lewat dan menyala sendiri.' },
-      { id: 'suara', name: 'Asisten Suara HP', ans: 'pintar', reason: 'Bisa mendengar ucapan kita dan mencari jawabannya.' },
-      { id: 'robotpel', name: 'Robot Penyedot Debu', ans: 'pintar', reason: 'Bisa merasakan dinding dan menghindar sendiri saat menyapu lantai.' },
-      { id: 'peta', name: 'Peta Penunjuk Jalan', ans: 'pintar', reason: 'Bisa melihat jalan macet dan memilih jalan lain yang lebih cepat.' },
-    ];
-    const sortAnswers = {};
+    function runSingleTest(itemId) {
+      const th = THEMES[state.theme];
+      const target = th.items[itemId];
+      const res = predictItem(itemId);
+      const avatar = document.getElementById('robotAvatar');
+      const speech = document.getElementById('robotSpeech');
+      if (!res.ready) {
+        sfxWrong(); avatar.innerHTML = robotSvg('confused');
+        speech.innerHTML = `Aku butuh contoh di <strong>kedua keranjang</strong> (${th.nameA} &amp; ${th.nameB}) dulu ya!`;
+        return;
+      }
+      const guessName = res.guess === 'a' ? th.nameA : th.nameB;
+      if (res.correct) {
+        sfxRight(); avatar.innerHTML = robotSvg('happy');
+        speech.innerHTML = `Aku tebak <strong>${target.name}</strong> adalah <strong>${guessName}</strong>! <span class="text-emerald-700 font-bold">BENAR!</span> Karena kemiripannya lebih cocok ke keranjang ${guessName}.`;
+      } else {
+        sfxWrong(); avatar.innerHTML = robotSvg('confused');
+        speech.innerHTML = `Aku tebak <strong>${target.name}</strong> adalah <strong>${guessName}</strong>... <span class="text-rose-600 font-bold">SALAH!</span> Karena aku belum punya contoh <strong>${target.name}</strong>, jadi aku tertipu warnanya.`;
+      }
+      checkMissionAuto();
+    }
 
     function renderSort() {
-      const correctCount = MACHINES.filter(m => sortAnswers[m.id] === m.ans).length;
-      document.getElementById('sortScore').textContent = `Benar: ${correctCount} / ${MACHINES.length}`;
-
+      const ok = MACHINES.filter(m => state.sortAnswers[m.id] === m.ans).length;
+      document.getElementById('sortScore').textContent = `Benar: ${ok} / ${MACHINES.length}`;
       document.getElementById('sortGrid').innerHTML = MACHINES.map(m => {
-        const picked = sortAnswers[m.id];
+        const picked = state.sortAnswers[m.id];
         const isRight = picked === m.ans;
-        return `<div class="bg-white rounded-2xl border ${picked ? (isRight ? 'border-emerald-300 bg-emerald-50/35' : 'border-rose-300 bg-rose-50/35') : 'border-slate-200'} shadow-sm p-4 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="font-display font-bold text-sm sm:text-base text-slate-800">${m.name}</h3>
-              ${picked ? `<p class="text-xs mt-1 ${isRight ? 'text-emerald-700' : 'text-rose-700'} font-medium">${isRight ? 'Benar! ' : 'Belum tepat. '}${m.reason}</p>` : `<p class="text-xs text-slate-500 mt-0.5">Termasuk mesin yang mana?</p>`}
+        return `<div class="bg-white rounded-2xl border ${picked ? (isRight ? 'border-emerald-300 bg-emerald-50/35' : 'border-rose-300 bg-rose-50/35') : 'border-slate-200'} shadow-sm p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-start gap-3">
+            ${machineSvg(m.id)}
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display font-bold text-sm text-slate-800">${m.name}</h3>
+                ${picked ? `<span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${isRight ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">${isRight ? 'Benar' : 'Coba Lagi'}</span>` : ''}
+              </div>
+              <p class="text-xs mt-0.5 ${picked ? (isRight ? 'text-emerald-800' : 'text-rose-700') : 'text-slate-500'}">${picked ? m.reason : 'Termasuk mesin biasa atau mesin pintar?'}</p>
             </div>
-            ${picked ? `<span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${isRight ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">${isRight ? 'Benar' : 'Coba Lagi'}</span>` : ''}
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-sort-id="${m.id}" data-sort-pick="biasa" class="ctrl-btn h-9 rounded-xl border text-xs font-bold transition ${picked === 'biasa' ? 'bg-slate-700 text-white border-slate-700' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">Mesin Biasa</button>
-            <button type="button" data-sort-id="${m.id}" data-sort-pick="pintar" class="ctrl-btn h-9 rounded-xl border text-xs font-bold transition ${picked === 'pintar' ? 'bg-teal-600 text-white border-teal-600' : 'bg-teal-50 text-teal-800 border-teal-200 hover:bg-teal-100'}">Mesin Pintar</button>
+            <button type="button" data-sort="${m.id}" data-pick="biasa" class="touch-tap h-9 rounded-xl border text-xs font-bold ${picked === 'biasa' ? 'bg-slate-700 text-white border-slate-700' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">Mesin Biasa</button>
+            <button type="button" data-sort="${m.id}" data-pick="pintar" class="touch-tap h-9 rounded-xl border text-xs font-bold ${picked === 'pintar' ? 'bg-teal-600 text-white border-teal-600' : 'bg-teal-50 text-teal-800 border-teal-200 hover:bg-teal-100'}">Mesin Pintar</button>
           </div>
         </div>`;
       }).join('');
-
-      document.querySelectorAll('[data-sort-id]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const m = MACHINES.find(x => x.id === btn.dataset.sortId);
-          sortAnswers[m.id] = btn.dataset.sortPick;
-          if (btn.dataset.sortPick === m.ans) sfxRight();
-          else sfxWrong();
-          renderSort();
-        });
-      });
+      document.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => {
+        const m = MACHINES.find(x => x.id === b.dataset.sort);
+        state.sortAnswers[m.id] = b.dataset.pick;
+        b.dataset.pick === m.ans ? sfxRight() : sfxWrong();
+        renderSort(); checkMissionAuto();
+      }));
     }
 
-    document.getElementById('btnResetSort').addEventListener('click', () => {
-      Object.keys(sortAnswers).forEach(k => delete sortAnswers[k]);
-      sfxClick();
-      renderSort();
-    });
-
-    // =========================================================================
-    // TAB 3: PILIHAN BIJAK
-    // =========================================================================
-    const ETHICS = [
-      { id: 'e1', text: 'Budi meminta bantuan aplikasi pintar untuk menjelaskan cara menghitung pecahan yang sulit, lalu mengerjakannya sendiri.', ans: 'baik', reason: 'Bagus! Teknologi dipakai untuk membantu memahami pelajaran, bukan menyontek.' },
-      { id: 'e2', text: 'Siti langsung menyalin seluruh jawaban PR dari aplikasi pintar tanpa membaca dan tanpa belajar.', ans: 'buruk', reason: 'Kurang baik, karena menyontek membuat kita tidak benar-benar paham pelajaran.' },
-      { id: 'e3', text: 'Rani mengecek ulang informasi dari aplikasi pintar dengan membaca buku sekolah atau bertanya kepada guru.', ans: 'baik', reason: 'Hebat! Jawaban dari internet atau aplikasi pintar kadang bisa keliru, jadi perlu dicek.' },
-      { id: 'e4', text: 'Dika membuat gambar lucu yang mengejek wajah temannya lalu menyebarkannya di grup kelas.', ans: 'buruk', reason: 'Tidak boleh, karena itu menyakiti perasaan teman dan tidak sopan.' },
-      { id: 'e5', text: 'Lina tidak mau menulis alamat rumah dan kata sandinya di dalam aplikasi obrolan asing.', ans: 'baik', reason: 'Pintar! Data pribadi harus dijaga agar kita tetap aman.' },
-      { id: 'e6', text: 'Tono menulis kata sandi akun miliknya di kolom komentar terbuka agar mudah diingat.', ans: 'buruk', reason: 'Berbahaya! Orang lain bisa memakai akun kita untuk hal yang tidak baik.' },
-    ];
-    const ethicAnswers = {};
-
     function renderEthics() {
-      const doneCount = ETHICS.filter(e => ethicAnswers[e.id]).length;
-      document.getElementById('ethicScore').textContent = `Selesai: ${doneCount} / ${ETHICS.length}`;
-
+      const ok = ETHICS.filter(e => state.ethicAnswers[e.id] === e.ans).length;
+      document.getElementById('ethicScore').textContent = `Benar: ${ok} / ${ETHICS.length}`;
       document.getElementById('ethicGrid').innerHTML = ETHICS.map((e, i) => {
-        const picked = ethicAnswers[e.id];
+        const picked = state.ethicAnswers[e.id];
         const isRight = picked === e.ans;
         return `<div class="bg-white rounded-2xl border ${picked ? (isRight ? 'border-emerald-300 bg-emerald-50/35' : 'border-rose-300 bg-rose-50/35') : 'border-slate-200'} shadow-sm p-4 flex flex-col justify-between gap-3">
           <div>
-            <div class="text-[11px] font-bold text-[#0E3F82] mb-1">Cerita ${i + 1}</div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold text-[#0E3F82] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">Cerita ${i + 1} · ${e.pillar}</span>
+              ${picked ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isRight ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">${isRight ? 'Tepat' : 'Coba Lagi'}</span>` : ''}
+            </div>
             <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">${e.text}</p>
-            ${picked ? `<div class="mt-2.5 p-2.5 rounded-xl text-xs font-medium ${isRight ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}">${isRight ? 'Pilihan tepat! ' : 'Kurang tepat. '}${e.reason}</div>` : ''}
+            ${picked ? `<div class="mt-2 p-2.5 rounded-xl text-xs font-medium ${isRight ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}">${e.reason}</div>` : ''}
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-ethic-id="${e.id}" data-ethic-pick="baik" class="ctrl-btn h-10 rounded-xl border text-xs font-bold transition ${picked === 'baik' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'}">Sikap Baik</button>
-            <button type="button" data-ethic-id="${e.id}" data-ethic-pick="buruk" class="ctrl-btn h-10 rounded-xl border text-xs font-bold transition ${picked === 'buruk' ? 'bg-rose-600 text-white border-rose-600' : 'bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100'}">Kurang Baik</button>
+            <button type="button" data-ethic="${e.id}" data-pick="baik" class="touch-tap h-9 rounded-xl border text-xs font-bold ${picked === 'baik' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'}">Sikap Baik</button>
+            <button type="button" data-ethic="${e.id}" data-pick="buruk" class="touch-tap h-9 rounded-xl border text-xs font-bold ${picked === 'buruk' ? 'bg-rose-600 text-white border-rose-600' : 'bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100'}">Kurang Baik</button>
           </div>
         </div>`;
       }).join('');
-
-      document.querySelectorAll('[data-ethic-id]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const item = ETHICS.find(x => x.id === btn.dataset.ethicId);
-          ethicAnswers[item.id] = btn.dataset.ethicPick;
-          if (btn.dataset.ethicPick === item.ans) sfxRight();
-          else sfxWrong();
-          renderEthics();
-        });
-      });
+      document.querySelectorAll('[data-ethic]').forEach(b => b.addEventListener('click', () => {
+        const item = ETHICS.find(x => x.id === b.dataset.ethic);
+        state.ethicAnswers[item.id] = b.dataset.pick;
+        b.dataset.pick === item.ans ? sfxRight() : sfxWrong();
+        renderEthics(); checkMissionAuto();
+      }));
     }
 
-    // =========================================================================
-    // TABS & HEADER ACTIONS
-    // =========================================================================
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        const active = btn.dataset.tab === tabId;
-        btn.setAttribute('aria-selected', String(active));
-        btn.classList.toggle('bg-[#0E3F82]', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('font-bold', active);
-        btn.classList.toggle('text-slate-600', !active);
-        btn.classList.toggle('font-semibold', !active);
-      });
-      ['ajari', 'mesin', 'bijak'].forEach(id => {
-        document.getElementById(`panel-${id}`).classList.toggle('hidden', id !== tabId);
-      });
+    function renderMissionBar() {
+      document.getElementById('mission-progress-pill').textContent = `${state.doneMissions.size}/${MISSIONS.length}`;
+      const bar = document.getElementById('mission-bar');
+      bar.classList.toggle('hidden', !state.inMissionMode);
+      if (!state.inMissionMode) return;
+      const m = MISSIONS[state.missionIdx];
+      const done = state.doneMissions.has(state.missionIdx);
+      const badge = document.getElementById('mission-level-badge');
+      badge.textContent = m.level;
+      badge.className = `inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide border shrink-0 ${m.level === 'Dasar' ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : m.level === 'Menengah' ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-rose-100 text-rose-800 border-rose-300'}`;
+      document.getElementById('mission-title').textContent = m.title;
+      document.getElementById('mission-desc').textContent = m.desc;
+      document.getElementById('mission-num').textContent = `${state.missionIdx + 1}/${MISSIONS.length}`;
+      document.getElementById('mission-done-tag').classList.toggle('hidden', !done);
+      document.getElementById('mission-done-tag').classList.toggle('inline-flex', done);
+      document.getElementById('mission-hint-box').textContent = `Petunjuk: ${m.hint}`;
     }
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => { sfxClick(); switchTab(btn.dataset.tab); });
+
+    function checkMissionAuto() {
+      if (!state.inMissionMode) return;
+      const m = MISSIONS[state.missionIdx];
+      if (!state.doneMissions.has(state.missionIdx) && m.check()) {
+        state.doneMissions.add(state.missionIdx);
+        sfxRight();
+        showToast(`Hebat! ${m.title} selesai!`);
+        renderMissionBar();
+      }
+    }
+
+    function renderAll() { renderAjari(); renderSort(); renderEthics(); renderMissionBar(); }
+
+    // =========================================================================
+    // TABS & HEADER CONTROLS
+    // =========================================================================
+    function switchTab(id) {
+      const base = "touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors";
+      document.getElementById('tab-ajari').className = id === 'ajari' ? `${base} bg-[#0E3F82] text-white` : `${base} text-slate-600 hover:text-[#0E3F82]`;
+      document.getElementById('tab-mesin').className = id === 'mesin' ? `${base} bg-[#0E3F82] text-white` : `${base} text-slate-600 hover:text-[#0E3F82]`;
+      document.getElementById('tab-bijak').className = id === 'bijak' ? `${base} bg-[#0E3F82] text-white` : `${base} text-slate-600 hover:text-[#0E3F82]`;
+      document.getElementById('tab-missions').className = id === 'missions' ? `${base} bg-amber-500 text-white` : `${base} text-amber-800 hover:bg-amber-50`;
+      state.inMissionMode = (id === 'missions');
+      const showPanel = (id === 'missions')
+        ? (state.missionIdx === 4 ? 'mesin' : state.missionIdx === 5 ? 'bijak' : 'ajari')
+        : id;
+      ['ajari', 'mesin', 'bijak'].forEach(p => {
+        document.getElementById(`panel-${p}`).classList.toggle('hidden', p !== showPanel);
+      });
+      renderMissionBar();
+    }
+
+    document.getElementById('tab-ajari').addEventListener('click', () => { sfxClick(); switchTab('ajari'); });
+    document.getElementById('tab-mesin').addEventListener('click', () => { sfxClick(); switchTab('mesin'); });
+    document.getElementById('tab-bijak').addEventListener('click', () => { sfxClick(); switchTab('bijak'); });
+    document.getElementById('tab-missions').addEventListener('click', () => { sfxClick(); switchTab('missions'); });
+
+    document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => {
+      sfxClick(); state.theme = b.dataset.theme; state.basketA = []; state.basketB = [];
+      document.getElementById('robotAvatar').innerHTML = robotSvg('idle');
+      document.getElementById('robotSpeech').textContent = `Tema diubah ke ${state.theme === 'buah' ? 'Buah' : 'Sampah'}. Masukkan contoh ke kedua keranjang ya!`;
+      renderAjari(); checkMissionAuto();
+    }));
+
+    document.getElementById('btnPresetKurang').addEventListener('click', () => {
+      const p = THEMES[state.theme].presetKurang;
+      state.basketA = [...p.a]; state.basketB = [...p.b]; state.triedKurang = true;
+      sfxClick(); renderAjari();
+      document.getElementById('robotAvatar').innerHTML = robotSvg('confused');
+      document.getElementById('robotSpeech').innerHTML = `Contoh kurang lengkap sudah dimuat. Tekan <strong>Uji Semua</strong> untuk melihat apakah aku bisa salah menebak!`;
+      checkMissionAuto();
     });
 
-    document.getElementById('btnSound').addEventListener('click', () => {
+    document.getElementById('btnPresetLengkap').addEventListener('click', () => {
+      const p = THEMES[state.theme].presetLengkap;
+      state.basketA = [...p.a]; state.basketB = [...p.b];
+      sfxRight(); renderAjari();
+      document.getElementById('robotAvatar').innerHTML = robotSvg('happy');
+      document.getElementById('robotSpeech').innerHTML = `Keren! Sekarang contohku lengkap dan beragam. Coba tekan <strong>Uji Semua</strong>!`;
+      checkMissionAuto();
+    });
+
+    document.getElementById('btnTestAll').addEventListener('click', () => {
+      const acc = getAccuracy();
+      const avatar = document.getElementById('robotAvatar');
+      const speech = document.getElementById('robotSpeech');
+      if (!state.basketA.length || !state.basketB.length) {
+        sfxWrong(); avatar.innerHTML = robotSvg('confused'); speech.textContent = 'Isi kedua keranjang contoh dulu ya!'; return;
+      }
+      if (acc.pct === 100) {
+        sfxRight(); avatar.innerHTML = robotSvg('happy');
+        speech.innerHTML = `<strong>Hebat! Semua ${acc.total} benda tertebak BENAR (100%)!</strong>`;
+      } else {
+        sfxWrong(); avatar.innerHTML = robotSvg('confused');
+        speech.innerHTML = `Aku hanya menebak <strong>${acc.correct} dari ${acc.total} benda benar (${acc.pct}%)</strong>. Tambahkan contoh warna/jenis yang belum ada ya!`;
+      }
+      checkMissionAuto();
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', () => {
       soundOn = !soundOn;
-      document.getElementById('soundIconOn').classList.toggle('hidden', !soundOn);
-      document.getElementById('soundIconOff').classList.toggle('hidden', soundOn);
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !soundOn);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', soundOn);
       if (soundOn) sfxClick();
       showToast(soundOn ? 'Suara dinyalakan' : 'Suara dimatikan');
     });
-
-    document.getElementById('btnMateri').addEventListener('click', () => {
-      sfxClick();
-      if (window.openWanMateri) window.openWanMateri('ai');
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      sfxClick(); state.basketA = []; state.basketB = []; state.sortAnswers = {}; state.ethicAnswers = {}; state.triedKurang = false;
+      document.getElementById('robotAvatar').innerHTML = robotSvg('idle');
+      document.getElementById('robotSpeech').textContent = 'Semua sudah direset. Yuk coba lagi!';
+      renderAll(); showToast('Simulasi direset!');
+    });
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
     });
 
-    document.getElementById('btnQuiz').addEventListener('click', () => {
-      sfxClick();
-      if (window.openWanQuizSlide && window.WAN_QUIZ_BANK) {
-        window.openWanQuizSlide({
-          title: 'Kuis Kenali Mesin & Robot Pintar',
-          subtitle: 'Koding & KA · Fase C',
-          bank: window.WAN_QUIZ_BANK,
-          accent: '#0D9488',
-          isSoundOn: () => soundOn
-        });
-      }
+    document.getElementById('btn-mission-prev').addEventListener('click', () => { sfxClick(); state.missionIdx = (state.missionIdx - 1 + MISSIONS.length) % MISSIONS.length; document.getElementById('mission-hint-box').classList.add('hidden'); switchTab('missions'); });
+    document.getElementById('btn-mission-next').addEventListener('click', () => { sfxClick(); state.missionIdx = (state.missionIdx + 1) % MISSIONS.length; document.getElementById('mission-hint-box').classList.add('hidden'); switchTab('missions'); });
+    document.getElementById('btn-mission-hint').addEventListener('click', () => { sfxClick(); document.getElementById('mission-hint-box').classList.toggle('hidden'); });
+    document.getElementById('btn-mission-check').addEventListener('click', () => {
+      const m = MISSIONS[state.missionIdx];
+      if (m.check()) { state.doneMissions.add(state.missionIdx); sfxRight(); showToast(`Mantap! ${m.title} berhasil!`); renderMissionBar(); }
+      else { sfxWrong(); showToast('Belum sesuai. Cek petunjuk misi ya!'); }
     });
 
     const helpModal = document.getElementById('helpModal');
     const closeHelp = () => { helpModal.classList.add('hidden'); helpModal.classList.remove('flex'); };
-    document.getElementById('btnHelp').addEventListener('click', () => { sfxClick(); helpModal.classList.remove('hidden'); helpModal.classList.add('flex'); });
+    document.getElementById('btn-help').addEventListener('click', () => { sfxClick(); helpModal.classList.remove('hidden'); helpModal.classList.add('flex'); });
     document.getElementById('closeHelp').addEventListener('click', closeHelp);
     document.getElementById('okHelp').addEventListener('click', closeHelp);
     helpModal.addEventListener('click', (e) => { if (e.target === helpModal) closeHelp(); });
 
     // Init
     document.getElementById('robotAvatar').innerHTML = robotSvg('idle');
-    renderBaskets();
-    renderTestItems();
-    renderSort();
-    renderEthics();
-    window.addEventListener('load', () => {
-      setTimeout(() => document.getElementById('bootSplash').classList.add('is-hidden'), 260);
-    });
+    renderAll();
+    window.addEventListener('load', () => setTimeout(() => document.getElementById('wan-boot-splash').classList.add('is-hidden'), 240));
   </script>
 </body>
 </html>
