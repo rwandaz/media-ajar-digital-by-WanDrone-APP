@@ -217,7 +217,7 @@
         </div>
         <span class="text-[10.5px] font-semibold text-slate-500">Seret putar 360° · Gulir zoom</span>
       </div>
-      <div class="relative bg-gradient-to-b from-slate-100/80 via-sky-50/35 to-slate-100/90">
+      <div class="relative bg-gradient-to-b from-slate-200/75 via-slate-100/80 to-slate-200/85">
         <div id="stage3dMount" class="w-full h-[300px] sm:h-[360px] lg:h-[390px]"></div>
         <div id="stage3dLoading" class="absolute inset-0 flex items-center justify-center bg-white/75 backdrop-blur-xs text-xs font-bold text-[#0E3F82]">Memuat model 3D anatomis...</div>
       </div>
@@ -303,15 +303,22 @@
               <path d="M322 158 Q355 182 388 212"/>
             </g>
 
-            <!-- Paru-paru Kiri & Kanan (di-scale bertahap dari poros tengah) -->
+            <!-- Paru-paru Kanan (kiri layar, 3 lobus) & Kiri (kanan layar, 2 lobus + cardiac notch) -->
             <g id="lungsGroup" class="organ-hit" data-organ="paru">
               <g id="lungLeftTransform">
-                <path id="lungLeftPath" d="M292 154 C240 156 196 202 192 266 C188 310 210 330 248 326 C280 322 296 300 296 260 Z" fill="url(#gLungClean)" stroke="#9F1239" stroke-width="2.5"/>
-                <path d="M254 208 Q232 230 220 264 M254 208 Q264 240 262 284 M254 208 Q238 220 214 234" stroke="#FFE4E6" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.72"/>
+                <!-- Patient's RIGHT lung (wider, shorter, 3 lobes) -->
+                <path id="lungLeftPath" d="M294 156 C252 152 214 186 198 242 C186 286 190 320 208 328 C236 336 270 320 294 316 C298 264 298 202 294 156 Z" fill="url(#gLungClean)" stroke="#9F1239" stroke-width="2.4"/>
+                <!-- Horizontal & Oblique Fissures -->
+                <path d="M204 238 Q250 232 294 238" stroke="#9F1239" stroke-width="1.8" fill="none" opacity="0.65"/>
+                <path d="M208 294 Q252 268 294 246" stroke="#9F1239" stroke-width="1.8" fill="none" opacity="0.65"/>
+                <path d="M258 206 Q236 232 224 268 M258 206 Q266 244 264 292" stroke="#FFE4E6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.68"/>
               </g>
               <g id="lungRightTransform">
-                <path id="lungRightPath" d="M348 154 C400 156 444 202 448 266 C452 310 430 330 392 326 C360 322 344 300 344 260 Z" fill="url(#gLungClean)" stroke="#9F1239" stroke-width="2.5"/>
-                <path d="M386 208 Q408 230 420 264 M386 208 Q376 240 378 284 M386 208 Q402 220 426 234" stroke="#FFE4E6" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.72"/>
+                <!-- Patient's LEFT lung (narrower, taller, 2 lobes + cardiac notch!) -->
+                <path id="lungRightPath" d="M346 154 C386 152 424 188 440 246 C452 292 446 326 424 334 C394 342 362 326 350 318 C362 298 370 282 362 260 C350 238 346 194 346 154 Z" fill="url(#gLungClean)" stroke="#9F1239" stroke-width="2.4"/>
+                <!-- Oblique Fissure -->
+                <path d="M356 266 Q398 242 436 226" stroke="#9F1239" stroke-width="1.8" fill="none" opacity="0.65"/>
+                <path d="M382 204 Q404 230 416 268 M382 204 Q374 236 378 278" stroke="#FFE4E6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.68"/>
               </g>
             </g>
 
@@ -476,10 +483,12 @@
               <line x1="392" y1="198" x2="466" y2="198" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
             </g>
 
-            <!-- 5. Usus Besar -->
+            <!-- 5. Usus Besar (Sekum + Usus Buntu di kanan-bawah tubuh / kiri-bawah layar!) -->
             <g class="organ-hit" data-organ="ususBesar">
-              <path d="M242 356 L242 260 Q242 240 264 240 L378 240 Q400 240 400 262 L400 330 Q400 356 374 356 L328 356 Q318 356 318 372 L318 394" fill="none" stroke="url(#gLargeInt)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M242 356 L242 260 Q242 240 264 240 L378 240 Q400 240 400 262 L400 330 Q400 356 374 356 L328 356 Q318 356 318 372 L318 394" fill="none" stroke="#065F46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+              <path d="M242 348 L242 260 Q242 240 264 240 L378 240 Q400 240 400 262 L400 330 Q400 356 374 356 L328 356 Q318 356 318 372 L318 394" fill="none" stroke="url(#gLargeInt)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Appendix -->
+              <path d="M242 356 Q248 376 260 380" fill="none" stroke="#059669" stroke-width="7" stroke-linecap="round"/>
+              <path d="M242 348 L242 260 Q242 240 264 240 L378 240 Q400 240 400 262 L400 330 Q400 356 374 356 L328 356 Q318 356 318 372 L318 394" fill="none" stroke="#065F46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
               <rect x="466" y="330" width="132" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
               <text x="532" y="346" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">5. Usus Besar</text>
               <line x1="408" y1="342" x2="466" y2="342" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
@@ -570,19 +579,19 @@
               </linearGradient>
             </defs>
 
-            <!-- Jalur pembuluh -->
-            <!-- Paru -> Jantung Kiri (O2, merah) -->
-            <path id="pathPulmToHeart" d="M295 86 C206 86 196 168 278 196" fill="none" stroke="#EF4444" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
-            <path d="M295 86 C206 86 196 168 278 196" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6"/>
-            <!-- Jantung Kiri -> Tubuh (O2, merah) -->
-            <path id="pathHeartToBody" d="M278 214 C166 232 168 332 290 332" fill="none" stroke="#EF4444" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
-            <path d="M278 214 C166 232 168 332 290 332" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6"/>
+            <!-- Jalur pembuluh ANATOMIS (Kiri layar = Kanan tubuh = Vena CO2 Biru; Kanan layar = Kiri tubuh = Aorta O2 Merah!) -->
             <!-- Tubuh -> Jantung Kanan (CO2, biru) -->
-            <path id="pathBodyToHeart" d="M350 332 C472 332 474 232 362 214" fill="none" stroke="#2563EB" stroke-width="14" stroke-linecap="round" opacity="0.2"/>
-            <path d="M350 332 C472 332 474 232 362 214" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6"/>
+            <path id="pathBodyToHeart" d="M290 332 C168 332 166 232 278 214" fill="none" stroke="#2563EB" stroke-width="14" stroke-linecap="round" opacity="0.2"/>
+            <path d="M290 332 C168 332 166 232 278 214" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6"/>
             <!-- Jantung Kanan -> Paru (CO2, biru) -->
-            <path id="pathHeartToPulm" d="M362 196 C444 168 434 86 345 86" fill="none" stroke="#2563EB" stroke-width="14" stroke-linecap="round" opacity="0.2"/>
-            <path d="M362 196 C444 168 434 86 345 86" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6"/>
+            <path id="pathHeartToPulm" d="M278 196 C196 168 206 86 295 86" fill="none" stroke="#2563EB" stroke-width="14" stroke-linecap="round" opacity="0.2"/>
+            <path d="M278 196 C196 168 206 86 295 86" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6"/>
+            <!-- Paru -> Jantung Kiri (O2, merah) -->
+            <path id="pathPulmToHeart" d="M345 86 C434 86 444 168 362 196" fill="none" stroke="#EF4444" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
+            <path d="M345 86 C434 86 444 168 362 196" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6"/>
+            <!-- Jantung Kiri -> Tubuh (O2, merah) -->
+            <path id="pathHeartToBody" d="M362 214 C474 232 472 332 350 332" fill="none" stroke="#EF4444" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
+            <path d="M362 214 C474 232 472 332 350 332" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6"/>
 
             <!-- Partikel sel darah merah & biru -->
             <g id="bloodParticles"></g>
@@ -594,16 +603,21 @@
               <text x="320" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#BE123C">Lepas CO₂ · Ambil O₂</text>
             </g>
 
-            <!-- Jantung 4 Ruang (tengah, berdetak nyata) -->
+            <!-- Jantung 4 Ruang ANATOMIS (kiri layar = S. Ka / B. Ka; kanan layar = S. Ki / B. Ki, apex miring ke kanan bawah!) -->
             <g class="organ-hit" data-organ="jantung" transform="translate(320, 204)">
               <g id="heartBeatGroup">
-                <path d="M0 44 C-46 18 -64 -24 -38 -42 C-20 -54 -4 -40 0 -30 C4 -40 20 -54 38 -42 C64 -24 46 18 0 44 Z" fill="url(#gHeart)" stroke="#881337" stroke-width="3"/>
-                <line x1="0" y1="-28" x2="0" y2="38" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
-                <line x1="-42" y1="-4" x2="42" y2="-4" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
-                <text x="-18" y="-12" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">S. Ki</text>
-                <text x="18" y="-12" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">S. Ka</text>
-                <text x="-16" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">B. Ki</text>
-                <text x="16" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">B. Ka</text>
+                <!-- SVC (biru) & Aortic Arch (merah + 3 cabang) -->
+                <path d="M-24 -36 L-28 -62" stroke="#1D4ED8" stroke-width="12" stroke-linecap="round"/>
+                <path d="M4 -32 C0 -64 26 -68 34 -42" fill="none" stroke="#DC2626" stroke-width="12" stroke-linecap="round"/>
+                <path d="M6 -56 V-70 M18 -60 V-72 M30 -54 V-68" stroke="#DC2626" stroke-width="4.5" stroke-linecap="round"/>
+                <!-- Apex tilted downward toward viewer-right (patient's LEFT) -->
+                <path d="M18 46 C-34 28 -58 -16 -38 -40 C-22 -56 -4 -42 2 -32 C10 -44 28 -54 44 -36 C64 -10 52 34 18 46 Z" fill="url(#gHeart)" stroke="#881337" stroke-width="3"/>
+                <line x1="-2" y1="-28" x2="14" y2="42" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
+                <line x1="-42" y1="-4" x2="48" y2="-4" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
+                <text x="-20" y="-12" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">S. Ka</text>
+                <text x="20" y="-12" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">S. Ki</text>
+                <text x="-14" y="18" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">B. Ka</text>
+                <text x="22" y="18" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">B. Ki</text>
               </g>
             </g>
 
@@ -1225,8 +1239,10 @@
       document.getElementById('lungRightTransform').setAttribute('transform', `translate(396, 240) scale(${s.toFixed(3)}) translate(-396, -240)`);
       const as = 0.9 + expand * 0.18;
       document.getElementById('alveoliCluster').setAttribute('transform', `scale(${as.toFixed(3)})`);
-      const dy = 314 + expand * 36;
-      document.getElementById('diaphragmPath').setAttribute('d', `M180 344 Q320 ${dy.toFixed(1)} 460 344 L460 364 Q320 ${(dy + 22).toFixed(1)} 180 364 Z`);
+      // Dual-dome diaphragm anchored at ribs (y=344); right dome slightly higher (liver beneath!)
+      const rPeak = 310 + expand * 32;
+      const lPeak = 318 + expand * 26;
+      document.getElementById('diaphragmPath').setAttribute('d', `M184 344 Q252 ${rPeak.toFixed(1)} 320 336 Q388 ${lPeak.toFixed(1)} 456 344 L456 356 Q388 ${(lPeak + 16).toFixed(1)} 320 350 Q252 ${(rPeak + 16).toFixed(1)} 184 356 Z`);
       const inhaling = Math.cos(state.breathPhase) >= 0;
       document.getElementById('breathBadge').textContent = state.autoBreath ? (inhaling ? 'Menarik Napas' : 'Menghembus Napas') : (state.breathDir === 1 ? 'Menarik Napas' : 'Menghembus Napas');
       document.getElementById('diaphragmLabel').textContent = (state.autoBreath ? inhaling : state.breathDir === 1) ? 'Diafragma (mendatar turun)' : 'Diafragma (melengkung naik)';
