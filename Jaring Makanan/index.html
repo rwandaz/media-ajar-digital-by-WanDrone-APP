@@ -1,0 +1,3777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator Jaring-Jaring Makanan &amp; Ekosistem</title>
+  <meta name="description" content="Media ajar interaktif IPAS Fase C Kelas 5–6 SD (CP-C-IPAS-01): Menganalisis hubungan antar komponen biotik dan abiotik, serta pengaruhnya terhadap ekosistem." />
+  <meta name="theme-color" content="#0E3F82" />
+
+  <!-- Favicon & Portal Shared Assets (aman saat dibuka standalone) -->
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="stylesheet" href="../wan-ui.css?v=6" />
+
+  <!-- Fonts: Fredoka, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <style>
+    :root {
+      --wan-navy: #0E3F82;
+      --wan-sky: #0284C7;
+      --wan-emerald: #059669;
+      --wan-amber: #F59E0B;
+      --wan-bg: #F1F5F9;
+      --wan-surface: #FFFFFF;
+      --wan-border: #E2E8F0;
+      --wan-text: #0F172A;
+      --wan-muted: #475569;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--wan-bg);
+      color: var(--wan-text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* STRICT 3-SIZE TYPOGRAPHY SYSTEM: 15px, 13px, 12px ONLY */
+    h1, h2, .fs-15 {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px !important;
+      line-height: 1.3;
+    }
+
+    h1 span, h2 span {
+      font-size: 15px !important;
+    }
+
+    p, li, h3, h4, label, input, select, textarea, .fs-13 {
+      font-size: 13px !important;
+      line-height: 1.48;
+    }
+
+    button, [role="tab"], span, small, a, .fs-12 {
+      font-size: 12px !important;
+      line-height: 1.35;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Boot Splash */
+    #wan-boot-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(145deg, #0E3F82 0%, #0284C7 60%, #059669 100%);
+      color: #FFFFFF;
+      transition: opacity 0.38s ease, visibility 0.38s ease;
+    }
+
+    #wan-boot-splash.splash-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Header */
+    .wan-header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #E2E8F0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Uniform Pill Buttons */
+    .wan-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 12px !important;
+      padding: 6px 13px;
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .wan-pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .wan-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      color: #334155;
+      transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .wan-icon-btn:hover {
+      background: #F8FAFC;
+      border-color: #CBD5E1;
+    }
+
+    .wan-icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .wan-icon-btn.is-materi {
+      border-radius: 10px;
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #0284C7;
+    }
+
+    .wan-icon-btn.is-materi:hover {
+      background: #DBEAFE;
+    }
+
+    /* Segmented Pill Groups */
+    .wan-pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 9999px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+    }
+
+    .wan-seg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 12px !important;
+      color: #475569;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .wan-seg-btn:active {
+      transform: scale(0.95);
+    }
+
+    .wan-seg-btn.is-active {
+      background: #FFFFFF;
+      color: #0284C7;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .wan-seg-btn.is-mission-open {
+      background: #FFFFFF;
+      color: #B45309;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .wan-seg-btn.is-quiz {
+      color: #059669;
+    }
+
+    .wan-seg-btn.is-quiz:hover {
+      background: #ECFDF5;
+    }
+
+    /* Range Sliders */
+    input[type="range"].wan-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].wan-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 3px solid var(--slider-accent, #0284C7);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+      transition: transform 0.14s ease;
+    }
+
+    input[type="range"].wan-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"].wan-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 3px solid var(--slider-accent, #0284C7);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    }
+
+    /* Canvas Container */
+    .sim-canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #CBD5E1;
+      background: #0F172A;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    #web-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #web-canvas:active {
+      cursor: grabbing;
+    }
+
+    #eco-canvas, #chart-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Modal Backdrop */
+    .wan-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .wan-modal-backdrop.hidden {
+      display: none;
+    }
+
+    /* Toast */
+    #wan-toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 950;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #wan-toast.toast-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 1024px) {
+      .wan-header-inner {
+        min-height: 54px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- BOOT SPLASH -->
+  <div id="wan-boot-splash" role="status" aria-live="polite">
+    <div class="w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg" style="background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 18c1-7 6-12 14-13-1 8-6 13-13 13H5z" fill="#FFFFFF" fill-opacity="0.22"/>
+        <path d="M5 18c3-3 6-6 10-8"/>
+        <circle cx="7" cy="7" r="2" fill="#F59E0B" fill-opacity="0.22" stroke="#FDE68A"/>
+        <circle cx="17" cy="17" r="2" fill="#059669" fill-opacity="0.22" stroke="#A7F3D0"/>
+        <path d="M9 7.5L15.5 15.5" stroke="#FDE68A" stroke-dasharray="2 2"/>
+      </svg>
+    </div>
+    <h2 class="fs-15 font-bold tracking-tight text-white text-center px-4">Simulator Jaring-Jaring Makanan &amp; Ekosistem</h2>
+    <span class="fs-12 text-sky-100 font-medium">IPAS · Fase C · Kelas 5–6 SD · WanDrone APP</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="wan-header sticky top-0 z-50 w-full">
+    <div class="wan-header-inner max-w-[1380px] mx-auto px-2.5 sm:px-4 py-1.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2">
+
+      <!-- KIRI: Portal + Ikon Modul + Judul -->
+      <div class="flex items-center gap-2 min-w-0">
+        <a id="btn-portal" href="../" title="Kembali ke Portal WanDrone APP"
+           class="inline-flex items-center justify-center gap-1 rounded-[10px] font-bold text-white shrink-0 w-[34px] h-[34px] sm:w-auto sm:h-[34px] sm:px-2.5 transition-transform active:scale-95"
+           style="background-color:#0E3F82;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          <span class="hidden sm:inline fs-12">Portal</span>
+        </a>
+
+        <div class="w-[36px] h-[36px] rounded-[11px] flex items-center justify-center shrink-0 shadow-sm"
+             style="background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 18c1-7 6-12 14-13-1 8-6 13-13 13H5z" fill="#FFFFFF" fill-opacity="0.20"/>
+            <path d="M5 18c3-3 6-6 10-8"/>
+            <circle cx="7" cy="6.5" r="2" fill="#F59E0B" fill-opacity="0.22" stroke="#FDE68A"/>
+            <circle cx="17.5" cy="17.5" r="2" fill="#059669" fill-opacity="0.22" stroke="#A7F3D0"/>
+            <path d="M8.8 7.6L16 15.8" stroke="#FDE68A" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+
+        <div class="min-w-0 leading-tight">
+          <h1 class="fs-15 font-bold text-slate-900 truncate">
+            <span class="hidden sm:inline">Simulator Jaring-Jaring Makanan &amp; Ekosistem</span>
+            <span class="sm:hidden">Jaring Makanan</span>
+          </h1>
+          <span class="hidden sm:block fs-12 text-slate-500 font-medium truncate">by WanDrone APP</span>
+        </div>
+      </div>
+
+      <!-- TENGAH (desktop) / KANAN ATAS (mobile): [Suara] [Materi] [?] [Layar Penuh] -->
+      <div class="flex items-center gap-1.5 order-2 lg:order-2">
+        <button id="btn-sound" type="button" class="wan-icon-btn" title="Suara Efek (Aktif)" aria-label="Suara Efek" aria-pressed="true">
+          <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5z" fill="#0284C7" fill-opacity="0.18"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="#059669"/>
+            <path d="M18.5 5.8a8.8 8.8 0 0 1 0 12.4" stroke="#0284C7"/>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5z" fill="#64748B" fill-opacity="0.16"/>
+            <path d="M16 9l5 6M21 9l-5 6" stroke="#F59E0B"/>
+          </svg>
+        </button>
+
+        <button id="btn-help" type="button" class="wan-icon-btn" title="Panduan Penggunaan" aria-label="Bantuan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="#0284C7" fill-opacity="0.15"/>
+            <path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 3.6" stroke="#0284C7"/>
+            <circle cx="12" cy="17" r="0.8" fill="#F59E0B" stroke="#F59E0B"/>
+          </svg>
+        </button>
+
+        <button id="btn-fullscreen" type="button" class="wan-icon-btn" title="Layar Penuh" aria-label="Layar Penuh" aria-pressed="false">
+          <svg id="icon-fs-enter" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2.5" fill="#0284C7" fill-opacity="0.14" stroke="none"/>
+            <path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/>
+          </svg>
+          <svg id="icon-fs-exit" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 4v4a1 1 0 0 1-1 1H4M15 4v4a1 1 0 0 0 1 1h4M9 20v-4a1 1 0 0 0-1-1H4M15 20v-4a1 1 0 0 1 1-1h4"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- KANAN (desktop) / BARIS 2 (mobile): 2 Grup Pill Terpisah -->
+      <div class="w-full lg:w-auto flex items-center justify-between lg:justify-end gap-1.5 sm:gap-2 order-3 border-t border-slate-100 pt-1.5 lg:border-0 lg:pt-0 overflow-x-auto">
+        <!-- Grup 1: Mode Simulasi -->
+        <div role="tablist" aria-label="Mode Simulasi" class="wan-pill-group">
+          <button id="tab-rakit" type="button" role="tab" aria-selected="true" aria-controls="panel-rakit" class="wan-seg-btn is-active">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="18" r="3" fill="#059669" fill-opacity="0.20" stroke="#059669"/>
+              <circle cx="18" cy="6" r="3" fill="#F59E0B" fill-opacity="0.20" stroke="#F59E0B"/>
+              <circle cx="18" cy="18" r="2.5" fill="#0284C7" fill-opacity="0.18" stroke="#0284C7"/>
+              <path d="M8.5 15.8L15.4 8.4M9 18h6.2"/>
+            </svg>
+            <span class="hidden sm:inline">Rakit Jaring</span>
+            <span class="sm:hidden">Jaring</span>
+          </button>
+          <button id="tab-keseimbangan" type="button" role="tab" aria-selected="false" aria-controls="panel-keseimbangan" class="wan-seg-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v16M5 20h14" stroke="#0284C7"/>
+              <path d="M5 8l7-2 7 2" stroke="#059669"/>
+              <path d="M3 14h6l-3-6-3 6z" fill="#059669" fill-opacity="0.18" stroke="#059669"/>
+              <path d="M15 14h6l-3-6-3 6z" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B"/>
+            </svg>
+            <span class="hidden sm:inline">Keseimbangan</span>
+            <span class="sm:hidden">Seimbang</span>
+          </button>
+        </div>
+
+        <!-- Grup 2: Misi & Kuis -->
+        <div role="group" aria-label="Misi dan Kuis" class="wan-pill-group">
+          <button id="tab-missions" type="button" aria-pressed="false" aria-controls="mission-bar" class="wan-seg-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 4v17"/>
+              <path d="M5 5h12l-2.5 4L17 13H5" fill="#F59E0B" fill-opacity="0.22" stroke="#F59E0B"/>
+            </svg>
+            <span>Misi <span id="mission-progress-pill" class="font-mono-num font-bold">0/6</span></span>
+          </button>
+          <button id="tab-quiz" type="button" class="wan-seg-btn is-quiz">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="3" width="16" height="18" rx="3" fill="#059669" fill-opacity="0.16"/>
+              <path d="M8.5 11.5l2.3 2.3 4.7-4.8"/>
+              <path d="M8.5 17h7" stroke="#F59E0B"/>
+            </svg>
+            <span>Kuis</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MISSION BAR (TERTUTUP DEFAULT) -->
+  <section id="mission-bar" aria-label="Panel Misi Bertahap" class="hidden w-full bg-amber-50/90 border-b border-amber-200">
+    <div class="max-w-[1380px] mx-auto px-3 sm:px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+      <div class="flex items-start gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 4v17"/>
+            <path d="M5 5h12l-2.5 4L17 13H5" fill="#F59E0B" fill-opacity="0.22" stroke="#F59E0B"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="mission-level-badge" class="fs-12 font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">Dasar</span>
+            <span id="mission-step-label" class="fs-12 font-bold text-slate-700 font-mono-num">Misi 1 / 6</span>
+            <span id="mission-status-badge" class="fs-12 font-bold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">Belum Selesai</span>
+          </div>
+          <p id="mission-text" class="fs-13 font-semibold text-slate-900 mt-0.5"></p>
+          <p id="mission-hint-box" class="hidden fs-13 text-amber-900 bg-white/85 border border-amber-200 rounded-xl px-2.5 py-1.5 mt-1.5"></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <div id="mission-dots" class="flex items-center gap-1 mr-1" aria-label="Daftar Misi"></div>
+        <button id="btn-mission-hint" type="button" class="wan-pill-btn bg-white border border-amber-300 text-amber-800 hover:bg-amber-100">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.3-1.6 1-2.1A6 6 0 0 0 12 3z" fill="#F59E0B" fill-opacity="0.20"/>
+          </svg>
+          <span>Petunjuk</span>
+        </button>
+        <button id="btn-mission-prev" type="button" class="wan-pill-btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">&lt; Lalu</button>
+        <button id="btn-mission-next" type="button" class="wan-pill-btn bg-sky-600 text-white hover:bg-sky-700">Lanjut &gt;</button>
+        <button id="btn-mission-close" type="button" class="wan-pill-btn bg-slate-200 text-slate-700 hover:bg-slate-300">Tutup</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-[1380px] w-full mx-auto px-2.5 sm:px-4 py-3 flex flex-col gap-3">
+
+    <!-- BIOME SELECTOR & CURRICULUM META BAR -->
+    <div class="bg-white border border-slate-200 rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Pilih Bioma Indonesia">
+        <span class="fs-12 font-bold text-slate-500 mr-1">Bioma:</span>
+        <button id="btn-biome-sawah" type="button" data-biome="sawah" class="wan-pill-btn bg-emerald-600 text-white border border-emerald-600">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20V8M12 14c-3-1-5-3.5-5-6 3 0 5 2 5 6zM12 11c3-1 5-3.5 5-6-3 0-5 2-5 6z" fill="currentColor" fill-opacity="0.20"/>
+          </svg>
+          <span>Sawah</span>
+        </button>
+        <button id="btn-biome-hutan" type="button" data-biome="hutan" class="wan-pill-btn bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l6 8h-3l4 6H5l4-6H6l6-8z" fill="currentColor" fill-opacity="0.18"/>
+            <path d="M12 17v4"/>
+          </svg>
+          <span>Hutan Hujan</span>
+        </button>
+        <button id="btn-biome-laut" type="button" data-biome="laut" class="wan-pill-btn bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 13c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-1.5 4 0" />
+            <path d="M3 18c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-1.5 4 0" />
+            <path d="M8 8c2-2 5-2 8 0-3 2-6 2-8 0z" fill="currentColor" fill-opacity="0.20"/>
+          </svg>
+          <span>Laut Tropis</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="fs-12 font-semibold text-sky-800 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">IPAS · Fase C · Kelas 5–6 SD</span>
+        <span class="fs-12 font-mono-num font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">CP-C-IPAS-01</span>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODE 1: TAB RAKIT JARING                   -->
+    <!-- ========================================== -->
+    <section id="panel-rakit" role="tabpanel" aria-labelledby="tab-rakit" class="grid grid-cols-1 xl:grid-cols-12 gap-3">
+      <!-- Kanvas Utama -->
+      <div class="xl:col-span-9 bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex flex-col gap-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="web-biome-title" class="fs-15 font-bold text-slate-900">Rakit Jaring Makanan — Ekosistem Sawah</h2>
+            <p class="fs-13 text-slate-600">Seret atau klik dua organisme untuk menarik panah aliran energi (dari yang dimakan menuju pemakan).</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="web-edge-count" class="fs-12 font-mono-num font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">0 Hubungan Benar</span>
+          </div>
+        </div>
+
+        <!-- CLEAN CANVAS AREA (ZERO FLOATING BUTTONS INSIDE!) -->
+        <div class="sim-canvas-wrap h-[360px] sm:h-[430px] lg:h-[460px]">
+          <canvas id="web-canvas" aria-label="Kanvas interaktif rakit jaring-jaring makanan"></canvas>
+        </div>
+
+        <!-- TOOLBAR INLINE DI BAWAH KANVAS -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-web-play" type="button" class="wan-pill-btn bg-sky-600 text-white hover:bg-sky-700" aria-pressed="true">
+              <svg id="icon-web-pause" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" fill-opacity="0.22"/>
+                <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" fill-opacity="0.22"/>
+              </svg>
+              <svg id="icon-web-play" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="7,5 19,12 7,19" fill="currentColor" fill-opacity="0.22"/>
+              </svg>
+              <span id="txt-web-play">Jeda</span>
+            </button>
+
+            <button id="btn-web-label" type="button" class="wan-pill-btn bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h10l6 5-6 5H4V7z" fill="#0284C7" fill-opacity="0.16"/>
+                <circle cx="9" cy="12" r="1.2" fill="#0284C7"/>
+              </svg>
+              <span id="txt-web-label">Label: OFF</span>
+            </button>
+
+            <button id="btn-web-reset" type="button" class="wan-pill-btn bg-white text-rose-700 border border-rose-200 hover:bg-rose-50">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span>Reset</span>
+            </button>
+          </div>
+
+          <!-- Badge Peran Trofik Interaktif -->
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Sorot Peran Trofik">
+            <button type="button" data-role-filter="produsen" class="wan-pill-btn bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+              <span>Produsen</span>
+            </button>
+            <button type="button" data-role-filter="k1" class="wan-pill-btn bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+              <span>Konsumen I</span>
+            </button>
+            <button type="button" data-role-filter="k2" class="wan-pill-btn bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block"></span>
+              <span>Konsumen II</span>
+            </button>
+            <button type="button" data-role-filter="k3" class="wan-pill-btn bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+              <span>Konsumen III/Puncak</span>
+            </button>
+            <button type="button" data-role-filter="pengurai" class="wan-pill-btn bg-violet-50 text-violet-800 border border-violet-200 hover:bg-violet-100">
+              <span class="w-2.5 h-2.5 rounded-full bg-violet-500 inline-block"></span>
+              <span>Pengurai</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Umpan Balik & Daftar Hubungan -->
+      <aside class="xl:col-span-3 flex flex-col gap-3">
+        <!-- Umpan Balik Konseptual -->
+        <div id="web-feedback-card" class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+          <div class="flex items-center gap-2 mb-1.5">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="#0284C7" fill-opacity="0.16"/>
+              <path d="M12 8v4M12 16h.01" stroke="#0284C7"/>
+            </svg>
+            <h2 class="fs-15 font-bold text-slate-900">Umpan Balik Energi</h2>
+          </div>
+          <p id="web-feedback-text" class="fs-13 text-slate-700">
+            Mulai dari <strong>Produsen</strong> (sumber energi utama) lalu tarik panah ke <strong>Konsumen I</strong> yang memakannya.
+          </p>
+        </div>
+
+        <!-- Info Organisme Terpilih -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h2 class="fs-15 font-bold text-slate-900">Detail Organisme</h2>
+            <span id="org-detail-role" class="fs-12 font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Pilih di kanvas</span>
+          </div>
+          <h3 id="org-detail-name" class="fs-13 font-bold text-slate-800">Belum ada organisme dipilih</h3>
+          <p id="org-detail-desc" class="fs-13 text-slate-600 mt-1">Klik salah satu organisme di kanvas untuk melihat peran trofik, sumber makanan, dan pemangsanya.</p>
+        </div>
+
+        <!-- Daftar Panah Energi Terbentuk -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex-1 flex flex-col min-h-[160px]">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 class="fs-15 font-bold text-slate-900">Aliran Energi Aktif</h2>
+            <span id="web-chain-status" class="fs-12 font-bold text-sky-700">0 rantai</span>
+          </div>
+          <ul id="web-edge-list" class="flex flex-col gap-1.5 overflow-y-auto max-h-[210px] pr-1">
+            <li class="fs-13 text-slate-500">Belum ada panah energi. Hubungkan dua organisme di kanvas.</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- MODE 2: TAB KESEIMBANGAN                   -->
+    <!-- ========================================== -->
+    <section id="panel-keseimbangan" role="tabpanel" aria-labelledby="tab-keseimbangan" class="hidden grid grid-cols-1 xl:grid-cols-12 gap-3">
+      <!-- Kanvas Ekosistem Hidup + Grafik Populasi -->
+      <div class="xl:col-span-8 flex flex-col gap-3">
+        <!-- Kartu Kanvas Hidup 60 FPS -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex flex-col gap-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="eco-biome-title" class="fs-15 font-bold text-slate-900">Simulasi Keseimbangan — Ekosistem Sawah</h2>
+              <p class="fs-13 text-slate-600">Amati perubahan populasi organisme, cahaya, hujan, dan suhu secara bertahap.</p>
+            </div>
+            <span id="eco-status-pill" class="fs-12 font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Status: Seimbang</span>
+          </div>
+
+          <!-- CLEAN LIVE ECOSYSTEM CANVAS -->
+          <div class="sim-canvas-wrap h-[300px] sm:h-[340px]">
+            <canvas id="eco-canvas" aria-label="Kanvas simulasi keseimbangan ekosistem real-time"></canvas>
+          </div>
+
+          <!-- TOOLBAR INLINE DI BAWAH KANVAS -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-eco-play" type="button" class="wan-pill-btn bg-sky-600 text-white hover:bg-sky-700" aria-pressed="true">
+                <svg id="icon-eco-pause" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" fill-opacity="0.22"/>
+                  <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" fill-opacity="0.22"/>
+                </svg>
+                <svg id="icon-eco-play" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="7,5 19,12 7,19" fill="currentColor" fill-opacity="0.22"/>
+                </svg>
+                <span id="txt-eco-play">Jeda</span>
+              </button>
+
+              <button id="btn-eco-label" type="button" class="wan-pill-btn bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 7h10l6 5-6 5H4V7z" fill="#0284C7" fill-opacity="0.16"/>
+                  <circle cx="9" cy="12" r="1.2" fill="#0284C7"/>
+                </svg>
+                <span id="txt-eco-label">Label: OFF</span>
+              </button>
+
+              <button id="btn-eco-reset" type="button" class="wan-pill-btn bg-white text-rose-700 border border-rose-200 hover:bg-rose-50">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                  <path d="M3 3v5h5"/>
+                </svg>
+                <span>Reset</span>
+              </button>
+            </div>
+
+            <!-- Preset Kejadian Nyata -->
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preset Kejadian Nyata">
+              <button id="btn-preset-kemarau" type="button" class="wan-pill-btn bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">Kemarau Panjang</button>
+              <button id="btn-preset-hama" type="button" class="wan-pill-btn bg-orange-50 text-orange-800 border border-orange-200 hover:bg-orange-100">Hama Meledak</button>
+              <button id="btn-preset-perburuan" type="button" class="wan-pill-btn bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100">Perburuan Predator</button>
+              <button id="btn-preset-seimbang" type="button" class="wan-pill-btn bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">Seimbang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grafik Garis Populasi Real-Time -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex flex-col gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="fs-15 font-bold text-slate-900">Grafik Populasi Real-Time</h2>
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Legenda Grafik Populasi">
+              <button id="legend-prod" type="button" data-series="prod" aria-pressed="true" class="wan-pill-btn bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
+                <span>Produsen <span id="val-live-prod" class="font-mono-num">75</span></span>
+              </button>
+              <button id="legend-herb" type="button" data-series="herb" aria-pressed="true" class="wan-pill-btn bg-amber-50 text-amber-800 border border-amber-200">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+                <span>Hama/K-I <span id="val-live-herb" class="font-mono-num">48</span></span>
+              </button>
+              <button id="legend-mid" type="button" data-series="mid" aria-pressed="true" class="wan-pill-btn bg-sky-50 text-sky-800 border border-sky-200">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-600 inline-block"></span>
+                <span>Konsumen II <span id="val-live-mid" class="font-mono-num">34</span></span>
+              </button>
+              <button id="legend-apex" type="button" data-series="apex" aria-pressed="true" class="wan-pill-btn bg-rose-50 text-rose-800 border border-rose-200">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span>
+                <span>Predator Puncak <span id="val-live-apex" class="font-mono-num">24</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="relative h-[175px] w-full rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
+            <canvas id="chart-canvas" aria-label="Grafik garis populasi biotik real-time"></canvas>
+          </div>
+          <p id="eco-narrative" class="fs-13 text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            Ekosistem berada dalam keseimbangan dinamis. Cahaya matahari dan air cukup untuk menumbuhkan produsen sebagai dasar rantai makanan.
+          </p>
+        </div>
+      </div>
+
+      <!-- Panel Kontrol Abiotik & Biotik -->
+      <aside class="xl:col-span-4 flex flex-col gap-3">
+        <!-- Faktor Abiotik -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" fill="#F59E0B" fill-opacity="0.22"/>
+              <path d="M12 2.5v2.5M12 19v2.5M4.5 12H2M22 12h-2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>
+            </svg>
+            <h2 class="fs-15 font-bold text-slate-900">Faktor Abiotik (Tak Hidup)</h2>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <label for="slider-sun" class="fs-13 font-semibold text-slate-700">Cahaya Matahari</label>
+              <span id="readout-sun" class="fs-12 font-mono-num font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">75%</span>
+            </div>
+            <input id="slider-sun" type="range" min="10" max="100" value="75" class="wan-slider" style="--slider-accent:#F59E0B;" />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <label for="slider-water" class="fs-13 font-semibold text-slate-700">Curah Hujan / Air</label>
+              <span id="readout-water" class="fs-12 font-mono-num font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full">70%</span>
+            </div>
+            <input id="slider-water" type="range" min="5" max="100" value="70" class="wan-slider" style="--slider-accent:#0284C7;" />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <label for="slider-temp" class="fs-13 font-semibold text-slate-700">Suhu Lingkungan</label>
+              <span id="readout-temp" class="fs-12 font-mono-num font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">27°C</span>
+            </div>
+            <input id="slider-temp" type="range" min="15" max="42" value="27" class="wan-slider" style="--slider-accent:#E11D48;" />
+          </div>
+        </div>
+
+        <!-- Faktor Biotik -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 19c1-7 6-12 14-13-1 8-6 13-13 13H5z" fill="#059669" fill-opacity="0.20"/>
+              <path d="M5 19c3.5-3.5 6.5-6.5 10-8"/>
+            </svg>
+            <h2 class="fs-15 font-bold text-slate-900">Intervensi Biotik (Makhluk Hidup)</h2>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <label for="slider-prod" class="fs-13 font-semibold text-slate-700">Populasi Produsen</label>
+              <span id="readout-prod" class="fs-12 font-mono-num font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">75</span>
+            </div>
+            <input id="slider-prod" type="range" min="5" max="100" value="75" class="wan-slider" style="--slider-accent:#059669;" />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <label for="slider-herb" class="fs-13 font-semibold text-slate-700">Hama / Herbivora (Konsumen I)</label>
+              <span id="readout-herb" class="fs-12 font-mono-num font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">48</span>
+            </div>
+            <input id="slider-herb" type="range" min="5" max="100" value="48" class="wan-slider" style="--slider-accent:#F59E0B;" />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <label for="slider-apex" class="fs-13 font-semibold text-slate-700">Predator Puncak</label>
+              <span id="readout-apex" class="fs-12 font-mono-num font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">24</span>
+            </div>
+            <input id="slider-apex" type="range" min="0" max="100" value="24" class="wan-slider" style="--slider-accent:#DC2626;" />
+          </div>
+        </div>
+
+        <!-- Ringkasan Dampak Trofik -->
+        <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-3.5">
+          <h2 class="fs-15 font-bold text-sky-900 mb-1">Mengapa Keseimbangan Penting?</h2>
+          <p class="fs-13 text-slate-700">
+            Setiap komponen biotik dan abiotik saling terhubung. Penurunan predator puncak memicu ledakan herbivora/hama yang menghabiskan produsen, sedangkan kemarau panjang menghambat fotosintesis produsen sejak tingkat dasar.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <!-- MODAL BANTUAN (?) -->
+  <div id="modal-help" class="wan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+        <div class="flex items-center gap-2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="#0284C7" fill-opacity="0.16"/>
+            <path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 3.6"/>
+            <circle cx="12" cy="17" r="0.8" fill="#F59E0B" stroke="#F59E0B"/>
+          </svg>
+          <h2 id="help-title" class="fs-15 font-bold text-slate-900">Panduan Simulator Ekosistem</h2>
+        </div>
+        <button id="btn-help-close" type="button" class="wan-pill-btn bg-slate-100 text-slate-700 hover:bg-slate-200">Tutup</button>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="fs-13 font-bold text-sky-800">1. Mode Rakit Jaring</h3>
+          <p class="fs-13 text-slate-700 mt-0.5">Seret dari organisme yang dimakan menuju pemakannya (atau klik satu per satu). Panah selalu menunjukkan <strong>arah aliran energi</strong>. Klik tombol peran trofik untuk menyorot posisi organisme.</p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="fs-13 font-bold text-emerald-800">2. Mode Keseimbangan</h3>
+          <p class="fs-13 text-slate-700 mt-0.5">Geser faktor abiotik (cahaya, air, suhu) dan biotik (produsen, hama, predator) atau tekan tombol kejadian nyata. Amati respons kanvas hidup dan grafik garis populasi secara real-time.</p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="fs-13 font-bold text-amber-800">3. Misi &amp; Kuis Fase C</h3>
+          <p class="fs-13 text-slate-700 mt-0.5">Buka panel <strong>Misi</strong> untuk menyelesaikan 6 tantangan bertahap (Dasar hingga Mahir), lalu uji pemahamanmu di menu <strong>Kuis</strong> (50 soal unik IPAS Fase C).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="wan-toast" role="status" aria-live="polite" class="bg-slate-900 text-white px-4 py-2 rounded-full shadow-xl border border-slate-700 flex items-center gap-2">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" fill="#F59E0B" fill-opacity="0.22"/>
+      <path d="M8.5 12.2l2.3 2.3 4.8-4.8" stroke="#34D399"/>
+    </svg>
+    <span id="wan-toast-text" class="fs-12 font-bold">Misi selesai!</span>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. BANK SOAL KUIS (52 SOAL UNIK IPAS FASE C — CP-C-IPAS-01)
+       ========================================================================= */
+    window.QUIZ_BANK_EKOSISTEM = [
+      { id: 1, q: "Pada jaring-jaring makanan, arah anak panah dari Padi menuju Belalang memiliki arti...", options: ["Padi memakan belalang", "Energi mengalir dari padi ke belalang karena padi dimakan belalang", "Belalang membantu padi berfotosintesis", "Padi dan belalang bersaing memperebutkan air"], answer: 1, pembahasan: "Arah panah pada rantai dan jaring makanan selalu menunjukkan arah aliran energi, yaitu dari organisme yang dimakan menuju pemakannya.", topic: "Ekosistem Sawah", level: "Dasar", explain: "Arah panah pada rantai dan jaring makanan selalu menunjukkan arah aliran energi, yaitu dari organisme yang dimakan menuju pemakannya." },
+      { id: 2, q: "Manakah yang termasuk komponen abiotik dalam ekosistem sawah?", options: ["Padi, tikus, dan ular sawah", "Cahaya matahari, air irigasi, dan suhu udara", "Belalang, katak, dan jamur pengurai", "Elang jawa, cacing tanah, dan rumput"], answer: 1, pembahasan: "Komponen abiotik adalah unsur tak hidup seperti cahaya matahari, air, suhu, tanah, dan udara.", topic: "Biotik & Abiotik", level: "Dasar", explain: "Komponen abiotik adalah unsur tak hidup seperti cahaya matahari, air, suhu, tanah, dan udara." },
+      { id: 3, q: "Organisme yang mampu membuat makanannya sendiri melalui fotosintesis disebut...", options: ["Konsumen I", "Predator puncak", "Produsen", "Dekomposer"], answer: 2, pembahasan: "Produsen seperti padi, pohon hutan, dan fitoplankton menghasilkan energi kimia sendiri melalui fotosintesis.", topic: "Rantai Makanan", level: "Dasar", explain: "Produsen seperti padi, pohon hutan, dan fitoplankton menghasilkan energi kimia sendiri melalui fotosintesis." },
+      { id: 4, q: "Dalam ekosistem sawah, jika populasi ular sawah berkurang drastis akibat perburuan, dampak paling cepat yang terjadi adalah...", options: ["Populasi tikus sawah meningkat pesat", "Populasi padi langsung bertambah lebat", "Curah hujan di sawah berhenti total", "Populasi elang jawa meningkat tajam"], answer: 0, pembahasan: "Ular sawah merupakan predator alami tikus. Jika ular berkurang, tikus berkembang biak tanpa kendali dan menjadi hama.", topic: "Ekosistem Sawah", level: "Dasar", explain: "Ular sawah merupakan predator alami tikus. Jika ular berkurang, tikus berkembang biak tanpa kendali dan menjadi hama." },
+      { id: 5, q: "Peran utama jamur dan bakteri pengurai dalam suatu ekosistem adalah...", options: ["Memangsa predator puncak secara langsung", "Menguraikan sisa makhluk hidup mati menjadi unsur hara bagi produsen", "Menghasilkan cahaya matahari bagi tumbuhan", "Menghalangi pertumbuhan tanaman padi"], answer: 1, pembahasan: "Pengurai (dekomposer) mengembalikan zat hara dari bangkai dan daun gugur ke tanah/air sehingga dapat diserap kembali oleh produsen.", topic: "Pengurai & Daur Hara", level: "Dasar", explain: "Pengurai (dekomposer) mengembalikan zat hara dari bangkai dan daun gugur ke tanah/air sehingga dapat diserap kembali oleh produsen." },
+      { id: 6, q: "Di ekosistem laut tropis, organisme yang berperan sebagai produsen utama adalah...", options: ["Zooplankton", "Ikan kecil", "Fitoplankton", "Hiu"], answer: 2, pembahasan: "Fitoplankton adalah tumbuhan mikroskopis laut yang melakukan fotosintesis dan menjadi sumber energi dasar di laut.", topic: "Ekosistem Laut Tropis", level: "Dasar", explain: "Fitoplankton adalah tumbuhan mikroskopis laut yang melakukan fotosintesis dan menjadi sumber energi dasar di laut." },
+      { id: 7, q: "Urutan rantai makanan yang benar di ekosistem hutan hujan Sumatra adalah...", options: ["Harimau Sumatra -> Rusa -> Pohon", "Pohon/Buah -> Rusa -> Harimau Sumatra -> Jamur", "Jamur -> Harimau Sumatra -> Kera -> Pohon", "Rusa -> Pohon/Buah -> Ular -> Harimau Sumatra"], answer: 1, pembahasan: "Energi mengalir dari produsen (Pohon/Buah) ke konsumen I (Rusa), lalu ke predator puncak (Harimau Sumatra), dan diuraikan Jamur.", topic: "Ekosistem Hutan Hujan", level: "Dasar", explain: "Energi mengalir dari produsen (Pohon/Buah) ke konsumen I (Rusa), lalu ke predator puncak (Harimau Sumatra), dan diuraikan Jamur." },
+      { id: 8, q: "Mengapa ekosistem dengan jaring-jaring makanan yang kompleks lebih tahan terhadap gangguan dibanding satu rantai makanan tunggal?", options: ["Karena tidak membutuhkan cahaya matahari", "Karena konsumen memiliki sumber makanan alternatif jika satu mangsa berkurang", "Karena pengurai tidak bekerja di jaring makanan", "Karena semua hewan hanya makan tumbuhan"], answer: 1, pembahasan: "Jaring-jaring makanan menyediakan jalur energi cadangan sehingga konsumen tidak langsung punah saat satu jenis mangsa menurun.", topic: "Jaring-Jaring Makanan", level: "Dasar", explain: "Jaring-jaring makanan menyediakan jalur energi cadangan sehingga konsumen tidak langsung punah saat satu jenis mangsa menurun." },
+      { id: 9, q: "Pada rantai makanan Padi -> Belalang -> Katak -> Ular -> Elang Jawa, katak berperan sebagai...", options: ["Produsen", "Konsumen I", "Konsumen II", "Pengurai"], answer: 2, pembahasan: "Padi (produsen), Belalang (konsumen I), sehingga Katak yang memakan belalang adalah konsumen II.", topic: "Ekosistem Sawah", level: "Dasar", explain: "Padi (produsen), Belalang (konsumen I), sehingga Katak yang memakan belalang adalah konsumen II." },
+      { id: 10, q: "Dampak langsung dari kemarau panjang terhadap komponen biotik di ekosistem sawah adalah...", options: ["Produktivitas padi menurun karena kekurangan air", "Fitoplankton laut menjadi sangat subur", "Populasi katak sawah meningkat dua kali lipat", "Jamur pengurai berubah menjadi produsen"], answer: 0, pembahasan: "Air adalah faktor abiotik vital bagi fotosintesis dan pertumbuhan padi; kekurangan air menekan produsen terlebih dahulu.", topic: "Biotik & Abiotik", level: "Dasar", explain: "Air adalah faktor abiotik vital bagi fotosintesis dan pertumbuhan padi; kekurangan air menekan produsen terlebih dahulu." },
+      { id: 11, q: "Di ekosistem laut tropis, jika populasi hiu sebagai predator puncak diburu besar-besaran, yang mungkin terjadi adalah...", options: ["Ikan besar bertambah banyak sehingga menekan populasi ikan kecil", "Fitoplankton tidak lagi memerlukan cahaya matahari", "Suhu air laut langsung membeku", "Bakteri pengurai berhenti bekerja"], answer: 0, pembahasan: "Hilangnya hiu membuat populasi ikan besar melonjak, yang kemudian memangsa lebih banyak ikan kecil (efek kaskade trofik).", topic: "Ekosistem Laut Tropis", level: "Dasar", explain: "Hilangnya hiu membuat populasi ikan besar melonjak, yang kemudian memangsa lebih banyak ikan kecil (efek kaskade trofik)." },
+      { id: 12, q: "Hewan herbivora yang memakan produsen secara langsung menempati tingkat trofik...", options: ["Konsumen I", "Konsumen III", "Pengurai", "Abiotik"], answer: 0, pembahasan: "Konsumen tingkat I adalah pemakan langsung produsen (tumbuhan atau fitoplankton).", topic: "Rantai Makanan", level: "Dasar", explain: "Konsumen tingkat I adalah pemakan langsung produsen (tumbuhan atau fitoplankton)." },
+      { id: 13, q: "Manakah pasangan yang keduanya merupakan konsumen I di ekosistem sawah?", options: ["Katak dan Ular Sawah", "Belalang dan Tikus", "Padi dan Jamur", "Elang Jawa dan Ular Sawah"], answer: 1, pembahasan: "Belalang memakan daun padi dan tikus memakan bulir padi, sehingga keduanya adalah konsumen I.", topic: "Ekosistem Sawah", level: "Dasar", explain: "Belalang memakan daun padi dan tikus memakan bulir padi, sehingga keduanya adalah konsumen I." },
+      { id: 14, q: "Mengapa jumlah energi yang berpindah dari produsen ke konsumen puncak semakin berkurang?", options: ["Karena sebagian besar energi digunakan untuk aktivitas hidup dan dilepas sebagai panas", "Karena predator puncak tidak makan", "Karena produsen menyimpan energi di luar ekosistem", "Karena cahaya matahari hanya menyinari konsumen puncak"], answer: 0, pembahasan: "Pada setiap tingkat trofik, sebagian besar energi dipakai untuk bergerak, tumbuh, bernapas, dan terlepas sebagai panas.", topic: "Rantai Makanan", level: "Dasar", explain: "Pada setiap tingkat trofik, sebagian besar energi dipakai untuk bergerak, tumbuh, bernapas, dan terlepas sebagai panas." },
+      { id: 15, q: "Hubungan antara cahaya matahari (abiotik) dan fitoplankton (biotik) di laut tropis adalah...", options: ["Cahaya matahari digunakan fitoplankton untuk berfotosintesis", "Fitoplankton mematikan cahaya matahari", "Cahaya matahari memakan fitoplankton", "Tidak ada hubungan di antara keduanya"], answer: 0, pembahasan: "Fitoplankton membutuhkan energi cahaya matahari di lapisan permukaan laut untuk menghasilkan makanan.", topic: "Biotik & Abiotik", level: "Dasar", explain: "Fitoplankton membutuhkan energi cahaya matahari di lapisan permukaan laut untuk menghasilkan makanan." },
+      { id: 16, q: "Jika petani menyemprot pestisida berlebihan hingga membasmi seluruh belalang di sawah, akibat langsung bagi katak adalah...", options: ["Katak kehilangan sumber makanan utamanya dan populasinya menurun", "Katak berubah menjadi produsen", "Populasi katak meningkat pesat", "Katak mulai memakan padi"], answer: 0, pembahasan: "Katak bergantung pada serangga seperti belalang; hilangnya belalang mengurangi pasokan energi bagi katak.", topic: "Ekosistem Sawah", level: "Dasar", explain: "Katak bergantung pada serangga seperti belalang; hilangnya belalang mengurangi pasokan energi bagi katak." },
+      { id: 17, q: "Di hutan hujan tropis, cacing tanah dan jamur membantu kesuburan tanah dengan cara...", options: ["Memburu rusa di hutan", "Menguraikan serasah daun dan bangkai hewan", "Menebang pohon tua", "Menghalangi air hujan masuk ke tanah"], answer: 1, pembahasan: "Cacing tanah dan jamur adalah dekomposer yang mendaur ulang bahan organik menjadi humus kaya hara.", topic: "Pengurai & Daur Hara", level: "Menengah", explain: "Cacing tanah dan jamur adalah dekomposer yang mendaur ulang bahan organik menjadi humus kaya hara." },
+      { id: 18, q: "Organisme yang memakan hewan lain (karnivora) dan tidak memiliki pemangsa alami di ekosistemnya disebut...", options: ["Produsen primer", "Predator puncak", "Konsumen I", "Faktor abiotik"], answer: 1, pembahasan: "Predator puncak (seperti Elang Jawa, Harimau Sumatra, dan Hiu) berada di puncak jaring makanan.", topic: "Rantai Makanan", level: "Menengah", explain: "Predator puncak (seperti Elang Jawa, Harimau Sumatra, dan Hiu) berada di puncak jaring makanan." },
+      { id: 19, q: "Apa yang terjadi jika seluruh produsen di suatu ekosistem mati secara bersamaan?", options: ["Konsumen I, II, dan predator puncak perlahan akan kelaparan dan punah", "Predator puncak tetap hidup normal selamanya", "Herbivora akan memakan batu dan pasir", "Ekosistem menjadi lebih seimbang"], answer: 0, pembahasan: "Produsen adalah satu-satunya pintu masuk energi matahari ke jaring makanan. Tanpa produsen, seluruh rantai trofik runtuh.", topic: "Rantai Makanan", level: "Menengah", explain: "Produsen adalah satu-satunya pintu masuk energi matahari ke jaring makanan. Tanpa produsen, seluruh rantai trofik runtuh." },
+      { id: 20, q: "Manakah contoh interaksi antar komponen abiotik dan biotik?", options: ["Ular memangsa tikus di pematang sawah", "Akar pohon menyerap air dan mineral dari tanah", "Harimau berburu rusa di hutan", "Ikan besar memakan ikan kecil"], answer: 1, pembahasan: "Akar pohon (biotik) menyerap air dan mineral tanah (abiotik) adalah contoh nyata interaksi biotik-abiotik.", topic: "Biotik & Abiotik", level: "Menengah", explain: "Akar pohon (biotik) menyerap air dan mineral tanah (abiotik) adalah contoh nyata interaksi biotik-abiotik." },
+      { id: 21, q: "Pada ekosistem laut, zooplankton memperoleh energi secara langsung dari...", options: ["Hiu", "Fitoplankton", "Ikan besar", "Batu karang mati"], answer: 1, pembahasan: "Zooplankton adalah konsumen I mikroskopis yang memakan fitoplankton.", topic: "Ekosistem Laut Tropis", level: "Menengah", explain: "Zooplankton adalah konsumen I mikroskopis yang memakan fitoplankton." },
+      { id: 22, q: "Suhu air laut yang meningkat ekstrem akibat perubahan iklim dapat menyebabkan...", options: ["Pemutihan terumbu karang dan terganggunya habitat ikan kecil", "Pertumbuhan terumbu karang dua kali lebih cepat", "Hiu berubah menjadi tumbuhan", "Air laut menjadi tawar"], answer: 0, pembahasan: "Suhu ekstrem (abiotik) membuat karang stres dan mengalami pemutihan, merusak rumah ikan kecil dan udang.", topic: "Biotik & Abiotik", level: "Menengah", explain: "Suhu ekstrem (abiotik) membuat karang stres dan mengalami pemutihan, merusak rumah ikan kecil dan udang." },
+      { id: 23, q: "Di ekosistem sawah, Elang Jawa dapat berperan sebagai konsumen III sekaligus konsumen IV karena...", options: ["Elang Jawa memakan padi", "Elang Jawa bisa memakan tikus (K-I), katak (K-II), maupun ular (K-II/III)", "Elang Jawa menguraikan bangkai", "Elang Jawa hidup di dalam air"], answer: 1, pembahasan: "Dalam jaring-jaring makanan, satu predator puncak dapat memangsa hewan dari beberapa tingkat trofik sekaligus.", topic: "Ekosistem Sawah", level: "Menengah", explain: "Dalam jaring-jaring makanan, satu predator puncak dapat memangsa hewan dari beberapa tingkat trofik sekaligus." },
+      { id: 24, q: "Kumpulan beberapa rantai makanan yang saling berhubungan dalam satu ekosistem disebut...", options: ["Populasi tunggal", "Jaring-jaring makanan", "Faktor abiotik", "Siklus batuan"], answer: 1, pembahasan: "Jaring-jaring makanan merupakan gabungan berbagai rantai makanan yang saling beririsan.", topic: "Rantai Makanan", level: "Menengah", explain: "Jaring-jaring makanan merupakan gabungan berbagai rantai makanan yang saling beririsan." },
+      { id: 25, q: "Jika populasi tikus di sawah meledak, apa yang akan terjadi pada tanaman padi dalam jangka pendek?", options: ["Tanaman padi banyak yang rusak dan hasil panen turun drastis", "Tanaman padi tumbuh lebih tinggi", "Air sawah bertambah deras", "Belalang berubah menjadi elang"], answer: 0, pembahasan: "Ledakan hama herbivora seperti tikus menghabiskan produsen (padi) secara cepat.", topic: "Ekosistem Sawah", level: "Menengah", explain: "Ledakan hama herbivora seperti tikus menghabiskan produsen (padi) secara cepat." },
+      { id: 26, q: "Perhatikan rantai makanan: Fitoplankton -> Zooplankton -> Ikan Kecil -> Ikan Besar -> Hiu. Siapakah konsumen II?", options: ["Fitoplankton", "Zooplankton", "Ikan Kecil", "Hiu"], answer: 2, pembahasan: "Fitoplankton (Produsen) -> Zooplankton (Konsumen I) -> Ikan Kecil (Konsumen II).", topic: "Ekosistem Laut Tropis", level: "Menengah", explain: "Fitoplankton (Produsen) -> Zooplankton (Konsumen I) -> Ikan Kecil (Konsumen II)." },
+      { id: 27, q: "Mengapa penebangan hutan secara liar (deforestasi) mengancam kelangsungan hidup Harimau Sumatra?", options: ["Menghilangkan produsen dan habitat mangsa seperti rusa dan kera", "Membuat harimau kelebihan makanan", "Menambah jumlah hujan setiap hari", "Mengubah harimau menjadi herbivora"], answer: 0, pembahasan: "Hilangnya pohon hutan mengurangi makanan rusa/kera sehingga mangsa harimau menyusut dan habitatnya terpecah.", topic: "Ekosistem Hutan Hujan", level: "Menengah", explain: "Hilangnya pohon hutan mengurangi makanan rusa/kera sehingga mangsa harimau menyusut dan habitatnya terpecah." },
+      { id: 28, q: "Unsur hara hasil kerja bakteri pengurai di laut akan dimanfaatkan kembali oleh...", options: ["Hiu secara langsung", "Fitoplankton untuk tumbuh", "Kapal nelayan", "Awan di langit"], answer: 1, pembahasan: "Nutrien hasil dekomposisi diserap kembali oleh produsen laut yaitu fitoplankton.", topic: "Pengurai & Daur Hara", level: "Menengah", explain: "Nutrien hasil dekomposisi diserap kembali oleh produsen laut yaitu fitoplankton." },
+      { id: 29, q: "Apa yang dimaksud dengan ekosistem yang seimbang?", options: ["Semua hewan berjumlah sama persis", "Tidak ada hewan yang saling memakan", "Komponen biotik dan abiotik berinteraksi stabil sehingga populasi tetap terjaga", "Hanya ada produsen tanpa konsumen"], answer: 2, pembahasan: "Keseimbangan ekosistem bersifat dinamis: populasi naik-turun secara wajar tanpa ada yang punah atau meledak ekstrem.", topic: "Keseimbangan Ekosistem", level: "Menengah", explain: "Keseimbangan ekosistem bersifat dinamis: populasi naik-turun secara wajar tanpa ada yang punah atau meledak ekstrem." },
+      { id: 30, q: "Di hutan hujan, Kera memakan buah-buahan hutan. Jika ular piton memangsa kera, maka ular piton berperan sebagai...", options: ["Produsen", "Konsumen I", "Konsumen II", "Pengurai"], answer: 2, pembahasan: "Pohon/Buah (Produsen) -> Kera (Konsumen I) -> Ular Piton (Konsumen II).", topic: "Ekosistem Hutan Hujan", level: "Menengah", explain: "Pohon/Buah (Produsen) -> Kera (Konsumen I) -> Ular Piton (Konsumen II)." },
+      { id: 31, q: "Faktor abiotik yang paling menentukan kecepatan penguapan air di sawah adalah...", options: ["Populasi tikus", "Suhu udara dan intensitas cahaya matahari", "Jumlah elang jawa", "Warna bulu burung"], answer: 1, pembahasan: "Suhu tinggi dan cahaya matahari terik mempercepat penguapan air di permukaan sawah.", topic: "Biotik & Abiotik", level: "Menengah", explain: "Suhu tinggi dan cahaya matahari terik mempercepat penguapan air di permukaan sawah." },
+      { id: 32, q: "Tindakan ramah lingkungan untuk mengendalikan hama tikus di sawah tanpa merusak rantai makanan adalah...", options: ["Memelihara burung hantu atau menjaga populasi ular sawah sebagai predator alami", "Membakar seluruh lahan sawah", "Membuang limbah deterjen ke saluran irigasi", "Menangkap semua katak di sawah"], answer: 0, pembahasan: "Pengendalian hayati memanfaatkan predator alami untuk menjaga keseimbangan populasi hama.", topic: "Ekosistem Hutan Hujan", level: "Menengah", explain: "Pengendalian hayati memanfaatkan predator alami untuk menjaga keseimbangan populasi hama." },
+      { id: 33, q: "Mengapa populasi produsen pada ekosistem yang sehat umumnya memiliki biomassa paling besar?", options: ["Karena produsen menjadi penopang energi bagi seluruh tingkat konsumen di atasnya", "Karena produsen tidak pernah dimakan", "Karena konsumen puncak lebih banyak dari tumbuhan", "Karena produsen tidak butuh air"], answer: 0, pembahasan: "Sesuai piramida energi, dasar piramida (produsen) harus paling besar agar mampu menyuplai energi ke konsumen.", topic: "Jaring-Jaring Makanan", level: "Menengah", explain: "Sesuai piramida energi, dasar piramida (produsen) harus paling besar agar mampu menyuplai energi ke konsumen." },
+      { id: 34, q: "Pada ekosistem laut tropis, udang dan kepiting kecil di terumbu karang sering menjadi makanan bagi...", options: ["Fitoplankton", "Ikan kecil dan ikan besar", "Cahaya matahari", "Suhu air"], answer: 1, pembahasan: "Udang dan organisme terumbu karang mengalirkan energi ke ikan-ikan pemangsa di sekitarnya.", topic: "Ekosistem Laut Tropis", level: "Menengah", explain: "Udang dan organisme terumbu karang mengalirkan energi ke ikan-ikan pemangsa di sekitarnya." },
+      { id: 35, q: "Apa akibat jika air sungai yang mengalir ke sawah tercemar limbah beracun?", options: ["Padi, katak, dan organisme air mati sehingga jaring makanan terganggu", "Padi berbuah emas", "Populasi katak menjadi kebal dan bertambah", "Cahaya matahari menghilang"], answer: 0, pembahasan: "Pencemaran air (abiotik) langsung meracuni makhluk hidup (biotik) yang bergantung pada air tersebut.", topic: "Ekosistem Sawah", level: "Mahir", explain: "Pencemaran air (abiotik) langsung meracuni makhluk hidup (biotik) yang bergantung pada air tersebut." },
+      { id: 36, q: "Dalam jaring makanan sawah, organisme yang memakan belalang sekaligus dapat dimakan oleh ular sawah adalah...", options: ["Padi", "Katak", "Elang Jawa", "Jamur"], answer: 1, pembahasan: "Katak memangsa serangga (belalang) dan menjadi mangsa bagi ular sawah.", topic: "Ekosistem Sawah", level: "Mahir", explain: "Katak memangsa serangga (belalang) dan menjadi mangsa bagi ular sawah." },
+      { id: 37, q: "Ketika jumlah mangsa (rusa) di hutan menurun drastis, bagaimana perubahan populasi predator (harimau) dalam beberapa waktu kemudian?", options: ["Populasi harimau ikut menurun karena kekurangan makanan", "Populasi harimau langsung meningkat sepuluh kali lipat", "Harimau mulai berfotosintesis", "Tidak ada perubahan sama sekali"], answer: 0, pembahasan: "Ketersediaan mangsa membatasi jumlah predator; jika mangsa langka, predator sulit bertahan dan berkembang biak.", topic: "Ekosistem Hutan Hujan", level: "Mahir", explain: "Ketersediaan mangsa membatasi jumlah predator; jika mangsa langka, predator sulit bertahan dan berkembang biak." },
+      { id: 38, q: "Manakah pernyataan yang BENAR mengenai pengurai (dekomposer)?", options: ["Pengurai hanya menguraikan tumbuhan, tidak hewan", "Pengurai dapat menerima aliran energi dari bangkai produsen maupun konsumen di semua tingkat", "Pengurai selalu berada di bawah produsen tanpa menerima energi", "Pengurai termasuk benda mati (abiotik)"], answer: 1, pembahasan: "Semua makhluk hidup (produsen hingga predator puncak) yang mati akan diuraikan oleh dekomposer.", topic: "Pengurai & Daur Hara", level: "Mahir", explain: "Semua makhluk hidup (produsen hingga predator puncak) yang mati akan diuraikan oleh dekomposer." },
+      { id: 39, q: "Sumber energi utama yang menggerakkan hampir seluruh ekosistem di Bumi adalah...", options: ["Angin laut", "Cahaya matahari", "Batu gunung", "Suara petir"], answer: 1, pembahasan: "Energi matahari ditangkap produsen lewat fotosintesis lalu mengalir ke seluruh jaring-jaring makanan.", topic: "Rantai Makanan", level: "Mahir", explain: "Energi matahari ditangkap produsen lewat fotosintesis lalu mengalir ke seluruh jaring-jaring makanan." },
+      { id: 40, q: "Jika cahaya matahari tertutup kabut asap tebal selama berminggu-minggu di hutan hujan, proses yang paling terhambat adalah...", options: ["Fotosintesis pohon dan tumbuhan hutan", "Gravitasi bumi", "Penguraian batu oleh angin", "Pergerakan lempeng bumi"], answer: 0, pembahasan: "Kurangnya intensitas cahaya matahari langsung menghambat fotosintesis produsen.", topic: "Biotik & Abiotik", level: "Mahir", explain: "Kurangnya intensitas cahaya matahari langsung menghambat fotosintesis produsen." },
+      { id: 41, q: "Di ekosistem sawah, manakah jalur rantai makanan yang paling pendek menuju Elang Jawa?", options: ["Padi -> Tikus -> Elang Jawa", "Padi -> Belalang -> Katak -> Ular -> Elang Jawa", "Padi -> Belalang -> Katak -> Elang Jawa", "Jamur -> Padi -> Belalang -> Katak -> Ular -> Elang Jawa"], answer: 0, pembahasan: "Padi -> Tikus -> Elang Jawa hanya melewati 3 tingkat trofik sebelum mencapai predator puncak.", topic: "Ekosistem Sawah", level: "Mahir", explain: "Padi -> Tikus -> Elang Jawa hanya melewati 3 tingkat trofik sebelum mencapai predator puncak." },
+      { id: 42, q: "Burung pemakan serangga di hutan hujan membantu menjaga kesehatan pohon karena...", options: ["Mengendalikan populasi serangga pemakan daun", "Menebang ranting pohon", "Menghisap semua air tanah", "Menutup cahaya matahari"], answer: 0, pembahasan: "Burung pemakan serangga menekan jumlah hama daun sehingga pohon tetap tumbuh sehat.", topic: "Ekosistem Hutan Hujan", level: "Mahir", explain: "Burung pemakan serangga menekan jumlah hama daun sehingga pohon tetap tumbuh sehat." },
+      { id: 43, q: "Manakah aktivitas manusia yang dapat merusak keseimbangan ekosistem laut tropis?", options: ["Menangkap ikan dengan bom atau pukat harimau yang merusak terumbu karang", "Melakukan transplantasi terumbu karang", "Menjaga kebersihan pantai dari sampah plastik", "Menetapkan kawasan konservasi laut"], answer: 0, pembahasan: "Bom ikan menghancurkan terumbu karang yang menjadi tempat berlindung dan mencari makan ikan kecil.", topic: "Ekosistem Laut Tropis", level: "Mahir", explain: "Bom ikan menghancurkan terumbu karang yang menjadi tempat berlindung dan mencari makan ikan kecil." },
+      { id: 44, q: "Jika panah digambar dari Elang Jawa menuju Ular Sawah, mengapa panah tersebut dinyatakan SALAH?", options: ["Karena ular sawah bukan hewan", "Karena energi tidak mengalir dari elang ke ular; elanglah yang memakan ular", "Karena elang adalah produsen", "Karena ular tinggal di laut"], answer: 1, pembahasan: "Elang memangsa ular, sehingga aliran energi bergerak dari Ular Sawah menuju Elang Jawa.", topic: "Ekosistem Sawah", level: "Mahir", explain: "Elang memangsa ular, sehingga aliran energi bergerak dari Ular Sawah menuju Elang Jawa." },
+      { id: 45, q: "Apa fungsi utama air hujan (abiotik) bagi ekosistem hutan hujan tropis?", options: ["Menjaga kelembapan tanah, menyuplai air minum hewan, dan mendukung fotosintesis", "Membuat semua pohon kering", "Mengusir jamur pengurai", "Mengubah hutan menjadi gurun"], answer: 0, pembahasan: "Curah hujan tinggi adalah ciri utama hutan hujan tropis yang menopang keanekaragaman hayati.", topic: "Biotik & Abiotik", level: "Mahir", explain: "Curah hujan tinggi adalah ciri utama hutan hujan tropis yang menopang keanekaragaman hayati." },
+      { id: 46, q: "Di ekosistem laut, jika populasi fitoplankton menurun drastis akibat tumpahan minyak, urutan dampak yang benar adalah...", options: ["Zooplankton menurun -> Ikan kecil menurun -> Ikan besar dan Hiu ikut terancam", "Hiu langsung bertambah banyak", "Ikan kecil berubah memakan minyak", "Zooplankton tumbuh makin subur"], answer: 0, pembahasan: "Gangguan pada produsen (fitoplankton) menjalar ke atas dari zooplankton hingga predator puncak.", topic: "Ekosistem Laut Tropis", level: "Mahir", explain: "Gangguan pada produsen (fitoplankton) menjalar ke atas dari zooplankton hingga predator puncak." },
+      { id: 47, q: "Hubungan makan dan dimakan antara dua makhluk hidup disebut interaksi...", options: ["Abiotik murni", "Predasi / trofik", "Pelapukan batuan", "Kondensasi"], answer: 1, pembahasan: "Interaksi makan-dimakan antar komponen biotik merupakan hubungan trofik/predasi yang mengalirkan energi.", topic: "Rantai Makanan", level: "Mahir", explain: "Interaksi makan-dimakan antar komponen biotik merupakan hubungan trofik/predasi yang mengalirkan energi." },
+      { id: 48, q: "Bagaimana cara memulihkan ekosistem yang mengalami ledakan hama akibat hilangnya predator?", options: ["Mengembalikan keseimbangan predator alami dan melindungi habitat produsen", "Menghancurkan seluruh produsen", "Mengurangi cahaya matahari hingga nol", "Mematikan seluruh pengurai"], answer: 0, pembahasan: "Memulihkan predator alami menekan populasi hama secara berkelanjutan sehingga produsen dapat pulih.", topic: "Ekosistem Sawah", level: "Mahir", explain: "Memulihkan predator alami menekan populasi hama secara berkelanjutan sehingga produsen dapat pulih." },
+      { id: 49, q: "Pada ekosistem sawah, bakteri dan jamur pengurai membantu tanaman padi dengan menyediakan...", options: ["Unsur hara mineral di dalam tanah", "Cahaya lampu", "Hama belalang", "Pestisida kimia"], answer: 0, pembahasan: "Dekomposer mengubah bahan organik menjadi unsur hara yang diserap akar padi.", topic: "Pengurai & Daur Hara", level: "Mahir", explain: "Dekomposer mengubah bahan organik menjadi unsur hara yang diserap akar padi." },
+      { id: 50, q: "Mengapa suhu lingkungan termasuk faktor abiotik yang memengaruhi organisme?", options: ["Setiap makhluk hidup memiliki rentang suhu nyaman agar metabolisme dan pertumbuhannya optimal", "Karena suhu adalah hewan nokturnal", "Karena suhu hanya ada di pegunungan", "Karena tumbuhan tidak dipengaruhi suhu"], answer: 0, pembahasan: "Suhu yang terlalu panas atau terlalu dingin dapat menghambat pertumbuhan produsen dan aktivitas hewan.", topic: "Biotik & Abiotik", level: "Mahir", explain: "Suhu yang terlalu panas atau terlalu dingin dapat menghambat pertumbuhan produsen dan aktivitas hewan." }
+    ];
+
+    /* =========================================================================
+       2. WEB AUDIO API SFX ENGINE (VOLUME 0.75 - 0.90)
+       ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone(freq, type, duration, vol = 0.80, delay = 0, freqEnd = null) {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (freqEnd !== null) {
+          osc.frequency.exponentialRampToValueAtTime(freqEnd, now + duration);
+        }
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol * 0.22, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        isEnabled: () => enabled,
+        toggle() {
+          enabled = !enabled;
+          if (enabled) this.click();
+          return enabled;
+        },
+        click() {
+          tone(560, 'sine', 0.065, 0.78, 0, 720);
+        },
+        correct() {
+          tone(523.25, 'triangle', 0.14, 0.85, 0);
+          tone(659.25, 'triangle', 0.16, 0.85, 0.08);
+          tone(783.99, 'sine', 0.22, 0.88, 0.16);
+        },
+        wrong() {
+          tone(280, 'sawtooth', 0.14, 0.78, 0, 210);
+          tone(210, 'sawtooth', 0.18, 0.75, 0.12, 165);
+        },
+        fanfare() {
+          tone(523.25, 'triangle', 0.14, 0.88, 0);
+          tone(659.25, 'triangle', 0.14, 0.88, 0.10);
+          tone(783.99, 'triangle', 0.16, 0.88, 0.20);
+          tone(1046.5, 'sine', 0.36, 0.90, 0.31);
+        }
+      };
+    })();
+
+    /* =========================================================================
+       3. BIOME DATA & ECOLOGICAL MODELS (SAWAH, HUTAN HUJAN, LAUT TROPIS)
+       ========================================================================= */
+    const ROLE_META = {
+      produsen: { label: 'Produsen', color: '#059669', bg: '#ECFDF5', ring: '#10B981' },
+      k1:       { label: 'Konsumen I', color: '#D97706', bg: '#FFFBEB', ring: '#F59E0B' },
+      k2:       { label: 'Konsumen II', color: '#0284C7', bg: '#F0F9FF', ring: '#0EA5E9' },
+      k3:       { label: 'Konsumen III/Puncak', color: '#DC2626', bg: '#FEF2F2', ring: '#EF4444' },
+      pengurai: { label: 'Pengurai', color: '#7C3AED', bg: '#F5F3FF', ring: '#8B5CF6' }
+    };
+
+    const BIOMES = {
+      sawah: {
+        id: 'sawah',
+        name: 'Ekosistem Sawah',
+        short: 'Sawah',
+        nodes: [
+          { id: 'padi', name: 'Padi', role: 'produsen', nx: 0.15, ny: 0.62, kind: 'padi', desc: 'Tumbuhan hijau penghasil makanan melalui fotosintesis dengan cahaya matahari dan air sawah.' },
+          { id: 'belalang', name: 'Belalang', role: 'k1', nx: 0.35, ny: 0.34, kind: 'belalang', desc: 'Serangga herbivora (Konsumen I) yang memakan daun padi.' },
+          { id: 'tikus', name: 'Tikus Sawah', role: 'k1', nx: 0.36, ny: 0.72, kind: 'tikus', desc: 'Mamalia kecil (Konsumen I) yang memakan bulir padi; bisa menjadi hama jika predator berkurang.' },
+          { id: 'katak', name: 'Katak', role: 'k2', nx: 0.58, ny: 0.30, kind: 'katak', desc: 'Amfibi pemakan serangga (Konsumen II) yang mengendalikan populasi belalang.' },
+          { id: 'ular', name: 'Ular Sawah', role: 'k2', nx: 0.60, ny: 0.68, kind: 'ular', desc: 'Reptil predator (Konsumen II/III) yang memangsa tikus dan katak.' },
+          { id: 'elang', name: 'Elang Jawa', role: 'k3', nx: 0.83, ny: 0.32, kind: 'elang', desc: 'Predator puncak udara yang memangsa ular, tikus, dan katak untuk menjaga keseimbangan sawah.' },
+          { id: 'jamur', name: 'Jamur Pengurai', role: 'pengurai', nx: 0.82, ny: 0.76, kind: 'jamur', desc: 'Dekomposer yang menguraikan sisa makhluk hidup menjadi unsur hara bagi tanah sawah.' }
+        ],
+        validEdges: [
+          ['padi', 'belalang', 'Padi dimakan oleh Belalang. Energi fotosintesis berpindah ke Konsumen I.'],
+          ['padi', 'tikus', 'Bulir Padi dimakan oleh Tikus Sawah (Konsumen I).'],
+          ['belalang', 'katak', 'Belalang dimakan oleh Katak (Konsumen II).'],
+          ['katak', 'ular', 'Katak dimakan oleh Ular Sawah.'],
+          ['tikus', 'ular', 'Tikus Sawah dimakan oleh Ular Sawah, menekan populasi hama!'],
+          ['tikus', 'elang', 'Tikus Sawah dimakan langsung oleh Elang Jawa.'],
+          ['katak', 'elang', 'Katak dimakan oleh Elang Jawa.'],
+          ['ular', 'elang', 'Ular Sawah dimakan oleh Elang Jawa sebagai predator puncak.'],
+          ['padi', 'jamur', 'Sisa batang Padi yang mati diuraikan Jamur Pengurai.'],
+          ['belalang', 'jamur', 'Bangkai Belalang diuraikan oleh Jamur Pengurai.'],
+          ['tikus', 'jamur', 'Bangkai Tikus diuraikan oleh Jamur Pengurai.'],
+          ['katak', 'jamur', 'Bangkai Katak diuraikan oleh Jamur Pengurai.'],
+          ['ular', 'jamur', 'Bangkai Ular Sawah diuraikan oleh Jamur Pengurai.'],
+          ['elang', 'jamur', 'Elang Jawa yang mati diuraikan oleh Jamur Pengurai menutup rantai trofik!'],
+          ['jamur', 'padi', 'Unsur hara hasil penguraian Jamur diserap kembali oleh akar Padi (siklus hara tertutup!).']
+        ],
+        ecoLabels: { prod: 'Padi', herb: 'Tikus & Belalang', mid: 'Katak & Ular', apex: 'Elang Jawa' }
+      },
+      hutan: {
+        id: 'hutan',
+        name: 'Ekosistem Hutan Hujan',
+        short: 'Hutan Hujan',
+        nodes: [
+          { id: 'pohon', name: 'Pohon & Buah', role: 'produsen', nx: 0.14, ny: 0.56, kind: 'pohon', desc: 'Produsen utama hutan hujan tropis yang menyediakan daun, buah, dan oksigen.' },
+          { id: 'rusa', name: 'Rusa', role: 'k1', nx: 0.36, ny: 0.72, kind: 'rusa', desc: 'Herbivora hutan (Konsumen I) yang memakan daun muda dan buah jatuh.' },
+          { id: 'kera', name: 'Kera', role: 'k1', nx: 0.36, ny: 0.32, kind: 'kera', desc: 'Primata pemakan buah dan pucuk daun di tajuk pohon (Konsumen I).' },
+          { id: 'burung', name: 'Burung Hutan', role: 'k2', nx: 0.58, ny: 0.25, kind: 'burung', desc: 'Burung pemakan serangga dan buah hutan yang menjaga tajuk pohon tetap sehat.' },
+          { id: 'ular_h', name: 'Ular Hutan', role: 'k2', nx: 0.60, ny: 0.64, kind: 'ular', desc: 'Predator penyergap (Konsumen II) yang memangsa kera dan burung hutan.' },
+          { id: 'harimau', name: 'Harimau Sumatra', role: 'k3', nx: 0.84, ny: 0.36, kind: 'harimau', desc: 'Predator puncak endemik Sumatra yang mengendalikan populasi rusa, kera, dan ular.' },
+          { id: 'cacing', name: 'Jamur & Cacing', role: 'pengurai', nx: 0.82, ny: 0.78, kind: 'jamur', desc: 'Pengurai serasah lantai hutan yang menyuburkan tanah bagi pepohonan.' }
+        ],
+        validEdges: [
+          ['pohon', 'rusa', 'Daun dan buah Pohon dimakan oleh Rusa (Konsumen I).'],
+          ['pohon', 'kera', 'Buah dan pucuk Pohon dimakan oleh Kera (Konsumen I).'],
+          ['pohon', 'burung', 'Nektar dan buah Pohon mengalirkan energi ke Burung Hutan.'],
+          ['kera', 'ular_h', 'Kera dimakan oleh Ular Hutan (Konsumen II).'],
+          ['burung', 'ular_h', 'Burung Hutan dimakan oleh Ular Hutan.'],
+          ['rusa', 'harimau', 'Rusa dimakan oleh Harimau Sumatra sebagai predator puncak.'],
+          ['kera', 'harimau', 'Kera dimakan oleh Harimau Sumatra.'],
+          ['ular_h', 'harimau', 'Ular Hutan dimakan oleh Harimau Sumatra.'],
+          ['pohon', 'cacing', 'Daun gugur Pohon diuraikan oleh Jamur & Cacing.'],
+          ['rusa', 'cacing', 'Bangkai Rusa diuraikan oleh Jamur & Cacing.'],
+          ['kera', 'cacing', 'Bangkai Kera diuraikan oleh Jamur & Cacing.'],
+          ['burung', 'cacing', 'Bangkai Burung Hutan diuraikan oleh Jamur & Cacing.'],
+          ['ular_h', 'cacing', 'Bangkai Ular Hutan diuraikan oleh Jamur & Cacing.'],
+          ['harimau', 'cacing', 'Harimau Sumatra yang mati diuraikan Jamur & Cacing menjadi humus.'],
+          ['cacing', 'pohon', 'Humus hasil penguraian diserap kembali oleh akar Pohon Hutan!']
+        ],
+        ecoLabels: { prod: 'Pohon & Buah', herb: 'Rusa & Kera', mid: 'Burung & Ular', apex: 'Harimau Sumatra' }
+      },
+      laut: {
+        id: 'laut',
+        name: 'Ekosistem Laut Tropis',
+        short: 'Laut Tropis',
+        nodes: [
+          { id: 'fito', name: 'Fitoplankton', role: 'produsen', nx: 0.14, ny: 0.42, kind: 'fito', desc: 'Produsen mikroskopis di permukaan laut yang berfotosintesis menggunakan cahaya matahari.' },
+          { id: 'zoo', name: 'Zooplankton', role: 'k1', nx: 0.35, ny: 0.28, kind: 'zoo', desc: 'Organisme hewan renik (Konsumen I) yang memakan fitoplankton.' },
+          { id: 'udang', name: 'Udang Karang', role: 'k1', nx: 0.35, ny: 0.72, kind: 'udang', desc: 'Penghuni terumbu karang (Konsumen I) yang memakan plankton dan alga.' },
+          { id: 'ikan_k', name: 'Ikan Kecil', role: 'k2', nx: 0.58, ny: 0.32, kind: 'ikan_k', desc: 'Ikan karang (Konsumen II) yang memakan zooplankton dan udang kecil.' },
+          { id: 'ikan_b', name: 'Ikan Besar', role: 'k2', nx: 0.61, ny: 0.66, kind: 'ikan_b', desc: 'Ikan karnivora seperti tuna/kerapu (Konsumen II/III) pemangsa ikan kecil dan udang.' },
+          { id: 'hiu', name: 'Hiu Karang', role: 'k3', nx: 0.84, ny: 0.34, kind: 'hiu', desc: 'Predator puncak lautan tropis yang menjaga kesehatan populasi ikan.' },
+          { id: 'bakteri', name: 'Bakteri Pengurai', role: 'pengurai', nx: 0.82, ny: 0.78, kind: 'bakteri', desc: 'Dekomposer dasar laut yang menguraikan sisa organisme menjadi nutrien laut.' }
+        ],
+        validEdges: [
+          ['fito', 'zoo', 'Fitoplankton dimakan oleh Zooplankton (Konsumen I).'],
+          ['fito', 'udang', 'Fitoplankton dimakan oleh Udang Karang (Konsumen I).'],
+          ['zoo', 'ikan_k', 'Zooplankton dimakan oleh Ikan Kecil (Konsumen II).'],
+          ['udang', 'ikan_k', 'Udang Karang dimakan oleh Ikan Kecil.'],
+          ['udang', 'ikan_b', 'Udang Karang dimakan oleh Ikan Besar.'],
+          ['ikan_k', 'ikan_b', 'Ikan Kecil dimakan oleh Ikan Besar.'],
+          ['ikan_b', 'hiu', 'Ikan Besar dimakan oleh Hiu Karang sebagai predator puncak.'],
+          ['ikan_k', 'hiu', 'Ikan Kecil juga dapat dimakan langsung oleh Hiu Karang.'],
+          ['fito', 'bakteri', 'Sisa Fitoplankton diuraikan Bakteri Pengurai.'],
+          ['zoo', 'bakteri', 'Sisa Zooplankton diuraikan Bakteri Pengurai.'],
+          ['udang', 'bakteri', 'Sisa Udang Karang diuraikan Bakteri Pengurai.'],
+          ['ikan_k', 'bakteri', 'Bangkai Ikan Kecil diuraikan Bakteri Pengurai.'],
+          ['ikan_b', 'bakteri', 'Bangkai Ikan Besar diuraikan Bakteri Pengurai.'],
+          ['hiu', 'bakteri', 'Hiu yang mati diuraikan Bakteri Pengurai di dasar laut.'],
+          ['bakteri', 'fito', 'Nutrien dari Bakteri Pengurai naik kembali menyuburkan Fitoplankton!']
+        ],
+        ecoLabels: { prod: 'Fitoplankton', herb: 'Zooplankton & Udang', mid: 'Ikan Kecil & Besar', apex: 'Hiu Karang' }
+      }
+    };
+
+    /* =========================================================================
+       4. MISSIONS DATA (6 BERTAHAP: DASAR -> MENENGAH -> MAHIR)
+       ========================================================================= */
+    const MISSIONS = [
+      {
+        id: 1, level: 'Dasar',
+        text: 'Rakit 1 rantai makanan lengkap di bioma Sawah (Produsen -> Konsumen I -> Konsumen II).',
+        hint: 'Pilih bioma Sawah di tab Rakit Jaring. Tarik panah dari Padi ke Belalang (atau Tikus), lalu lanjutkan ke Katak (atau Ular Sawah).'
+      },
+      {
+        id: 2, level: 'Dasar',
+        text: 'Tambahkan Pengurai agar siklus energi & unsur hara tertutup sempurna.',
+        hint: 'Tarik panah dari salah satu konsumen/predator ke Pengurai (Jamur/Cacing/Bakteri), lalu dari Pengurai kembali ke Produsen.'
+      },
+      {
+        id: 3, level: 'Menengah',
+        text: 'Bangun jaring makanan di Hutan Hujan atau Laut Tropis dengan minimal 4 panah energi benar.',
+        hint: 'Pindah ke bioma Hutan Hujan atau Laut Tropis di tab Rakit Jaring, lalu buat setidaknya 4 hubungan panah energi yang tepat.'
+      },
+      {
+        id: 4, level: 'Menengah',
+        text: 'Uji Kemarau Panjang di tab Keseimbangan lalu pulihkan ekosistem hingga status Seimbang.',
+        hint: 'Buka tab Keseimbangan, klik preset "Kemarau Panjang" dan tunggu beberapa detik agar dampaknya terlihat, lalu naikkan Curah Hujan/Air atau klik "Seimbang" hingga status kembali Seimbang.'
+      },
+      {
+        id: 5, level: 'Mahir',
+        text: 'Tunjukkan fenomena ledakan hama saat predator puncak diturunkan, lalu kembalikan keseimbangan dengan menaikkan predator.',
+        hint: 'Di tab Keseimbangan, turunkan slider Predator Puncak (atau klik Perburuan Predator) hingga status menunjukkan Ledakan Hama, lalu naikkan Predator Puncak kembali sampai status Seimbang.'
+      },
+      {
+        id: 6, level: 'Mahir',
+        text: 'Rakit jaring makanan lengkap minimal 6 hubungan energi benar tanpa salah arah!',
+        hint: 'Tekan Reset di tab Rakit Jaring (jika sempat salah arah), lalu hubungkan minimal 6 panah energi benar berturut-turut tanpa satu pun kesalahan arah.'
+      }
+    ];
+
+    /* =========================================================================
+       5. APPLICATION STATE
+       ========================================================================= */
+    const state = {
+      activeTab: 'rakit', // 'rakit' | 'keseimbangan'
+      biome: 'sawah',
+      webPlaying: true,
+      webShowLabels: false,
+      ecoPlaying: true,
+      ecoShowLabels: false,
+      roleHighlight: null,
+      selectedNodeId: null,
+      hoveredNodeId: null,
+      draggingFromId: null,
+      dragPos: { x: 0, y: 0 },
+      edgesByBiome: { sawah: [], hutan: [], laut: [] },
+      wrongAttemptInCurrentBuild: false,
+      errorFlash: null, // { fromId, toId, t }
+      particles: [],
+
+      // Missions
+      missionOpen: false,
+      missionIndex: 0,
+      missionCompleted: [false, false, false, false, false, false],
+      missionFlags: {
+        testedDrought: false,
+        triggeredPestExplosion: false
+      },
+
+      // Ecosystem Simulation (Keseimbangan)
+      eco: {
+        // Targets (from sliders)
+        sun: 75,
+        water: 70,
+        temp: 27,
+        // Smoothed visual values (morphing)
+        visSun: 75,
+        visWater: 70,
+        visTemp: 27,
+        // Live continuous populations (0..100)
+        prod: 75,
+        herb: 48,
+        mid: 34,
+        apex: 24,
+        // History for chart
+        history: [],
+        visibleSeries: { prod: true, herb: true, mid: true, apex: true },
+        status: 'Seimbang',
+        statusTone: 'emerald',
+        lastHistoryPush: 0,
+        rainDrops: [],
+        clouds: [],
+        entities: []
+      }
+    };
+
+    /* =========================================================================
+       6. HELPER UTILITIES, EASING & SPRING PHYSICS
+       ========================================================================= */
+    const $ = (id) => document.getElementById(id);
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const smoothstep = (e0, e1, x) => {
+      const t = clamp((x - e0) / (e1 - e0 || 1e-6), 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+    const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+    const easeInOutQuart = (t) => {
+      t = clamp(t, 0, 1);
+      return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+    };
+    const easeOutBack = (t) => {
+      t = clamp(t, 0, 1);
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    };
+
+    function lerpColor(hexA, hexB, t) {
+      const a = parseInt(hexA.slice(1), 16);
+      const b = parseInt(hexB.slice(1), 16);
+      const r = clamp(Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, t)), 0, 255);
+      const g = clamp(Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, t)), 0, 255);
+      const bl = clamp(Math.round(lerp(a & 255, b & 255, t)), 0, 255);
+      return '#' + ((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1);
+    }
+
+    function hexToRgba(hex, alpha) {
+      const v = parseInt(hex.slice(1), 16);
+      return `rgba(${(v >> 16) & 255},${(v >> 8) & 255},${v & 255},${alpha})`;
+    }
+
+    // Track visual animation state for smooth morphing & staggered transitions
+    state.biomeEnterAt = performance.now();
+    state.nodePulses = {}; // { nodeId: { t, color } }
+    state.burstRings = []; // { x, y, born, color }
+    state.ambientMotes = Array.from({ length: 28 }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 1.2 + Math.random() * 2.4,
+      speed: 0.012 + Math.random() * 0.025,
+      phase: i * 0.71
+    }));
+
+    function triggerNodePulse(nodeId, color = '#FACC15') {
+      state.nodePulses[nodeId] = { t: performance.now(), color };
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $('wan-toast');
+      $('wan-toast-text').textContent = msg;
+      el.classList.add('toast-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('toast-visible'), 3000);
+    }
+
+    /* =========================================================================
+       7. HIGH-CRAFT ARTICULATED ORGANISMS WITH PROCEDURAL LIFE-STAGE MORPHING
+       ========================================================================= */
+    function drawOrganismArt(ctx, kind, x, y, scale, t, health = 1, flip = 1, stage = 1) {
+      const st = clamp(stage, 0, 1);
+      if (st <= 0.01) return;
+
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Soft atmospheric ground/water contact shadow
+      const shAlpha = smoothstep(0.05, 0.45, st) * 0.24;
+      ctx.fillStyle = `rgba(15, 23, 42, ${shAlpha})`;
+      ctx.beginPath();
+      ctx.ellipse(0, 26 * scale, 21 * scale * (0.4 + st * 0.6), 5.5 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Progressive egg/bud/cocoon morph halo for animals emerging (0.0 -> 0.42)
+      const isPlant = (kind === 'padi' || kind === 'pohon' || kind === 'fito' || kind === 'jamur' || kind === 'bakteri');
+      if (!isPlant && st < 0.46) {
+        const eggAlpha = st < 0.28 ? smoothstep(0, 0.14, st) : 1 - smoothstep(0.28, 0.46, st);
+        const eggR = lerp(8, 17, easeOutCubic(st / 0.35)) * scale;
+        ctx.save();
+        ctx.globalAlpha = eggAlpha * 0.92;
+        const eg = ctx.createRadialGradient(-3, -4, 1, 0, 4, eggR);
+        eg.addColorStop(0, '#FFFFFF');
+        eg.addColorStop(0.55, '#FEF3C7');
+        eg.addColorStop(1, '#F59E0B');
+        ctx.fillStyle = eg;
+        ctx.beginPath();
+        ctx.ellipse(0, 6 * scale, eggR * 0.85, eggR * 1.05, Math.sin(t * 9 + x) * 0.08, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        // Shell crack line as hatching begins
+        if (st > 0.22) {
+          ctx.strokeStyle = 'rgba(120, 53, 15, 0.55)';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(-eggR * 0.5, 4 * scale);
+          ctx.lineTo(-eggR * 0.15, 8 * scale);
+          ctx.lineTo(eggR * 0.15, 3 * scale);
+          ctx.lineTo(eggR * 0.48, 7 * scale);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Compute continuous morph scale for organism body
+      const bodyGrow = isPlant ? easeOutCubic(st) : easeOutBack(smoothstep(0.20, 0.88, st));
+      if (bodyGrow <= 0.02) {
+        ctx.restore();
+        return;
+      }
+
+      ctx.scale(scale * flip * lerp(0.35, 1, bodyGrow), scale * lerp(0.35, 1, bodyGrow));
+      const blink = Math.sin(t * 0.85 + x * 0.17) > 0.965;
+      const sway = Math.sin(t * 2.2 + x * 0.04) * 3.2;
+
+      if (kind === 'padi') {
+        // 7-stalk articulated rice clump with sprout -> leafy -> golden grain morph
+        const stemColor = lerpColor('#8D6E2A', '#15803D', health);
+        const leafBright = lerpColor('#C29D3A', '#4ADE80', health);
+        const grainGold = lerpColor('#B45309', '#FACC15', health);
+        const grainLight = lerpColor('#D97706', '#FEF08A', health);
+
+        const stalkCount = 7;
+        for (let i = 0; i < stalkCount; i++) {
+          const frac = i / (stalkCount - 1) - 0.5; // -0.5..0.5
+          const sx = frac * 22;
+          const height = lerp(12, 42 - Math.abs(frac) * 14, smoothstep(0.05, 0.72, st));
+          const bend = (sway + frac * 18) * (0.45 + smoothstep(0.3, 1, st) * 0.65);
+
+          // Main stalk
+          ctx.strokeStyle = i % 2 === 0 ? stemColor : leafBright;
+          ctx.lineWidth = i === 3 ? 2.8 : 2.1;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(sx, 23);
+          ctx.quadraticCurveTo(sx + bend * 0.35, 23 - height * 0.55, sx + bend, 23 - height);
+          ctx.stroke();
+
+          // Arching side leaf blades (emerge after stage 0.25)
+          const leafAmt = smoothstep(0.22, 0.68, st);
+          if (leafAmt > 0.05) {
+            const side = i % 2 === 0 ? 1 : -1;
+            ctx.strokeStyle = leafBright;
+            ctx.lineWidth = 1.65;
+            ctx.beginPath();
+            ctx.moveTo(sx + bend * 0.28, 23 - height * 0.42);
+            ctx.quadraticCurveTo(
+              sx + side * 14 * leafAmt, 23 - height * 0.72,
+              sx + side * 20 * leafAmt + sway * 0.35, 23 - height * 0.35 + (1 - health) * 6
+            );
+            ctx.stroke();
+          }
+
+          // Golden drooping panicles (morph in stage 0.62 -> 1.0)
+          const grainAmt = smoothstep(0.55, 0.96, st);
+          if (grainAmt > 0.05) {
+            const gx = sx + bend;
+            const gy = 23 - height;
+            const dir = frac >= 0 ? 1 : -1;
+            for (let g = 0; g < 5; g++) {
+              const px = gx + dir * g * 2.5 * grainAmt;
+              const py = gy + g * 2.8 * grainAmt;
+              ctx.fillStyle = g % 2 === 0 ? grainGold : grainLight;
+              ctx.beginPath();
+              ctx.ellipse(px, py, 3.0 * grainAmt, 1.55 * grainAmt, dir * 0.55, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+        // Soil base collar
+        ctx.fillStyle = 'rgba(20, 83, 45, 0.45)';
+        ctx.beginPath();
+        ctx.ellipse(0, 23, 14, 3.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+      } else if (kind === 'belalang') {
+        // Articulated Grasshopper: breathing abdomen, jumping leg, translucent veined wing
+        const hop = Math.max(0, Math.sin(t * 2.7 + x * 0.1)) * 2.5;
+        const breathe = Math.sin(t * 5.2 + y) * 0.6;
+        ctx.translate(0, -hop);
+
+        // Far legs
+        ctx.strokeStyle = '#14532D';
+        ctx.lineWidth = 1.8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(4, 5); ctx.lineTo(7, 15); ctx.lineTo(10, 19);
+        ctx.moveTo(-2, 5); ctx.lineTo(-4, 15); ctx.lineTo(-8, 19);
+        ctx.stroke();
+
+        // Segmented abdomen
+        const abG = ctx.createLinearGradient(-22, 0, 12, 8);
+        abG.addColorStop(0, '#166534');
+        abG.addColorStop(0.45, '#22C55E');
+        abG.addColorStop(1, '#86EFAC');
+        ctx.fillStyle = abG;
+        ctx.beginPath();
+        ctx.ellipse(-6, 3 + breathe * 0.3, 16, 5.8 + breathe * 0.3, -0.08, 0, Math.PI * 2);
+        ctx.fill();
+        // Segment bands
+        ctx.strokeStyle = 'rgba(20, 83, 45, 0.4)';
+        ctx.lineWidth = 1;
+        for (let s = -15; s <= -1; s += 4.5) {
+          ctx.beginPath();
+          ctx.arc(s, 3, 5.2, -1.1, 1.1);
+          ctx.stroke();
+        }
+
+        // Translucent veined wing overlay (unfolds smoothly)
+        const wingOpen = smoothstep(0.5, 1, st);
+        ctx.fillStyle = 'rgba(220, 252, 231, 0.62)';
+        ctx.strokeStyle = 'rgba(21, 128, 61, 0.5)';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.ellipse(-6, -1.5, 13 * wingOpen, 3.8, -0.14 + Math.sin(t * 9) * 0.03, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Thorax armor plate
+        const thG = ctx.createLinearGradient(4, -7, 14, 7);
+        thG.addColorStop(0, '#4ADE80');
+        thG.addColorStop(1, '#15803D');
+        ctx.fillStyle = thG;
+        ctx.beginPath();
+        ctx.ellipse(8, 1, 7.5, 6.2, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Articulated hind jumping leg (femur + tibia + tarsus)
+        ctx.strokeStyle = '#16A34A';
+        ctx.lineWidth = 4.2;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 3);
+        ctx.lineTo(-12, -11 - hop * 0.3);
+        ctx.stroke();
+        ctx.strokeStyle = '#14532D';
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        ctx.moveTo(-12, -11 - hop * 0.3);
+        ctx.lineTo(-22, 13);
+        ctx.lineTo(-26, 15);
+        ctx.stroke();
+
+        // Head & compound eye
+        ctx.fillStyle = '#22C55E';
+        ctx.beginPath();
+        ctx.ellipse(16, 0, 5.8, 5.6, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = blink ? '#15803D' : '#0F172A';
+        ctx.beginPath();
+        ctx.ellipse(17.5, -1.5, 2.2, blink ? 0.5 : 2.6, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        if (!blink) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(18.1, -2.5, 0.85, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Dual oscillating antennae
+        ctx.strokeStyle = '#166534';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(19, -4.5);
+        ctx.quadraticCurveTo(25, -15 + sway * 0.6, 30, -11 + sway * 0.3);
+        ctx.moveTo(17, -5);
+        ctx.quadraticCurveTo(21, -17 - sway * 0.4, 26, -15);
+        ctx.stroke();
+
+      } else if (kind === 'tikus') {
+        // Articulated Field Mouse: soft radial fur, breathing belly, twitching whiskers, blinking eye
+        const breathe = Math.sin(t * 4.4 + x) * 0.7;
+        const tailWave = Math.sin(t * 3.8 + x) * 4;
+
+        // S-curve tapering pink tail
+        ctx.strokeStyle = '#F472B6';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-14, 9);
+        ctx.bezierCurveTo(-26, 13, -31, -3 + tailWave, -21, -9 + tailWave * 0.5);
+        ctx.stroke();
+
+        // Paws
+        ctx.fillStyle = '#FDA4AF';
+        ctx.beginPath();
+        ctx.ellipse(-8, 15, 4.5, 2.3, 0, 0, Math.PI * 2);
+        ctx.ellipse(8, 15, 4.2, 2.1, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Plump fur body
+        const mg = ctx.createRadialGradient(2, -1, 2, -2, 5, 21);
+        mg.addColorStop(0, '#E2E8F0');
+        mg.addColorStop(0.55, '#94A3B8');
+        mg.addColorStop(1, '#475569');
+        ctx.fillStyle = mg;
+        ctx.beginPath();
+        ctx.ellipse(-2, 6 - breathe * 0.25, 16.5, 10.5 + breathe * 0.35, -0.04, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Belly soft highlight
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.55)';
+        ctx.beginPath();
+        ctx.ellipse(1, 11, 10, 4.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Head
+        const hg = ctx.createRadialGradient(14, 2, 1, 12, 4, 11);
+        hg.addColorStop(0, '#CBD5E1');
+        hg.addColorStop(1, '#64748B');
+        ctx.fillStyle = hg;
+        ctx.beginPath();
+        ctx.ellipse(13, 5, 9.8, 7, 0.14, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Back & front ears
+        ctx.fillStyle = '#64748B';
+        ctx.beginPath(); ctx.arc(13, -4, 5.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#475569';
+        ctx.beginPath(); ctx.arc(8.5, -3.5, 5.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FBCFE8';
+        ctx.beginPath(); ctx.arc(9, -3.2, 3.2, 0, Math.PI * 2); ctx.fill();
+
+        // Eye with catchlight
+        ctx.fillStyle = blink ? '#64748B' : '#0F172A';
+        ctx.beginPath();
+        ctx.ellipse(16, 2.5, 2, blink ? 0.5 : 2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        if (!blink) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); ctx.arc(16.6, 1.8, 0.75, 0, Math.PI * 2); ctx.fill();
+        }
+        // Pink nose & twitching whiskers
+        ctx.fillStyle = '#FB7185';
+        ctx.beginPath(); ctx.arc(22.6, 6, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.85)';
+        ctx.lineWidth = 1;
+        const wk = Math.sin(t * 7) * 1.1;
+        ctx.beginPath();
+        ctx.moveTo(21, 5.5); ctx.lineTo(29, 2.5 + wk);
+        ctx.moveTo(21, 6.8); ctx.lineTo(29, 7.5 - wk * 0.6);
+        ctx.stroke();
+
+      } else if (kind === 'katak') {
+        // Articulated Paddy Frog: glossy wet highlight, vocal sac rhythm, mottled spots, golden eyes
+        const throat = Math.sin(t * 5.2 + x * 0.2) * 1.8;
+        const crouch = Math.sin(t * 2.6 + x) * 1;
+
+        // Folded hind leg + webbed foot
+        ctx.fillStyle = '#15803D';
+        ctx.beginPath();
+        ctx.ellipse(-10, 12, 10, 6.2, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#166534';
+        ctx.beginPath();
+        ctx.ellipse(-15, 17, 7, 2.4, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Body gradient
+        const fg = ctx.createLinearGradient(-4, -10, 4, 16);
+        fg.addColorStop(0, '#4ADE80');
+        fg.addColorStop(0.55, '#16A34A');
+        fg.addColorStop(1, '#DCFCE7');
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.ellipse(0, 5 + crouch, 16.5, 11.2 - crouch * 0.4, -0.18, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Glossy wet skin specular arc
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(-3, 2 + crouch, 9, -2.5, -1.2);
+        ctx.stroke();
+
+        // Mottled dorsal spots
+        ctx.fillStyle = 'rgba(20, 83, 45, 0.42)';
+        ctx.beginPath();
+        ctx.ellipse(-7, 2 + crouch, 3.2, 2.2, -0.3, 0, Math.PI * 2);
+        ctx.ellipse(0, -1 + crouch, 2.5, 1.8, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Front leg
+        ctx.strokeStyle = '#15803D';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(8, 8 + crouch); ctx.lineTo(10, 17); ctx.lineTo(15, 17);
+        ctx.stroke();
+
+        // Pulsing yellow vocal throat sac
+        ctx.fillStyle = '#FEF08A';
+        ctx.beginPath();
+        ctx.ellipse(11.5, 9 + throat * 0.4 + crouch, 6.2 + throat * 0.4, 4.6 + throat * 0.25, 0.22, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Prominent protruding golden eyes
+        ctx.fillStyle = '#22C55E';
+        ctx.beginPath(); ctx.arc(9, -6 + crouch, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FACC15';
+        ctx.beginPath(); ctx.arc(9.8, -6 + crouch, 3.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = blink ? '#22C55E' : '#0F172A';
+        ctx.beginPath();
+        ctx.ellipse(10.5, -6 + crouch, 1.7, blink ? 0.4 : 1.7, 0, 0, Math.PI * 2);
+        ctx.fill();
+        if (!blink) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); ctx.arc(11.1, -6.8 + crouch, 0.7, 0, Math.PI * 2); ctx.fill();
+        }
+
+      } else if (kind === 'ular') {
+        // 12-segment kinematic spine snake with traveling sinusoidal wave & flickering tongue
+        const segs = 12;
+        const pts = [];
+        for (let i = 0; i < segs; i++) {
+          const u = i / (segs - 1);
+          const sx = lerp(-24, 18, u);
+          const sy = 10 + Math.sin(t * 4.2 - u * 5.2 + x * 0.05) * (6.5 * (1 - u * 0.25)) - u * 9;
+          pts.push({ x: sx, y: sy, r: lerp(2.2, 6.2, Math.sin(u * Math.PI * 0.85)) });
+        }
+
+        // Belly shadow stroke
+        ctx.strokeStyle = '#052E16';
+        ctx.lineWidth = 10.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y + 1.2) : ctx.lineTo(p.x, p.y + 1.2));
+        ctx.stroke();
+
+        // Main overlapping body segments with scale pattern
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          ctx.fillStyle = i % 2 === 0 ? '#15803D' : '#65A30D';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (i % 2 === 1) {
+            ctx.fillStyle = '#D9F99D';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y - 1, p.r * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Head
+        const h = pts[pts.length - 1];
+        ctx.save();
+        ctx.translate(h.x + 2, h.y);
+        ctx.rotate(-0.18 + Math.sin(t * 4.2) * 0.08);
+        ctx.fillStyle = '#166534';
+        ctx.beginPath();
+        ctx.ellipse(2, 0, 7.8, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Golden amber eye
+        ctx.fillStyle = '#FACC15';
+        ctx.beginPath(); ctx.arc(4, -2, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.ellipse(4.3, -2, 0.7, 1.4, 0, 0, Math.PI * 2); ctx.fill();
+        // Flicking forked tongue
+        if (Math.sin(t * 3.2 + x) > 0.35) {
+          ctx.strokeStyle = '#EF4444';
+          ctx.lineWidth = 1.2;
+          const flick = Math.sin(t * 28) * 1.4;
+          ctx.beginPath();
+          ctx.moveTo(9, 0.5);
+          ctx.lineTo(15, 0.5 + flick * 0.3);
+          ctx.lineTo(18, -1.5 + flick);
+          ctx.moveTo(15, 0.5 + flick * 0.3);
+          ctx.lineTo(18, 2.5 + flick);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+      } else if (kind === 'elang') {
+        // Javan Hawk-Eagle: 2-joint flapping wings, fanned primary feathers, iconic crest
+        const flap = Math.sin(t * 4.2 + x * 0.03);
+        const wY = flap * 10;
+
+        // Back wing
+        ctx.fillStyle = '#78350F';
+        ctx.beginPath();
+        ctx.moveTo(-2, -1);
+        ctx.quadraticCurveTo(-15, -24 + wY, -30, -8 + wY * 1.2);
+        ctx.quadraticCurveTo(-16, 1, -2, 4);
+        ctx.closePath();
+        ctx.fill();
+
+        // Fanned tail feathers
+        ctx.fillStyle = '#451A03';
+        ctx.beginPath();
+        ctx.moveTo(-9, 4);
+        ctx.lineTo(-24, 10);
+        ctx.lineTo(-21, 15);
+        ctx.lineTo(-7, 9);
+        ctx.closePath();
+        ctx.fill();
+
+        // Torso
+        const eg = ctx.createLinearGradient(-10, -8, 12, 12);
+        eg.addColorStop(0, '#B45309');
+        eg.addColorStop(0.6, '#78350F');
+        eg.addColorStop(1, '#451A03');
+        ctx.fillStyle = eg;
+        ctx.beginPath();
+        ctx.ellipse(0, 3, 14.5, 7.5, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Breast barred plumage highlight
+        ctx.fillStyle = '#FDE68A';
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath();
+        ctx.ellipse(5, 6, 7.5, 3.6, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Front articulated wing with feather tips
+        ctx.fillStyle = '#D97706';
+        ctx.beginPath();
+        ctx.moveTo(2, 0);
+        ctx.quadraticCurveTo(-7, -26 - wY * 0.85, 19, -15 - wY * 0.95);
+        ctx.lineTo(15, -9 - wY * 0.7);
+        ctx.lineTo(12, -5 - wY * 0.5);
+        ctx.quadraticCurveTo(6, -1, 1, 4);
+        ctx.closePath();
+        ctx.fill();
+
+        // Head & iconic Javan Hawk-Eagle crest
+        ctx.fillStyle = '#B45309';
+        ctx.beginPath(); ctx.arc(13.5, -4.5, 5.8, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#451A03';
+        ctx.lineWidth = 2.1;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(11, -9); ctx.quadraticCurveTo(7, -15, 5, -18);
+        ctx.moveTo(12.5, -9); ctx.quadraticCurveTo(10, -14, 9, -16.5);
+        ctx.stroke();
+
+        // Hooked golden beak
+        ctx.fillStyle = '#FACC15';
+        ctx.beginPath();
+        ctx.moveTo(18.5, -6); ctx.lineTo(25, -2.5); ctx.lineTo(19, -0.5);
+        ctx.closePath();
+        ctx.fill();
+
+        // Fierce eye
+        ctx.fillStyle = '#FDE047';
+        ctx.beginPath(); ctx.arc(15, -5.2, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(15.4, -5.2, 1, 0, Math.PI * 2); ctx.fill();
+
+      } else if (kind === 'jamur') {
+        // Bioluminescent tropical fungi cluster + mycelium + drifting spores
+        const sporeLift = (t * 16) % 24;
+        ctx.strokeStyle = 'rgba(216, 180, 254, 0.72)';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(-18, 20); ctx.quadraticCurveTo(-8, 24, 0, 19);
+        ctx.quadraticCurveTo(10, 24, 19, 18);
+        ctx.moveTo(-6, 19); ctx.quadraticCurveTo(-2, 26, 6, 20);
+        ctx.stroke();
+
+        // Stems
+        ctx.fillStyle = '#FEF3C7';
+        ctx.beginPath(); ctx.roundRect(-6, 0, 10, 19, 4); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(7, 8, 6.5, 11, 3); ctx.fill();
+
+        // Main cap with gills
+        ctx.fillStyle = '#4C1D95';
+        ctx.beginPath(); ctx.ellipse(-1, 2, 17, 5, 0, 0, Math.PI * 2); ctx.fill();
+        const cg = ctx.createRadialGradient(-4, -8, 2, -1, 0, 19);
+        cg.addColorStop(0, '#E9D5FF');
+        cg.addColorStop(0.45, '#A855F7');
+        cg.addColorStop(1, '#581C87');
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.arc(-1, 2, 17, Math.PI, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Secondary cap
+        const cg2 = ctx.createRadialGradient(9, 4, 1, 10, 8, 10);
+        cg2.addColorStop(0, '#DDD6FE');
+        cg2.addColorStop(1, '#7C3AED');
+        ctx.fillStyle = cg2;
+        ctx.beginPath(); ctx.arc(10.5, 8, 9.5, Math.PI, 0); ctx.closePath(); ctx.fill();
+
+        // Glowing cap spots
+        ctx.fillStyle = '#F5F3FF';
+        ctx.beginPath();
+        ctx.arc(-7, -5, 2.4, 0, Math.PI * 2);
+        ctx.arc(3, -8, 2.8, 0, Math.PI * 2);
+        ctx.arc(1, -2, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rising spores
+        for (let s = 0; s < 3; s++) {
+          const sy = -12 - ((sporeLift + s * 8) % 22);
+          const sx = -8 + s * 8 + Math.sin(t * 2 + s) * 4;
+          const sa = 1 - Math.abs(sy + 12) / 22;
+          ctx.fillStyle = `rgba(216, 180, 254, ${clamp(sa, 0.1, 0.85)})`;
+          ctx.beginPath(); ctx.arc(sx, sy, 1.6, 0, Math.PI * 2); ctx.fill();
+        }
+
+      } else if (kind === 'pohon') {
+        // Layered rainforest fruiting tree with sapling -> lush canopy morph
+        const trunkH = lerp(14, 30, smoothstep(0.05, 0.7, st));
+        ctx.fillStyle = '#78350F';
+        ctx.beginPath();
+        ctx.moveTo(-7, 23); ctx.quadraticCurveTo(-4, 23 - trunkH * 0.5, -3.5, 23 - trunkH);
+        ctx.lineTo(3.5, 23 - trunkH);
+        ctx.quadraticCurveTo(4, 23 - trunkH * 0.5, 8, 23);
+        ctx.closePath();
+        ctx.fill();
+
+        const cA = lerpColor('#92400E', '#14532D', health);
+        const cB = lerpColor('#B45309', '#16A34A', health);
+        const cC = lerpColor('#D97706', '#4ADE80', health);
+        const crownY = 23 - trunkH;
+        const crownS = smoothstep(0.18, 0.88, st);
+
+        ctx.fillStyle = cA;
+        ctx.beginPath();
+        ctx.arc(-12 * crownS + sway * 0.25, crownY + 2, 13 * crownS, 0, Math.PI * 2);
+        ctx.arc(12 * crownS + sway * 0.25, crownY + 3, 12 * crownS, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = cB;
+        ctx.beginPath();
+        ctx.arc(-5 * crownS + sway * 0.35, crownY - 6 * crownS, 14 * crownS, 0, Math.PI * 2);
+        ctx.arc(7 * crownS + sway * 0.35, crownY - 5 * crownS, 13 * crownS, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = cC;
+        ctx.beginPath();
+        ctx.arc(sway * 0.45, crownY - 12 * crownS, 10 * crownS, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hanging fruits (morph in stage 0.6 -> 1)
+        const fr = smoothstep(0.55, 0.95, st);
+        if (fr > 0.05) {
+          ctx.fillStyle = '#FB923C';
+          [[-9, 1], [8, -2], [1, -9], [-3, 3]].forEach(([fx, fy]) => {
+            ctx.beginPath();
+            ctx.arc(fx * crownS + sway * 0.3, crownY + fy * crownS, 2.8 * fr, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+      } else if (kind === 'rusa') {
+        // Articulated Spotted Timor Deer with gentle walk stride
+        const stride = Math.sin(t * 4.2 + x) * 4;
+        ctx.strokeStyle = '#78350F';
+        ctx.lineWidth = 2.7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-9, 8); ctx.lineTo(-10 - stride * 0.6, 22);
+        ctx.moveTo(-4, 8); ctx.lineTo(-3 + stride * 0.6, 22);
+        ctx.moveTo(7, 8); ctx.lineTo(8 + stride * 0.6, 22);
+        ctx.moveTo(11, 8); ctx.lineTo(13 - stride * 0.6, 22);
+        ctx.stroke();
+
+        const dg = ctx.createLinearGradient(-15, -4, 15, 12);
+        dg.addColorStop(0, '#D97706');
+        dg.addColorStop(1, '#92400E');
+        ctx.fillStyle = dg;
+        ctx.beginPath();
+        ctx.ellipse(-1, 4, 15.5, 8.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Neck & head
+        ctx.beginPath();
+        ctx.moveTo(8, 2); ctx.lineTo(14, -10); ctx.lineTo(23, -8); ctx.lineTo(16, 4);
+        ctx.closePath();
+        ctx.fill();
+
+        // Antlers
+        ctx.strokeStyle = '#FEF3C7';
+        ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        ctx.moveTo(14.5, -10); ctx.lineTo(11, -21);
+        ctx.moveTo(12.5, -16); ctx.lineTo(17, -19.5);
+        ctx.moveTo(13, -13); ctx.lineTo(8, -17);
+        ctx.stroke();
+
+        // Spots & eye
+        ctx.fillStyle = '#FEF3C7';
+        [[-6, 1], [0, 0], [-3, 5], [4, 3]].forEach(([sx, sy]) => {
+          ctx.beginPath(); ctx.arc(sx, sy, 1.5, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(17.5, -8.5, 1.4, 0, Math.PI * 2); ctx.fill();
+
+      } else if (kind === 'kera') {
+        // Articulated Forest Macaque with waving prehensile tail
+        const tw = Math.sin(t * 3.5 + x) * 5;
+        ctx.strokeStyle = '#78350F';
+        ctx.lineWidth = 2.8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-9, 10);
+        ctx.bezierCurveTo(-25, 16, -28, -5 + tw, -18, -12 + tw * 0.4);
+        ctx.stroke();
+
+        const kg = ctx.createRadialGradient(2, 2, 2, 0, 6, 15);
+        kg.addColorStop(0, '#B45309');
+        kg.addColorStop(1, '#78350F');
+        ctx.fillStyle = kg;
+        ctx.beginPath(); ctx.ellipse(0, 6, 11.5, 12.2, 0.14, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(5.5, -9, 8.8, 0, Math.PI * 2); ctx.fill();
+
+        // Ear & expressive face
+        ctx.fillStyle = '#FDE68A';
+        ctx.beginPath(); ctx.arc(-2, -10, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(8.5, -8, 5.8, 5.2, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = blink ? '#D97706' : '#0F172A';
+        ctx.beginPath(); ctx.ellipse(10, -9.2, 1.5, blink ? 0.4 : 1.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#78350F';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(9.5, -5.5, 2.2, 0.2, Math.PI - 0.2); ctx.stroke();
+
+      } else if (kind === 'burung') {
+        // Tropical songbird with fanning tail & multi-beat wing
+        const wg = Math.sin(t * 6.5 + x) * 7;
+        ctx.fillStyle = '#0369A1';
+        ctx.beginPath(); ctx.moveTo(-11, 2); ctx.lineTo(-22, -3); ctx.lineTo(-21, 5); ctx.closePath(); ctx.fill();
+
+        const bg = ctx.createLinearGradient(-8, -8, 12, 10);
+        bg.addColorStop(0, '#38BDF8');
+        bg.addColorStop(1, '#0284C7');
+        ctx.fillStyle = bg;
+        ctx.beginPath(); ctx.ellipse(1, 2, 13.5, 8.2, -0.2, 0, Math.PI * 2); ctx.fill();
+
+        // Wing
+        ctx.fillStyle = '#7DD3FC';
+        ctx.beginPath();
+        ctx.moveTo(-1, 0);
+        ctx.quadraticCurveTo(-12, -17 + wg, 7, -11 + wg * 0.6);
+        ctx.closePath();
+        ctx.fill();
+
+        // Chest & beak
+        ctx.fillStyle = '#FEF08A';
+        ctx.beginPath(); ctx.ellipse(5, 6, 7, 3.6, -0.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#F59E0B';
+        ctx.beginPath(); ctx.moveTo(13, -1.5); ctx.lineTo(22, 0.5); ctx.lineTo(13, 3); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(9, -2, 1.8, 0, Math.PI * 2); ctx.fill();
+
+      } else if (kind === 'harimau') {
+        // Sumatran Tiger with stalking stride, bold stripes, glowing eye & tail wave
+        const stride = Math.sin(t * 3.6 + x) * 3.8;
+        const tw = Math.sin(t * 2.8 + x) * 5;
+        ctx.strokeStyle = '#EA580C';
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-15, 6);
+        ctx.bezierCurveTo(-26, 6, -29, -4 + tw, -23, -10 + tw * 0.5);
+        ctx.stroke();
+
+        // Legs
+        ctx.fillStyle = '#C2410C';
+        ctx.beginPath(); ctx.roundRect(-13 - stride * 0.5, 9, 5, 13, 2); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(6 + stride * 0.5, 9, 5, 13, 2); ctx.fill();
+        ctx.fillStyle = '#F97316';
+        ctx.beginPath(); ctx.roundRect(-8 + stride * 0.5, 9, 5, 13, 2); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(10 - stride * 0.5, 9, 5, 13, 2); ctx.fill();
+
+        // Body
+        const tg = ctx.createLinearGradient(-16, -6, 16, 12);
+        tg.addColorStop(0, '#FB923C');
+        tg.addColorStop(0.7, '#EA580C');
+        tg.addColorStop(1, '#9A3412');
+        ctx.fillStyle = tg;
+        ctx.beginPath(); ctx.ellipse(-1, 4, 17.5, 9.8, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Sumatran Stripes
+        ctx.strokeStyle = '#1E293B';
+        ctx.lineWidth = 2.1;
+        for (let s = -11; s <= 7; s += 4.5) {
+          ctx.beginPath();
+          ctx.moveTo(s, -4.5);
+          ctx.quadraticCurveTo(s - 2, 1, s - 1, 7.5);
+          ctx.stroke();
+        }
+
+        // Head & ruff
+        ctx.fillStyle = '#F97316';
+        ctx.beginPath(); ctx.arc(15.5, -2.5, 8.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FEF3C7';
+        ctx.beginPath(); ctx.ellipse(18.5, 1, 4.2, 3, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FACC15';
+        ctx.beginPath(); ctx.arc(17.5, -4, 1.9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(17.8, -4, 1, 0, Math.PI * 2); ctx.fill();
+
+      } else if (kind === 'fito') {
+        // Luminous dividing phytoplankton colony
+        const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, 24);
+        glow.addColorStop(0, 'rgba(52, 211, 153, 0.9)');
+        glow.addColorStop(1, 'rgba(52, 211, 153, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath(); ctx.arc(0, 0, 24, 0, Math.PI * 2); ctx.fill();
+        const cells = [[0, 0, 5.5], [-9, -6, 5.8], [8, -5, 5], [-4, 8, 5.2], [9, 7, 4.2]];
+        const count = Math.max(1, Math.round(cells.length * smoothstep(0, 0.85, st)));
+        for (let i = 0; i < count; i++) {
+          const [px, py, pr] = cells[i];
+          const cx = px + Math.sin(t * 2.2 + i) * 2.2;
+          const cy = py + Math.cos(t * 2.0 + i) * 2.2;
+          ctx.fillStyle = i % 2 === 0 ? '#34D399' : '#A7F3D0';
+          ctx.beginPath(); ctx.arc(cx, cy, pr, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#059669';
+          ctx.beginPath(); ctx.arc(cx, cy, pr * 0.4, 0, Math.PI * 2); ctx.fill();
+        }
+
+      } else if (kind === 'zoo') {
+        const bob = Math.sin(t * 3.8 + x) * 3.5;
+        ctx.translate(0, bob);
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.72)';
+        ctx.beginPath(); ctx.ellipse(0, 0, 12.5, 6.2, -0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.beginPath(); ctx.ellipse(-2, -2, 7, 2.2, -0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#FDE68A';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(10, -3); ctx.quadraticCurveTo(21, -15 + bob * 0.5, 25, -6);
+        ctx.moveTo(10, 2); ctx.quadraticCurveTo(20, 13, 24, 6);
+        ctx.moveTo(-11, 2); ctx.lineTo(-22, 8);
+        ctx.stroke();
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(7, -1, 1.9, 0, Math.PI * 2); ctx.fill();
+
+      } else if (kind === 'udang') {
+        // Segmented reef shrimp
+        const tailW = Math.sin(t * 5.2 + x) * 3;
+        ctx.fillStyle = '#F43F5E';
+        ctx.beginPath();
+        ctx.moveTo(-14, 4); ctx.lineTo(-24, -2 + tailW); ctx.lineTo(-22, 10 + tailW); ctx.closePath(); ctx.fill();
+        for (let s = -10; s <= 10; s += 5) {
+          ctx.fillStyle = s % 10 === 0 ? '#FB7185' : '#FDA4AF';
+          ctx.beginPath(); ctx.ellipse(s, 2 + Math.abs(s) * 0.12, 7.5, 6.5 - Math.abs(s) * 0.15, -0.1, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = '#FECDD3';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(13, 0); ctx.quadraticCurveTo(24, -12, 28, -4);
+        ctx.moveTo(13, 2); ctx.quadraticCurveTo(24, 11, 27, 6);
+        ctx.stroke();
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(10.5, 0, 1.9, 0, Math.PI * 2); ctx.fill();
+
+      } else if (kind === 'ikan_k') {
+        const tail = Math.sin(t * 7 + x) * 4;
+        ctx.fillStyle = '#EA580C';
+        ctx.beginPath();
+        ctx.moveTo(-11, 0); ctx.lineTo(-23, -10 + tail); ctx.lineTo(-23, 10 + tail); ctx.closePath(); ctx.fill();
+        const ig = ctx.createLinearGradient(0, -10, 0, 10);
+        ig.addColorStop(0, '#FCD34D');
+        ig.addColorStop(1, '#EA580C');
+        ctx.fillStyle = ig;
+        ctx.beginPath(); ctx.ellipse(2, 0, 14.5, 9.2, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.roundRect(-2, -8.5, 4, 17, 2); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(7, -6.5, 2.5, 13, 1.2); ctx.fill();
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(11.5, -2, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(12.2, -2.7, 0.75, 0, Math.PI * 2); ctx.fill();
+
+      } else if (kind === 'ikan_b') {
+        const tail = Math.sin(t * 5.2 + x) * 4.5;
+        ctx.fillStyle = '#0369A1';
+        ctx.beginPath();
+        ctx.moveTo(-14, 0); ctx.lineTo(-27, -12 + tail); ctx.lineTo(-22, 0); ctx.lineTo(-27, 12 + tail);
+        ctx.closePath(); ctx.fill();
+        const bg = ctx.createLinearGradient(0, -11, 0, 11);
+        bg.addColorStop(0, '#0284C7');
+        bg.addColorStop(0.55, '#38BDF8');
+        bg.addColorStop(1, '#F0F9FF');
+        ctx.fillStyle = bg;
+        ctx.beginPath(); ctx.ellipse(2, 0, 19.5, 10.2, 0, 0, Math.PI * 2); ctx.fill();
+        // Pectoral fin flutter
+        ctx.fillStyle = '#7DD3FC';
+        ctx.beginPath(); ctx.ellipse(3, 3 + Math.sin(t * 6) * 1.5, 6, 2.6, 0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(14.5, -2.2, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(15.2, -2.9, 0.85, 0, Math.PI * 2); ctx.fill();
+
+      } else if (kind === 'hiu') {
+        const tail = Math.sin(t * 3.8 + x) * 5;
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.moveTo(-15, 0); ctx.lineTo(-30, -15 + tail); ctx.lineTo(-24, 1); ctx.lineTo(-28, 11 + tail);
+        ctx.closePath(); ctx.fill();
+        // Dorsal fin
+        ctx.beginPath();
+        ctx.moveTo(-4, -8); ctx.quadraticCurveTo(2, -23, 8, -7); ctx.closePath(); ctx.fill();
+        // Pectoral fin
+        ctx.beginPath();
+        ctx.moveTo(4, 5); ctx.lineTo(-5, 17); ctx.lineTo(12, 7); ctx.closePath(); ctx.fill();
+        // Body
+        const sg = ctx.createLinearGradient(0, -10, 0, 10);
+        sg.addColorStop(0, '#1E293B');
+        sg.addColorStop(0.55, '#64748B');
+        sg.addColorStop(1, '#F8FAFC');
+        ctx.fillStyle = sg;
+        ctx.beginPath(); ctx.ellipse(2, 0, 23, 9.6, 0, 0, Math.PI * 2); ctx.fill();
+        // Gill slits
+        ctx.strokeStyle = 'rgba(15,23,42,0.45)';
+        ctx.lineWidth = 1.2;
+        for (let g = 0; g < 3; g++) {
+          ctx.beginPath(); ctx.moveTo(8 + g * 2.5, -3); ctx.lineTo(7.5 + g * 2.5, 4); ctx.stroke();
+        }
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(17, -2.5, 2.1, 0, Math.PI * 2); ctx.fill();
+
+      } else if (kind === 'bakteri') {
+        const g = ctx.createRadialGradient(0, 0, 3, 0, 0, 22);
+        g.addColorStop(0, 'rgba(167, 139, 250, 0.85)');
+        g.addColorStop(1, 'rgba(167, 139, 250, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
+        for (let i = 0; i < 4; i++) {
+          ctx.save();
+          ctx.rotate(i * 0.8 + t * 0.6);
+          ctx.fillStyle = i % 2 === 0 ? '#A78BFA' : '#DDD6FE';
+          ctx.beginPath();
+          ctx.roundRect(-9 + i * 2, -3 + (i - 1.5) * 4, 15, 5.2, 3);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       8. ATMOSPHERIC PARALLAX BIOMES (SMOOTH ABIOTIC MORPHING)
+       ========================================================================= */
+    function drawBiomeBackground(ctx, w, h, biomeId, t, sun = 75, water = 70, temp = 27) {
+      const sunN = clamp(sun / 100, 0, 1);
+      const waterN = clamp(water / 100, 0, 1);
+      const heatN = clamp((temp - 15) / 27, 0, 1);
+      const droughtN = clamp((1 - waterN) * 0.72 + heatN * 0.28, 0, 1);
+
+      if (biomeId === 'sawah') {
+        const skyTop = lerpColor(lerpColor('#334155', '#0284C7', sunN), '#B45309', droughtN * 0.38);
+        const skyMid = lerpColor(lerpColor('#64748B', '#38BDF8', sunN), '#F59E0B', droughtN * 0.28);
+        const skyBot = lerpColor(lerpColor('#CBD5E1', '#E0F2FE', sunN), '#FEF3C7', droughtN * 0.45);
+        const sg = ctx.createLinearGradient(0, 0, 0, h * 0.64);
+        sg.addColorStop(0, skyTop);
+        sg.addColorStop(0.55, skyMid);
+        sg.addColorStop(1, skyBot);
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Volumetric sun disc + rotating halo rays
+        const sunX = w * 0.82;
+        const sunY = h * 0.16;
+        const sunR = 135 * (0.55 + sunN * 0.75);
+        const sunGlow = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, sunR);
+        sunGlow.addColorStop(0, `rgba(255, 251, 235, ${0.7 + sunN * 0.3})`);
+        sunGlow.addColorStop(0.22, `rgba(253, 224, 71, ${0.45 + sunN * 0.35})`);
+        sunGlow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.fillStyle = sunGlow;
+        ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2); ctx.fill();
+
+        // Distant drifting birds
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+        ctx.lineWidth = 1.4;
+        for (let b = 0; b < 3; b++) {
+          const bx = ((w * (0.1 + b * 0.14) + t * (16 + b * 5)) % (w + 40)) - 20;
+          const by = h * (0.18 + b * 0.05) + Math.sin(t * 2 + b) * 4;
+          const fl = Math.sin(t * 6 + b * 2) * 3;
+          ctx.beginPath();
+          ctx.moveTo(bx - 6, by + fl); ctx.quadraticCurveTo(bx - 2, by - 3, bx, by);
+          ctx.quadraticCurveTo(bx + 2, by - 3, bx + 6, by + fl);
+          ctx.stroke();
+        }
+
+        // Distant misty mountains (Bukit Barisan)
+        ctx.fillStyle = lerpColor('#475569', '#0F766E', 0.42);
+        ctx.globalAlpha = 0.38;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.56);
+        ctx.quadraticCurveTo(w * 0.18, h * 0.32, w * 0.39, h * 0.51);
+        ctx.quadraticCurveTo(w * 0.62, h * 0.28, w * 0.84, h * 0.48);
+        ctx.quadraticCurveTo(w * 0.94, h * 0.40, w, h * 0.52);
+        ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Soft horizon mist
+        const mist = ctx.createLinearGradient(0, h * 0.46, 0, h * 0.62);
+        mist.addColorStop(0, 'rgba(255,255,255,0)');
+        mist.addColorStop(1, 'rgba(255,255,255,0.22)');
+        ctx.fillStyle = mist;
+        ctx.fillRect(0, h * 0.46, w, h * 0.16);
+
+        // Terraced rice paddies
+        const hill1 = lerpColor('#A16207', '#15803D', 1 - droughtN * 0.72);
+        const hill2 = lerpColor('#854D0E', '#16A34A', 1 - droughtN * 0.72);
+        ctx.fillStyle = hill1;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.54);
+        ctx.bezierCurveTo(w * 0.3, h * 0.47, w * 0.65, h * 0.57, w, h * 0.51);
+        ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = hill2;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.67);
+        ctx.bezierCurveTo(w * 0.35, h * 0.61, w * 0.7, h * 0.73, w, h * 0.65);
+        ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+        // Ambient micro-grass blades waving smoothly across terrace ridge
+        ctx.strokeStyle = lerpColor('#CA8A04', '#4ADE80', 1 - droughtN * 0.75);
+        ctx.lineWidth = 1.4;
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath();
+        for (let i = 0; i < 42; i++) {
+          const gx = (i / 41) * w;
+          const gy = h * 0.67 + Math.sin(i * 0.35) * 6;
+          const sw = Math.sin(t * 2.4 + i * 0.4) * 4;
+          ctx.moveTo(gx, gy);
+          ctx.quadraticCurveTo(gx + sw * 0.5, gy - 7, gx + sw, gy - 13);
+        }
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // Irrigation water strip with horizontal ripples
+        const waterAlpha = clamp(waterN * 0.72, 0.1, 0.75);
+        const wg = ctx.createLinearGradient(0, h * 0.80, 0, h);
+        wg.addColorStop(0, `rgba(56, 189, 248, ${waterAlpha})`);
+        wg.addColorStop(1, `rgba(14, 116, 144, ${waterAlpha})`);
+        ctx.fillStyle = wg;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.83);
+        ctx.quadraticCurveTo(w * 0.5, h * 0.78 + Math.sin(t * 2) * 3, w, h * 0.84);
+        ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+        ctx.strokeStyle = 'rgba(224, 242, 254, 0.42)';
+        ctx.lineWidth = 1.2;
+        for (let r = 0; r < 6; r++) {
+          const rx = ((r * 190 + t * 28) % (w + 60)) - 30;
+          const ry = h * (0.87 + (r % 3) * 0.035);
+          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx + 36, ry); ctx.stroke();
+        }
+
+      } else if (biomeId === 'hutan') {
+        const bgTop = lerpColor('#064E3B', '#047857', sunN * 0.65);
+        const bgBot = lerpColor('#022C22', '#14532D', 1 - droughtN * 0.42);
+        const fg = ctx.createLinearGradient(0, 0, 0, h);
+        fg.addColorStop(0, bgTop);
+        fg.addColorStop(1, bgBot);
+        ctx.fillStyle = fg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Volumetric sunbeams filtering through canopy
+        for (let i = 0; i < 4; i++) {
+          const bx = w * (0.16 + i * 0.22) + Math.sin(t * 0.55 + i) * 16;
+          const beam = ctx.createLinearGradient(bx, 0, bx + 65, h * 0.88);
+          beam.addColorStop(0, `rgba(254, 240, 138, ${0.06 + sunN * 0.18})`);
+          beam.addColorStop(1, 'rgba(254, 240, 138, 0)');
+          ctx.fillStyle = beam;
+          ctx.beginPath();
+          ctx.moveTo(bx - 16, 0); ctx.lineTo(bx + 26, 0);
+          ctx.lineTo(bx + 100, h); ctx.lineTo(bx + 12, h);
+          ctx.closePath(); ctx.fill();
+        }
+
+        // Distant parallax tree trunks
+        ctx.fillStyle = 'rgba(2, 44, 34, 0.46)';
+        for (let i = 0; i < 7; i++) {
+          const tx = w * (0.06 + i * 0.16);
+          ctx.fillRect(tx, 0, 16 + (i % 3) * 8, h);
+        }
+
+        // Swaying hanging rainforest lianas
+        ctx.strokeStyle = 'rgba(34, 197, 94, 0.35)';
+        ctx.lineWidth = 2.2;
+        for (let l = 0; l < 5; l++) {
+          const lx = w * (0.12 + l * 0.2);
+          const lsw = Math.sin(t * 1.4 + l) * 10;
+          ctx.beginPath();
+          ctx.moveTo(lx, 0);
+          ctx.quadraticCurveTo(lx + lsw, h * 0.22, lx + lsw * 1.4, h * (0.34 + (l % 2) * 0.12));
+          ctx.stroke();
+        }
+
+        // Forest floor
+        ctx.fillStyle = lerpColor('#78350F', '#14532D', 1 - droughtN * 0.6);
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.78);
+        ctx.bezierCurveTo(w * 0.3, h * 0.73, w * 0.7, h * 0.82, w, h * 0.75);
+        ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+        // Floating golden forest pollen/firefly motes
+        state.ambientMotes.forEach((m) => {
+          const mx = ((m.x + Math.sin(t * 0.4 + m.phase) * 0.04) % 1 + 1) % 1 * w;
+          const my = ((m.y - t * m.speed * 0.25) % 1 + 1) % 1 * h;
+          const a = 0.2 + 0.35 * (0.5 + 0.5 * Math.sin(t * 2.5 + m.phase));
+          ctx.fillStyle = `rgba(254, 240, 138, ${a})`;
+          ctx.beginPath(); ctx.arc(mx, my, m.r, 0, Math.PI * 2); ctx.fill();
+        });
+
+      } else {
+        // Laut Tropis
+        const topC = lerpColor('#0369A1', '#0EA5E9', sunN * 0.85);
+        const og = ctx.createLinearGradient(0, 0, 0, h);
+        og.addColorStop(0, topC);
+        og.addColorStop(0.55, '#0C4A6E');
+        og.addColorStop(1, '#082F49');
+        ctx.fillStyle = og;
+        ctx.fillRect(0, 0, w, h);
+
+        // Animated underwater caustic rays
+        for (let i = 0; i < 6; i++) {
+          const rx = w * (0.09 + i * 0.17) + Math.sin(t * 0.85 + i) * 18;
+          const rg = ctx.createLinearGradient(rx, 0, rx + 25, h * 0.84);
+          rg.addColorStop(0, `rgba(186, 230, 253, ${0.09 + sunN * 0.20})`);
+          rg.addColorStop(1, 'rgba(186, 230, 253, 0)');
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.moveTo(rx - 14, 0); ctx.lineTo(rx + 24, 0);
+          ctx.lineTo(rx + 66, h * 0.84); ctx.lineTo(rx - 12, h * 0.84);
+          ctx.closePath(); ctx.fill();
+        }
+
+        // Swaying underwater kelp & corals
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.42)';
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+        for (let k = 0; k < 8; k++) {
+          const kx = w * (0.08 + k * 0.12);
+          const sw = Math.sin(t * 1.9 + k) * 9;
+          ctx.beginPath();
+          ctx.moveTo(kx, h * 0.89);
+          ctx.quadraticCurveTo(kx + sw, h * 0.78, kx - sw * 0.6, h * (0.68 + (k % 3) * 0.04));
+          ctx.stroke();
+        }
+
+        // Coral ridge silhouette + sandy seafloor
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.82);
+        ctx.quadraticCurveTo(w * 0.25, h * 0.70, w * 0.52, h * 0.80);
+        ctx.quadraticCurveTo(w * 0.78, h * 0.68, w, h * 0.79);
+        ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+        const sandG = ctx.createLinearGradient(0, h * 0.83, 0, h);
+        sandG.addColorStop(0, '#E7D8B1');
+        sandG.addColorStop(1, '#B6A276');
+        ctx.fillStyle = sandG;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.88);
+        ctx.quadraticCurveTo(w * 0.5, h * 0.82, w, h * 0.89);
+        ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+        // Rising bubbles
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.42)';
+        for (let b = 0; b < 18; b++) {
+          const bx = ((b * 91 + Math.sin(t * 1.4 + b) * 14) % w + w) % w;
+          const by = h - (((t * (20 + (b % 4) * 9) + b * 59) % h));
+          ctx.beginPath(); ctx.arc(bx, by, 1.8 + (b % 3) * 1.1, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+
+    /* =========================================================================
+       9. MODE 1: RAKIT JARING (ANIMATED PROCEDURAL ARROWS + GLASS MEDALLIONS)
+       ========================================================================= */
+    const webCanvas = $('web-canvas');
+    const webCtx = webCanvas.getContext('2d');
+
+    function getWebNodePos(node, w, h) {
+      if (w < 560) {
+        // Stretch horizontal spread slightly on narrow mobile screens so arrows have ample room
+        const spreadX = clamp((node.nx - 0.14) / 0.70, 0, 1);
+        const mx = lerp(0.12, 0.88, spreadX);
+        const spreadY = clamp((node.ny - 0.25) / 0.53, 0, 1);
+        const my = lerp(0.18, 0.82, spreadY);
+        return { x: mx * w, y: my * h };
+      }
+      return { x: node.nx * w, y: node.ny * h };
+    }
+
+    function hitTestWebNode(px, py) {
+      const w = webCanvas.clientWidth;
+      const h = webCanvas.clientHeight;
+      const radius = Math.max(34, Math.min(44, w * 0.058));
+      const nodes = BIOMES[state.biome].nodes;
+      for (const n of nodes) {
+        const p = getWebNodePos(n, w, h);
+        if (Math.hypot(px - p.x, py - p.y) <= radius) return n;
+      }
+      return null;
+    }
+
+    function setWebFeedback(msg, tone = 'info') {
+      const card = $('web-feedback-card');
+      $('web-feedback-text').textContent = msg;
+      card.classList.remove('border-slate-200', 'border-emerald-300', 'bg-emerald-50/50', 'border-rose-300', 'bg-rose-50/50', 'border-amber-300', 'bg-amber-50/50');
+      if (tone === 'good') card.classList.add('border-emerald-300', 'bg-emerald-50/50');
+      else if (tone === 'bad') card.classList.add('border-rose-300', 'bg-rose-50/50');
+      else if (tone === 'warn') card.classList.add('border-amber-300', 'bg-amber-50/50');
+      else card.classList.add('border-slate-200');
+    }
+
+    function updateOrganismDetail(node) {
+      if (!node) {
+        $('org-detail-name').textContent = 'Belum ada organisme dipilih';
+        $('org-detail-role').textContent = 'Pilih di kanvas';
+        $('org-detail-role').style.backgroundColor = '#F1F5F9';
+        $('org-detail-role').style.color = '#475569';
+        $('org-detail-desc').textContent = 'Klik salah satu organisme di kanvas untuk melihat peran trofik, sumber makanan, dan pemangsanya.';
+        return;
+      }
+      const meta = ROLE_META[node.role];
+      $('org-detail-name').textContent = node.name;
+      $('org-detail-role').textContent = meta.label;
+      $('org-detail-role').style.backgroundColor = meta.bg;
+      $('org-detail-role').style.color = meta.color;
+      $('org-detail-desc').textContent = node.desc;
+    }
+
+    function renderEdgeList() {
+      const list = $('web-edge-list');
+      const edges = state.edgesByBiome[state.biome];
+      const biome = BIOMES[state.biome];
+      $('web-edge-count').textContent = `${edges.length} Hubungan Benar`;
+      $('web-chain-status').textContent = `${edges.length} panah`;
+
+      if (edges.length === 0) {
+        list.innerHTML = '<li class="fs-13 text-slate-500">Belum ada panah energi. Hubungkan dua organisme di kanvas.</li>';
+        return;
+      }
+
+      list.innerHTML = edges.map((e, idx) => {
+        const a = biome.nodes.find((n) => n.id === e.from);
+        const b = biome.nodes.find((n) => n.id === e.to);
+        return `
+          <li class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+            <span class="fs-12 font-semibold text-slate-800 truncate">${a ? a.name : e.from} &rarr; ${b ? b.name : e.to}</span>
+            <button type="button" data-remove-edge="${idx}" class="fs-12 font-bold text-rose-600 hover:text-rose-800 px-1.5 py-0.5 rounded-full hover:bg-rose-50" title="Hapus panah">Hapus</button>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function tryConnectNodes(fromId, toId) {
+      if (!fromId || !toId || fromId === toId) return;
+      const biome = BIOMES[state.biome];
+      const edges = state.edgesByBiome[state.biome];
+
+      if (edges.some((e) => e.from === fromId && e.to === toId)) {
+        SoundFX.click();
+        setWebFeedback('Hubungan aliran energi ini sudah terpasang di jaring makananmu.', 'warn');
+        return;
+      }
+
+      const valid = biome.validEdges.find(([a, b]) => a === fromId && b === toId);
+      if (valid) {
+        const now = performance.now();
+        edges.push({ from: fromId, to: toId, born: now });
+        triggerNodePulse(fromId, '#FACC15');
+        triggerNodePulse(toId, '#34D399');
+        const targetNode = biome.nodes.find((n) => n.id === toId);
+        if (targetNode) {
+          state.burstRings.push({ nx: targetNode.nx, ny: targetNode.ny, born: now + 300, color: '#34D399' });
+        }
+        SoundFX.correct();
+        setWebFeedback(valid[2], 'good');
+        renderEdgeList();
+        checkAllMissions();
+        return;
+      }
+
+      const reversed = biome.validEdges.find(([a, b]) => a === toId && b === fromId);
+      state.wrongAttemptInCurrentBuild = true;
+      state.errorFlash = { fromId, toId, t: performance.now() };
+      triggerNodePulse(toId, '#FB7185');
+      SoundFX.wrong();
+
+      if (reversed) {
+        const fromNode = biome.nodes.find((n) => n.id === fromId);
+        const toNode = biome.nodes.find((n) => n.id === toId);
+        setWebFeedback(
+          `Arah panah terbalik! Panah menunjukkan arah aliran energi (dari yang dimakan menuju pemakan), bukan siapa mengejar siapa. Coba tarik dari ${toNode.name} menuju ${fromNode.name}.`,
+          'bad'
+        );
+      } else {
+        setWebFeedback(
+          'Hubungan makan langsung tersebut tidak terjadi di bioma ini. Periksa kembali peran trofik produsen, konsumen, dan pengurai.',
+          'bad'
+        );
+      }
+    }
+
+    let pointerDownNode = null;
+    let pointerMoved = false;
+
+    function getCanvasCoords(canvas, evt) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: evt.clientX - rect.left, y: evt.clientY - rect.top };
+    }
+
+    webCanvas.addEventListener('pointerdown', (e) => {
+      const pt = getCanvasCoords(webCanvas, e);
+      const hit = hitTestWebNode(pt.x, pt.y);
+      pointerMoved = false;
+      if (hit) {
+        webCanvas.setPointerCapture(e.pointerId);
+        pointerDownNode = hit;
+        state.draggingFromId = hit.id;
+        state.dragPos = pt;
+        updateOrganismDetail(hit);
+        triggerNodePulse(hit.id, ROLE_META[hit.role].ring);
+        SoundFX.click();
+      } else {
+        state.selectedNodeId = null;
+        state.draggingFromId = null;
+      }
+    });
+
+    webCanvas.addEventListener('pointermove', (e) => {
+      const pt = getCanvasCoords(webCanvas, e);
+      const hit = hitTestWebNode(pt.x, pt.y);
+      state.hoveredNodeId = hit ? hit.id : null;
+      if (state.draggingFromId) {
+        const originNode = BIOMES[state.biome].nodes.find((n) => n.id === state.draggingFromId);
+        const originPt = getWebNodePos(originNode, webCanvas.clientWidth, webCanvas.clientHeight);
+        if (Math.hypot(pt.x - originPt.x, pt.y - originPt.y) > 16) pointerMoved = true;
+        state.dragPos = pt;
+      }
+    });
+
+    webCanvas.addEventListener('pointerup', (e) => {
+      const pt = getCanvasCoords(webCanvas, e);
+      const hit = hitTestWebNode(pt.x, pt.y);
+      if (pointerDownNode) {
+        if (pointerMoved && hit && hit.id !== pointerDownNode.id) {
+          tryConnectNodes(pointerDownNode.id, hit.id);
+          state.selectedNodeId = null;
+        } else if (!pointerMoved) {
+          if (state.selectedNodeId && state.selectedNodeId !== pointerDownNode.id) {
+            tryConnectNodes(state.selectedNodeId, pointerDownNode.id);
+            state.selectedNodeId = null;
+          } else {
+            state.selectedNodeId = pointerDownNode.id;
+          }
+        }
+      }
+      pointerDownNode = null;
+      state.draggingFromId = null;
+    });
+
+    function quadPoint(sx, sy, mx, my, ex, ey, u) {
+      const inv = 1 - u;
+      return {
+        x: inv * inv * sx + 2 * inv * u * mx + u * u * ex,
+        y: inv * inv * sy + 2 * inv * u * my + u * u * ey
+      };
+    }
+
+    function drawCurvedArrow(ctx, x1, y1, x2, y2, color, t, animated, isError = false, drawProgress = 1, nodeRadius = null) {
+      const p = easeOutCubic(clamp(drawProgress, 0, 1));
+      if (p <= 0.02) return;
+
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const dist = Math.hypot(dx, dy) || 1;
+      const ux = dx / dist;
+      const uy = dy / dist;
+      // Ensure arrow shaft NEVER collapses on narrow mobile screens
+      const desiredPad = nodeRadius !== null ? (nodeRadius + 2) : Math.min(36, dist * 0.28);
+      const rPad = Math.min(desiredPad, dist * 0.30);
+      const sx = x1 + ux * rPad;
+      const sy = y1 + uy * rPad;
+      const ex = x2 - ux * rPad;
+      const ey = y2 - uy * rPad;
+      const shaftLen = Math.hypot(ex - sx, ey - sy);
+      const curveAmt = Math.min(32, shaftLen * 0.16);
+      const mx = (sx + ex) / 2 - uy * curveAmt;
+      const my = (sy + ey) / 2 + ux * curveAmt;
+
+      ctx.save();
+      // Draw progressive polyline from 0 -> p for smooth reveal
+      const steps = 24;
+      const maxStep = Math.max(1, Math.floor(steps * p));
+
+      // Crisp dark contrast halo so yellow/purple arrows pop on mobile & bright skies
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.34)';
+      ctx.lineWidth = isError ? 6 : 6.4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let i = 0; i <= maxStep; i++) {
+        const pt = quadPoint(sx, sy, mx, my, ex, ey, (i / steps));
+        if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.stroke();
+
+      // Core arrow stroke
+      ctx.strokeStyle = color;
+      ctx.lineWidth = isError ? 3 : 3.2;
+      if (isError) ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      for (let i = 0; i <= maxStep; i++) {
+        const pt = quadPoint(sx, sy, mx, my, ex, ey, (i / steps));
+        if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Arrowhead riding the growing tip (scaled smoothly to shaft length)
+      const tipU = maxStep / steps;
+      const tip = quadPoint(sx, sy, mx, my, ex, ey, tipU);
+      const prev = quadPoint(sx, sy, mx, my, ex, ey, Math.max(0, tipU - 0.08));
+      const ang = Math.atan2(tip.y - prev.y, tip.x - prev.x);
+      const headLen = clamp(shaftLen * 0.28, 9, 13);
+      ctx.fillStyle = color;
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(tip.x, tip.y);
+      ctx.lineTo(tip.x - headLen * Math.cos(ang - 0.45), tip.y - headLen * Math.sin(ang - 0.45));
+      ctx.lineTo(tip.x - headLen * Math.cos(ang + 0.45), tip.y - headLen * Math.sin(ang + 0.45));
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Flowing comet energy beads along completed arrow
+      if (animated && !isError && p > 0.9) {
+        for (let i = 0; i < 3; i++) {
+          const u = ((t * 0.52 + i / 3) % 1);
+          const head = quadPoint(sx, sy, mx, my, ex, ey, u);
+          const glow = ctx.createRadialGradient(head.x, head.y, 1, head.x, head.y, 8.5);
+          glow.addColorStop(0, '#FFFFFF');
+          glow.addColorStop(0.45, color);
+          glow.addColorStop(1, 'rgba(250, 204, 21, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(head.x, head.y, 8.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    function renderWebCanvas(nowMs) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = webCanvas.clientWidth;
+      const h = webCanvas.clientHeight;
+      if (w === 0 || h === 0) return;
+      if (webCanvas.width !== Math.round(w * dpr) || webCanvas.height !== Math.round(h * dpr)) {
+        webCanvas.width = Math.round(w * dpr);
+        webCanvas.height = Math.round(h * dpr);
+      }
+
+      webCtx.save();
+      webCtx.scale(dpr, dpr);
+      const t = state.webPlaying ? nowMs * 0.001 : (state._frozenTime || 0);
+      if (state.webPlaying) state._frozenTime = t;
+      const biome = BIOMES[state.biome];
+
+      drawBiomeBackground(webCtx, w, h, state.biome, t, 82, 72, 26);
+
+      // Dynamic node radius scaled cleanly for mobile & desktop
+      const baseR = w < 560 ? clamp(w * 0.072, 24, 30) : Math.max(33, Math.min(43, w * 0.055));
+
+      // Progressive connected arrows
+      state.edgesByBiome[state.biome].forEach((e) => {
+        const na = biome.nodes.find((n) => n.id === e.from);
+        const nb = biome.nodes.find((n) => n.id === e.to);
+        if (!na || !nb) return;
+        const pa = getWebNodePos(na, w, h);
+        const pb = getWebNodePos(nb, w, h);
+        const prog = (nowMs - (e.born || 0)) / 480;
+        drawCurvedArrow(webCtx, pa.x, pa.y, pb.x, pb.y, na.role === 'pengurai' ? '#C084FC' : '#FACC15', t, state.webPlaying, false, prog, baseR);
+      });
+
+      // Burst shockwave rings on energy receipt
+      state.burstRings = state.burstRings.filter((br) => nowMs - br.born < 700);
+      state.burstRings.forEach((br) => {
+        const age = (nowMs - br.born) / 700;
+        if (age < 0) return;
+        const bx = br.nx * w;
+        const by = br.ny * h;
+        const r = 34 + easeOutCubic(age) * 34;
+        webCtx.save();
+        webCtx.strokeStyle = br.color;
+        webCtx.globalAlpha = (1 - age) * 0.85;
+        webCtx.lineWidth = 3 * (1 - age);
+        webCtx.beginPath(); webCtx.arc(bx, by, r, 0, Math.PI * 2); webCtx.stroke();
+        webCtx.restore();
+      });
+
+      // Temporary error flash arrow
+      if (state.errorFlash && nowMs - state.errorFlash.t < 900) {
+        const na = biome.nodes.find((n) => n.id === state.errorFlash.fromId);
+        const nb = biome.nodes.find((n) => n.id === state.errorFlash.toId);
+        if (na && nb) {
+          const pa = getWebNodePos(na, w, h);
+          const pb = getWebNodePos(nb, w, h);
+          drawCurvedArrow(webCtx, pa.x, pa.y, pb.x, pb.y, '#FB7185', t, false, true, 1, baseR);
+        }
+      }
+
+      // Active drag magnetic arrow
+      if (state.draggingFromId && pointerMoved) {
+        const na = biome.nodes.find((n) => n.id === state.draggingFromId);
+        if (na) {
+          const pa = getWebNodePos(na, w, h);
+          let tx = state.dragPos.x;
+          let ty = state.dragPos.y;
+          if (state.hoveredNodeId && state.hoveredNodeId !== state.draggingFromId) {
+            const nb = biome.nodes.find((n) => n.id === state.hoveredNodeId);
+            const pb = getWebNodePos(nb, w, h);
+            tx = pb.x; ty = pb.y;
+          }
+          drawCurvedArrow(webCtx, pa.x, pa.y, tx, ty, '#38BDF8', t, false, false, 1, baseR);
+        }
+      }
+
+      // Glassmorphic organic medallions with staggered entrance & spring pulse
+      biome.nodes.forEach((node, idx) => {
+        const p = getWebNodePos(node, w, h);
+        const role = ROLE_META[node.role];
+        const enterProg = clamp((nowMs - state.biomeEnterAt - idx * 55) / 420, 0, 1);
+        if (enterProg <= 0.01) return;
+        const enterScale = Math.max(0.05, easeOutBack(enterProg));
+
+        let pulseMult = 1;
+        const pul = state.nodePulses[node.id];
+        if (pul && nowMs - pul.t < 420) {
+          const u = (nowMs - pul.t) / 420;
+          pulseMult = 1 + Math.sin(u * Math.PI) * 0.14;
+        }
+        const isSelected = state.selectedNodeId === node.id || state.draggingFromId === node.id;
+        const isHover = state.hoveredNodeId === node.id;
+        const isHighlightedRole = state.roleHighlight === node.role;
+        const hoverMult = isHover ? 1.07 : 1;
+        const r = baseR * enterScale * pulseMult * hoverMult;
+
+        webCtx.save();
+        // Ambient role aura glow
+        const aura = webCtx.createRadialGradient(p.x, p.y, r * 0.5, p.x, p.y, r + 14);
+        aura.addColorStop(0, hexToRgba(role.ring, isSelected || isHighlightedRole ? 0.42 : 0.20));
+        aura.addColorStop(1, 'rgba(255,255,255,0)');
+        webCtx.fillStyle = aura;
+        webCtx.beginPath(); webCtx.arc(p.x, p.y, r + 14, 0, Math.PI * 2); webCtx.fill();
+
+        if (isSelected || isHighlightedRole) {
+          webCtx.strokeStyle = isSelected ? '#FACC15' : role.ring;
+          webCtx.lineWidth = 3;
+          webCtx.beginPath();
+          webCtx.arc(p.x, p.y, r + 5 + Math.sin(nowMs * 0.008) * 2.5, 0, Math.PI * 2);
+          webCtx.stroke();
+        }
+
+        // Frosted glass medallion with inner specular highlight
+        const mg = webCtx.createRadialGradient(p.x - r * 0.3, p.y - r * 0.35, 3, p.x, p.y, r);
+        mg.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+        mg.addColorStop(0.75, 'rgba(248, 250, 252, 0.88)');
+        mg.addColorStop(1, hexToRgba(role.ring, 0.22));
+        webCtx.fillStyle = mg;
+        webCtx.strokeStyle = role.ring;
+        webCtx.lineWidth = isHover ? 3 : 2.4;
+        webCtx.beginPath(); webCtx.arc(p.x, p.y, r, 0, Math.PI * 2); webCtx.fill(); webCtx.stroke();
+
+        // Top glass rim arc
+        webCtx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+        webCtx.lineWidth = 1.8;
+        if (r > 5) { webCtx.beginPath(); webCtx.arc(p.x, p.y, Math.max(1, r - 3), Math.PI * 1.15, Math.PI * 1.85); webCtx.stroke(); }
+        webCtx.restore();
+
+        // Living articulated organism art inside medallion
+        const artScale = (r / 35) * 0.98;
+        drawOrganismArt(webCtx, node.kind, p.x, p.y - 2, artScale, t + idx * 0.7, 1, 1, 1);
+
+        // Optional Label (DEFAULT OFF!)
+        if (state.webShowLabels && enterProg > 0.6) {
+          webCtx.save();
+          webCtx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+          const textW = webCtx.measureText(node.name).width;
+          const bw = textW + 14;
+          const bh = 20;
+          const bx = p.x - bw / 2;
+          const by = p.y + r + 5;
+          webCtx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+          webCtx.beginPath(); webCtx.roundRect(bx, by, bw, bh, 999); webCtx.fill();
+          webCtx.fillStyle = '#FFFFFF';
+          webCtx.textAlign = 'center';
+          webCtx.textBaseline = 'middle';
+          webCtx.fillText(node.name, p.x, by + bh / 2);
+          webCtx.restore();
+        }
+      });
+
+      webCtx.restore();
+    }
+
+    /* =========================================================================
+       10. MODE 2: KESEIMBANGAN (60 FPS LIFE-STAGE MORPHING + CHART)
+       ========================================================================= */
+    const ecoCanvas = $('eco-canvas');
+    const ecoCtx = ecoCanvas.getContext('2d');
+    const chartCanvas = $('chart-canvas');
+    const chartCtx = chartCanvas.getContext('2d');
+
+    function initEcoAmbient() {
+      state.eco.rainDrops = Array.from({ length: 75 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        speed: 0.65 + Math.random() * 0.7,
+        len: 10 + Math.random() * 11
+      }));
+      state.eco.clouds = Array.from({ length: 5 }, (_, i) => ({
+        x: i * 0.24,
+        y: 0.1 + (i % 2) * 0.08,
+        size: 38 + (i % 3) * 14,
+        speed: 0.008 + (i % 3) * 0.004
+      }));
+      state.eco.history = [];
+      for (let i = 0; i < 45; i++) {
+        state.eco.history.push({ prod: 75, herb: 48, mid: 34, apex: 24 });
+      }
+      rebuildEcoEntities();
+    }
+
+    function rebuildEcoEntities() {
+      const biome = BIOMES[state.biome];
+      const kinds = {
+        prod: biome.nodes.find((n) => n.role === 'produsen').kind,
+        herb: biome.nodes.find((n) => n.role === 'k1').kind,
+        mid:  biome.nodes.find((n) => n.role === 'k2').kind,
+        apex: biome.nodes.find((n) => n.role === 'k3').kind
+      };
+
+      const ents = [];
+      const addGroup = (group, count, yMin, yMax) => {
+        for (let i = 0; i < count; i++) {
+          ents.push({
+            group,
+            kind: kinds[group],
+            x: 0.08 + Math.random() * 0.84,
+            y: yMin + Math.random() * (yMax - yMin),
+            vx: (Math.random() > 0.5 ? 1 : -1) * (0.015 + Math.random() * 0.025),
+            phase: Math.random() * Math.PI * 2,
+            slot: i / count,
+            stage: i / count < 0.5 ? 1.0 : 0.0 // smooth morphing life-stage!
+          });
+        }
+      };
+
+      addGroup('prod', 10, 0.66, 0.84);
+      addGroup('herb', 10, 0.52, 0.78);
+      addGroup('mid', 7, 0.38, 0.66);
+      addGroup('apex', 5, 0.16, 0.36);
+      state.eco.entities = ents;
+    }
+
+    function stepEcosystem(dt) {
+      const e = state.eco;
+      e.visSun = lerp(e.visSun, e.sun, Math.min(1, dt * 3.0));
+      e.visWater = lerp(e.visWater, e.water, Math.min(1, dt * 3.0));
+      e.visTemp = lerp(e.visTemp, e.temp, Math.min(1, dt * 3.0));
+
+      if (!state.ecoPlaying) return;
+
+      const sunOpt = clamp(1 - Math.abs(e.visSun - 75) / 75, 0.15, 1);
+      const waterOpt = clamp(e.visWater / 72, 0.05, 1.05);
+      const tempOpt = clamp(1 - Math.abs(e.visTemp - 27) / 17, 0.15, 1);
+      const envCapacity = clamp(100 * sunOpt * waterOpt * tempOpt, 8, 98);
+
+      const dProd = (0.34 * (envCapacity - e.prod) - 0.19 * Math.max(0, e.herb - 42)) * dt;
+      const herbFoodFactor = e.prod / 65;
+      const herbPredPressure = (e.mid * 0.55 + e.apex * 0.95) / 42;
+      const dHerb = (e.herb * (0.26 * herbFoodFactor - 0.24 * herbPredPressure) + (48 - e.herb) * 0.02) * dt;
+
+      const midFoodFactor = e.herb / 45;
+      const midPredPressure = e.apex / 26;
+      const dMid = (e.mid * (0.20 * midFoodFactor - 0.18 * midPredPressure) + (34 - e.mid) * 0.03) * dt;
+
+      const apexFoodFactor = (e.mid * 0.65 + e.herb * 0.35) / 38;
+      const dApex = (e.apex * (0.12 * (apexFoodFactor - 0.95))) * dt;
+
+      e.prod = clamp(e.prod + dProd, 4, 100);
+      e.herb = clamp(e.herb + dHerb, 3, 100);
+      e.mid  = clamp(e.mid + dMid, 3, 100);
+      e.apex = clamp(e.apex + dApex, 0, 100);
+
+      let status = 'Seimbang';
+      let tone = 'emerald';
+      let narrative = 'Ekosistem seimbang: produsen tumbuh optimal, hama terkendali predator, dan aliran energi berlangsung stabil.';
+
+      if (e.visWater < 28 || e.visTemp > 35) {
+        status = 'Kekeringan';
+        tone = 'amber';
+        narrative = 'Kemarau panjang & suhu tinggi menekan fotosintesis produsen. Ketersediaan makanan di tingkat dasar menurun tajam.';
+        state.missionFlags.testedDrought = true;
+      } else if (e.herb >= 68 && e.apex <= 18) {
+        status = 'Ledakan Hama';
+        tone = 'orange';
+        narrative = 'Predator puncak sangat rendah sehingga populasi hama/herbivora meledak dan menggerogoti produsen!';
+        state.missionFlags.triggeredPestExplosion = true;
+      } else if (e.prod < 28) {
+        status = 'Kritis (Produsen Menipis)';
+        tone = 'rose';
+        narrative = 'Populasi produsen sangat tipis. Tanpa pemulihan air/cahaya atau pengendalian hama, konsumen akan kelaparan.';
+      } else if (e.herb > 65) {
+        status = 'Waspada Hama';
+        tone = 'amber';
+        narrative = 'Herbivora meningkat cukup tinggi. Menjaga populasi predator membantu menstabilkan produsen.';
+      } else if (e.visSun < 30) {
+        status = 'Minim Cahaya';
+        tone = 'amber';
+        narrative = 'Intensitas cahaya matahari terlalu rendah sehingga laju fotosintesis produsen melambat.';
+      }
+
+      e.status = status;
+      e.statusTone = tone;
+
+      const pill = $('eco-status-pill');
+      pill.textContent = `Status: ${status}`;
+      pill.className = 'fs-12 font-bold px-3 py-1 rounded-full border ' + (
+        tone === 'emerald' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+        tone === 'amber'   ? 'bg-amber-50 text-amber-800 border-amber-200' :
+        tone === 'orange'  ? 'bg-orange-50 text-orange-800 border-orange-200' :
+                             'bg-rose-50 text-rose-700 border-rose-200'
+      );
+      $('eco-narrative').textContent = narrative;
+      $('val-live-prod').textContent = Math.round(e.prod);
+      $('val-live-herb').textContent = Math.round(e.herb);
+      $('val-live-mid').textContent  = Math.round(e.mid);
+      $('val-live-apex').textContent = Math.round(e.apex);
+
+      const now = performance.now();
+      if (now - e.lastHistoryPush > 240) {
+        e.lastHistoryPush = now;
+        e.history.push({ prod: e.prod, herb: e.herb, mid: e.mid, apex: e.apex });
+        if (e.history.length > 75) e.history.shift();
+        checkAllMissions();
+      }
+    }
+
+    function renderEcoCanvas(nowMs, dt) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = ecoCanvas.clientWidth;
+      const h = ecoCanvas.clientHeight;
+      if (w === 0 || h === 0) return;
+      if (ecoCanvas.width !== Math.round(w * dpr) || ecoCanvas.height !== Math.round(h * dpr)) {
+        ecoCanvas.width = Math.round(w * dpr);
+        ecoCanvas.height = Math.round(h * dpr);
+      }
+
+      ecoCtx.save();
+      ecoCtx.scale(dpr, dpr);
+      const t = nowMs * 0.001;
+      const e = state.eco;
+
+      drawBiomeBackground(ecoCtx, w, h, state.biome, t, e.visSun, e.visWater, e.visTemp);
+
+      if (state.biome !== 'laut') {
+        const cloudOpacity = clamp(e.visWater / 100, 0.12, 0.88);
+        const cloudColor = lerpColor('#FFFFFF', '#94A3B8', clamp((e.visWater - 55) / 45, 0, 1));
+        e.clouds.forEach((c) => {
+          if (state.ecoPlaying) c.x = (c.x + c.speed * dt) % 1.2;
+          const cx = (c.x - 0.1) * w;
+          const cy = c.y * h;
+          ecoCtx.fillStyle = cloudColor;
+          ecoCtx.globalAlpha = cloudOpacity;
+          ecoCtx.beginPath();
+          ecoCtx.arc(cx, cy, c.size * 0.52, 0, Math.PI * 2);
+          ecoCtx.arc(cx + c.size * 0.45, cy - 6, c.size * 0.42, 0, Math.PI * 2);
+          ecoCtx.arc(cx - c.size * 0.42, cy + 2, c.size * 0.36, 0, Math.PI * 2);
+          ecoCtx.fill();
+        });
+        ecoCtx.globalAlpha = 1;
+      }
+
+      if (e.visWater > 58 && state.biome !== 'laut') {
+        const rainIntensity = clamp((e.visWater - 58) / 42, 0, 1);
+        const activeDrops = Math.floor(e.rainDrops.length * rainIntensity);
+        ecoCtx.strokeStyle = `rgba(224, 242, 254, ${0.28 + rainIntensity * 0.45})`;
+        ecoCtx.lineWidth = 1.4;
+        ecoCtx.beginPath();
+        for (let i = 0; i < activeDrops; i++) {
+          const r = e.rainDrops[i];
+          if (state.ecoPlaying) {
+            r.y += r.speed * dt;
+            r.x -= 0.12 * dt;
+            if (r.y > 1) { r.y = 0; r.x = Math.random(); }
+            if (r.x < 0) r.x = 1;
+          }
+          const rx = r.x * w;
+          const ry = r.y * h;
+          ecoCtx.moveTo(rx, ry);
+          ecoCtx.lineTo(rx - 4, ry + r.len);
+        }
+        ecoCtx.stroke();
+      }
+
+      if (e.visTemp > 33) {
+        const heatA = clamp((e.visTemp - 33) / 14, 0, 0.28);
+        ecoCtx.fillStyle = `rgba(245, 158, 11, ${heatA})`;
+        ecoCtx.fillRect(0, 0, w, h);
+      }
+
+      const popMap = { prod: e.prod / 100, herb: e.herb / 100, mid: e.mid / 100, apex: e.apex / 100 };
+      const prodHealth = clamp((e.visWater / 70) * 0.65 + (1 - Math.max(0, e.visTemp - 32) / 14) * 0.35, 0.2, 1);
+      const speedMult = clamp(0.6 + (e.visTemp - 15) / 35, 0.5, 1.35);
+
+      e.entities.forEach((ent) => {
+        const ratio = popMap[ent.group];
+        // Continuous procedural life-stage morphing (0.0 egg/seed -> 1.0 mature adult)
+        const targetStage = ent.slot < ratio ? 1.0 : 0.0;
+        const rate = targetStage > ent.stage ? 0.85 : 0.65;
+        ent.stage = clamp(ent.stage + Math.sign(targetStage - ent.stage) * Math.min(Math.abs(targetStage - ent.stage), rate * dt), 0, 1);
+        if (ent.stage <= 0.02) return;
+
+        if (state.ecoPlaying && ent.group !== 'prod' && ent.stage > 0.38) {
+          ent.x += ent.vx * speedMult * dt * ent.stage;
+          if (ent.x < 0.06) { ent.x = 0.06; ent.vx = Math.abs(ent.vx); }
+          if (ent.x > 0.94) { ent.x = 0.94; ent.vx = -Math.abs(ent.vx); }
+        }
+        const ex = ent.x * w;
+        const ey = ent.y * h + (ent.group === 'apex' ? Math.sin(t * 2.2 + ent.phase) * 7 : 0);
+        const flip = ent.group === 'prod' ? 1 : (ent.vx >= 0 ? 1 : -1);
+        const sizeScale = 0.72 + ratio * 0.24;
+
+        drawOrganismArt(ecoCtx, ent.kind, ex, ey, sizeScale, t + ent.phase, prodHealth, flip, ent.stage);
+      });
+
+      if (state.ecoShowLabels) {
+        const lbl = BIOMES[state.biome].ecoLabels;
+        const badges = [
+          { text: `${lbl.prod}: ${Math.round(e.prod)}`, x: 14, y: h - 32, bg: '#059669' },
+          { text: `${lbl.herb}: ${Math.round(e.herb)}`, x: 14, y: h - 58, bg: '#D97706' },
+          { text: `${lbl.mid}: ${Math.round(e.mid)}`, x: w - 165, y: h - 58, bg: '#0284C7' },
+          { text: `${lbl.apex}: ${Math.round(e.apex)}`, x: w - 165, y: h - 32, bg: '#DC2626' }
+        ];
+        ecoCtx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+        badges.forEach((b) => {
+          const tw = ecoCtx.measureText(b.text).width + 16;
+          ecoCtx.fillStyle = 'rgba(15,23,42,0.82)';
+          ecoCtx.beginPath(); ecoCtx.roundRect(b.x, b.y, tw, 22, 999); ecoCtx.fill();
+          ecoCtx.fillStyle = b.bg;
+          ecoCtx.beginPath(); ecoCtx.arc(b.x + 9, b.y + 11, 3.5, 0, Math.PI * 2); ecoCtx.fill();
+          ecoCtx.fillStyle = '#FFFFFF';
+          ecoCtx.textBaseline = 'middle';
+          ecoCtx.fillText(b.text, b.x + 17, b.y + 11);
+        });
+      }
+
+      ecoCtx.restore();
+    }
+
+    function renderPopulationChart() {
+      const dpr = window.devicePixelRatio || 1;
+      const w = chartCanvas.clientWidth;
+      const h = chartCanvas.clientHeight;
+      if (w === 0 || h === 0) return;
+      if (chartCanvas.width !== Math.round(w * dpr) || chartCanvas.height !== Math.round(h * dpr)) {
+        chartCanvas.width = Math.round(w * dpr);
+        chartCanvas.height = Math.round(h * dpr);
+      }
+
+      chartCtx.save();
+      chartCtx.scale(dpr, dpr);
+      chartCtx.clearRect(0, 0, w, h);
+
+      const padL = 34, padR = 12, padT = 14, padB = 22;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      chartCtx.strokeStyle = '#E2E8F0';
+      chartCtx.lineWidth = 1;
+      chartCtx.font = '600 12px "JetBrains Mono", monospace';
+      chartCtx.fillStyle = '#64748B';
+      chartCtx.textAlign = 'right';
+      chartCtx.textBaseline = 'middle';
+
+      [0, 50, 100].forEach((val) => {
+        const y = padT + plotH * (1 - val / 100);
+        chartCtx.beginPath(); chartCtx.moveTo(padL, y); chartCtx.lineTo(w - padR, y); chartCtx.stroke();
+        chartCtx.fillText(String(val), padL - 6, y);
+      });
+
+      const hist = state.eco.history;
+      if (hist.length < 2) { chartCtx.restore(); return; }
+
+      const series = [
+        { key: 'prod', color: '#059669' },
+        { key: 'herb', color: '#F59E0B' },
+        { key: 'mid',  color: '#0284C7' },
+        { key: 'apex', color: '#DC2626' }
+      ];
+
+      series.forEach(({ key, color }) => {
+        if (!state.eco.visibleSeries[key]) return;
+        const pts = hist.map((pt, idx) => ({
+          x: padL + (idx / (hist.length - 1)) * plotW,
+          y: padT + plotH * (1 - clamp(pt[key], 0, 100) / 100)
+        }));
+
+        // Soft gradient area fill beneath curve
+        const ag = chartCtx.createLinearGradient(0, padT, 0, padT + plotH);
+        ag.addColorStop(0, hexToRgba(color, 0.16));
+        ag.addColorStop(1, hexToRgba(color, 0.01));
+        chartCtx.fillStyle = ag;
+        chartCtx.beginPath();
+        chartCtx.moveTo(pts[0].x, padT + plotH);
+        pts.forEach((p) => chartCtx.lineTo(p.x, p.y));
+        chartCtx.lineTo(pts[pts.length - 1].x, padT + plotH);
+        chartCtx.closePath();
+        chartCtx.fill();
+
+        // Smooth spline curve
+        chartCtx.strokeStyle = color;
+        chartCtx.lineWidth = 2.4;
+        chartCtx.lineJoin = 'round';
+        chartCtx.beginPath();
+        chartCtx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length - 1; i++) {
+          const xc = (pts[i].x + pts[i + 1].x) / 2;
+          const yc = (pts[i].y + pts[i + 1].y) / 2;
+          chartCtx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+        }
+        chartCtx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+        chartCtx.stroke();
+
+        const last = pts[pts.length - 1];
+        chartCtx.fillStyle = color;
+        chartCtx.beginPath(); chartCtx.arc(last.x, last.y, 3.8, 0, Math.PI * 2); chartCtx.fill();
+      });
+
+      chartCtx.restore();
+    }
+
+    /* =========================================================================
+       11. MISSION AUTO-DETECTION & UI
+       ========================================================================= */
+    function checkAllMissions() {
+      const done = state.missionCompleted;
+      const mark = (idx) => {
+        if (!done[idx]) {
+          done[idx] = true;
+          SoundFX.fanfare();
+          showToast(`Misi ${idx + 1} selesai! Hebat!`);
+          renderMissionUI();
+        }
+      };
+
+      // Misi 1: Rakit 1 rantai lengkap di Sawah (Produsen -> K1 -> K2)
+      const sawahEdges = state.edgesByBiome.sawah;
+      const sawahNodes = BIOMES.sawah.nodes;
+      const hasSawahChain = sawahEdges.some((e1) => {
+        const a = sawahNodes.find((n) => n.id === e1.from);
+        const b = sawahNodes.find((n) => n.id === e1.to);
+        if (!a || !b || a.role !== 'produsen' || b.role !== 'k1') return false;
+        return sawahEdges.some((e2) => {
+          const c = sawahNodes.find((n) => n.id === e2.to);
+          return e2.from === e1.to && c && (c.role === 'k2' || c.role === 'k3');
+        });
+      });
+      if (hasSawahChain) mark(0);
+
+      // Misi 2: Tambahkan Pengurai menutup siklus energi & unsur hara (masuk ke pengurai & keluar ke produsen)
+      const anyClosedCycle = ['sawah', 'hutan', 'laut'].some((bId) => {
+        const edges = state.edgesByBiome[bId];
+        const nodes = BIOMES[bId].nodes;
+        const intoDec = edges.some((e) => nodes.find((n) => n.id === e.to)?.role === 'pengurai');
+        const outDec = edges.some((e) => nodes.find((n) => n.id === e.from)?.role === 'pengurai' && nodes.find((n) => n.id === e.to)?.role === 'produsen');
+        return intoDec && outDec;
+      });
+      if (anyClosedCycle) mark(1);
+
+      // Misi 3: Hutan atau Laut minimal 4 panah energi benar
+      if (state.edgesByBiome.hutan.length >= 4 || state.edgesByBiome.laut.length >= 4) {
+        mark(2);
+      }
+
+      // Misi 4: Uji Kemarau Panjang lalu pulihkan hingga Seimbang
+      if (state.missionFlags.testedDrought && state.eco.status === 'Seimbang' && state.eco.visWater >= 55) {
+        mark(3);
+      }
+
+      // Misi 5: Tunjukkan ledakan hama saat predator diturunkan, lalu pulihkan dengan menaikkan predator
+      if (state.missionFlags.triggeredPestExplosion && state.eco.status === 'Seimbang' && state.eco.apex >= 20) {
+        mark(4);
+      }
+
+      // Misi 6: Minimal 6 hubungan energi benar tanpa salah arah di bioma aktif
+      if (state.edgesByBiome[state.biome].length >= 6 && !state.wrongAttemptInCurrentBuild) {
+        mark(5);
+      }
+    }
+
+    function renderMissionUI() {
+      const m = MISSIONS[state.missionIndex];
+      const completedCount = state.missionCompleted.filter(Boolean).length;
+      $('mission-progress-pill').textContent = `${completedCount}/6`;
+      $('mission-level-badge').textContent = m.level;
+      $('mission-level-badge').className = 'fs-12 font-bold px-2 py-0.5 rounded-full ' + (
+        m.level === 'Dasar' ? 'bg-sky-100 text-sky-800' :
+        m.level === 'Menengah' ? 'bg-amber-100 text-amber-800' :
+        'bg-rose-100 text-rose-800'
+      );
+      $('mission-step-label').textContent = `Misi ${m.id} / 6`;
+      $('mission-text').textContent = m.text;
+
+      const isDone = state.missionCompleted[state.missionIndex];
+      const statusBadge = $('mission-status-badge');
+      statusBadge.textContent = isDone ? 'Selesai' : 'Belum Selesai';
+      statusBadge.className = 'fs-12 font-bold px-2 py-0.5 rounded-full border ' + (
+        isDone ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-slate-200 text-slate-600'
+      );
+
+      $('mission-hint-box').textContent = m.hint;
+      $('mission-hint-box').classList.add('hidden');
+
+      $('mission-dots').innerHTML = MISSIONS.map((item, idx) => {
+        const active = idx === state.missionIndex;
+        const ok = state.missionCompleted[idx];
+        const cls = ok
+          ? 'bg-emerald-500 border-emerald-600'
+          : active
+            ? 'bg-amber-500 border-amber-600'
+            : 'bg-white border-slate-300';
+        return `<button type="button" data-mission-dot="${idx}" aria-label="Pilih Misi ${idx + 1}" class="w-3 h-3 rounded-full border ${cls} transition-transform hover:scale-125"></button>`;
+      }).join('');
+    }
+
+    /* =========================================================================
+       12. STANDALONE FULLSCREEN SLIDE QUIZ RUNNER (SESUAI belajar.wandrone.web.id)
+       ========================================================================= */
+    const quizFallback = {
+      questions: [],
+      answers: [], // user chosen index or null
+      index: 0,
+      finished: false
+    };
+
+    function detectQuizBiome(qText) {
+      const t = qText.toLowerCase();
+      if (t.includes('laut') || t.includes('hiu') || t.includes('plankton') || t.includes('ikan') || t.includes('karang')) return 'laut';
+      if (t.includes('hutan') || t.includes('harimau') || t.includes('rusa') || t.includes('kera') || t.includes('cacing')) return 'hutan';
+      return 'sawah';
+    }
+
+    function drawQuizIllustration(biomeId, qNum) {
+      const c = $('quiz-fb-canvas');
+      if (!c) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = c.clientWidth || 360;
+      const h = c.clientHeight || 240;
+      c.width = Math.round(w * dpr);
+      c.height = Math.round(h * dpr);
+      const ctx = c.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      const t = qNum * 0.9;
+      drawBiomeBackground(ctx, w, h, biomeId, t, 82, 72, 26);
+
+      const biome = BIOMES[biomeId];
+      const chain = [
+        biome.nodes.find((n) => n.role === 'produsen'),
+        biome.nodes.find((n) => n.role === 'k1'),
+        biome.nodes.find((n) => n.role === 'k2'),
+        biome.nodes.find((n) => n.role === 'k3')
+      ].filter(Boolean);
+
+      const xs = [w * 0.16, w * 0.39, w * 0.62, w * 0.85];
+      const ys = [h * 0.62, h * 0.44, h * 0.56, h * 0.36];
+
+      const qNodeR = clamp(w * 0.068, 20, 28);
+      for (let i = 0; i < chain.length - 1; i++) {
+        drawCurvedArrow(ctx, xs[i], ys[i], xs[i + 1], ys[i + 1], '#FACC15', t, false, false, 1, qNodeR);
+      }
+
+      chain.forEach((node, idx) => {
+        const r = qNodeR;
+        const role = ROLE_META[node.role];
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.strokeStyle = role.ring;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(xs[idx], ys[idx], r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        drawOrganismArt(ctx, node.kind, xs[idx], ys[idx] - 2, r / 36, t + idx, 1, 1, 1);
+      });
+
+      ctx.restore();
+    }
+
+    function startQuizFallback() {
+      const pool = [...window.QUIZ_BANK_EKOSISTEM];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      quizFallback.questions = pool.slice(0, 5);
+      quizFallback.answers = new Array(5).fill(null);
+      quizFallback.index = 0;
+      quizFallback.finished = false;
+      $('quiz-fb-slide').classList.remove('hidden');
+      $('quiz-fb-summary').classList.add('hidden');
+      $('modal-quiz-fallback').classList.remove('hidden');
+      renderQuizFallbackQuestion();
+    }
+
+    function renderQuizFallbackQuestion() {
+      const total = quizFallback.questions.length;
+      const idx = quizFallback.index;
+      const q = quizFallback.questions[idx];
+      if (!q) return;
+
+      const scoreCount = quizFallback.questions.reduce((acc, item, i) => acc + (quizFallback.answers[i] === item.answer ? 1 : 0), 0);
+      const answeredCount = quizFallback.answers.filter((a) => a !== null).length;
+      const pct = Math.max(20, Math.round(((idx + 1) / total) * 100));
+
+      $('quiz-fb-counter').textContent = `${idx + 1} / ${total}`;
+      $('quiz-fb-score').textContent = `Skor: ${scoreCount * 20}`;
+      $('quiz-fb-progress').style.width = `${pct}%`;
+      $('quiz-fb-soal-label').textContent = `Soal ${idx + 1} · IPAS Fase C`;
+      const lvl = idx < 2 ? 'Dasar' : idx < 4 ? 'Menengah' : 'Mahir';
+      $('quiz-fb-level').textContent = lvl;
+      $('quiz-fb-level').className = 'fs-12 font-bold px-2.5 py-0.5 rounded-full border ' + (
+        lvl === 'Dasar' ? 'bg-sky-50 text-sky-800 border-sky-200' :
+        lvl === 'Menengah' ? 'bg-amber-50 text-amber-800 border-amber-200' :
+        'bg-rose-50 text-rose-800 border-rose-200'
+      );
+
+      const biomeId = detectQuizBiome(q.q);
+      $('quiz-fb-biome-badge').textContent = BIOMES[biomeId].name;
+      $('quiz-fb-question').textContent = q.q;
+
+      const chosen = quizFallback.answers[idx];
+      $('quiz-fb-options').innerHTML = q.options.map((opt, optIdx) => {
+        let cls = 'border-slate-200 bg-white hover:bg-sky-50 hover:border-sky-300';
+        if (chosen !== null) {
+          if (optIdx === q.answer) cls = 'border-emerald-400 bg-emerald-50';
+          else if (optIdx === chosen && chosen !== q.answer) cls = 'border-rose-400 bg-rose-50';
+          else cls = 'border-slate-200 bg-slate-50 opacity-75';
+        }
+        return `
+          <button type="button" data-quiz-opt="${optIdx}" ${chosen !== null ? 'disabled' : ''} class="text-left px-3.5 py-2.5 rounded-xl border ${cls} transition-all flex items-center gap-3 active:scale-[0.99]">
+            <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-800 font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + optIdx)}</span>
+            <span class="fs-13 text-slate-800">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const exp = $('quiz-fb-explain');
+      if (chosen !== null) {
+        const ok = chosen === q.answer;
+        exp.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+        exp.classList.add(ok ? 'bg-emerald-50' : 'bg-rose-50', ok ? 'border-emerald-200' : 'border-rose-200', ok ? 'text-emerald-900' : 'text-rose-900');
+        exp.innerHTML = `<strong>${ok ? 'Benar!' : 'Kurang tepat.'}</strong> ${q.pembahasan}`;
+      } else {
+        exp.classList.add('hidden');
+      }
+
+      // Dots pagination
+      $('quiz-fb-dots').innerHTML = quizFallback.questions.map((item, dIdx) => {
+        const a = quizFallback.answers[dIdx];
+        const colorCls = a === null
+          ? (dIdx === idx ? 'bg-sky-600 border-sky-700 scale-125' : 'bg-slate-200 border-slate-300')
+          : (a === item.answer ? 'bg-emerald-500 border-emerald-600' : 'bg-rose-500 border-rose-600');
+        const ringCls = dIdx === idx ? 'ring-2 ring-sky-300' : '';
+        return `<button type="button" data-quiz-dot="${dIdx}" aria-label="Soal ${dIdx + 1}" class="w-3 h-3 rounded-full border ${colorCls} ${ringCls} transition-transform shrink-0"></button>`;
+      }).join('');
+
+      $('btn-quiz-fb-prev').disabled = idx === 0;
+      $('btn-quiz-fb-prev').style.opacity = idx === 0 ? '0.45' : '1';
+      $('btn-quiz-fb-next').textContent = idx === total - 1 ? (answeredCount === total ? 'Lihat Hasil' : 'Selesai') : 'Berikutnya >';
+
+      requestAnimationFrame(() => drawQuizIllustration(biomeId, idx + 1));
+    }
+
+    /* =========================================================================
+       13. EVENT WIRING (100% BUTTONS VERIFIED & ACTIVE)
+       ========================================================================= */
+    function switchTab(tab) {
+      state.activeTab = tab;
+      const isRakit = tab === 'rakit';
+      $('panel-rakit').classList.toggle('hidden', !isRakit);
+      $('panel-keseimbangan').classList.toggle('hidden', isRakit);
+      $('tab-rakit').classList.toggle('is-active', isRakit);
+      $('tab-rakit').setAttribute('aria-selected', String(isRakit));
+      $('tab-keseimbangan').classList.toggle('is-active', !isRakit);
+      $('tab-keseimbangan').setAttribute('aria-selected', String(!isRakit));
+      SoundFX.click();
+    }
+
+    function switchBiome(biomeId) {
+      state.biome = biomeId;
+      state.selectedNodeId = null;
+      state.roleHighlight = null;
+      state.biomeEnterAt = performance.now();
+      state.burstRings = [];
+      updateOrganismDetail(null);
+
+      document.querySelectorAll('[data-biome]').forEach((btn) => {
+        const active = btn.dataset.biome === biomeId;
+        btn.className = 'wan-pill-btn border ' + (
+          active ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+        );
+      });
+
+      const b = BIOMES[biomeId];
+      $('web-biome-title').textContent = `Rakit Jaring Makanan — ${b.name}`;
+      $('eco-biome-title').textContent = `Simulasi Keseimbangan — ${b.name}`;
+      renderEdgeList();
+      rebuildEcoEntities();
+      setWebFeedback(`Bioma ${b.short} aktif. Hubungkan Produsen menuju Konsumen untuk mengalirkan energi.`, 'info');
+      SoundFX.click();
+    }
+
+    function applyEcoSlidersFromState() {
+      const e = state.eco;
+      $('slider-sun').value = Math.round(e.sun);
+      $('readout-sun').textContent = `${Math.round(e.sun)}%`;
+      $('slider-water').value = Math.round(e.water);
+      $('readout-water').textContent = `${Math.round(e.water)}%`;
+      $('slider-temp').value = Math.round(e.temp);
+      $('readout-temp').textContent = `${Math.round(e.temp)}°C`;
+      $('slider-prod').value = Math.round(e.prod);
+      $('readout-prod').textContent = String(Math.round(e.prod));
+      $('slider-herb').value = Math.round(e.herb);
+      $('readout-herb').textContent = String(Math.round(e.herb));
+      $('slider-apex').value = Math.round(e.apex);
+      $('readout-apex').textContent = String(Math.round(e.apex));
+    }
+
+    function resetEcoSimulation() {
+      const e = state.eco;
+      e.sun = 75; e.water = 70; e.temp = 27;
+      e.prod = 75; e.herb = 48; e.mid = 34; e.apex = 24;
+      applyEcoSlidersFromState();
+      SoundFX.click();
+    }
+
+    // Header Controls
+    $('tab-rakit').addEventListener('click', () => switchTab('rakit'));
+    $('tab-keseimbangan').addEventListener('click', () => switchTab('keseimbangan'));
+
+    $('tab-missions').addEventListener('click', () => {
+      state.missionOpen = !state.missionOpen;
+      $('mission-bar').classList.toggle('hidden', !state.missionOpen);
+      $('tab-missions').setAttribute('aria-pressed', String(state.missionOpen));
+      $('tab-missions').classList.toggle('is-mission-open', state.missionOpen);
+      SoundFX.click();
+    });
+
+    $('btn-mission-close').addEventListener('click', () => {
+      state.missionOpen = false;
+      $('mission-bar').classList.add('hidden');
+      $('tab-missions').setAttribute('aria-pressed', 'false');
+      $('tab-missions').classList.remove('is-mission-open');
+      SoundFX.click();
+    });
+
+    $('btn-mission-hint').addEventListener('click', () => {
+      $('mission-hint-box').classList.toggle('hidden');
+      SoundFX.click();
+    });
+
+    $('btn-mission-prev').addEventListener('click', () => {
+      state.missionIndex = (state.missionIndex - 1 + MISSIONS.length) % MISSIONS.length;
+      renderMissionUI();
+      SoundFX.click();
+    });
+
+    $('btn-mission-next').addEventListener('click', () => {
+      state.missionIndex = (state.missionIndex + 1) % MISSIONS.length;
+      renderMissionUI();
+      SoundFX.click();
+    });
+
+    $('mission-dots').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-mission-dot]');
+      if (!btn) return;
+      state.missionIndex = Number(btn.dataset.missionDot);
+      renderMissionUI();
+      SoundFX.click();
+    });
+
+    $('btn-sound').addEventListener('click', () => {
+      const on = SoundFX.toggle();
+      $('icon-sound-on').classList.toggle('hidden', !on);
+      $('icon-sound-off').classList.toggle('hidden', on);
+      $('btn-sound').setAttribute('aria-pressed', String(on));
+      $('btn-sound').title = on ? 'Suara Efek (Aktif)' : 'Suara Efek (Nonaktif)';
+    });
+
+    // #btn-materi dikelola penuh oleh ../materi-modal.js (slide layar penuh seragam)
+
+    $('btn-help').addEventListener('click', () => {
+      $('modal-help').classList.remove('hidden');
+      SoundFX.click();
+    });
+
+    $('btn-help-close').addEventListener('click', () => {
+      $('modal-help').classList.add('hidden');
+      SoundFX.click();
+    });
+
+    $('btn-fullscreen').addEventListener('click', () => {
+      SoundFX.click();
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      const isFs = Boolean(document.fullscreenElement);
+      $('icon-fs-enter').classList.toggle('hidden', isFs);
+      $('icon-fs-exit').classList.toggle('hidden', !isFs);
+      $('btn-fullscreen').setAttribute('aria-pressed', String(isFs));
+    });
+
+    // #tab-quiz dikelola penuh oleh ../quiz-slide.js (slide layar penuh seragam)
+
+    $('btn-quiz-fb-close')?.addEventListener('click', () => {
+      $('modal-quiz-fallback')?.classList.add('hidden');
+      SoundFX.click();
+    });
+
+    $('btn-quiz-fb-restart')?.addEventListener('click', () => {
+      SoundFX.click();
+      startQuizFallback();
+    });
+
+    $('btn-quiz-fb-sum-close')?.addEventListener('click', () => {
+      $('modal-quiz-fallback')?.classList.add('hidden');
+      SoundFX.click();
+    });
+
+    $('btn-quiz-fb-prev')?.addEventListener('click', () => {
+      if (quizFallback.index > 0) {
+        quizFallback.index--;
+        $('quiz-fb-slide').classList.remove('hidden');
+        $('quiz-fb-summary').classList.add('hidden');
+        renderQuizFallbackQuestion();
+        SoundFX.click();
+      }
+    });
+
+    $('quiz-fb-dots')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-quiz-dot]');
+      if (!btn) return;
+      quizFallback.index = Number(btn.dataset.quizDot);
+      $('quiz-fb-slide')?.classList.remove('hidden');
+      $('quiz-fb-summary')?.classList.add('hidden');
+      renderQuizFallbackQuestion();
+      SoundFX.click();
+    });
+
+    $('quiz-fb-options')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-quiz-opt]');
+      if (!btn) return;
+      const idx = quizFallback.index;
+      if (quizFallback.answers[idx] !== null) return;
+      const chosen = Number(btn.dataset.quizOpt);
+      quizFallback.answers[idx] = chosen;
+      const q = quizFallback.questions[idx];
+      if (chosen === q.answer) SoundFX.correct();
+      else SoundFX.wrong();
+      renderQuizFallbackQuestion();
+    });
+
+    $('btn-quiz-fb-next')?.addEventListener('click', () => {
+      SoundFX.click();
+      if (quizFallback.index < quizFallback.questions.length - 1) {
+        quizFallback.index++;
+        renderQuizFallbackQuestion();
+      } else {
+        const total = quizFallback.questions.length;
+        const scoreCount = quizFallback.questions.reduce((acc, item, i) => acc + (quizFallback.answers[i] === item.answer ? 1 : 0), 0);
+        const nilai = Math.round((scoreCount / total) * 100);
+        $('quiz-fb-slide').classList.add('hidden');
+        $('quiz-fb-summary').classList.remove('hidden');
+        $('quiz-fb-sum-title').textContent = `Nilai Kamu: ${nilai}`;
+        $('quiz-fb-sum-desc').textContent = `Kamu menjawab benar ${scoreCount} dari ${total} soal acak (bank 50 soal IPAS Fase C). ` + (
+          nilai >= 80
+            ? 'Pemahamanmu tentang jaring-jaring makanan dan keseimbangan ekosistem sangat baik!'
+            : 'Terus berlatih dengan simulator Rakit Jaring dan Keseimbangan, lalu tekan Reset untuk mencoba paket soal baru.'
+        );
+        SoundFX.fanfare();
+      }
+    });
+
+    // Biome Selector Buttons
+    document.querySelectorAll('[data-biome]').forEach((btn) => {
+      btn.addEventListener('click', () => switchBiome(btn.dataset.biome));
+    });
+
+    // Mode 1 Toolbar Controls
+    $('btn-web-play').addEventListener('click', () => {
+      state.webPlaying = !state.webPlaying;
+      $('btn-web-play').setAttribute('aria-pressed', String(state.webPlaying));
+      $('icon-web-pause').classList.toggle('hidden', !state.webPlaying);
+      $('icon-web-play').classList.toggle('hidden', state.webPlaying);
+      $('txt-web-play').textContent = state.webPlaying ? 'Jeda' : 'Putar';
+      SoundFX.click();
+    });
+
+    $('btn-web-label').addEventListener('click', () => {
+      state.webShowLabels = !state.webShowLabels;
+      $('btn-web-label').setAttribute('aria-pressed', String(state.webShowLabels));
+      $('txt-web-label').textContent = state.webShowLabels ? 'Label: ON' : 'Label: OFF';
+      $('btn-web-label').classList.toggle('bg-sky-50', state.webShowLabels);
+      $('btn-web-label').classList.toggle('border-sky-300', state.webShowLabels);
+      SoundFX.click();
+    });
+
+    $('btn-web-reset').addEventListener('click', () => {
+      state.edgesByBiome[state.biome] = [];
+      state.selectedNodeId = null;
+      state.wrongAttemptInCurrentBuild = false;
+      renderEdgeList();
+      setWebFeedback('Kanvas jaring makanan dibersihkan. Mulai rakit panah energi dari Produsen!', 'info');
+      SoundFX.click();
+    });
+
+    $('web-edge-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove-edge]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.removeEdge);
+      state.edgesByBiome[state.biome].splice(idx, 1);
+      renderEdgeList();
+      SoundFX.click();
+    });
+
+    document.querySelectorAll('[data-role-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const r = btn.dataset.roleFilter;
+        state.roleHighlight = state.roleHighlight === r ? null : r;
+        SoundFX.click();
+      });
+    });
+
+    // Mode 2 Toolbar, Sliders, Presets & Chart Legend
+    $('btn-eco-play').addEventListener('click', () => {
+      state.ecoPlaying = !state.ecoPlaying;
+      $('btn-eco-play').setAttribute('aria-pressed', String(state.ecoPlaying));
+      $('icon-eco-pause').classList.toggle('hidden', !state.ecoPlaying);
+      $('icon-eco-play').classList.toggle('hidden', state.ecoPlaying);
+      $('txt-eco-play').textContent = state.ecoPlaying ? 'Jeda' : 'Putar';
+      SoundFX.click();
+    });
+
+    $('btn-eco-label').addEventListener('click', () => {
+      state.ecoShowLabels = !state.ecoShowLabels;
+      $('btn-eco-label').setAttribute('aria-pressed', String(state.ecoShowLabels));
+      $('txt-eco-label').textContent = state.ecoShowLabels ? 'Label: ON' : 'Label: OFF';
+      $('btn-eco-label').classList.toggle('bg-sky-50', state.ecoShowLabels);
+      $('btn-eco-label').classList.toggle('border-sky-300', state.ecoShowLabels);
+      SoundFX.click();
+    });
+
+    $('btn-eco-reset').addEventListener('click', resetEcoSimulation);
+
+    $('slider-sun').addEventListener('input', (e) => {
+      state.eco.sun = Number(e.target.value);
+      $('readout-sun').textContent = `${state.eco.sun}%`;
+    });
+    $('slider-water').addEventListener('input', (e) => {
+      state.eco.water = Number(e.target.value);
+      $('readout-water').textContent = `${state.eco.water}%`;
+    });
+    $('slider-temp').addEventListener('input', (e) => {
+      state.eco.temp = Number(e.target.value);
+      $('readout-temp').textContent = `${state.eco.temp}°C`;
+    });
+    $('slider-prod').addEventListener('input', (e) => {
+      state.eco.prod = Number(e.target.value);
+      $('readout-prod').textContent = String(state.eco.prod);
+    });
+    $('slider-herb').addEventListener('input', (e) => {
+      state.eco.herb = Number(e.target.value);
+      $('readout-herb').textContent = String(state.eco.herb);
+    });
+    $('slider-apex').addEventListener('input', (e) => {
+      state.eco.apex = Number(e.target.value);
+      $('readout-apex').textContent = String(state.eco.apex);
+    });
+
+    $('btn-preset-kemarau').addEventListener('click', () => {
+      state.eco.sun = 96; state.eco.water = 14; state.eco.temp = 38;
+      state.missionFlags.testedDrought = true;
+      applyEcoSlidersFromState();
+      SoundFX.click();
+    });
+
+    $('btn-preset-hama').addEventListener('click', () => {
+      state.eco.prod = 62; state.eco.herb = 88; state.eco.apex = 10;
+      state.missionFlags.triggeredPestExplosion = true;
+      applyEcoSlidersFromState();
+      SoundFX.click();
+    });
+
+    $('btn-preset-perburuan').addEventListener('click', () => {
+      state.eco.apex = 6; state.eco.herb = 72;
+      applyEcoSlidersFromState();
+      SoundFX.click();
+    });
+
+    $('btn-preset-seimbang').addEventListener('click', () => {
+      resetEcoSimulation();
+      setTimeout(checkAllMissions, 400);
+    });
+
+    document.querySelectorAll('[data-series]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.series;
+        state.eco.visibleSeries[key] = !state.eco.visibleSeries[key];
+        const on = state.eco.visibleSeries[key];
+        btn.setAttribute('aria-pressed', String(on));
+        btn.style.opacity = on ? '1' : '0.45';
+        SoundFX.click();
+      });
+    });
+
+    // Close modals on backdrop click or Escape
+    ['modal-help'].forEach((id) => {
+      $(id)?.addEventListener('click', (e) => {
+        if (e.target === $(id)) $(id).classList.add('hidden');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        $('modal-help').classList.add('hidden');
+        $('modal-materi-fallback')?.classList.add('hidden');
+        $('modal-quiz-fallback')?.classList.add('hidden');
+      }
+    });
+
+    /* =========================================================================
+       14. MAIN 60 FPS ANIMATION LOOP & INIT
+       ========================================================================= */
+    let lastFrame = performance.now();
+    function mainLoop(now) {
+      const dt = Math.min(0.05, (now - lastFrame) / 1000);
+      lastFrame = now;
+
+      if (state.activeTab === 'rakit') {
+        renderWebCanvas(now);
+      } else {
+        stepEcosystem(dt);
+        renderEcoCanvas(now, dt);
+        renderPopulationChart();
+      }
+      requestAnimationFrame(mainLoop);
+    }
+
+    window.addEventListener('load', () => {
+      initEcoAmbient();
+      renderMissionUI();
+      renderEdgeList();
+      applyEcoSlidersFromState();
+      requestAnimationFrame(mainLoop);
+
+      // Hide boot splash smoothly
+      setTimeout(() => {
+        $('wan-boot-splash')?.classList.add('splash-hidden');
+      }, 360);
+    });
+  </script>
+
+  <!-- Portal Shared Scripts (tetap aman bila tidak tersedia secara standalone) -->
+  <script src="../materi-modal.js?v=20270102b" data-modul="ekosistem"></script>
+  <script src="../quiz-slide.js?v=20270102b" data-quiz-modul="ekosistem" data-quiz-bank="QUIZ_BANK_EKOSISTEM"></script>
+</body>
+</html>

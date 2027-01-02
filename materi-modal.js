@@ -293,6 +293,35 @@
       ],
       conclusion: "Makhluk hidup mengalami <strong>siklus hidup berputar</strong> untuk melestarikan jenisnya. Menjaga <strong>pohon, udara bersih, air jernih, dan sampah terpilah</strong> membuat Pulau Hijau tetap sehat bagi seluruh makhluk hidup."
     },
+    ekosistem: {
+      title: "Materi: Jaring-Jaring Makanan & Ekosistem",
+      meta: "IPAS · Fase C (Kelas 5–6 SD)",
+      goal: "Setelah mempelajari materi dan mencoba simulasi Jaring-Jaring Makanan & Ekosistem, kamu mampu menganalisis hubungan antar komponen biotik dan abiotik, arah aliran energi dalam rantai/jaring makanan, serta dampak perubahan populasi terhadap keseimbangan ekosistem.",
+      sections: [
+        {
+          heading: "1. Komponen Biotik & Abiotik",
+          body: "Ekosistem terbentuk dari interaksi <strong>biotik</strong> (makhluk hidup: tumbuhan, hewan, jamur, bakteri) dan <strong>abiotik</strong> (benda tak hidup: cahaya matahari, air, suhu, tanah, udara). Produsen seperti padi dan fitoplankton menyerap cahaya matahari dan air untuk melakukan <strong>fotosintesis</strong>."
+        },
+        {
+          heading: "2. Arah Panah Aliran Energi",
+          body: "Pada rantai dan jaring makanan, <strong>tanda panah</strong> selalu menunjuk ke arah <strong>aliran energi</strong> (dibaca <em>“dimakan oleh”</em>): <em>Produsen → Konsumen I (Herbivora) → Konsumen II → Predator Puncak</em>. Semakin tinggi tingkat trofik, jumlah energi yang berpindah semakin berkurang."
+        },
+        {
+          heading: "3. Tiga Bioma Khas Indonesia",
+          body: "<strong>Sawah:</strong> Padi → Belalang/Tikus → Katak → Ular Sawah → Elang Jawa. <strong>Hutan Hujan:</strong> Pohon/Buah → Rusa/Kera → Ular → Harimau Sumatra. <strong>Laut Tropis:</strong> Fitoplankton → Zooplankton → Ikan Kecil → Ikan Besar → Hiu. Di setiap bioma, beberapa rantai makanan saling beririsan membentuk <strong>jaring-jaring makanan</strong>."
+        },
+        {
+          heading: "4. Pengurai & Keseimbangan Ekosistem",
+          body: "<strong>Pengurai (dekomposer)</strong> seperti jamur, cacing tanah, dan bakteri menguraikan sisa makhluk hidup menjadi <strong>unsur hara</strong> bagi produsen. Jika predator puncak hilang (mis. ular diburu), populasi hama seperti tikus dapat <strong>meledak</strong> dan merusak panen."
+        }
+      ],
+      examples: [
+        "Melestarikan ular sawah dan burung hantu — pengendali alami hama tikus di lahan pertanian.",
+        "Menjaga terumbu karang dari bom ikan dan sampah plastik — tempat hidup ikan kecil dan udang.",
+        "Menghindari kemarau/deforestasi ekstrem dengan menanam pohon — menjaga air tanah dan habitat satwa."
+      ],
+      conclusion: "Ekosistem yang sehat ditopang oleh <strong>keseimbangan komponen biotik dan abiotik</strong>, <strong>jaring-jaring makanan</strong> yang saling terhubung, serta peran penting <strong>pengurai</strong> yang mengembalikan unsur hara ke alam."
+    },
     organ: {
       title: "Materi: Organ Tubuh (Napas, Cerna & Darah)",
       meta: "IPAS · Fase C (Kelas 5–6 SD)",
@@ -811,6 +840,17 @@
         <g transform="translate(340,104)"><rect x="-82" y="-56" width="164" height="112" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/><text y="-16" text-anchor="middle" fill="#166534" font-size="14" font-weight="900">TIDAK SEMPURNA</text><text y="8" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="700">Belalang &amp; Kacang</text><text y="30" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="800">Telur → Nimfa → Dewasa</text></g>
         <path d="M424 104 H464" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 5" class="wan-m-flow"/>
         <g transform="translate(550,104)"><rect x="-82" y="-56" width="164" height="112" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/><text y="-16" text-anchor="middle" fill="#0e3f82" font-size="14" font-weight="900">PULAU HIJAU</text><text y="8" text-anchor="middle" fill="#0284c7" font-size="11.5" font-weight="700">Pohon · Pilah · Surya</text><text y="30" text-anchor="middle" fill="#0e3f82" font-size="10.5" font-weight="800">Udara Segar &amp; Sejuk</text></g>
+      </svg>`
+    },
+    ekosistem: {
+      caption: "Panah menunjukkan arah aliran energi dari Produsen → Konsumen → Predator Puncak, lalu dikembalikan ke tanah/air oleh Pengurai.",
+      svg: `<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid meet" class="wan-m-svg">
+        <rect x="6" y="6" width="668" height="198" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+        <g transform="translate(122,105)"><rect x="-82" y="-54" width="164" height="108" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/><text y="-14" text-anchor="middle" fill="#166534" font-size="13.5" font-weight="900">PRODUSEN</text><text y="10" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="700">Padi · Pohon</text><text y="30" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="800">Fitoplankton</text></g>
+        <path d="M206 105 H254" stroke="#16a34a" stroke-width="4" stroke-dasharray="6 5" class="wan-m-flow"/>
+        <g transform="translate(340,105)"><rect x="-82" y="-54" width="164" height="108" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/><text y="-14" text-anchor="middle" fill="#92400e" font-size="13.5" font-weight="900">KONSUMEN</text><text y="10" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="700">Belalang · Tikus</text><text y="30" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="800">Katak · Ikan</text></g>
+        <path d="M424 105 H472" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 5" class="wan-m-flow"/>
+        <g transform="translate(558,105)"><rect x="-84" y="-54" width="168" height="108" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/><text y="-14" text-anchor="middle" fill="#0e3f82" font-size="12" font-weight="900">PUNCAK &amp; PENGURAI</text><text y="10" text-anchor="middle" fill="#0284c7" font-size="11.5" font-weight="700">Elang · Harimau · Hiu</text><text y="30" text-anchor="middle" fill="#0e3f82" font-size="10.5" font-weight="800">Jamur &amp; Bakteri</text></g>
       </svg>`
     },
     organ: {
