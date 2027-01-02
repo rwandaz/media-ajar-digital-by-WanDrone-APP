@@ -72,6 +72,87 @@
     }
     section[id^="panel-"].hidden { display: none !important; }
   </style>
+  <style id="wan-rule42">
+    /* Standar Global Header, Tombol & Ikon (Aturan #42 — Acuan Rangkaian Listrik/) */
+    header {
+      background: #FFFFFF !important;
+      border-bottom: 2px solid #E2E8F0 !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+    }
+    header a[href="../"] {
+      border-radius: 10px !important;
+      background: #0E3F82 !important;
+      color: #FFFFFF !important;
+    }
+    header a[href="../"]:hover { background: #0A2F66 !important; }
+    header h1 { color: #0F172A !important; }
+
+    /* Tab pill containers (rounded-full, border #CBD5E1, active white pill #0284C7) */
+    header [role="tablist"],
+    header [role="group"][aria-label*="Misi"] {
+      border-radius: 9999px !important;
+      background: #F1F5F9 !important;
+      border: 1px solid #CBD5E1 !important;
+      padding: 3px !important;
+      gap: 3px !important;
+    }
+    header [role="tablist"] button,
+    header [role="group"][aria-label*="Misi"] button {
+      border-radius: 9999px !important;
+      font-weight: 700 !important;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    /* Active tab: crisp white pill with #0284C7 text (overrides solid dark blue) */
+    header [role="tablist"] button.is-active,
+    header [role="tablist"] button[aria-selected="true"],
+    header [role="tablist"] button.bg-\[\#0E3F82\],
+    header [role="group"][aria-label*="Misi"] button.is-active,
+    header [role="group"][aria-label*="Misi"] button.bg-\[\#0E3F82\] {
+      background: #FFFFFF !important;
+      color: #0284C7 !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1) !important;
+    }
+    header #tab-quiz { color: #059669 !important; }
+
+    /* Uniform white circular utility icons (Suara, Reset, ?, Fullscreen) */
+    header #btn-sound,
+    header #btn-reset,
+    header #btn-help,
+    header #btn-fullscreen {
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 9999px !important;
+      border: 2px solid #E2E8F0 !important;
+      background: #FFFFFF !important;
+      color: #334155 !important;
+      box-shadow: none !important;
+      flex-shrink: 0 !important;
+    }
+    header #btn-sound:hover,
+    header #btn-reset:hover,
+    header #btn-help:hover,
+    header #btn-fullscreen:hover {
+      background: #EFF6FF !important;
+      border-color: #BFDBFE !important;
+      color: #0E3F82 !important;
+    }
+
+    /* Native Materi button (pale-blue rounded square from materi-modal.js) */
+    @media (max-width: 639px) {
+      header a[href="../"] {
+        width: 34px !important;
+        height: 34px !important;
+        padding: 0 !important;
+      }
+      header a[href="../"] span { display: none !important; }
+      header .wan-materi-btn {
+        width: 34px !important;
+        height: 34px !important;
+        min-height: 34px !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
 </head>
 <body class="font-sans bg-dot-pattern min-h-dvh flex flex-col overflow-x-clip">
 
@@ -93,11 +174,11 @@
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           <span>Portal</span>
         </a>
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-[#0284C7] shadow-[0_6px_14px_-5px_rgba(2,132,199,0.5)] text-white hidden sm:flex items-center justify-center shrink-0">
+        <div class="w-9 h-9 rounded-[11px] bg-gradient-to-br from-sky-500 to-[#0284C7] shadow-[0_6px_14px_-5px_rgba(2,132,199,0.5)] text-white flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.8" fill="currentColor" fill-opacity="0.18"/><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(-18 12 12)"/><circle cx="19" cy="9" r="1.5" fill="#F59E0B" stroke="none"/></svg>
         </div>
         <div class="min-w-0 flex-1">
-          <h1 class="font-display font-extrabold text-sm sm:text-base text-wan-ink leading-tight truncate">Planetarium &amp; Rotasi–Revolusi</h1>
+          <h1 class="font-display font-extrabold text-sm sm:text-base text-wan-ink leading-tight truncate">Planetarium &amp; Simulator Rotasi–Revolusi</h1>
           <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
             <span class="text-[#0E3F82] font-bold">IPAS · Fase C</span><span>·</span><span>by WanDrone APP</span>
           </div>
