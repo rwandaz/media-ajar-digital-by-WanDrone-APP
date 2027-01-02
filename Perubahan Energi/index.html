@@ -229,6 +229,71 @@
         padding: 0 !important;
       }
     }
+
+    /* Posisi Tombol Utilitas Seragam (Suara · Materi · ? · Fullscreen di Baris 1 Kanan HP & Tengah Desktop — identik Rangkaian Listrik & Organ Tubuh) */
+    header > div {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    header > div > div:first-child {
+      order: 1 !important;
+      flex: 1 1 0% !important;
+      min-width: 0 !important;
+      width: auto !important;
+    }
+    header > div > div:last-child {
+      display: contents !important;
+    }
+    header > div > div:last-child > div:last-child {
+      order: 2 !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+      flex-shrink: 0 !important;
+      margin-left: 0 !important;
+    }
+    header > div > div:last-child > div:first-child {
+      order: 3 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow-x: auto !important;
+      padding-top: 6px !important;
+      border-top: 1px solid #F1F5F9 !important;
+    }
+    @media (min-width: 1220px) {
+      header > div {
+        flex-wrap: nowrap !important;
+        gap: 10px !important;
+      }
+      header > div > div:first-child {
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+      }
+      header > div > div:last-child > div:last-child {
+        gap: 5px !important;
+      }
+      header > div > div:last-child > div:first-child {
+        width: auto !important;
+        flex-shrink: 0 !important;
+        padding-top: 0 !important;
+        border-top: none !important;
+      }
+    }
+    @media (max-width: 639px) {
+      header h1 {
+        font-size: 13px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      header > div > div:first-child p,
+      header > div > div:first-child > div > div {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body class="font-sans bg-dot-pattern min-h-dvh flex flex-col overflow-x-clip">
