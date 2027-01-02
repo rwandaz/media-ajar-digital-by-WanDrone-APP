@@ -1,0 +1,221 @@
+/* ==========================================================================
+   WanDrone APP — Shared UI Design System (Single Source of Truth)
+   Acuan Resmi: Terarium Siklus Hidup & Pulau Hijau (Aturan #40–#43)
+   Dipakai oleh seluruh modul media ajar digital via ../wan-ui.css
+   ========================================================================== */
+
+:root {
+  --wan-blue: #0E3F82;
+  --wan-blue-dark: #0A2F66;
+  --wan-royal: #0F4593;
+  --wan-sky: #0284C7;
+  --wan-sky-light: #0EA5E9;
+  --wan-sky-soft: #EFF6FF;
+  --wan-sky-border: #BFDBFE;
+  --wan-emerald: #059669;
+  --wan-amber: #F59E0B;
+  --wan-amber-soft: #FFFBEB;
+  --wan-amber-border: #FCD34D;
+  --wan-ink: #0F172A;
+  --wan-slate: #334155;
+  --wan-muted: #64748B;
+  --wan-pill-bg: #F1F5F9;
+  --wan-pill-border: #CBD5E1;
+  --wan-line: #E2E8F0;
+  --wan-surface: #FFFFFF;
+}
+
+/* 1. Header Bar Seragam (Single DOM: Desktop 1 baris, HP 2 baris) */
+header {
+  background: var(--wan-surface) !important;
+  border-bottom: 2px solid var(--wan-line) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+
+header a[href="../"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  height: 36px !important;
+  padding: 0 12px 0 9px !important;
+  border-radius: 10px !important;
+  background: var(--wan-blue) !important;
+  color: #FFFFFF !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, transform 0.12s ease !important;
+}
+header a[href="../"]:hover { background: var(--wan-blue-dark) !important; }
+header a[href="../"]:active { transform: scale(0.96); }
+
+header h1 {
+  color: var(--wan-ink) !important;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+}
+
+/* 2. Tombol Utilitas Bar Atas: Suara · Materi · ? · Layar Penuh (TANPA Reset) */
+header #btn-sound,
+header #btnAudioToggle,
+header #btn-help,
+header #btn-fullscreen {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  border-radius: 9999px !important;
+  border: 2px solid var(--wan-line) !important;
+  background: var(--wan-surface) !important;
+  color: var(--wan-slate) !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+header #btn-sound:hover,
+header #btnAudioToggle:hover,
+header #btn-help:hover,
+header #btn-fullscreen:hover {
+  background: var(--wan-sky-soft) !important;
+  border-color: var(--wan-sky-border) !important;
+  color: var(--wan-blue) !important;
+}
+
+/* Tombol Materi: kotak biru muda membulat (seragam semua modul) */
+header .wan-materi-btn {
+  height: 34px !important;
+  min-height: 34px !important;
+  border-radius: 10px !important;
+  border: 1.5px solid var(--wan-sky-border) !important;
+  background: var(--wan-sky-soft) !important;
+  color: var(--wan-blue) !important;
+  box-shadow: none !important;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 0 11px !important;
+  flex-shrink: 0 !important;
+  touch-action: manipulation;
+}
+header .wan-materi-btn:hover {
+  background: #DBEAFE !important;
+  border-color: #93C5FD !important;
+}
+
+/* 3. Pill Tab Groups (Mode Belajar & Misi | Kuis) */
+header [role="tablist"],
+header [role="group"][aria-label*="Misi"],
+header .mode-tabs {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  background: var(--wan-pill-bg) !important;
+  border: 1px solid var(--wan-pill-border) !important;
+  border-radius: 9999px !important;
+  padding: 3px !important;
+  flex-shrink: 0 !important;
+}
+
+header [role="tablist"] button,
+header [role="group"][aria-label*="Misi"] button,
+header .mode-tabs .tab-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: 9999px !important;
+  border: none !important;
+  background: transparent !important;
+  color: #475569 !important;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  touch-action: manipulation;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+header [role="tablist"] button:hover,
+header [role="group"][aria-label*="Misi"] button:hover,
+header .mode-tabs .tab-btn:hover {
+  color: var(--wan-blue) !important;
+  background: rgba(255, 255, 255, 0.7) !important;
+}
+header [role="tablist"] button.is-active,
+header [role="tablist"] button.active,
+header [role="tablist"] button[aria-selected="true"],
+header [role="group"][aria-label*="Misi"] button.is-active,
+header [role="group"][aria-label*="Misi"] button.active,
+header .mode-tabs .tab-btn.active {
+  background: var(--wan-surface) !important;
+  color: var(--wan-sky) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1) !important;
+}
+header #tab-quiz {
+  color: var(--wan-emerald) !important;
+}
+
+/* 4. Banner Misi (#mission-bar) & Tombol Pill Seragam */
+#mission-bar {
+  background: var(--wan-amber-soft) !important;
+  border-bottom: 2px solid var(--wan-amber-border) !important;
+}
+#mission-bar button#btn-mission-hint,
+#mission-bar button#btn-prev-mission,
+#mission-bar button#btn-mission-prev,
+#mission-bar button#btn-next-mission,
+#mission-bar button#btn-mission-next,
+#mission-bar button#btn-mission-check {
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 9999px !important;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  touch-action: manipulation;
+}
+
+/* 5. Mobile (< 640px) */
+@media (max-width: 639px) {
+  header a[href="../"] {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+  }
+  header a[href="../"] span { display: none !important; }
+  header .wan-materi-btn {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    padding: 0 !important;
+  }
+  header .wan-materi-btn-label { display: none !important; }
+  header [role="tablist"] button,
+  header [role="group"][aria-label*="Misi"] button {
+    font-size: 11px !important;
+    padding: 0 8px !important;
+    gap: 4px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header button, header a, #mission-bar button {
+    transition-duration: 0.01ms !important;
+  }
+}
