@@ -434,7 +434,7 @@
       </div>
 
       <!-- KANAN (desktop) / BARIS 2 (mobile): 2 Grup Pill Terpisah -->
-      <div class="w-full lg:w-auto flex items-center justify-between lg:justify-end gap-1.5 sm:gap-2 order-3 border-t border-slate-100 pt-1.5 lg:border-0 lg:pt-0 overflow-x-auto">
+      <div class="w-full lg:w-auto flex items-center justify-start lg:justify-end gap-1.5 order-3 overflow-x-auto no-scrollbar">
         <!-- Grup 1: Mode Simulasi -->
         <div role="tablist" aria-label="Mode Simulasi" class="wan-pill-group">
           <button id="tab-rakit" type="button" role="tab" aria-selected="true" aria-controls="panel-rakit" class="wan-seg-btn is-active">
@@ -525,39 +525,31 @@
   <!-- MAIN CONTENT -->
   <main class="flex-1 max-w-[1380px] w-full mx-auto px-2.5 sm:px-4 py-3 flex flex-col gap-3">
 
-    <!-- BIOME SELECTOR & CURRICULUM META BAR -->
-    <div class="bg-white border border-slate-200 rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
-      <div class="flex items-center gap-1.5 overflow-x-auto max-w-full" role="group" aria-label="Pilih Bioma Indonesia">
-        <span class="fs-12 font-bold text-slate-500 mr-1">Bioma:</span>
-        <button id="btn-biome-sawah" type="button" data-biome="sawah" aria-pressed="true" class="wan-pill-btn bg-emerald-600 text-white border border-emerald-600">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 20V8M12 14c-3-1-5-3.5-5-6 3 0 5 2 5 6zM12 11c3-1 5-3.5 5-6-3 0-5 2-5 6z" fill="currentColor" fill-opacity="0.20"/>
-          </svg>
-          <span>Sawah</span>
-        </button>
-        <button id="btn-biome-hutan" type="button" data-biome="hutan" aria-pressed="false" class="wan-pill-btn bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3l6 8h-3l4 6H5l4-6H6l6-8z" fill="currentColor" fill-opacity="0.18"/>
-            <path d="M12 17v4"/>
-          </svg>
-          <span class="hidden sm:inline">Hutan Hujan</span>
-          <span class="sm:hidden">Hutan</span>
-        </button>
-        <button id="btn-biome-laut" type="button" data-biome="laut" aria-pressed="false" class="wan-pill-btn bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 13c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-1.5 4 0" />
-            <path d="M3 18c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-1.5 4 0" />
-            <path d="M8 8c2-2 5-2 8 0-3 2-6 2-8 0z" fill="currentColor" fill-opacity="0.20"/>
-          </svg>
-          <span class="hidden sm:inline">Laut Tropis</span>
-          <span class="sm:hidden">Laut</span>
-        </button>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-1.5">
-        <span class="fs-12 font-semibold text-sky-800 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">IPAS · Fase C · Kelas 5–6 SD</span>
-        <span class="fs-12 font-mono-num font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">CP-C-IPAS-01</span>
-      </div>
+    <!-- Pilihan Bioma (ringkas tanpa embel-embel CP/Fase/label berlebih) -->
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label="Pilih Bioma Indonesia">
+      <button id="btn-biome-sawah" type="button" data-biome="sawah" aria-pressed="true" class="wan-pill-btn bg-emerald-600 text-white border border-emerald-600">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20V8M12 14c-3-1-5-3.5-5-6 3 0 5 2 5 6zM12 11c3-1 5-3.5 5-6-3 0-5 2-5 6z" fill="currentColor" fill-opacity="0.20"/>
+        </svg>
+        <span>Sawah</span>
+      </button>
+      <button id="btn-biome-hutan" type="button" data-biome="hutan" aria-pressed="false" class="wan-pill-btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l6 8h-3l4 6H5l4-6H6l6-8z" fill="currentColor" fill-opacity="0.18"/>
+          <path d="M12 17v4"/>
+        </svg>
+        <span class="hidden sm:inline">Hutan Hujan</span>
+        <span class="sm:hidden">Hutan</span>
+      </button>
+      <button id="btn-biome-laut" type="button" data-biome="laut" aria-pressed="false" class="wan-pill-btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 13c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-1.5 4 0" />
+          <path d="M3 18c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-1.5 4 0" />
+          <path d="M8 8c2-2 5-2 8 0-3 2-6 2-8 0z" fill="currentColor" fill-opacity="0.20"/>
+        </svg>
+        <span class="hidden sm:inline">Laut Tropis</span>
+        <span class="sm:hidden">Laut</span>
+      </button>
     </div>
 
     <!-- ========================================== -->
