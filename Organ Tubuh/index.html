@@ -157,26 +157,26 @@
     <div id="simWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <!-- Left/Center: 3D Viewport -->
       <section class="lg:col-span-7 xl:col-span-8 flex flex-col gap-3">
-        <div class="relative rounded-3xl overflow-hidden wan-card-shadow border border-slate-200/90 stage-bg">
-          <!-- Top Overlay Status Bar -->
-          <div class="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-            <div class="pointer-events-auto flex items-center gap-2 bg-slate-950/70 backdrop-blur-md text-white px-3 py-1.5 rounded-xl border border-white/15">
-              <span id="stageSystemDot" class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
-              <span id="stageSystemTitle" class="text-xs font-bold tracking-wide">Sistem Pernapasan 3D</span>
-              <span id="stageLiveMetric" class="ml-1 px-2 py-0.5 rounded-md bg-white/15 text-[11px] font-mono-code text-amber-300">16 napas/mnt</span>
+        <div class="flex flex-col bg-white rounded-3xl border border-slate-200/90 wan-card-shadow overflow-hidden">
+          <!-- Clean Card Header Bar (Outside Canvas — matches Planetarium) -->
+          <div class="px-3.5 sm:px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="stageSystemDot" class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse shrink-0"></span>
+              <span id="stageSystemTitle" class="text-xs font-extrabold text-[#0E3F82] truncate">Sistem Pernapasan 3D</span>
+              <span id="stageLiveMetric" class="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200/80 text-[11px] font-mono-code font-bold text-[#0E3F82] shrink-0">16 napas/mnt</span>
             </div>
 
             <!-- Camera Preset Pills -->
-            <div class="pointer-events-auto flex items-center gap-1 bg-slate-950/70 backdrop-blur-md p-1 rounded-xl border border-white/15">
-              <button data-cam="front" class="cam-btn px-2 py-1 rounded-lg text-[11px] font-semibold text-white/90 hover:bg-white/15">Depan</button>
-              <button data-cam="side" class="cam-btn px-2 py-1 rounded-lg text-[11px] font-semibold text-white/90 hover:bg-white/15">Samping</button>
-              <button data-cam="iso" class="cam-btn px-2 py-1 rounded-lg text-[11px] font-semibold text-white/90 hover:bg-white/15">3D Iso</button>
-              <button id="btnAutoRotate" class="px-2 py-1 rounded-lg text-[11px] font-semibold text-amber-300 hover:bg-white/15" title="Putar Otomatis">Putar</button>
+            <div class="flex items-center gap-1 bg-slate-200/70 border border-slate-300/70 p-0.5 rounded-lg shrink-0">
+              <button type="button" data-cam="front" class="cam-btn h-7 px-2 rounded-md text-[11px] font-bold text-slate-700 hover:bg-white hover:text-[#0E3F82] transition-colors">Depan</button>
+              <button type="button" data-cam="side" class="cam-btn h-7 px-2 rounded-md text-[11px] font-bold text-slate-700 hover:bg-white hover:text-[#0E3F82] transition-colors">Samping</button>
+              <button type="button" data-cam="iso" class="cam-btn h-7 px-2 rounded-md text-[11px] font-bold text-slate-700 hover:bg-white hover:text-[#0E3F82] transition-colors">3D Iso</button>
+              <button type="button" id="btnAutoRotate" class="h-7 px-2 rounded-md text-[11px] font-bold text-amber-800 hover:bg-white transition-colors" title="Putar Otomatis">Putar</button>
             </div>
           </div>
 
-          <!-- 3D Canvas Container -->
-          <div id="canvasHost" class="relative w-full h-[360px] sm:h-[460px] lg:h-[calc(100dvh-250px)] lg:min-h-[420px] lg:max-h-[640px] select-none cursor-grab active:cursor-grabbing">
+          <!-- Clean 3D Canvas Container (No Floating Buttons Inside) -->
+          <div id="canvasHost" class="relative w-full h-[360px] sm:h-[460px] lg:h-[calc(100dvh-275px)] lg:min-h-[400px] lg:max-h-[600px] stage-bg select-none cursor-grab active:cursor-grabbing">
             <div id="labelLayer" class="absolute inset-0 overflow-hidden pointer-events-none z-10"></div>
             <div id="digestLiveCallout" class="hidden absolute bottom-3 left-3 right-3 sm:right-auto z-20 pointer-events-none">
               <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/85 backdrop-blur-md border border-amber-400/50 text-white shadow-lg">
@@ -193,20 +193,20 @@
             </div>
           </div>
 
-          <!-- Bottom Overlay 3D Studio Controls -->
-          <div class="bg-slate-950/85 backdrop-blur-md border-t border-white/10 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-white">
-            <div class="flex items-center gap-2 flex-wrap">
-              <button id="btnXray" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition flex items-center gap-1.5">
+          <!-- Clean Card Footer Bar (Outside Canvas — matches Planetarium) -->
+          <div class="px-3.5 sm:px-5 py-2.5 bg-white border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2.5 text-slate-700">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" id="btnXray" aria-pressed="false" class="h-8 px-3 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-[#0E3F82] text-slate-700 text-xs font-bold transition-colors flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M9 12h6M10 15h4"/></svg> X-Ray
               </button>
-              <button id="btnLabels" class="px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-bold transition flex items-center gap-1.5">
+              <button type="button" id="btnLabels" aria-pressed="false" class="h-8 px-3 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-[#0E3F82] text-slate-700 text-xs font-bold transition-colors flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></svg> Label 3D
               </button>
             </div>
             <div class="flex items-center gap-2 flex-1 min-w-[170px] max-w-[260px]">
-              <span class="text-[11px] font-semibold text-slate-300 whitespace-nowrap">Pecah 3D</span>
-              <input id="explodeSlider" type="range" min="0" max="100" value="0" class="w-full accent-amber-400 cursor-pointer" />
-              <span id="explodeVal" class="text-[11px] font-mono-code text-amber-300 w-8 text-right">0%</span>
+              <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Pecah 3D</span>
+              <input id="explodeSlider" type="range" min="0" max="100" value="0" class="w-full accent-[#0E3F82] cursor-pointer" />
+              <span id="explodeVal" class="text-xs font-mono-code font-bold text-[#0E3F82] w-9 text-right tabular-nums">0%</span>
             </div>
           </div>
         </div>
@@ -545,7 +545,7 @@
       selectedOrgan: { napas: 'paru_kanan', cerna: 'lambung', darah: 'bilik_kiri' },
       audioEnabled: true,
       xray: false,
-      showLabels: true,
+      showLabels: false,
       explode: 0,
       autoRotate: false,
       // Napas
@@ -1980,25 +1980,34 @@
       });
       document.getElementById('btnAutoRotate').addEventListener('click', (e) => {
         state.autoRotate = !state.autoRotate;
-        e.currentTarget.classList.toggle('bg-amber-400', state.autoRotate);
-        e.currentTarget.classList.toggle('text-slate-950', state.autoRotate);
+        e.currentTarget.classList.toggle('bg-[#0E3F82]', state.autoRotate);
+        e.currentTarget.classList.toggle('text-white', state.autoRotate);
+        e.currentTarget.classList.toggle('text-amber-800', !state.autoRotate);
         sfxClick();
       });
 
       // X-Ray, Labels, Explode
       document.getElementById('btnXray').addEventListener('click', (e) => {
         state.xray = !state.xray;
-        e.currentTarget.classList.toggle('bg-sky-400', state.xray);
-        e.currentTarget.classList.toggle('text-slate-950', state.xray);
+        e.currentTarget.setAttribute('aria-pressed', String(state.xray));
+        e.currentTarget.classList.toggle('bg-[#0E3F82]', state.xray);
+        e.currentTarget.classList.toggle('text-white', state.xray);
+        e.currentTarget.classList.toggle('border-[#0E3F82]', state.xray);
+        e.currentTarget.classList.toggle('bg-slate-50', !state.xray);
+        e.currentTarget.classList.toggle('text-slate-700', !state.xray);
+        e.currentTarget.classList.toggle('border-slate-200', !state.xray);
         applyVisualModes();
         sfxClick();
       });
       document.getElementById('btnLabels').addEventListener('click', (e) => {
         state.showLabels = !state.showLabels;
-        e.currentTarget.classList.toggle('bg-amber-400', state.showLabels);
-        e.currentTarget.classList.toggle('text-slate-950', state.showLabels);
-        e.currentTarget.classList.toggle('bg-white/10', !state.showLabels);
-        e.currentTarget.classList.toggle('text-white', !state.showLabels);
+        e.currentTarget.setAttribute('aria-pressed', String(state.showLabels));
+        e.currentTarget.classList.toggle('bg-[#0E3F82]', state.showLabels);
+        e.currentTarget.classList.toggle('text-white', state.showLabels);
+        e.currentTarget.classList.toggle('border-[#0E3F82]', state.showLabels);
+        e.currentTarget.classList.toggle('bg-slate-50', !state.showLabels);
+        e.currentTarget.classList.toggle('text-slate-700', !state.showLabels);
+        e.currentTarget.classList.toggle('border-slate-200', !state.showLabels);
         syncLabels();
         sfxClick();
       });
@@ -2184,7 +2193,11 @@
         const expVal = document.getElementById('explodeVal');
         if (expVal) expVal.textContent = '0%';
         const xrayBtn = document.getElementById('btnXray');
-        if (xrayBtn) xrayBtn.classList.remove('bg-sky-400', 'text-slate-950');
+        if (xrayBtn) {
+          xrayBtn.setAttribute('aria-pressed', 'false');
+          xrayBtn.classList.remove('bg-[#0E3F82]', 'text-white', 'border-[#0E3F82]');
+          xrayBtn.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
+        }
         if (typeof applyVisualModes === 'function') applyVisualModes();
         if (typeof setCameraPreset === 'function') setCameraPreset('iso');
         if (state.tab === 'cerna' && typeof resetDigest === 'function') resetDigest();
