@@ -938,7 +938,7 @@
           ${patternThumbSvg(p.id)}
           <div class="min-w-0">
             <div class="text-[11px] font-bold leading-tight truncate">${p.name}</div>
-            <div class="text-[9.5px] leading-tight truncate ${active ? 'text-blue-100' : 'text-slate-400'}">${p.desc}</div>
+            <div class="text-[12px] leading-tight truncate ${active ? 'text-blue-100' : 'text-slate-400'}">${p.desc}</div>
           </div>
         </button>`;
       }).join('');
@@ -948,7 +948,7 @@
         const active = sel && sel.pose === p.id;
         return `<button type="button" data-pose="${p.id}" class="touch-tap py-1.5 px-1 rounded-xl border text-center transition ${active ? 'bg-cyan-600 text-white border-cyan-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
           <div class="text-[11px] font-bold leading-tight">${p.name}</div>
-          <div class="text-[9.5px] ${active ? 'text-cyan-100' : 'text-slate-400'}">${p.sub}</div>
+          <div class="text-[12px] ${active ? 'text-cyan-100' : 'text-slate-400'}">${p.sub}</div>
         </button>`;
       }).join('');
       document.querySelectorAll('[data-pose]').forEach(b => b.addEventListener('click', () => { sfxClick(); sel.pose = b.dataset.pose; renderAll(); checkMissionAuto(); }));

@@ -258,6 +258,7 @@
             <button id="tab-pass" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-amber-800 hover:bg-amber-50 text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor" fill-opacity="0.16"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sandi</button>
           </div>
           <div class="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5 shrink-0" role="group" aria-label="Misi dan Kuis">
+            <button id="tab-missions" type="button" aria-pressed="false" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-slate-700 text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v17"/><path d="M5 5h12l-2.5 4L17 13H5" fill="#F59E0B" fill-opacity="0.22" stroke="#F59E0B"/></svg>Misi <span id="mission-progress-pill" class="font-mono text-[10px] opacity-85 ml-0.5 tabular-nums">0/6</span></button>
             <button id="tab-quiz" type="button" class="touch-tap h-8 px-2.5 sm:px-3 rounded-lg text-emerald-700 hover:bg-emerald-50 text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" fill="#059669" fill-opacity="0.16"/><path d="M8.5 11.5l2.3 2.3 4.7-4.8"/><path d="M8.5 17h7" stroke="#F59E0B"/></svg>Kuis</button>
           </div>
         </div>
@@ -277,6 +278,25 @@
       </div>
     </div>
   </header>
+
+  <section id="mission-bar" class="hidden bg-amber-50 border-b-2 border-amber-300" aria-label="Misi Pembelajaran">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2">
+      <div class="flex items-start sm:items-center gap-2 min-w-0 flex-1">
+        <span id="mission-badge-num" class="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-500 text-white text-xs font-bold tabular-nums shrink-0">Misi 1/6</span>
+        <span id="mission-badge-level" class="inline-flex items-center px-2 py-0.5 rounded-full bg-white border border-amber-300 text-amber-800 text-xs font-bold shrink-0">Dasar</span>
+        <p id="mission-text" class="text-xs font-semibold text-slate-800 leading-snug">Pasang minimal 1 alat Input, CPU, dan 1 alat Output agar komputer menyala.</p>
+        <span id="mission-badge-done" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-bold shrink-0">Selesai</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0 self-end md:self-auto">
+        <button id="btn-mission-hint" type="button" class="touch-tap h-8 px-3 rounded-full bg-white border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-100">Petunjuk</button>
+        <button id="btn-mission-prev" type="button" class="touch-tap h-8 px-3 rounded-full bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100">&lt; Lalu</button>
+        <button id="btn-mission-next" type="button" class="touch-tap h-8 px-3 rounded-full bg-[#0E3F82] text-white text-xs font-bold hover:bg-[#0A2F66]">Lanjut &gt;</button>
+      </div>
+    </div>
+    <div id="mission-hint-box" class="hidden max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 pb-2.5">
+      <div id="mission-hint-text" class="rounded-xl bg-white border border-amber-200 px-3 py-2 text-xs font-medium text-slate-700"></div>
+    </div>
+  </section>
 
   <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-col gap-3 min-h-0">
 
@@ -671,7 +691,54 @@
     document.getElementById("help-modal").addEventListener("click", e => { if (e.target.id === "help-modal") e.target.classList.add("hidden"); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("help-modal").classList.add("hidden"); });
 
-    renderParts(); renderSafe(); checkPass(); fitPC(); requestAnimationFrame(drawPC);
+    // === MISSIONS (6 Misi Bertahap: Dasar -> Menengah -> Mahir) ===
+    const MISSIONS = [
+      { level: "Dasar", tab: "tab-pc", text: "Pasang minimal 1 Input, CPU, dan 1 Output agar komputer menyala.", hint: "Di tab Rakit PC, pilih Keyboard/Mouse, CPU, dan Monitor/Speaker.", check: () => PARTS.some(p => p.group === "input" && installed.has(p.id)) && installed.has("cpu") && PARTS.some(p => p.group === "output" && installed.has(p.id)) },
+      { level: "Dasar", tab: "tab-pc", text: "Rakit seluruh 6 komponen komputer dengan lengkap.", hint: "Pasang semua komponen: Keyboard, Mouse, CPU, RAM, Monitor, dan Speaker.", check: () => installed.size >= PARTS.length },
+      { level: "Menengah", tab: "tab-safe", text: "Jawab benar minimal 4 kartu pada tab Data (Pribadi & Phishing).", hint: "Buka tab Data, lalu bedakan mana data yang boleh dibagikan dan mana yang rahasia.", check: () => [...DATA_ITEMS, ...PHISH_ITEMS].filter(x => safeAns[x.id] === x.safe).length >= 4 },
+      { level: "Menengah", tab: "tab-safe", text: "Selesaikan seluruh 9 kartu pada tab Data dengan benar!", hint: "Pastikan semua kartu Pribadi maupun Phishing dijawab benar (9/9).", check: () => [...DATA_ITEMS, ...PHISH_ITEMS].filter(x => safeAns[x.id] === x.safe).length >= DATA_ITEMS.length + PHISH_ITEMS.length },
+      { level: "Mahir", tab: "tab-pass", text: "Buat kata sandi berstatus 'Kuat' atau 'Sangat Kuat!' (≥ 75%).", hint: "Gunakan minimal 8 karakter dengan huruf besar, huruf kecil, dan angka.", check: () => { const pw = document.getElementById("inp-pass").value || ""; return [pw.length >= 8, /[a-z]/.test(pw) && /[A-Z]/.test(pw), /\d/.test(pw), /[^a-zA-Z0-9]/.test(pw)].filter(Boolean).length >= 3; } },
+      { level: "Mahir", tab: "tab-pass", text: "Buat kata sandi 'Sangat Kuat!' (100% — semua 4 syarat terpenuhi).", hint: "Tambahkan simbol seperti !@#$% selain huruf besar, kecil, angka, dan ≥8 karakter.", check: () => { const pw = document.getElementById("inp-pass").value || ""; return pw.length >= 8 && /[a-z]/.test(pw) && /[A-Z]/.test(pw) && /\d/.test(pw) && /[^a-zA-Z0-9]/.test(pw); } },
+    ];
+    let missionOpen = false, missionIdx = 0, missionDone = new Set();
+    function updateMissions() {
+      let newly = false;
+      MISSIONS.forEach((m, i) => { if (!missionDone.has(i) && m.check()) { missionDone.add(i); newly = true; } });
+      if (newly) SFX.win();
+      const pill = document.getElementById("mission-progress-pill");
+      if (pill) pill.textContent = `${missionDone.size}/${MISSIONS.length}`;
+      renderMissionBar();
+    }
+    function renderMissionBar() {
+      const bar = document.getElementById("mission-bar");
+      const btn = document.getElementById("tab-missions");
+      if (!bar || !btn) return;
+      bar.classList.toggle("hidden", !missionOpen);
+      btn.setAttribute("aria-pressed", String(missionOpen));
+      btn.classList.toggle("is-active", missionOpen);
+      const m = MISSIONS[missionIdx];
+      document.getElementById("mission-badge-num").textContent = `Misi ${missionIdx + 1}/${MISSIONS.length}`;
+      document.getElementById("mission-badge-level").textContent = m.level;
+      document.getElementById("mission-text").textContent = m.text;
+      document.getElementById("mission-hint-text").textContent = m.hint;
+      document.getElementById("mission-badge-done").classList.toggle("hidden", !missionDone.has(missionIdx));
+    }
+    document.getElementById("tab-missions").addEventListener("click", () => {
+      missionOpen = !missionOpen;
+      SFX.click();
+      renderMissionBar();
+      if (missionOpen && MISSIONS[missionIdx].tab) switchTab(MISSIONS[missionIdx].tab);
+    });
+    document.getElementById("btn-mission-hint").addEventListener("click", () => { SFX.click(); document.getElementById("mission-hint-box").classList.toggle("hidden"); });
+    document.getElementById("btn-mission-prev").addEventListener("click", () => { SFX.click(); missionIdx = (missionIdx - 1 + MISSIONS.length) % MISSIONS.length; document.getElementById("mission-hint-box").classList.add("hidden"); renderMissionBar(); });
+    document.getElementById("btn-mission-next").addEventListener("click", () => { SFX.click(); missionIdx = (missionIdx + 1) % MISSIONS.length; document.getElementById("mission-hint-box").classList.add("hidden"); renderMissionBar(); });
+    document.getElementById("panel-pc").addEventListener("click", () => setTimeout(updateMissions, 40));
+    document.getElementById("panel-safe").addEventListener("click", () => setTimeout(updateMissions, 40));
+    document.getElementById("inp-pass").addEventListener("input", updateMissions);
+    document.getElementById("btn-gen-pass").addEventListener("click", () => setTimeout(updateMissions, 40));
+    document.getElementById("btn-reset").addEventListener("click", () => { missionDone.clear(); updateMissions(); });
+
+    renderParts(); renderSafe(); checkPass(); updateMissions(); fitPC(); requestAnimationFrame(drawPC);
     (function hideSplash() {
       const splash = document.getElementById("wan-boot-splash"); if (!splash) return;
       const done = () => { splash.classList.add("is-hidden"); setTimeout(() => splash.remove(), 360); };

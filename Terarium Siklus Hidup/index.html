@@ -496,7 +496,7 @@
         </div>
 
         <div class="wan-pill-group" role="group" aria-label="Misi dan Kuis">
-          <button id="tab-missions" type="button" aria-pressed="true" class="wan-pill-btn is-active">
+          <button id="tab-missions" type="button" aria-pressed="false" class="wan-pill-btn">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v17"/><path d="M5 5h12l-2.5 4L17 13H5" fill="#F59E0B" fill-opacity="0.22" stroke="#F59E0B"/></svg>
             <span>Misi <span id="hdr-mission-count" class="tabular-nums">0/6</span></span>
           </button>
@@ -510,7 +510,7 @@
   </header>
 
   <!-- Mission Banner (#mission-bar) -->
-  <section id="mission-bar" class="bg-amber-50 border-b-2 border-amber-300 transition-all" aria-label="Misi Pembelajaran">
+  <section id="mission-bar" class="hidden bg-amber-50 border-b-2 border-amber-300 transition-all" aria-label="Misi Pembelajaran">
     <div class="max-w-[1440px] mx-auto px-3.5 sm:px-5 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
       <div class="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
         <span id="mission-badge-num" class="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-500 text-white text-xs font-bold tabular-nums shrink-0 shadow-xs">Misi 1/6</span>
@@ -1082,7 +1082,7 @@
          ===================================================================== */
       const state = {
         activeTab: 'siklus', // 'siklus' | 'pulau'
-        missionBarOpen: true,
+        missionBarOpen: false,
         currentMissionIdx: 0,
         // Tab 1: Siklus Hidup
         orgId: 'butterfly',
