@@ -225,7 +225,72 @@ header #tab-quiz {
   }
 }
 
-/* 6. Penegakan Skala Tipografi 3 Ukuran — Dilarang Lebih dari 3 Ukuran Teks */
+/* 6. Tinggi Header Seragam Desktop (54px di semua 13 modul) */
+@media (min-width: 1220px) {
+  header {
+    min-height: 54px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  header > div {
+    width: 100% !important;
+    min-height: 52px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+}
+
+/* 7. Penegakan Ketat Skala Tipografi 3 Ukuran (15px / 13px / 12px) — 0 Ukuran Bocor */
+h1, h2, header h1, h1[class*="text-"], h2[class*="text-"], .loading-title {
+  font-size: var(--wan-fs-title) !important;
+}
+
+body, p, li, h3, h4, label, input, select, textarea,
+p[class*="text-"], li[class*="text-"], h3[class*="text-"], h4[class*="text-"],
+#mission-text, #mission-desc, #mission-hint-box, #infoBody,
+.text-sm, .text-base, .text-lg, .text-xl, .text-2xl,
+.mission-text, .status-toast, .tray-title {
+  font-size: var(--wan-fs-body) !important;
+}
+
+button,
+[role="tab"],
+header a,
+small,
+span,
+a,
+.tab-btn,
+.wan-pill-btn,
+.btn-back-portal,
+.btn-back-label,
+.flow-btn,
+.meter-btn,
+.btn-sm,
+.mission-badge,
+.mission-level,
+.item-name,
+.tray-hint,
+.loading-subtitle,
+.loading-badge,
+.loading-status-text,
+.app-subtitle,
+[class*="text-[9px]"],
+[class*="text-[10px]"],
+[class*="text-[10.5px]"],
+[class*="text-[11px]"],
+[class*="text-[11.5px]"],
+[class*="text-xs"],
+[class*="text-[12.5px]"],
+[class*="text-[13.5px]"],
+[class*="text-[14px]"],
+[class*="text-[18px]"],
+[class*="text-[20px]"] {
+  font-size: var(--wan-fs-ui) !important;
+}
+
+/* Pengecualian eksplisit agar judul & teks dalam span tetap di 15px / 13px */
+h1 span, h2 span { font-size: var(--wan-fs-title) !important; }
+p span, li span, h3 span, h4 span, .mission-text span { font-size: inherit !important; }
 header a[href="../"] { font-size: var(--wan-fs-ui) !important; }
 header .wan-materi-btn { font-size: var(--wan-fs-ui) !important; }
 header [role="tablist"] button,
@@ -238,41 +303,4 @@ header .mode-tabs .tab-btn { font-size: var(--wan-fs-ui) !important; }
 #mission-bar button#btn-mission-next,
 #mission-bar button#btn-mission-check { font-size: var(--wan-fs-ui) !important; }
 
-/* Ukuran 1 — Judul (15px) */
-h1, h2, header h1 {
-  font-size: var(--wan-fs-title) !important;
-}
-
-/* Ukuran 2 — Isi / Teks Utama (13px) */
-body, p, li, h3, h4, label, input, select, textarea,
-#mission-text, #mission-desc, #mission-hint-box, #infoBody {
-  font-size: var(--wan-fs-body) !important;
-}
-
-/* Ukuran 3 — Tombol, Tab, Badge, Subjudul & Teks Kecil (12px) */
-button,
-[role="tab"],
-header a,
-small,
-.tab-btn,
-.wan-pill-btn,
-[class*="text-[9px]"],
-[class*="text-[10px]"],
-[class*="text-[10.5px]"],
-[class*="text-[11px]"],
-[class*="text-[11.5px]"],
-[class*="text-xs"],
-[class*="text-[12.5px]"],
-[class*="text-[13.5px]"],
-[class*="text-[14px]"] {
-  font-size: var(--wan-fs-ui) !important;
-}
-
-/* Pastikan isi paragraf/heading tetap menggunakan ukuran 1 & 2 di atas class utility */
-p[class*="text-"], li[class*="text-"], h3[class*="text-"], h4[class*="text-"] {
-  font-size: var(--wan-fs-body) !important;
-}
-h1[class*="text-"], h2[class*="text-"] {
-  font-size: var(--wan-fs-title) !important;
-}
 
