@@ -368,5 +368,47 @@ header #btn-help svg circle {
   fill-opacity: 0.14;
 }
 
+/* 9. Tombol Berfungsi Sama = Gaya Pill Seragam (Acuan Terarium — 13/13 Modul) */
+#btn-reset,
+#btnReset,
+#btnResetSort,
+#btnDigestReset,
+[id$="-reset"]:not(#btn-zoom-reset),
+#btn-clear-chain,
+#btn-play-solar,
+#btn-play-earth,
+#btn-play-moon,
+#btnPlay,
+#btnAutoRotate,
+#btn-cycle-play,
+#btn-island-play,
+#btn-cycle-labels,
+#btn-island-labels,
+#btnLabels,
+#btn-ms-next,
+#btn-quiz-retry,
+#btnRestartQuiz,
+#btnNextQuiz,
+#btnGuideNext,
+#btnGuideHide,
+#btn-deselect {
+  border-radius: 9999px !important;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif !important;
+  font-size: var(--wan-fs-ui) !important;
+  font-weight: 700 !important;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease !important;
+}
+#btn-reset:active,
+#btnReset:active,
+[id$="-reset"]:active,
+#btn-play-solar:active,
+#btn-play-earth:active,
+#btn-play-moon:active,
+#btnPlay:active {
+  transform: scale(0.96);
+}
+
+
 
 
