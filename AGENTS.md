@@ -185,6 +185,13 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - **Animasi Perpindahan/Perputaran Wajib Bertahap (Node Persisten):** untuk objek SVG yang berpindah, berputar, atau berubah pose, **wajib gunakan node DOM/SVG persisten** (perbarui `transform`/atribut, **bukan** menghapus & membuat ulang via `innerHTML`) agar transisi CSS/animasi berjalan halus di setiap interaksi.
 39. **Tombol `2D` dan `3D` Wajib Dipisah (Bukan 1 Tombol Toggle Tunggal):**
     - Pada setiap modul yang menyediakan tampilan **2D** dan **3D** (seperti `Organ Tubuh/` dan `Planetarium/`), kontrol perpindahan **WAJIB menggunakan 2 tombol terpisah dalam wadah pill tersegmen** (`[ 3D | 2D ]` atau `[ 2D | 3D ]`, dengan `role="group"` dan `aria-pressed`) — **dilarang** menggabungkannya menjadi 1 tombol bolak-balik tunggal (`Mode 3D` / `3D Aktif`) agar siswa dan guru langsung tahu sejak awal bahwa tersedia **dua mode tampilan**.
+40. **Judul Aplikasi Wajib Sama Persis dengan Portal Utama (`index.html`):**
+    - Judul pada `<h1>` header, layar muat awal (`.wan-boot-splash`), dan `<title>` di setiap modul media ajar **WAJIB sama persis** dengan field `"title"` pada kartu modul di `index.html` (mis. `Simulator Organ Tubuh: Napas, Cerna & Darah`).
+    - Pada layar ponsel sempit (`< 640px`), boleh memakai label ringkas (`sm:hidden`) hanya agar tidak terpotong di baris header, sedangkan versi penuh (`hidden sm:inline`) wajib identik dengan portal utama.
+41. **Kanvas 3D Bersih Tanpa Tombol Mengambang, Label Default `OFF` & Logo Native Portal:**
+    - **Dilarang** menaruh tombol kontrol mengambang di dalam area kanvas simulasi/3D; letakkan preset kamera/tampilan di **bar header kartu (di atas kanvas)** dan tombol/slider kontrol (`X-Ray`, `Label 3D`, `Pecah 3D`, dll.) di **bar footer kartu (di bawah kanvas)** mengikuti standar `Planetarium/` dan `Rangkaian Listrik/`.
+    - **Label penunjuk organ/objek pada mode 3D wajib `OFF` secara default** (`aria-pressed="false"`) agar tampilan awal bersih dan mudah diamati siswa.
+    - Gunakan **logo native portal (`../favicon.svg`)** pada header serta ikon **inline SVG dual-tone** (tanpa emoji OS) di seluruh tombol, tab, dan indikator UI.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -228,5 +235,7 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Pastikan alur multi-langkah **interaktif di dalam aplikasi**, **bebas label/banner duplikat**, dan animasi perpindahan/perputaran memakai node persisten agar selalu halus.
 - [ ] Untuk modul yang memakai 3D, pastikan mengikuti skill [`.agents/skills/procedural-3d-web/SKILL.md`](./.agents/skills/procedural-3d-web/SKILL.md) (lazy-load `vendor/procedural-3d.mjs`, kanvas fleksibel responsif, tanpa aset `.glb`/gambar eksternal, fallback 2D aktif, `prefers-reduced-motion`, dan `destroy()` bersih).
 - [ ] Pastikan setiap modul yang punya tampilan 2D dan 3D memakai **2 tombol terpisah `[ 3D | 2D ]`** (bukan 1 tombol toggle tunggal).
+- [ ] Pastikan judul di `<title>`, `.wan-boot-splash`, dan `<h1>` desktop setiap modul **sama persis** dengan `"title"` di `index.html`.
+- [ ] Pastikan area kanvas 3D/simulasi **bebas tombol mengambang**, **Label 3D default `OFF`**, dan header memakai **logo native `../favicon.svg`** serta ikon SVG dual-tone (0 emoji OS).
 - [ ] Pastikan setiap masalah yang ditemukan selama pengerjaan/audit sudah langsung diperbaiki serta dilaporkan (Masalah → Solusi → Hasil Verifikasi).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
