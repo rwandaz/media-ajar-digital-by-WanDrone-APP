@@ -100,8 +100,8 @@
 
     .rl-pill-group {
       display: inline-flex; align-items: center; gap: 3px;
-      background: #F1F5F9; padding: 4px; border-radius: 9999px;
-      flex-shrink: 0;
+      background: #F1F5F9; padding: 3px; border-radius: 9999px;
+      border: 1px solid #CBD5E1; flex-shrink: 0;
     }
     .tab-btn {
       display: inline-flex; align-items: center; gap: 4px;
@@ -114,8 +114,8 @@
     .tab-btn.is-active,
     .tab-btn.is-active:hover {
       background: #FFFFFF !important;
-      color: #0E3F82 !important;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      color: #0284C7 !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
     }
     .rl-btn-icon {
       width: 34px; height: 34px; border-radius: 50%;
@@ -157,19 +157,11 @@
     }
     @media (max-width: 639px) {
       .rl-btn-icon { width: 34px; height: 34px; }
-      .rl-btn-portal { height: 34px; padding: 0 9px 0 7px; font-size: 12px; }
+      .rl-btn-portal { width: 34px; height: 34px; padding: 0; }
       .rl-btn-portal span { display: none; }
       .rl-utilities { gap: 4px; }
     }
-    .wan-materi-btn {
-      height: 34px !important; border-radius: 9999px !important;
-      border: 2px solid #E2E8F0 !important; background: #FFFFFF !important; color: #334155 !important;
-      box-shadow: none !important;
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-      padding: 0 11px !important; font-size: 11.5px !important; font-weight: 700 !important;
-    }
-    .wan-materi-btn:hover { background: #EFF6FF !important; border-color: #BFDBFE !important; color: #0E3F82 !important; }
-    @media (max-width: 639px) { .wan-materi-btn { width: 34px !important; height: 34px !important; min-height: 34px !important; padding: 0 !important; } }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -189,17 +181,22 @@
     <div class="rl-header-inner">
       <div class="rl-main-row">
         <div class="rl-header-left">
-          <a href="../" class="rl-btn-portal" title="Kembali ke Portal Media Ajar Digital" aria-label="Kembali ke Portal Media Ajar Digital">
+          <a href="../" class="rl-btn-portal" style="border-radius:10px;" title="Kembali ke Portal Media Ajar Digital" aria-label="Kembali ke Portal Media Ajar Digital">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
             <span>Portal</span>
           </a>
-          <img src="../favicon.svg" alt="WanDrone APP" class="w-[34px] h-[34px] rounded-full shadow-sm shrink-0" />
+          <div class="w-[36px] h-[36px] rounded-[11px] shrink-0 flex items-center justify-center text-white" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);box-shadow:0 6px 14px -5px rgba(2,132,199,0.5);" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20.5S4.5 15.6 4.5 9.8a4.3 4.3 0 0 1 7.5-2.9 4.3 4.3 0 0 1 7.5 2.9c0 5.8-7.5 10.7-7.5 10.7Z" fill="currentColor" fill-opacity="0.16"/>
+              <path d="M7.5 12h2.2l1.4-2.5 2.2 4.5 1.4-2h1.8" stroke="#F59E0B"/>
+            </svg>
+          </div>
           <div class="min-w-0 leading-tight">
-            <h1 class="font-display font-extrabold text-[12.5px] 2xl:text-[15px] text-[#0369A1] whitespace-nowrap">
+            <h1 class="font-display font-extrabold text-[13px] xl:text-[15px] text-[#0F172A] whitespace-nowrap">
               <span class="hidden sm:inline">Simulator Organ Tubuh: Napas, Cerna &amp; Darah</span>
               <span class="sm:hidden">Organ Tubuh</span>
             </h1>
-            <div class="text-[11px] font-extrabold text-[#0284C7] truncate">by WanDrone APP</div>
+            <div class="hidden sm:block text-[11px] font-bold text-slate-500 truncate">by WanDrone APP</div>
           </div>
         </div>
 
@@ -239,7 +236,7 @@
             <span>Misi</span>
             <span id="missionBadge" class="font-mono text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold">0/6</span>
           </button>
-          <button id="tab-quiz" type="button" data-tab="quiz" data-focus="quiz" class="tab-btn">
+          <button id="tab-quiz" type="button" data-tab="quiz" data-focus="quiz" class="tab-btn" style="color:#059669;">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" fill="currentColor" fill-opacity="0.14"/></svg>
             <span>Kuis</span>
           </button>
