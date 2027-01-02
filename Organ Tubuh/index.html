@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Simulator Organ Tubuh: Napas, Cerna &amp; Darah — Media Ajar Digital by WanDrone APP</title>
-  <meta name="description" content="Simulasi interaktif 3D & 2D sistem pernapasan, pencernaan, dan peredaran darah manusia untuk siswa SD Fase C." />
+  <meta name="description" content="Simulasi 3D interaktif sistem pernapasan, pencernaan, dan peredaran darah manusia untuk siswa SD Fase C." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -62,10 +62,6 @@
     .toast-box.show { opacity: 1; transform: translate(-50%, 0); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .mode-pill-btn { transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease; }
-    .mode-pill-btn[aria-pressed="true"] { background: #0E3F82; color: #FFFFFF; box-shadow: 0 2px 6px -1px rgba(14, 63, 130, 0.4); }
-    .mode-pill-btn[aria-pressed="false"] { color: #334155; }
-    .mode-pill-btn[aria-pressed="false"]:hover { background: rgba(255,255,255,0.85); color: #0E3F82; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -80,16 +76,11 @@
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           <span>Portal</span>
         </a>
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-[#0284C7] shadow-[0_6px_14px_-5px_rgba(2,132,199,0.5)] text-white hidden sm:flex items-center justify-center shrink-0" aria-hidden="true">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20.5S4.5 15.6 4.5 9.8a4.3 4.3 0 0 1 7.5-2.9 4.3 4.3 0 0 1 7.5 2.9c0 5.8-7.5 10.7-7.5 10.7Z" fill="currentColor" fill-opacity="0.18"/>
-            <path d="M7.5 12h2.2l1.4-2.5 2.2 4.5 1.4-2h1.8" stroke="#F59E0B"/>
-          </svg>
-        </div>
+        <img src="../favicon.svg" alt="WanDrone APP" class="w-9 h-9 rounded-xl shadow-sm hidden sm:block shrink-0" />
         <div class="min-w-0 flex-1">
-          <h1 class="font-display font-extrabold text-sm sm:text-base text-slate-900 leading-tight truncate">Simulator Organ Tubuh: Napas, Cerna &amp; Darah</h1>
-          <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
-            <span class="text-[#0E3F82] font-bold">IPAS · Fase C</span><span>·</span><span>by WanDrone APP</span>
+          <h1 class="font-display font-extrabold text-sm sm:text-base text-slate-900 leading-tight truncate">Simulator Organ Tubuh 3D</h1>
+          <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+            <span class="text-[#0E3F82] font-bold">IPAS · Fase C</span>
           </div>
         </div>
       </div>
@@ -132,16 +123,6 @@
 
   <!-- Main Workspace -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3">
-    <!-- Toolbar Mode Tampilan Seragam [ 3D | 2D ] (Aturan #39) -->
-    <div id="viewModeBar" class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl border border-slate-200/90 px-3.5 py-2 shadow-sm">
-      <div class="flex items-center gap-2 text-xs">
-        <span class="font-bold text-[#0E3F82]" id="viewModeHint">Geser untuk putar 3D · Klik organ untuk fakta</span>
-      </div>
-      <div role="group" aria-label="Pilih mode tampilan 3D atau 2D" class="inline-flex items-center rounded-lg bg-slate-100 border border-slate-200 p-0.5 shrink-0">
-        <button type="button" id="btnMode3D" aria-pressed="true" class="mode-pill-btn h-7 px-3 rounded-md text-xs font-extrabold whitespace-nowrap">3D</button>
-        <button type="button" id="btnMode2D" aria-pressed="false" class="mode-pill-btn h-7 px-3 rounded-md text-xs font-extrabold whitespace-nowrap">2D</button>
-      </div>
-    </div>
     <!-- 3D Simulator Workspace (Visible on napas, cerna, darah) -->
     <div id="simWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <!-- Left/Center: 3D Viewport -->
@@ -169,7 +150,7 @@
             <div id="labelLayer" class="absolute inset-0 overflow-hidden pointer-events-none z-10"></div>
             <div id="digestLiveCallout" class="hidden absolute bottom-3 left-3 right-3 sm:right-auto z-20 pointer-events-none">
               <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/85 backdrop-blur-md border border-amber-400/50 text-white shadow-lg">
-                <span id="digestCalloutIcon" class="text-base">🍎</span>
+                <span id="digestCalloutIcon" class="inline-flex items-center justify-center w-6 h-6"><svg class="w-4 h-4 inline-block shrink-0 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" fill="currentColor" fill-opacity="0.16"/><path d="M10 2c1 .5 2 2 2 5"/></svg></span>
                 <div>
                   <p id="digestCalloutTitle" class="text-[11px] font-extrabold text-amber-300 leading-tight">1. Makanan Utuh di Mulut</p>
                   <p id="digestCalloutSub" class="text-[10px] text-slate-200 leading-tight">Gigi mengunyah + air liur (amilase) melembutkan makanan</p>
@@ -197,7 +178,6 @@
               <input id="explodeSlider" type="range" min="0" max="100" value="0" class="w-full accent-amber-400 cursor-pointer" />
               <span id="explodeVal" class="text-[11px] font-mono-code text-amber-300 w-8 text-right">0%</span>
             </div>
-            <p class="text-[11px] text-slate-400 hidden sm:block">Geser untuk putar 360° • Klik organ untuk info</p>
           </div>
         </div>
 
@@ -205,7 +185,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-bold text-slate-700">Pilih Organ pada Model 3D:</span>
-            <span class="text-[11px] text-slate-500">Klik langsung di 3D atau tombol di bawah</span>
+            <span class="text-[11px] text-slate-500">Klik organ atau tombol</span>
           </div>
           <div id="organChipList" class="flex flex-wrap gap-1.5"></div>
         </div>
@@ -222,9 +202,9 @@
               <span id="breathPhaseBadge" class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">Otomatis</span>
             </div>
             <div class="grid grid-cols-3 gap-1.5">
-              <button id="btnInhale" class="py-2 px-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shadow-sm">⬆️ Tarik</button>
-              <button id="btnExhale" class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm">⬇️ Hembus</button>
-              <button id="btnBreathAuto" class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-sm">🔁 Auto</button>
+              <button id="btnInhale" class="py-2 px-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shadow-sm"><span class="inline-flex items-center justify-center gap-1"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg> Tarik</span></button>
+              <button id="btnExhale" class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm"><span class="inline-flex items-center justify-center gap-1"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg> Hembus</span></button>
+              <button id="btnBreathAuto" class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-sm"><span class="inline-flex items-center justify-center gap-1"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg> Auto</span></button>
             </div>
             <div>
               <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
@@ -237,11 +217,11 @@
               <p class="text-xs font-bold text-slate-700 mb-1.5">Kualitas Udara Lingkungan</p>
               <div class="grid grid-cols-2 gap-2">
                 <button id="btnAirClean" class="p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 text-xs font-bold text-left transition">
-                  🌿 Udara Bersih
+                  <span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 inline-block shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" fill="currentColor" fill-opacity="0.16"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg> Udara Bersih</span>
                   <span class="block text-[10px] font-normal text-emerald-700 mt-0.5">O₂ segar, paru sehat</span>
                 </button>
                 <button id="btnAirPolluted" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold text-left transition">
-                  💨 Asap / Polusi
+                  <span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 inline-block shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg> Asap / Polusi</span>
                   <span class="block text-[10px] font-normal text-slate-500 mt-0.5">Uji dampak partikel</span>
                 </button>
               </div>
@@ -261,21 +241,21 @@
               <p class="text-xs font-bold text-slate-700 mb-1.5">1. Pilih Jenis Makanan</p>
               <div class="space-y-1.5">
                 <button data-food="sehat" class="food-btn w-full p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 text-xs font-bold flex items-center justify-between">
-                  <span>🥗 Nasi &amp; Sayur (Karbo + Serat)</span>
+                  <span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 inline-block shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z" fill="currentColor" fill-opacity="0.16"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/><path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62"/></svg> Nasi &amp; Sayur (Karbo + Serat)</span>
                   <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-200/80">Seimbang</span>
                 </button>
                 <button data-food="buah" class="food-btn w-full p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold flex items-center justify-between">
-                  <span>🍎 Buah Apel (Serat &amp; Vitamin)</span>
+                  <span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 inline-block shrink-0 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" fill="currentColor" fill-opacity="0.16"/><path d="M10 2c1 .5 2 2 2 5"/></svg> Buah Apel (Serat &amp; Vitamin)</span>
                   <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100">Cepat</span>
                 </button>
                 <button data-food="berat" class="food-btn w-full p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold flex items-center justify-between">
-                  <span>🍗 Gorengan Berlemak</span>
+                  <span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 inline-block shrink-0 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" fill="currentColor" fill-opacity="0.16"/></svg> Gorengan Berlemak</span>
                   <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">Lambat</span>
                 </button>
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <button id="btnDigestStart" class="py-2.5 px-3 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shadow-sm transition">▶️ Mulai Makan</button>
+              <button id="btnDigestStart" class="py-2.5 px-3 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shadow-sm transition"><span class="inline-flex items-center justify-center gap-1.5"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg> Mulai Makan</span></button>
               <button id="btnDigestReset" class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition">↺ Ulangi</button>
             </div>
             <div>
@@ -296,7 +276,7 @@
               </div>
               <div id="digestTransformCard" class="p-2.5 rounded-xl bg-orange-50/80 border border-orange-200 text-xs text-slate-800 leading-relaxed space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold text-orange-950">🔍 Zoom Kondisi Makanan</span>
+                  <span class="text-[11px] font-bold text-orange-950"><span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 inline-block shrink-0 text-orange-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Zoom Kondisi Makanan</span></span>
                   <span id="digestBreakdownBadge" class="px-2 py-0.5 rounded-full bg-orange-200/80 text-orange-950 text-[10px] font-bold">Utuh • 0% Hancur</span>
                 </div>
                 <canvas id="digestFoodZoomCanvas" width="320" height="124" class="w-full h-[124px] rounded-lg border border-slate-700/60 bg-slate-900 block"></canvas>
@@ -315,13 +295,13 @@
               <p class="text-xs font-bold text-slate-700 mb-1.5">1. Pilih Aktivitas Tubuh</p>
               <div class="grid grid-cols-3 gap-1.5">
                 <button data-act="tidur" class="act-btn p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold text-center transition">
-                  😴 Tidur<span class="block text-[10px] font-mono-code text-slate-500">60 BPM</span>
+                  <span class="inline-flex items-center justify-center gap-1"><svg class="w-3.5 h-3.5 inline-block shrink-0 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="currentColor" fill-opacity="0.16"/></svg> Tidur</span><span class="block text-[10px] font-mono-code text-slate-500">60 BPM</span>
                 </button>
                 <button data-act="jalan" class="act-btn p-2 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-950 text-xs font-bold text-center transition">
-                  🚶 Jalan<span class="block text-[10px] font-mono-code text-rose-700">85 BPM</span>
+                  <span class="inline-flex items-center justify-center gap-1"><svg class="w-3.5 h-3.5 inline-block shrink-0 text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="m10 22 1-5-2-3 2-5 3 2 2 3"/><path d="m15 22-2-6"/></svg> Jalan</span><span class="block text-[10px] font-mono-code text-rose-700">85 BPM</span>
                 </button>
                 <button data-act="lari" class="act-btn p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold text-center transition">
-                  🏃 Lari<span class="block text-[10px] font-mono-code text-slate-500">130 BPM</span>
+                  <span class="inline-flex items-center justify-center gap-1"><svg class="w-3.5 h-3.5 inline-block shrink-0 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" fill-opacity="0.2"/></svg> Lari</span><span class="block text-[10px] font-mono-code text-slate-500">130 BPM</span>
                 </button>
               </div>
             </div>
@@ -329,10 +309,10 @@
               <p class="text-xs font-bold text-slate-700 mb-1.5">2. Kondisi Pembuluh Darah</p>
               <div class="grid grid-cols-2 gap-2">
                 <button id="btnVesselNormal" class="p-2 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 text-xs font-bold text-left">
-                  ✅ Normal (Lancar)
+                  <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 inline-block shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Normal (Lancar)</span>
                 </button>
                 <button id="btnVesselPlaque" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold text-left">
-                  ⚠️ Plak Kolesterol
+                  <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 inline-block shrink-0 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 9v4M12 17h.01"/></svg> Plak Kolesterol</span>
                 </button>
               </div>
             </div>
@@ -358,12 +338,12 @@
               <h3 id="infoTitle" class="font-display font-extrabold text-base text-slate-900 leading-snug">Paru-Paru Kanan (3 Lobus)</h3>
             </div>
             <button id="btnSpeakInfo" title="Bacakan penjelasan dengan suara" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold flex items-center gap-1 transition">
-              🗣️ Bacakan
+              <svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.16"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg> Bacakan
             </button>
           </div>
           <p id="infoBody" class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3"></p>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-            <p class="text-[11px] font-bold text-[#0E3F82] mb-0.5">💡 Tips Menjaga Kesehatan:</p>
+            <p class="text-[11px] font-bold text-[#0E3F82] mb-0.5"><span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 inline-block shrink-0 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" fill="currentColor" fill-opacity="0.18"/><path d="M9 18h6M10 22h4"/></svg> Tips Menjaga Kesehatan:</span></p>
             <p id="infoTip" class="text-xs text-slate-700 leading-relaxed"></p>
           </div>
         </div>
@@ -376,7 +356,7 @@
       <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
         <div class="flex items-center justify-between mb-3">
           <div>
-            <h2 class="font-display font-extrabold text-base text-slate-900">🎯 Misi Eksplorasi 3D</h2>
+            <h2 class="font-display font-extrabold text-base text-slate-900"><span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 inline-block shrink-0 text-[#0E3F82]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.1"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#F59E0B" stroke="none"/></svg> Misi Eksplorasi 3D</span></h2>
             <p class="text-xs text-slate-500">Selesaikan eksperimen langsung di model 3D!</p>
           </div>
           <span id="missionCountText" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">0 / 6 Selesai</span>
@@ -388,18 +368,13 @@
       <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
         <div class="flex items-center justify-between mb-3">
           <div>
-            <h2 class="font-display font-extrabold text-base text-slate-900">📝 Kuis IPAS Organ Tubuh (Fase C)</h2>
+            <h2 class="font-display font-extrabold text-base text-slate-900"><span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 inline-block shrink-0 text-[#0E3F82]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="18" x="5" y="3" rx="2" fill="currentColor" fill-opacity="0.1"/><path d="M9 8h6M9 12h6M9 16h4"/></svg> Kuis IPAS Organ Tubuh</span></h2>
             <p class="text-xs text-slate-500">Uji pemahamanmu tentang napas, cerna, dan peredaran darah.</p>
           </div>
           <span id="quizProgressBadge" class="px-2.5 py-1 rounded-full bg-blue-50 text-[#0E3F82] text-xs font-bold">Soal 1 / 8</span>
         </div>
         <div id="quizBody"></div>
       </div>
-    </section>
-
-    <!-- Mode 2D SVG Workspace (lazy-loaded mode-2d.html) -->
-    <section id="mode2dHost" class="hidden w-full rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-      <iframe id="frame2d" title="Simulator Organ Tubuh Mode 2D" src="about:blank" class="w-full min-h-[780px] border-0 block bg-slate-50"></iframe>
     </section>
   </main>
 
@@ -414,7 +389,6 @@
       </div>
       <ul class="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
         <li><strong>Pilih Sistem:</strong> gunakan tab <strong>Pernapasan</strong>, <strong>Pencernaan</strong>, atau <strong>Peredaran Darah</strong> di atas.</li>
-        <li><strong>Mode 3D / 2D:</strong> pakai tombol terpisah <strong>[ 3D | 2D ]</strong> untuk berganti antara model GLB 3D dan diagram SVG 2D.</li>
         <li><strong>Eksplorasi 3D:</strong> geser untuk memutar 360°, gulir untuk zoom, klik organ untuk melihat penjelasan &amp; tips sehat, atau aktifkan <strong>X-Ray</strong> dan <strong>Pecah 3D</strong>.</li>
         <li><strong>Misi &amp; Kuis:</strong> selesaikan 6 misi eksperimen dan kerjakan 8 soal kuis IPAS Fase C.</li>
       </ul>
@@ -536,8 +510,6 @@
     // APP STATE
     // =========================================================================
     const state = {
-      viewMode: '3d',
-      webglReady: true,
       tab: 'napas',
       quizFocus: 'quiz',
       selectedOrgan: { napas: 'paru_kanan', cerna: 'lambung', darah: 'bilik_kiri' },
@@ -671,12 +643,9 @@
       try {
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       } catch (err) {
-        console.warn('WebGL tidak tersedia, beralih ke mode 2D:', err);
-        state.webglReady = false;
+        console.warn('WebGL tidak tersedia:', err);
         const badge = document.getElementById('loadingBadge');
-        if (badge) badge.classList.add('hidden');
-        switchViewMode('2d');
-        showToast('WebGL tidak tersedia di perangkat ini — dialihkan otomatis ke mode 2D.');
+        if (badge) badge.innerHTML = '<p class="text-xs font-semibold text-amber-300 px-4 text-center">WebGL tidak tersedia di perangkat ini untuk menampilkan model 3D.</p>';
         return;
       }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -1254,7 +1223,7 @@
           if (state.digestProgress >= 1) {
             state.digestProgress = 1;
             state.digestRunning = false;
-            document.getElementById('btnDigestStart').textContent = '▶️ Makan Lagi';
+            document.getElementById('btnDigestStart').innerHTML = '<span class="inline-flex items-center justify-center gap-1.5">Mulai Lagi</span>';
             showToast('Pencernaan selesai! Sisa makanan telah menjadi feses.');
           }
           updateDigestUI();
@@ -1692,18 +1661,10 @@
           btn.classList.toggle('text-slate-600', !active);
         }
       });
-      const vmb = document.getElementById('viewModeBar');
-      if (vmb) vmb.classList.toggle('hidden', tab === 'quiz');
 
       const isQuiz = (tab === 'quiz');
-      const is2D = (state.viewMode === '2d');
-      document.getElementById('simWorkspace').classList.toggle('hidden', isQuiz || is2D);
+      document.getElementById('simWorkspace').classList.toggle('hidden', isQuiz);
       document.getElementById('quizWorkspace').classList.toggle('hidden', !isQuiz);
-      document.getElementById('mode2dHost').classList.toggle('hidden', isQuiz || !is2D);
-      if (!isQuiz && is2D) {
-        const f = document.getElementById('frame2d');
-        if (f && f.contentWindow) f.contentWindow.postMessage({ type: 'organ-set-tab', tab }, '*');
-      }
 
       if (isQuiz) {
         renderMissions();
@@ -1794,35 +1755,35 @@
       const scrub = document.getElementById('digestScrubber');
       if (scrub) scrub.value = pct;
 
-      const foodEmoji = state.food === 'buah' ? '🍎' : (state.food === 'sehat' ? '🥗' : '🍗');
+      const foodEmoji = state.food === 'buah' ? 'AP' : (state.food === 'sehat' ? 'NS' : 'GR');
       let stageIdx = 0, stage = '1. Makanan Utuh (Mulut)', organKey = 'mulut';
       let callIcon = foodEmoji, callTitle = '1. Makanan Utuh → Dikunyah di Mulut', callSub = 'Gigi memecah makanan utuh + air liur (amilase) melembutkan';
       let desc = 'Makanan utuh masuk ke mulut, lalu dikunyah gigi (mekanis) dan dicampur air liur berenzim amilase (kimiawi) hingga hancur menjadi potongan lembut.';
 
       if (pct >= 14 && pct < 28) {
         stageIdx = 1; stage = '2. Bolus (Kerongkongan)'; organKey = 'kerongkongan';
-        callIcon = '⬇️'; callTitle = '2. Bolus Makanan di Kerongkongan'; callSub = 'Gerak meremas peristaltik mendorong bolus turun ke lambung';
+        callIcon = 'DN'; callTitle = '2. Bolus Makanan di Kerongkongan'; callSub = 'Gerak meremas peristaltik mendorong bolus turun ke lambung';
         desc = 'Potongan makanan menyatu menjadi gumpalan lembut (bolus) yang didorong turun ke lambung oleh gerak peristaltik kerongkongan.';
       } else if (pct >= 28 && pct < 52) {
         stageIdx = 2; stage = '3. Bubur Kimus (Lambung)'; organKey = 'lambung';
-        callIcon = '🧪'; callTitle = '3. Diaduk Jadi Bubur Kimus di Lambung'; callSub = 'Asam lambung (HCl), pepsin & empedu melumatkan makanan';
+        callIcon = 'FL'; callTitle = '3. Diaduk Jadi Bubur Kimus di Lambung'; callSub = 'Asam lambung (HCl), pepsin & empedu melumatkan makanan';
         desc = 'Lambung mengaduk bolus dengan asam lambung (HCl pembunuh kuman) dan enzim pepsin (dibantu cairan empedu hijau) hingga berubah menjadi bubur halus (kimus).';
       } else if (pct >= 52 && pct < 82) {
         stageIdx = 3; stage = '4. Serap Sari Makanan (Usus Halus)'; organKey = 'usus_halus';
-        callIcon = '✨'; callTitle = '4. Penyerapan Sari Makanan di Usus Halus'; callSub = 'Partikel emas/hijau = zat gizi diserap masuk ke darah!';
+        callIcon = 'SP'; callTitle = '4. Penyerapan Sari Makanan di Usus Halus'; callSub = 'Partikel emas/hijau = zat gizi diserap masuk ke darah!';
         desc = 'Di usus halus, zat gizi (partikel emas & hijau) diserap dinding usus (vili) masuk ke pembuluh darah untuk energi, sehingga volume kimus menyusut.';
         if (state.food === 'sehat' || state.food === 'buah') {
           markFlag('didDigestHealthy', 'Misi selesai: Makanan sehat sampai ke Usus Halus!');
         }
       } else if (pct >= 82) {
         stageIdx = 4; stage = '5. Serap Air → Feses (Usus Besar)'; organKey = 'usus_besar';
-        callIcon = '💧'; callTitle = '5. Penyerapan Air & Pembentukan Feses'; callSub = 'Tetesan biru (H₂O) diserap usus besar → sisa memadat';
+        callIcon = 'DR'; callTitle = '5. Penyerapan Air & Pembentukan Feses'; callSub = 'Tetesan biru (H₂O) diserap usus besar → sisa memadat';
         desc = 'Usus besar menyerap kembali air (tetesan biru) dari sisa pencernaan sehingga ampas berubah cokelat dan memadat menjadi feses menuju rektum.';
       }
 
       document.getElementById('digestStageBadge').textContent = stage;
       document.getElementById('digestStepDesc').textContent = desc;
-      document.getElementById('digestCalloutIcon').textContent = callIcon;
+      const _ci = { AP: `<svg class="w-4 h-4 inline-block shrink-0 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" fill="currentColor" fill-opacity="0.16"/><path d="M10 2c1 .5 2 2 2 5"/></svg>`, NS: `<svg class="w-4 h-4 inline-block shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z" fill="currentColor" fill-opacity="0.16"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/><path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62"/></svg>`, GR: `<svg class="w-4 h-4 inline-block shrink-0 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" fill="currentColor" fill-opacity="0.16"/></svg>`, DN: `<svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>`, FL: `<svg class="w-4 h-4 inline-block shrink-0 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31L4.72 19a2 2 0 0 0 1.72 3h11.12a2 2 0 0 0 1.72-3L14 9.31V2"/><path d="M8.5 2h7"/></svg>`, SP: `<svg class="w-4 h-4 inline-block shrink-0 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" fill="currentColor" fill-opacity="0.2"/></svg>`, DR: `<svg class="w-4 h-4 inline-block shrink-0 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" fill="currentColor" fill-opacity="0.2"/></svg>` }; document.getElementById('digestCalloutIcon').innerHTML = _ci[callIcon] || '';
       document.getElementById('digestCalloutTitle').textContent = callTitle;
       document.getElementById('digestCalloutSub').textContent = callSub;
 
@@ -1842,7 +1803,7 @@
         state.flags[flagName] = true;
         updateMissionBadge();
         sfxSuccess();
-        if (toastMsg) showToast('🏆 ' + toastMsg);
+        if (toastMsg) showToast(toastMsg);
       }
     }
 
@@ -1865,7 +1826,7 @@
         card.innerHTML = `
           <div>
             <div class="flex items-center gap-1.5 mb-0.5">
-              <span class="text-sm">${done ? '✅' : '⬜'}</span>
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-md border ${done ? 'bg-emerald-500 border-emerald-600 text-white' : 'bg-white border-slate-300'}">${done ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : ''}</span>
               <span class="text-xs font-extrabold text-slate-900">${m.title}</span>
               <span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-bold text-slate-600">${m.level}</span>
             </div>
@@ -1888,12 +1849,12 @@
         document.getElementById('quizProgressBadge').textContent = 'Selesai';
         body.innerHTML = `
           <div class="text-center py-6 space-y-3">
-            <div class="text-4xl">${pct >= 75 ? '🌟' : '💪'}</div>
+            <div class="flex justify-center"><svg class="w-8 h-8 inline-block text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="currentColor" fill-opacity="0.16"/></svg></div>
             <h3 class="font-display font-extrabold text-xl text-slate-900">Skor Kamu: ${state.quizScore} / ${QUIZ_BANK.length} (${pct}%)</h3>
             <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
               ${pct >= 75 ? 'Hebat sekali! Kamu sudah memahami cara kerja organ pernapasan, pencernaan, dan peredaran darah.' : 'Bagus! Coba eksplorasi kembali model 3D dan ulangi kuis untuk meraih skor maksimal.'}
             </p>
-            <button id="btnRestartQuiz" class="px-4 py-2 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shadow-sm">🔁 Ulangi Kuis</button>
+            <button id="btnRestartQuiz" class="px-4 py-2 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shadow-sm">Ulangi Kuis</button>
           </div>
         `;
         document.getElementById('btnRestartQuiz').addEventListener('click', () => {
@@ -1943,11 +1904,11 @@
           fb.className = correct
             ? 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs leading-relaxed'
             : 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs leading-relaxed';
-          fb.innerHTML = `<strong>${correct ? '✅ Benar!' : '💡 Kurang tepat.'}</strong> ${item.exp}`;
+          fb.innerHTML = `<strong>${correct ? 'Benar!' : 'Kurang tepat.'}</strong> ${item.exp}`;
 
           const nextBtn = document.getElementById('btnNextQuiz');
           nextBtn.classList.remove('hidden');
-          nextBtn.textContent = state.quizIndex === QUIZ_BANK.length - 1 ? 'Lihat Skor 🏆' : 'Soal Berikutnya →';
+          nextBtn.textContent = state.quizIndex === QUIZ_BANK.length - 1 ? 'Lihat Skor' : 'Soal Berikutnya →';
         });
       });
 
@@ -2039,7 +2000,7 @@
         utter.lang = 'id-ID';
         utter.rate = 0.98;
         window.speechSynthesis.speak(utter);
-        showToast('🗣️ Membacakan penjelasan organ...');
+        showToast('Membacakan penjelasan organ...');
       });
 
       // Napas Controls
@@ -2081,7 +2042,7 @@
         document.getElementById('btnAirPolluted').className = 'p-2.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-950 text-xs font-bold text-left transition';
         document.getElementById('btnAirClean').className = 'p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold text-left transition';
         document.getElementById('airStatusBanner').className = 'p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 leading-relaxed';
-        document.getElementById('airStatusBanner').textContent = '⚠️ Waspada! Asap dan partikel polusi membuat jaringan paru tampak kusam dan mengganggu kerja alveolus.';
+        document.getElementById('airStatusBanner').textContent = 'Waspada! Asap dan partikel polusi membuat jaringan paru tampak kusam dan mengganggu kerja alveolus.';
         applyVisualModes();
         sfxClick();
       });
@@ -2106,20 +2067,20 @@
       document.getElementById('btnDigestStart').addEventListener('click', () => {
         if (state.digestProgress >= 1) state.digestProgress = 0;
         state.digestRunning = !state.digestRunning;
-        document.getElementById('btnDigestStart').textContent = state.digestRunning ? '⏸️ Jeda' : '▶️ Lanjut Makan';
+        document.getElementById('btnDigestStart').textContent = state.digestRunning ? 'Jeda' : 'Lanjut Makan';
         sfxClick();
       });
       document.getElementById('btnDigestReset').addEventListener('click', () => {
         state.digestRunning = false;
         state.digestProgress = 0;
-        document.getElementById('btnDigestStart').textContent = '▶️ Mulai Makan';
+        document.getElementById('btnDigestStart').textContent = '<span class="inline-flex items-center justify-center gap-1.5"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg> Mulai Makan</span>';
         updateDigestUI();
         updateDigest3D(performance.now() / 1000);
         sfxClick();
       });
       document.getElementById('digestScrubber').addEventListener('input', (e) => {
         state.digestRunning = false;
-        document.getElementById('btnDigestStart').textContent = '▶️ Lanjut Makan';
+        document.getElementById('btnDigestStart').textContent = 'Lanjut Makan';
         state.digestProgress = Number(e.target.value) / 100;
         updateDigestUI();
         updateDigest3D(performance.now() / 1000);
@@ -2127,7 +2088,7 @@
       document.querySelectorAll('#digestStageStrip .stage-pill').forEach(btn => {
         btn.addEventListener('click', () => {
           state.digestRunning = false;
-          document.getElementById('btnDigestStart').textContent = '▶️ Lanjut Makan';
+          document.getElementById('btnDigestStart').textContent = 'Lanjut Makan';
           state.digestProgress = Number(btn.dataset.jump) / 100;
           updateDigestUI();
           updateDigest3D(performance.now() / 1000);
@@ -2166,7 +2127,7 @@
         document.getElementById('btnVesselPlaque').className = 'p-2 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-950 text-xs font-bold text-left';
         document.getElementById('btnVesselNormal').className = 'p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold text-left';
         applyVisualModes();
-        showToast('⚠️ Plak kolesterol kuning muncul di aorta! Aliran darah melambat.');
+        showToast('Plak kolesterol kuning muncul di aorta! Aliran darah melambat.');
         sfxClick();
       });
       document.querySelectorAll('.loop-btn').forEach(btn => {
@@ -2184,53 +2145,7 @@
 
     }
 
-    function switchViewMode(mode) {
-      if (mode === '3d' && !state.webglReady) {
-        showToast('WebGL tidak tersedia — gunakan mode 2D interaktif.');
-        mode = '2d';
-      }
-      state.viewMode = mode;
-      const is2D = (mode === '2d');
-      const hint = document.getElementById('viewModeHint');
-      if (hint) {
-        hint.textContent = is2D
-          ? 'Klik organ bernomor di diagram SVG 2D untuk fakta & animasi'
-          : 'Geser untuk putar 3D · Klik organ untuk fakta';
-      }
-      document.getElementById('btnMode3D').setAttribute('aria-pressed', String(!is2D));
-      document.getElementById('btnMode2D').setAttribute('aria-pressed', String(is2D));
-
-      const isQuiz = (state.tab === 'quiz');
-      document.getElementById('simWorkspace').classList.toggle('hidden', isQuiz || is2D);
-      document.getElementById('mode2dHost').classList.toggle('hidden', isQuiz || !is2D);
-
-      if (is2D) {
-        const frame = document.getElementById('frame2d');
-        if (frame.getAttribute('src') === 'about:blank') {
-          frame.src = 'mode-2d.html?embed=1';
-          frame.addEventListener('load', () => {
-            if (['napas', 'cerna', 'darah'].includes(state.tab)) {
-              frame.contentWindow.postMessage({ type: 'organ-set-tab', tab: state.tab }, '*');
-            }
-          }, { once: true });
-        } else if (frame.contentWindow && ['napas', 'cerna', 'darah'].includes(state.tab)) {
-          frame.contentWindow.postMessage({ type: 'organ-set-tab', tab: state.tab }, '*');
-        }
-      } else if (renderer && camera) {
-        requestAnimationFrame(() => {
-          const host = document.getElementById('canvasHost');
-          if (host && host.clientWidth && host.clientHeight) {
-            camera.aspect = host.clientWidth / host.clientHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(host.clientWidth, host.clientHeight);
-          }
-        });
-      }
-    }
-
     function bindPortalExtras() {
-      document.getElementById('btnMode3D').addEventListener('click', () => { switchViewMode('3d'); sfxClick(); });
-      document.getElementById('btnMode2D').addEventListener('click', () => { switchViewMode('2d'); sfxClick(); });
       document.getElementById('btnReset').addEventListener('click', () => {
         state.xray = false;
         state.explode = 0;
