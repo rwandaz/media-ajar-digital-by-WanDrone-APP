@@ -188,10 +188,15 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 40. **Judul Aplikasi Wajib Sama Persis dengan Portal Utama (`index.html`):**
     - Judul pada `<h1>` header, layar muat awal (`.wan-boot-splash`), dan `<title>` di setiap modul media ajar **WAJIB sama persis** dengan field `"title"` pada kartu modul di `index.html` (mis. `Simulator Organ Tubuh: Napas, Cerna & Darah`).
     - Pada layar ponsel sempit (`< 640px`), boleh memakai label ringkas (`sm:hidden`) hanya agar tidak terpotong di baris header, sedangkan versi penuh (`hidden sm:inline`) wajib identik dengan portal utama.
-41. **Kanvas 3D Bersih Tanpa Tombol Mengambang, Label Default `OFF` & Logo Native Portal:**
-    - **Dilarang** menaruh tombol kontrol mengambang di dalam area kanvas simulasi/3D; letakkan preset kamera/tampilan di **bar header kartu (di atas kanvas)** dan tombol/slider kontrol (`X-Ray`, `Label 3D`, `Pecah 3D`, dll.) di **bar footer kartu (di bawah kanvas)** mengikuti standar `Planetarium/` dan `Rangkaian Listrik/`.
+41. **Kanvas 3D Bersih Tanpa Tombol Mengambang & Label Default `OFF`:**
+    - **Dilarang** menaruh tombol kontrol mengambang di dalam area kanvas simulasi/3D; letakkan preset kamera/tampilan di **bar header kartu (di atas kanvas)** dan tombol/slider kontrol (`X-Ray`, `Label 3D`, `Pecah 3D`, `Reset`, dll.) di **bar footer kartu (di bawah kanvas)** mengikuti standar `Planetarium/` dan `Rangkaian Listrik/`.
     - **Label penunjuk organ/objek pada mode 3D wajib `OFF` secara default** (`aria-pressed="false"`) agar tampilan awal bersih dan mudah diamati siswa.
-    - Gunakan **logo native portal (`../favicon.svg`)** pada header serta ikon **inline SVG dual-tone** (tanpa emoji OS) di seluruh tombol, tab, dan indikator UI.
+42. **Standar Global Header, Posisi Tombol & Gaya Ikon (Wajib untuk SEMUA Media Ajar — Acuan `Rangkaian Listrik/`):**
+    - Aturan ini **berlaku wajib untuk seluruh modul media ajar digital** di repositori (bukan hanya `Rangkaian Listrik/` dan `Organ Tubuh/`):
+      - **Kiri header:** tombol **`< Portal`** kotak biru gelap `#0E3F82` (`rounded-[10px]`, di HP cukup ikon `<` `34×34px`), diikuti **ikon modul kotak membulat (`36×36px`, `rounded-[11px]`, gradasi `#0ea5e9 → #0284c7`)** berisi SVG putih dual-tone + aksen emas `#F59E0B` (sama persis dengan ikon kartu di portal utama; **`../favicon.svg`** tetap dipakai untuk `<link rel="icon">` dan `.wan-boot-splash`), lalu **judul tebal `#0F172A`** (di HP ringkas 1 baris tanpa subjudul agar lega).
+      - **Utilitas kanan (urutan wajib):** **`Suara`** (lingkaran putih) · **`Materi`** (kotak biru muda membulat bawaan `../materi-modal.js` — **dilarang** menimpanya menjadi lingkaran putih) · **`?`** (lingkaran putih) · **`Layar Penuh`** (lingkaran putih).
+      - **Baris tab pill:** wadah `#F1F5F9` berbingkai `#CBD5E1` (`rounded-full`), tab aktif **pill putih `#FFFFFF` teks biru `#0284C7`**, ikon inline SVG dual-tone (**0 emoji OS**), dan tab **`Kuis`** beraksen **hijau `#059669`** melalui `../quiz-slide.js`.
+      - **Desktop & HP:** gunakan **single DOM** (tanpa duplikasi ID/`data-proxy`), 1 baris rapi di desktop (`0` overlap/`clipping`), dan 2 baris rapi di HP (`0` overflow horizontal, tinggi ikon baris 1 seragam `34px`).
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
@@ -236,6 +241,6 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
 - [ ] Untuk modul yang memakai 3D, pastikan mengikuti skill [`.agents/skills/procedural-3d-web/SKILL.md`](./.agents/skills/procedural-3d-web/SKILL.md) (lazy-load `vendor/procedural-3d.mjs`, kanvas fleksibel responsif, tanpa aset `.glb`/gambar eksternal, fallback 2D aktif, `prefers-reduced-motion`, dan `destroy()` bersih).
 - [ ] Pastikan setiap modul yang punya tampilan 2D dan 3D memakai **2 tombol terpisah `[ 3D | 2D ]`** (bukan 1 tombol toggle tunggal).
 - [ ] Pastikan judul di `<title>`, `.wan-boot-splash`, dan `<h1>` desktop setiap modul **sama persis** dengan `"title"` di `index.html`.
-- [ ] Pastikan area kanvas 3D/simulasi **bebas tombol mengambang**, **Label 3D default `OFF`**, dan header memakai **logo native `../favicon.svg`** serta ikon SVG dual-tone (0 emoji OS).
+- [ ] Pastikan area kanvas 3D/simulasi **bebas tombol mengambang**, **Label 3D default `OFF`**, dan **SEMUA modul** mematuhi standar header, urutan utilitas (`Suara` · `Materi` biru muda · `?` · `Layar Penuh`), ikon modul kotak gradasi biru `#0ea5e9 → #0284c7`, pill tab aktif putih `#0284C7`, tab `Kuis` hijau `#059669`, serta 0 emoji OS.
 - [ ] Pastikan setiap masalah yang ditemukan selama pengerjaan/audit sudah langsung diperbaiki serta dilaporkan (Masalah → Solusi → Hasil Verifikasi).
 - [ ] Perbarui `README.md` dan `docs/KATALOG_MEDIA_AJAR.md` bila ada media ajar baru yang selesai dirilis.
