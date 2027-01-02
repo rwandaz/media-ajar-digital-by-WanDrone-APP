@@ -118,7 +118,6 @@
 
     /* Uniform white circular utility icons (Suara, Reset, ?, Fullscreen) */
     header #btn-sound,
-    header #btn-reset,
     header #btn-help,
     header #btn-fullscreen {
       width: 34px !important;
@@ -131,7 +130,6 @@
       flex-shrink: 0 !important;
     }
     header #btn-sound:hover,
-    header #btn-reset:hover,
     header #btn-help:hover,
     header #btn-fullscreen:hover {
       background: #EFF6FF !important;
@@ -271,9 +269,6 @@
             <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
             <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
           </button>
-          <button id="btn-reset" type="button" title="Reset robot &amp; papan" aria-label="Reset simulasi" class="touch-tap h-9 w-9 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0E3F82] inline-flex items-center justify-center transition-colors active:scale-95">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-          </button>
           <button id="btn-help" type="button" title="Petunjuk" aria-label="Petunjuk" class="touch-tap h-9 w-9 rounded-full border border-amber-300 bg-amber-100 hover:bg-amber-200 text-amber-900 inline-flex items-center justify-center transition-colors active:scale-95">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
           </button>
@@ -309,6 +304,13 @@
 
   <!-- Main Workspace -->
   <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-col lg:grid lg:grid-cols-12 gap-3 sm:gap-4 min-h-0">
+    <div class="wan-reset-bar col-span-full flex justify-end mb-0">
+      <button id="btn-reset" type="button" title="Reset Simulasi" aria-label="Reset Simulasi" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border-2 border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-200 text-slate-700 hover:text-[#0E3F82] text-xs font-bold shadow-sm transition-colors" style="touch-action:manipulation;">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Reset</span>
+      </button>
+    </div>
+
 
     <!-- Left: Papan Grid Labirin 7x7 -->
     <section class="lg:col-span-7 flex flex-col gap-2.5 min-w-0">
