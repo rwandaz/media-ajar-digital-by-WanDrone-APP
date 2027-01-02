@@ -1634,6 +1634,93 @@
           <text x="180" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Kekuatan 100% — Sangat Kuat!</text>
         </svg>`
       }
+    ],
+    ekosistem: [
+      {
+        cap: "Komponen abiotik (Matahari, Air, Suhu, Tanah) mendukung kehidupan seluruh komponen biotik.",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="340" height="172" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+          <circle cx="82" cy="64" r="24" fill="url(#wm-sun)" class="wan-m-pulse" filter="url(#wm-gl)"/>
+          <path d="M108 68 L170 108" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 4" class="wan-m-flow"/>
+          <path d="M170 50 C170 50 148 76 148 90 A22 22 0 0 0 192 90 C192 76 170 50 170 50 Z" fill="url(#wm-pblue)" filter="url(#wm-sh)"/>
+          <text x="170" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Air</text>
+          <rect x="24" y="138" width="312" height="36" rx="10" fill="url(#wm-wood)"/>
+          <text x="180" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#fef3c7">Tanah &amp; Mineral (Abiotik)</text>
+          <g transform="translate(262,102)" filter="url(#wm-sh)">
+            <rect x="-52" y="-36" width="104" height="72" rx="14" fill="#fff" stroke="#059669" stroke-width="2.2"/>
+            <path d="M-8 14 V-12 M-8 -6 C-8 -20 14 -24 22 -14 C16 -2 2 2 -8 -6 Z" fill="#16a34a"/>
+            <path d="M-8 2 C-8 -8 -24 -10 -28 -2 C-24 8 -14 8 -8 2 Z" fill="#22c55e"/>
+            <text y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">Produsen (Biotik)</text>
+          </g>
+          <text x="82" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#b45309">Matahari</text>
+        </svg>`
+      },
+      {
+        cap: "Anak panah selalu menunjuk ke arah aliran energi makanan (dibaca: dimakan oleh).",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="340" height="172" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+          <path d="M58 98 H302" stroke="#0284c7" stroke-width="4" stroke-dasharray="7 5" class="wan-m-flow"/>
+          <g font-size="9.5" font-weight="800" text-anchor="middle" filter="url(#wm-sh)">
+            <rect x="20" y="62" width="70" height="72" rx="14" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+            <text x="55" y="96" fill="#fff">Produsen</text>
+            <text x="55" y="112" fill="#dcfce7" font-size="8.5">100% Energi</text>
+            <rect x="104" y="62" width="70" height="72" rx="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+            <text x="139" y="96" fill="#fff">Konsumen I</text>
+            <text x="139" y="112" fill="#fef3c7" font-size="8.5">Herbivora</text>
+            <rect x="188" y="62" width="70" height="72" rx="14" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+            <text x="223" y="96" fill="#fff">Konsumen II</text>
+            <text x="223" y="112" fill="#e0f2fe" font-size="8.5">Karnivora</text>
+            <rect x="272" y="58" width="68" height="80" rx="14" fill="#0e3f82" stroke="#fde68a" stroke-width="2.2" class="wan-m-pulse"/>
+            <text x="306" y="96" fill="#fff">Puncak</text>
+            <text x="306" y="112" fill="#fde68a" font-size="8.5">Predator</text>
+          </g>
+          <text x="180" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#0e3f82">Energi berpindah &amp; berkurang di tiap tingkat trofik</text>
+        </svg>`
+      },
+      {
+        cap: "Tiga bioma Indonesia: Sawah, Hutan Hujan Tropis, dan Laut Tropis memiliki jaring makanan khas.",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="340" height="172" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+          <g font-size="10.5" font-weight="800" text-anchor="middle" filter="url(#wm-sh)">
+            <rect x="22" y="34" width="98" height="128" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+            <path d="M52 104 Q48 76 62 60 M68 104 Q72 78 82 62 M84 104 Q88 80 96 66" stroke="#ca8a04" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <rect x="34" y="106" width="74" height="16" rx="8" fill="#65a30d"/>
+            <text x="71" y="140" fill="#854d0e">Sawah</text>
+            <text x="71" y="153" font-size="8.5" fill="#a16207">Padi · Elang</text>
+            <rect x="131" y="34" width="98" height="128" rx="14" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+            <rect x="174" y="88" width="12" height="32" rx="3" fill="#78350f"/>
+            <circle cx="180" cy="74" r="24" fill="#16a34a" class="wan-m-pulse"/>
+            <text x="180" y="140" fill="#166534">Hutan Hujan</text>
+            <text x="180" y="153" font-size="8.5" fill="#15803d">Rusa · Harimau</text>
+            <rect x="240" y="34" width="98" height="128" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <path d="M250 78 Q270 68 289 78 T328 78" stroke="#0284c7" stroke-width="3" fill="none" class="wan-m-drift"/>
+            <ellipse cx="290" cy="104" rx="20" ry="10" fill="#0e3f82"/>
+            <polygon points="268,104 258,96 258,112" fill="#0284c7"/>
+            <text x="289" y="140" fill="#0c4a6e">Laut Tropis</text>
+            <text x="289" y="153" font-size="8.5" fill="#0369a1">Plankton · Hiu</text>
+          </g>
+        </svg>`
+      },
+      {
+        cap: "Pengurai menutup siklus materi dengan mengubah sisa makhluk hidup menjadi unsur hara bagi produsen.",
+        svg: `<svg class="wan-m-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="340" height="172" rx="16" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+          <path d="M78 106 A102 44 0 1 1 282 106" stroke="#b45309" stroke-width="3.5" fill="none" stroke-dasharray="6 5" class="wan-m-flow"/>
+          <path d="M282 106 A102 44 0 0 1 78 106" stroke="#16a34a" stroke-width="3.5" fill="none" stroke-dasharray="6 5" class="wan-m-flow"/>
+          <g font-size="10.5" font-weight="800" text-anchor="middle" filter="url(#wm-sh)">
+            <rect x="24" y="76" width="90" height="58" rx="14" fill="url(#wm-wood)"/>
+            <text x="69" y="102" fill="#fef3c7">Sisa Organik</text>
+            <text x="69" y="116" font-size="8.5" fill="#fde68a">Daun / Bangkai</text>
+            <rect x="135" y="64" width="90" height="78" rx="16" fill="url(#wm-gold)" class="wan-m-pulse"/>
+            <text x="180" y="98" fill="#78350f">Pengurai</text>
+            <text x="180" y="114" font-size="8.5" fill="#92400e">Jamur · Bakteri</text>
+            <rect x="246" y="76" width="90" height="58" rx="14" fill="url(#wm-pteal)"/>
+            <text x="291" y="102" fill="#fff">Unsur Hara</text>
+            <text x="291" y="116" font-size="8.5" fill="#ccfbf1">Pupuk Alami</text>
+          </g>
+          <text x="180" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Menjaga ekosistem tetap subur &amp; seimbang</text>
+        </svg>`
+      }
     ]
   };
 
