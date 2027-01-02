@@ -176,7 +176,8 @@
     .wan-title-mobile { display: block; }
     .wan-subtitle { display: none; }
 
-    .wan-materi-btn {
+    /* Keep shared materi-modal.js style on desktop, 34x34 on mobile */
+    .wan-materi-btn-legacy {
       height: 34px;
       width: 34px;
       padding: 0;
@@ -223,7 +224,8 @@
       .wan-title-desktop { display: block; }
       .wan-title-mobile { display: none; }
       .wan-subtitle { display: block; }
-      .wan-materi-btn {
+      /* Keep shared materi-modal.js style on desktop, 34x34 on mobile */
+    .wan-materi-btn-legacy {
         width: auto;
         padding: 0 0.7rem;
       }
@@ -449,14 +451,6 @@
             <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" fill-opacity="0.14"/>
             <path d="M22 9l-6 6M16 9l6 6"/>
           </svg>
-        </button>
-
-        <button id="btn-materi" type="button" class="wan-materi-btn" title="Buka Materi Pembelajaran" aria-label="Materi Pembelajaran">
-          <svg viewBox="0 0 24 24" class="w-[18px] h-[18px] shrink-0" fill="none" stroke="#0E3F82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 0 4 23V5.5z" fill="#0E3F82" fill-opacity="0.16"/>
-            <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5A2.5 2.5 0 0 1 20 23V5.5z" fill="#F59E0B" fill-opacity="0.18"/>
-          </svg>
-          <span class="wan-materi-label">Materi</span>
         </button>
 
         <button id="btn-help" type="button" class="wan-circle-btn" title="Panduan Penggunaan" aria-label="Bantuan">
@@ -875,91 +869,6 @@
       </div>
     </section>
   </main>
-
-  <!-- MODAL: MATERI (7 Slides Fullscreen Standalone) -->
-  <div id="modal-materi" class="wan-modal-backdrop fixed inset-0 z-[100] hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="materi-slide-title">
-    <div id="materi-card" class="w-full max-w-4xl max-h-[92vh] bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
-      <!-- Modal Header -->
-      <div class="px-5 py-3.5 bg-gradient-to-r from-[#0F4593] to-[#0E3F82] text-white flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 0 4 23V5.5z" fill="#FFFFFF" fill-opacity="0.18"/>
-              <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5A2.5 2.5 0 0 1 20 23V5.5z" fill="#F59E0B" fill-opacity="0.25"/>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <p class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Materi IPAS · Fase B</p>
-            <h2 id="materi-slide-title" class="font-display font-bold text-sm sm:text-base truncate">Tujuan Pembelajaran</h2>
-          </div>
-        </div>
-        <div class="flex items-center gap-2.5 shrink-0">
-          <span id="materi-counter" class="px-2.5 py-1 rounded-full bg-white/15 text-xs font-bold tabular-nums">1 / 7</span>
-          <button id="btn-materi-close" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" aria-label="Tutup Materi">
-            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Slide Body -->
-      <div id="materi-body" class="flex-1 overflow-y-auto p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-        <div id="materi-visual" class="md:col-span-5 rounded-2xl bg-slate-50 border border-slate-200/80 p-4 flex items-center justify-center min-h-[210px]"></div>
-        <div id="materi-content" class="md:col-span-7 space-y-3"></div>
-      </div>
-
-      <!-- Slide Footer Nav -->
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
-        <button id="btn-materi-prev" type="button" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-white border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-100 disabled:opacity-40 transition">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-          Sebelumnya
-        </button>
-
-        <div id="materi-dots" class="flex items-center gap-1.5" aria-label="Navigasi Halaman Materi"></div>
-
-        <button id="btn-materi-next" type="button" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#0284C7] text-white text-xs sm:text-sm font-semibold hover:bg-[#0369A1] transition">
-          <span id="materi-next-label">Berikutnya</span>
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: KUIS (5 Random Questions from 20-Question Bank) -->
-  <div id="modal-quiz" class="wan-modal-backdrop fixed inset-0 z-[100] hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
-    <div class="w-full max-w-3xl max-h-[92vh] bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
-      <div class="px-5 py-3.5 bg-gradient-to-r from-[#059669] to-[#047857] text-white flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="4" y="3" width="16" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.16"/>
-              <path d="M8.5 11.5l2.3 2.3 4.7-4.8"/>
-              <path d="M8.5 17h7" stroke="#FDE68A"/>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <p class="text-[11px] font-bold text-amber-200 uppercase tracking-wider">Kuis Interaktif · Bank 20 Soal</p>
-            <h2 id="quiz-modal-title" class="font-display font-bold text-sm sm:text-base truncate">Uji Pemahaman Siklus Hidup &amp; Pulau Hijau</h2>
-          </div>
-        </div>
-        <div class="flex items-center gap-2.5 shrink-0">
-          <span id="quiz-progress-badge" class="px-2.5 py-1 rounded-full bg-white/15 text-xs font-bold tabular-nums">Soal 1/5</span>
-          <button id="btn-quiz-close" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" aria-label="Tutup Kuis">
-            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div id="quiz-body" class="flex-1 overflow-y-auto p-5 sm:p-6"></div>
-
-      <div id="quiz-footer" class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
-        <div class="text-xs font-semibold text-slate-500">Skor sementara: <strong id="quiz-live-score" class="text-emerald-700 tabular-nums">0</strong></div>
-        <button id="btn-quiz-next" type="button" class="hidden inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-[#059669] text-white text-xs sm:text-sm font-semibold hover:bg-[#047857] transition">
-          <span id="quiz-next-label">Soal Berikutnya</span>
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- MODAL: BANTUAN (#btn-help) -->
   <div id="modal-help" class="wan-modal-backdrop fixed inset-0 z-[100] hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
@@ -4341,7 +4250,7 @@
         if (SFX.enabled) SFX.click();
       });
 
-      document.getElementById('btn-materi').addEventListener('click', () => {
+      document.getElementById('btn-materi')?.addEventListener('click', () => {
         SFX.click();
         if (typeof window.openMateriModal === 'function') {
           window.openMateriModal();
@@ -4384,15 +4293,7 @@
         SFX.click();
         renderMissionBar();
       });
-      document.getElementById('tab-quiz').addEventListener('click', () => {
-        SFX.click();
-        if (typeof window.openQuizSlide === 'function') {
-          window.openQuizSlide();
-          return;
-        }
-        startQuiz();
-        openModal('modal-quiz');
-      });
+      // #tab-quiz dikelola penuh oleh ../quiz-slide.js (slide layar penuh seragam)
 
       // Mission Bar Controls
       document.getElementById('btn-mission-hint').addEventListener('click', () => {
@@ -4434,6 +4335,14 @@
         SFX.click();
       });
       document.getElementById('btn-cycle-reset').addEventListener('click', () => {
+        state.cycleLabels = false;
+        const lbtn = document.getElementById('btn-cycle-labels');
+        if (lbtn) {
+          lbtn.setAttribute('aria-pressed', 'false');
+          lbtn.className = 'inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-200/70 transition';
+        }
+        const lstate = document.getElementById('label-cycle-state');
+        if (lstate) lstate.textContent = 'OFF';
         initOrganism(state.orgId, true);
       });
 
@@ -4500,14 +4409,14 @@
       });
 
       // Modal Materi Controls + Touch Swipe + Keyboard
-      document.getElementById('btn-materi-close').addEventListener('click', () => { SFX.click(); closeModal('modal-materi'); });
-      document.getElementById('modal-materi').addEventListener('click', (e) => {
+      document.getElementById('btn-materi-close')?.addEventListener('click', () => { SFX.click(); closeModal('modal-materi'); });
+      document.getElementById('modal-materi')?.addEventListener('click', (e) => {
         if (e.target.id === 'modal-materi') closeModal('modal-materi');
       });
-      document.getElementById('btn-materi-prev').addEventListener('click', () => {
+      document.getElementById('btn-materi-prev')?.addEventListener('click', () => {
         if (state.materiSlide > 0) { state.materiSlide--; SFX.click(); renderMateriSlide(); }
       });
-      document.getElementById('btn-materi-next').addEventListener('click', () => {
+      document.getElementById('btn-materi-next')?.addEventListener('click', () => {
         if (state.materiSlide < MATERI_SLIDES.length - 1) {
           state.materiSlide++;
           SFX.click();
@@ -4521,8 +4430,8 @@
       // Swipe on Materi card
       let swipeStartX = 0;
       const materiCard = document.getElementById('materi-card');
-      materiCard.addEventListener('pointerdown', (e) => { swipeStartX = e.clientX; });
-      materiCard.addEventListener('pointerup', (e) => {
+      materiCard?.addEventListener('pointerdown', (e) => { swipeStartX = e.clientX; });
+      materiCard?.addEventListener('pointerup', (e) => {
         const diff = e.clientX - swipeStartX;
         if (Math.abs(diff) > 55) {
           if (diff < 0 && state.materiSlide < MATERI_SLIDES.length - 1) {
@@ -4534,11 +4443,11 @@
       });
 
       // Modal Quiz Controls
-      document.getElementById('btn-quiz-close').addEventListener('click', () => { SFX.click(); closeModal('modal-quiz'); });
-      document.getElementById('modal-quiz').addEventListener('click', (e) => {
+      document.getElementById('btn-quiz-close')?.addEventListener('click', () => { SFX.click(); closeModal('modal-quiz'); });
+      document.getElementById('modal-quiz')?.addEventListener('click', (e) => {
         if (e.target.id === 'modal-quiz') closeModal('modal-quiz');
       });
-      document.getElementById('btn-quiz-next').addEventListener('click', () => {
+      document.getElementById('btn-quiz-next')?.addEventListener('click', () => {
         SFX.click();
         state.quizIdx += 1;
         state.quizAnswered = false;
@@ -4554,8 +4463,8 @@
 
       // Global Keyboard Navigation
       document.addEventListener('keydown', (e) => {
-        const materiOpen = !document.getElementById('modal-materi').classList.contains('hidden');
-        const quizOpen = !document.getElementById('modal-quiz').classList.contains('hidden');
+        const materiOpen = false;
+        const quizOpen = false;
         const helpOpen = !document.getElementById('modal-help').classList.contains('hidden');
 
         if (e.key === 'Escape') {
@@ -4589,5 +4498,74 @@
       });
     })();
   </script>
+
+  <script>
+    // Bank 50 Soal Unik IPAS Fase B (Terarium Siklus Hidup & Pulau Hijau) untuk ../quiz-slide.js
+    window.QUIZ_BANK_TERARIUM = [
+      // === KUPU-KUPU (9) ===
+      { topic: 'Kupu-Kupu', level: 'Dasar', q: 'Urutan siklus hidup kupu-kupu yang benar adalah...', options: ['Telur → Kepompong → Ulat → Kupu-kupu', 'Telur → Ulat → Kepompong → Kupu-kupu', 'Ulat → Telur → Kupu-kupu → Kepompong', 'Telur → Nimfa → Kupu-kupu'], answer: 1, explain: 'Kupu-kupu mengalami metamorfosis sempurna: Telur menetas menjadi ulat (larva), berubah menjadi kepompong (pupa), lalu keluar sebagai kupu-kupu dewasa.' },
+      { topic: 'Kupu-Kupu', level: 'Dasar', q: 'Tahap saat ulat membungkus dirinya di ranting dan tidak makan disebut...', options: ['Nimfa', 'Berudu', 'Kepompong (Pupa)', 'Kecambah'], answer: 2, explain: 'Pada tahap kepompong (pupa), tubuh ulat mengalami perubahan besar menjadi kupu-kupu di dalam selubung pelindung.' },
+      { topic: 'Kupu-Kupu', level: 'Dasar', q: 'Di manakah kupu-kupu dewasa biasanya meletakkan telurnya?', options: ['Di bawah batu sungai', 'Di permukaan daun tanaman', 'Di dalam lubang pasir pantai', 'Di atas genangan minyak'], answer: 1, explain: 'Kupu-kupu meletakkan telur di daun agar saat menetas, ulat langsung memiliki sumber makanan.' },
+      { topic: 'Kupu-Kupu', level: 'Dasar', q: 'Makanan utama ulat (larva) kupu-kupu agar cepat tumbuh besar adalah...', options: ['Nektar bunga', 'Daun hijau segar', 'Biji-bijian keras', 'Serangga kecil'], answer: 1, explain: 'Ulat memiliki mulut pengunyah dan sangat aktif memakan daun untuk menyimpan energi sebelum menjadi kepompong.' },
+      { topic: 'Kupu-Kupu', level: 'Menengah', q: 'Kupu-kupu dewasa membantu tumbuhan berbunga berkembang biak dengan cara...', options: ['Memakan akar pohon', 'Membantu penyerbukan bunga', 'Mematahkan ranting daun', 'Menutup sinar matahari'], answer: 1, explain: 'Saat mengisap nektar, serbuk sari menempel di tubuh kupu-kupu lalu berpindah ke bunga lain (penyerbukan).' },
+      { topic: 'Kupu-Kupu', level: 'Menengah', q: 'Mengapa kupu-kupu termasuk hewan bermetamorfosis sempurna?', options: ['Karena hanya memiliki 2 tahap hidup', 'Karena bentuk ulat, kepompong, dan dewasa sangat berbeda', 'Karena langsung mirip dewasa sejak menetas', 'Karena bertelur di dalam air'], answer: 1, explain: 'Metamorfosis sempurna ditandai adanya tahap pupa dan perubahan bentuk yang drastis dari larva ke dewasa.' },
+      { topic: 'Kupu-Kupu', level: 'Menengah', q: 'Bagian tubuh kupu-kupu yang berfungsi untuk mengisap nektar dari dalam bunga disebut...', options: ['Taring tajam', 'Belalai isap (probosis)', 'Kaki berselaput', 'Sirip ekor'], answer: 1, explain: 'Kupu-kupu memiliki probosis panjang berbentuk gulungan yang dijulurkan saat mengisap nektar bunga.' },
+      { topic: 'Kupu-Kupu', level: 'Mahir', q: 'Apa yang dilakukan kupu-kupu segera setelah baru keluar dari kepompong?', options: ['Langsung terbang jauh', 'Makan daun sampai kenyang', 'Mengembangkan dan mengeringkan sayapnya', 'Kembali masuk ke dalam telur'], answer: 2, explain: 'Sayap kupu-kupu yang baru keluar masih basah dan terlipat, sehingga perlu dipompa dan dikeringkan dulu sebelum terbang.' },
+      { topic: 'Kupu-Kupu', level: 'Mahir', q: 'Jika semua tanaman berbunga dan berdaun di taman hilang, dampak paling mungkin bagi kupu-kupu adalah...', options: ['Kupu-kupu bertambah sangat banyak', 'Ulat kekurangan makanan dan kupu-kupu menurun', 'Kupu-kupu berubah menjadi katak', 'Telur kupu-kupu menetas di atas aspal'], answer: 1, explain: 'Tanaman adalah tempat bertelur, makanan ulat, sekaligus sumber nektar kupu-kupu dewasa.' },
+
+      // === KATAK (9) ===
+      { topic: 'Katak', level: 'Dasar', q: 'Urutan siklus hidup katak yang tepat adalah...', options: ['Telur → Berudu → Berudu Berkaki → Katak Muda → Katak Dewasa', 'Telur → Ulat → Kepompong → Katak', 'Telur → Katak Kecil → Berudu → Dewasa', 'Berudu → Telur → Katak Dewasa'], answer: 0, explain: 'Katak bertelur di air, menetas menjadi berudu, tumbuh kaki, menjadi katak muda berekor pendek, lalu katak dewasa.' },
+      { topic: 'Katak', level: 'Dasar', q: 'Saat masih berbentuk berudu di dalam air, katak bernapas menggunakan...', options: ['Paru-paru saja', 'Insang', 'Hidung kering', 'Trakea'], answer: 1, explain: 'Berudu hidup sepenuhnya di air sehingga menggunakan insang untuk mengambil oksigen terlarut.' },
+      { topic: 'Katak', level: 'Dasar', q: 'Ciri khas berudu sebelum kakinya mulai tumbuh adalah...', options: ['Memiliki sayap lebar', 'Berenang menggunakan ekor panjang', 'Memiliki bulu tebal', 'Bisa memanjat pohon tinggi'], answer: 1, explain: 'Berudu bergerak lincah di air dengan mengibaskan ekor panjangnya.' },
+      { topic: 'Katak', level: 'Menengah', q: 'Bagian tubuh katak yang perlahan memendek dan menghilang saat tumbuh menjadi dewasa adalah...', options: ['Mata', 'Kaki belakang', 'Ekor', 'Mulut'], answer: 2, explain: 'Saat bertransformasi menjadi katak dewasa di darat, ekor berudu diserap tubuh hingga hilang.' },
+      { topic: 'Katak', level: 'Menengah', q: 'Katak dewasa dapat hidup di air maupun di darat karena bernapas dengan...', options: ['Insang dan sisik', 'Paru-paru dan kulit lembap', 'Sirip dan daun', 'Tulang dan ekor'], answer: 1, explain: 'Sebagai amfibi, katak dewasa bernapas dengan paru-paru di darat dan kulit lembapnya.' },
+      { topic: 'Katak', level: 'Menengah', q: 'Mengapa telur katak dilapisi lendir seperti jeli bening?', options: ['Agar bisa terbang di udara', 'Agar terlindungi dan tetap lembap di air', 'Agar berubah jadi batu', 'Agar terasa pahit bagi matahari'], answer: 1, explain: 'Lapisan jeli menjaga telur katak tetap mengapung, lembap, dan melindungi dari gangguan ringan.' },
+      { topic: 'Katak', level: 'Menengah', q: 'Kaki belakang katak dewasa yang panjang dan berotot berguna untuk...', options: ['Menggali batu karang', 'Melompat jauh dan berenang cepat', 'Membuat sarang di awan', 'Mengisap nektar bunga'], answer: 1, explain: 'Kaki belakang kuat membantu katak melompat di darat dan mendorong air saat berenang.' },
+      { topic: 'Katak', level: 'Mahir', q: 'Hewan lain yang juga sering dijumpai di kolam dan membantu memakan nyamuk adalah...', options: ['Katak dan berudu', 'Ulat daun', 'Biji kacang', 'Semut pasir'], answer: 0, explain: 'Katak memakan serangga seperti nyamuk sehingga membantu menjaga keseimbangan ekosistem.' },
+      { topic: 'Katak', level: 'Mahir', q: 'Jika air kolam tercemar limbah sampah berbahaya, tahap hidup katak yang paling cepat terancam adalah...', options: ['Katak yang tidur di pohon', 'Telur dan berudu di dalam air', 'Batu di tepi kolam', 'Awan di langit'], answer: 1, explain: 'Telur dan berudu sangat bergantung pada air bersih untuk bernapas dengan insang dan tumbuh sehat.' },
+
+      // === BELALANG & PERBANDINGAN (8) ===
+      { topic: 'Belalang', level: 'Dasar', q: 'Urutan siklus hidup belalang yang benar adalah...', options: ['Telur → Ulat → Kepompong → Belalang', 'Telur → Nimfa → Belalang Dewasa', 'Telur → Berudu → Belalang', 'Nimfa → Kepompong → Dewasa'], answer: 1, explain: 'Belalang mengalami metamorfosis tidak sempurna tanpa melewati tahap kepompong (pupa).' },
+      { topic: 'Belalang', level: 'Dasar', q: 'Anak belalang yang baru menetas dan mirip bentuk dewasa namun belum bersayap penuh disebut...', options: ['Larva', 'Nimfa', 'Pupa', 'Berudu'], answer: 1, explain: 'Nimfa adalah tahap muda pada metamorfosis tidak sempurna yang ukurannya terus membesar lewat ganti kulit.' },
+      { topic: 'Belalang', level: 'Menengah', q: 'Perbedaan utama metamorfosis sempurna dan tidak sempurna adalah...', options: ['Sempurna tidak punya telur', 'Sempurna memiliki tahap kepompong/pupa, tidak sempurna tidak punya', 'Tidak sempurna selalu hidup di laut', 'Sempurna tidak pernah dewasa'], answer: 1, explain: 'Kupu-kupu melewati tahap kepompong (sempurna), sedangkan belalang langsung dari nimfa ke dewasa (tidak sempurna).' },
+      { topic: 'Belalang', level: 'Menengah', q: 'Contoh hewan lain yang juga mengalami metamorfosis tidak sempurna seperti belalang adalah...', options: ['Kupu-kupu dan nyamuk', 'Kecoak dan jangkrik', 'Katak dan lalat', 'Kumbang dan lebah'], answer: 1, explain: 'Kecoak, jangkrik, dan belalang sama-sama melewati tahap telur → nimfa → dewasa.' },
+      { topic: 'Belalang', level: 'Menengah', q: 'Agar tubuhnya bisa bertambah besar, nimfa belalang secara berkala melakukan...', options: ['Bertelur di tanah', 'Ganti kulit (ekdisis)', 'Membuat kepompong sutra', 'Menumbuhkan akar'], answer: 1, explain: 'Kulit luar belalang keras sehingga harus diganti berkala agar tubuhnya dapat tumbuh lebih besar.' },
+      { topic: 'Belalang', level: 'Mahir', q: 'Mengapa nyamuk dan lalat digolongkan bermetamorfosis sempurna seperti kupu-kupu?', options: ['Karena memiliki sayap hijau', 'Karena memiliki tahap larva dan pupa yang berbeda dari dewasa', 'Karena hanya hidup sehari', 'Karena makan daun kacang'], answer: 1, explain: 'Nyamuk (telur–jentik–pupa–dewasa) dan lalat (telur–belatung–pupa–dewasa) sama-sama melewati tahap pupa.' },
+      { topic: 'Belalang', level: 'Mahir', q: 'Apa tujuan utama seluruh makhluk hidup menjalani siklus hidup dari kecil hingga dewasa?', options: ['Supaya tidak pernah tidur', 'Untuk melestarikan jenisnya agar tidak punah', 'Agar bisa berubah warna setiap hari', 'Supaya air laut menjadi asin'], answer: 1, explain: 'Berkembang biak pada tahap dewasa menjaga keberlangsungan jenis makhluk hidup di bumi.' },
+      { topic: 'Belalang', level: 'Mahir', q: 'Di antara pilihan berikut, pasangan hewan dan jenis metamorfosis yang BENAR adalah...', options: ['Kupu-kupu — Tidak sempurna', 'Belalang — Sempurna', 'Katak — Sempurna', 'Kecoak — Sempurna'], answer: 2, explain: 'Katak dan kupu-kupu mengalami metamorfosis sempurna, sedangkan belalang dan kecoak tidak sempurna.' },
+
+      // === TUMBUHAN KACANG (6) ===
+      { topic: 'Tumbuhan', level: 'Dasar', q: 'Urutan siklus hidup tumbuhan kacang yang benar adalah...', options: ['Biji → Kecambah → Tumbuhan Muda → Berbunga & Berbuah', 'Buah → Akar → Biji → Daun', 'Bunga → Biji → Akar → Kecambah', 'Kecambah → Biji → Buah → Dewasa'], answer: 0, explain: 'Tumbuhan kacang dimulai dari biji yang berkecambah, tumbuh muda, lalu berbunga dan menghasilkan buah berbiji lagi.' },
+      { topic: 'Tumbuhan', level: 'Dasar', q: 'Bagian yang pertama kali muncul ke bawah saat biji kacang mulai berkecambah adalah...', options: ['Bunga warna-warni', 'Akar kecil', 'Buah polong', 'Sayap daun'], answer: 1, explain: 'Akar muncul lebih dahulu untuk menyerap air dan menambatkan kecambah di dalam tanah.' },
+      { topic: 'Tumbuhan', level: 'Menengah', q: 'Dua hal utama yang dibutuhkan biji kacang agar bisa mulai berkecambah dengan baik adalah...', options: ['Asap kendaraan dan plastik', 'Air yang cukup dan suhu hangat/udara', 'Baterai bekas dan minyak', 'Pasir kering tanpa air'], answer: 1, explain: 'Air melunakkan kulit biji dan membantu memulai pertumbuhan embrio di dalam biji.' },
+      { topic: 'Tumbuhan', level: 'Menengah', q: 'Bagian tumbuhan dewasa yang berfungsi menangkap cahaya matahari untuk membuat makanan adalah...', options: ['Daun hijau', 'Batu kerikil', 'Kulit batang kering', 'Biji tua'], answer: 0, explain: 'Daun mengandung klorofil yang membantu proses fotosintesis dengan cahaya matahari.' },
+      { topic: 'Tumbuhan', level: 'Mahir', q: 'Mengapa buah polong kacang penting bagi kelestarian siklus hidup tumbuhan tersebut?', options: ['Karena menjadi tempat menyimpan biji baru', 'Karena menghalangi hujan turun', 'Karena menggantikan fungsi akar', 'Karena mengusir semua kupu-kupu'], answer: 0, explain: 'Di dalam buah polong terdapat biji baru yang siap ditanam untuk memulai siklus berikutnya.' },
+      { topic: 'Tumbuhan', level: 'Mahir', q: 'Jika tumbuhan muda diletakkan di tempat gelap tanpa cahaya matahari berhari-hari, maka...', options: ['Daunnya makin hijau pekat dan tebal', 'Pertumbuhannya menjadi lemah dan daun pucat', 'Langsung berbuah sangat lebat', 'Berubah menjadi batu'], answer: 1, explain: 'Tanpa cahaya matahari, tumbuhan tidak dapat berfotosintesis dengan baik sehingga batang memanjang lemah dan daun pucat.' },
+
+      // === PULAU HIJAU: POHON, UDARA & SUHU (9) ===
+      { topic: 'Pulau Hijau', level: 'Dasar', q: 'Gas segar yang dihasilkan oleh pohon saat fotosintesis dan kita hirup setiap hari adalah...', options: ['Asap knalpot', 'Oksigen (O₂)', 'Karbon monoksida', 'Debu halus'], answer: 1, explain: 'Pohon menyerap CO₂ dan melepaskan oksigen (O₂) yang penting bagi pernapasan makhluk hidup.' },
+      { topic: 'Pulau Hijau', level: 'Dasar', q: 'Apa yang terjadi pada suhu Pulau Hijau jika jumlah pohon ditambah menjadi sangat rimbun?', options: ['Suhu naik menjadi sangat panas', 'Suhu turun menjadi lebih sejuk', 'Suhu tidak pernah berubah', 'Langit berubah menjadi abu-abu'], answer: 1, explain: 'Rimbunnya pohon memberi keteduhan dan menyerap gas panas (CO₂) sehingga lingkungan terasa lebih sejuk.' },
+      { topic: 'Pulau Hijau', level: 'Dasar', q: 'Gas buang dari asap kendaraan bermotor yang memperparah pemanasan suhu bumi adalah...', options: ['Oksigen segar (O₂)', 'Uap embun pagi', 'Karbon dioksida (CO₂) berlebih', 'Air hujan bersih'], answer: 2, explain: 'CO₂ berlebih dari asap kendaraan dan pembakaran menahan panas di atmosfer.' },
+      { topic: 'Pulau Hijau', level: 'Menengah', q: 'Mengapa hutan dan pohon sering dijuluki sebagai "paru-paru dunia"?', options: ['Karena berbentuk seperti bola', 'Karena menghasilkan oksigen dan menyaring udara kotor', 'Karena hanya tumbuh di dalam ruangan', 'Karena membuat jalan raya licin'], answer: 1, explain: 'Tumbuhan hijau menjaga ketersediaan oksigen dan membantu mengurangi polusi udara.' },
+      { topic: 'Pulau Hijau', level: 'Menengah', q: 'Dampak langsung dari banyaknya kendaraan berasap di Pulau Hijau adalah...', options: ['Udara makin segar dan bersih', 'Kualitas udara menurun dan langit tampak keruh', 'Sungai menjadi makin jernih', 'Kupu-kupu bertambah ramai'], answer: 1, explain: 'Asap kendaraan melepaskan partikel polutan yang mencemari udara dan mengganggu pernapasan.' },
+      { topic: 'Pulau Hijau', level: 'Menengah', q: 'Cara terbaik mengembalikan kesegaran udara di pulau yang sudah tercemar asap adalah...', options: ['Menebang semua pohon tersisa', 'Menanam lebih banyak pohon dan mengurangi kendaraan berasap', 'Membakar sampah di tengah jalan', 'Menutup sungai dengan plastik'], answer: 1, explain: 'Penghijauan dan pengurangan emisi kendaraan adalah solusi utama memperbaiki kualitas udara.' },
+      { topic: 'Pulau Hijau', level: 'Mahir', q: 'Ketika Pulau Hijau menjadi sangat sehat (udara segar & banyak pohon), tanda alami yang terlihat adalah...', options: ['Satwa seperti burung dan kupu-kupu kembali ramai', 'Sungai berubah hitam pekat', 'Langit selalu dipenuhi asap tebal', 'Tidak ada satu pun tanaman berbunga'], answer: 0, explain: 'Ekosistem sehat menyediakan makanan, tempat berlindung, dan udara bersih bagi satwa.' },
+      { topic: 'Pulau Hijau', level: 'Mahir', q: 'Kegiatan penanaman kembali pohon di lahan hutan yang gundul disebut...', options: ['Polusi', 'Reboisasi', 'Pembakaran', 'Pembuangan'], answer: 1, explain: 'Reboisasi membantu memulihkan fungsi hutan sebagai penyerap CO₂ dan penahan air hujan.' },
+      { topic: 'Pulau Hijau', level: 'Mahir', q: 'Mengapa daerah yang penuh beton tanpa pohon terasa lebih panas daripada taman rindang?', options: ['Karena beton menyerap panas dan tidak ada peneduh pohon', 'Karena pohon mengeluarkan api di siang hari', 'Karena taman tidak terkena udara', 'Karena beton menghasilkan oksigen'], answer: 0, explain: 'Pohon meneduhkan permukaan tanah dan membantu penguapan alami yang menyejukkan udara sekitar.' },
+
+      // === PULAU HIJAU: SAMPAH & AKSI RAMAH LINGKUNGAN (9) ===
+      { topic: 'Sampah & Aksi', level: 'Dasar', q: 'Kebiasaan membuang sampah ke sungai dapat menyebabkan...', options: ['Air sungai tetap jernih dan sehat', 'Air tercemar dan berisiko memicu banjir', 'Ikan dan berudu makin banyak', 'Udara terasa lebih wangi'], answer: 1, explain: 'Sampah menyumbat aliran sungai serta mencemari air yang dibutuhkan makhluk hidup.' },
+      { topic: 'Sampah & Aksi', level: 'Dasar', q: 'Tong sampah berwarna hijau biasanya digunakan untuk sampah...', options: ['Organik (daun dan sisa makanan)', 'Baterai dan zat kimia berbahaya', 'Kaca pecah tajam', 'Asap kendaraan'], answer: 0, explain: 'Sampah organik mudah membusuk dan dapat diolah menjadi kompos penyubur tanaman.' },
+      { topic: 'Sampah & Aksi', level: 'Dasar', q: 'Cara paling bijak mengelola botol plastik bekas agar tidak mencemari lingkungan adalah...', options: ['Membakarnya di halaman sekolah', 'Membuangnya ke sungai', 'Memilah untuk didaur ulang atau dipakai ulang', 'Menguburnya di dasar kolam'], answer: 2, explain: 'Botol plastik termasuk sampah anorganik yang dapat didaur ulang menjadi barang baru berguna.' },
+      { topic: 'Sampah & Aksi', level: 'Menengah', q: 'Mengapa kita TIDAK dianjurkan membakar sampah plastik secara sembarangan?', options: ['Karena menghasilkan asap beracun yang mencemari udara', 'Karena membuat tanah menjadi subur seketika', 'Karena menurunkan suhu bumi', 'Karena membantu kupu-kupu bertelur'], answer: 0, explain: 'Membakar sampah menghasilkan asap berbahaya dan menambah gas CO₂ di udara.' },
+      { topic: 'Sampah & Aksi', level: 'Menengah', q: 'Sampah baterai bekas dan cairan pembersih berbahaya termasuk kelompok sampah...', options: ['Organik', 'Anorganik biasa', 'B3 (Bahan Berbahaya & Beracun)', 'Kompos daun'], answer: 2, explain: 'Sampah B3 harus dipisahkan agar zat kimianya tidak meracuni tanah dan air.' },
+      { topic: 'Sampah & Aksi', level: 'Menengah', q: 'Sumber energi bersih yang memanfaatkan cahaya matahari untuk menghasilkan listrik di rumah adalah...', options: ['Panel surya', 'Pembakaran ban', 'Mesin asap bensin', 'Knalpot motor'], answer: 0, explain: 'Panel surya menghasilkan energi listrik tanpa mengeluarkan asap polusi.' },
+      { topic: 'Sampah & Aksi', level: 'Menengah', q: 'Berangkat ke sekolah menggunakan sepeda atau berjalan kaki bermanfaat karena...', options: ['Menambah polusi suara', 'Tidak menghasilkan asap kendaraan dan menyehatkan tubuh', 'Menghabiskan banyak bensin', 'Membuat jalanan makin kotor'], answer: 1, explain: 'Bersepeda bebas emisi gas buang sekaligus melatih kebugaran jantung dan paru-paru.' },
+      { topic: 'Sampah & Aksi', level: 'Mahir', q: 'Contoh perilaku hemat air sederhana yang bisa dilakukan setiap hari di rumah adalah...', options: ['Membiarkan keran terus mengalir saat menyikat gigi', 'Menutup keran saat menyikat gigi dan menampung air hujan untuk menyiram tanaman', 'Menyiram halaman aspal setiap jam', 'Mandi berlama-lama tanpa mematikan pancuran'], answer: 1, explain: 'Menghemat air menjaga ketersediaan air bersih terutama saat musim kemarau.' },
+      { topic: 'Sampah & Aksi', level: 'Mahir', q: 'Prinsip 3R (Reduce, Reuse, Recycle) berarti...', options: ['Buang, Bakar, Tumpuk', 'Kurangi, Gunakan Kembali, Daur Ulang', 'Rusak, Racuni, Robohkan', 'Beli terus tanpa dipilah'], answer: 1, explain: '3R adalah kunci mengurangi tumpukan sampah dan melindungi sumber daya alam bumi.' }
+    ];
+  </script>
+  <script src="../materi-modal.js?v=20270102a" data-modul="terarium"></script>
+  <script src="../quiz-slide.js?v=20270102a" data-quiz-modul="terarium" data-quiz-bank="QUIZ_BANK_TERARIUM"></script>
 </body>
 </html>

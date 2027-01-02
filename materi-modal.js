@@ -264,6 +264,35 @@
       ],
       conclusion: "Robot dan mesin pintar bekerja dengan baik bila diberi <strong>contoh yang lengkap</strong> serta dipakai oleh manusia dengan sikap <strong>jujur</strong>, <strong>cek ulang</strong>, <strong>aman</strong>, dan <strong>sopan</strong>."
     },
+    terarium: {
+      title: "Materi: Terarium Siklus Hidup & Pulau Hijau",
+      meta: "IPAS · Fase B (Kelas 3–4 SD)",
+      goal: "Setelah mempelajari materi dan mencoba simulasi Terarium & Pulau Hijau, kamu mampu menjelaskan urutan siklus hidup makhluk hidup (metamorfosis sempurna vs tidak sempurna) serta solusi pelestarian lingkungan untuk menjaga udara bersih dan iklim sejuk.",
+      sections: [
+        {
+          heading: "1. Metamorfosis Sempurna (Kupu-Kupu & Katak)",
+          body: "Pada <strong>metamorfosis sempurna</strong>, bentuk hewan muda sangat berbeda dari hewan dewasa. <strong>Kupu-kupu</strong> melewati 4 tahap: <em>Telur → Ulat (Larva) → Kepompong (Pupa) → Kupu-kupu Dewasa</em>. <strong>Katak</strong> juga melewati perubahan besar dari air ke darat: <em>Telur → Berudu (berinsang) → Berudu Berkaki → Katak Muda → Katak Dewasa (paru-paru & kulit)</em>."
+        },
+        {
+          heading: "2. Metamorfosis Tidak Sempurna & Siklus Tumbuhan",
+          body: "Pada <strong>metamorfosis tidak sempurna</strong> (mis. <strong>belalang</strong>), tidak ada tahap kepompong: <em>Telur → Nimfa → Belalang Dewasa</em>. Nimfa sudah mirip bentuk dewasanya, hanya berukuran lebih kecil dan belum bersayap penuh. Sementara tumbuhan kacang tumbuh dari <em>Biji → Kecambah → Tumbuhan Muda → Berbunga &amp; Berbuah</em>."
+        },
+        {
+          heading: "3. Pohon, Oksigen & Suhu Pulau Hijau",
+          body: "Pohon adalah <em>paru-paru lingkungan</em>. Saat melakukan fotosintesis, daun menyerap gas <strong>karbon dioksida (CO₂)</strong> dan menghasilkan <strong>oksigen (O₂)</strong> segar. Semakin banyak pohon yang ditanam, semakin sejuk suhu udara dan semakin banyak satwa (kupu-kupu &amp; burung) kembali."
+        },
+        {
+          heading: "4. Sampah Terpilah & Aksi Ramah Lingkungan",
+          body: "Sampah sebaiknya dipilah 3 warna: <strong>Organik</strong> (hijau — sisa makanan/daun untuk kompos), <strong>Anorganik</strong> (kuning — botol/kertas untuk daur ulang), dan <strong>B3</strong> (merah — baterai/zat berbahaya). Hindari membakar sampah dan gunakan <strong>panel surya</strong>, <strong>sepeda</strong>, serta <strong>hemat air</strong> untuk mengurangi polusi dan menahan pemanasan suhu."
+        }
+      ],
+      examples: [
+        "Menanam pohon atau merawat tanaman di halaman sekolah — menyerap CO₂ dan membuat udara sejuk.",
+        "Memilah sampah organik dan anorganik di kelas — mencegah sungai tercemar dan banjir.",
+        "Bersepeda atau berjalan kaki ke sekolah — mengurangi asap kendaraan bermotor."
+      ],
+      conclusion: "Makhluk hidup mengalami <strong>siklus hidup berputar</strong> untuk melestarikan jenisnya. Menjaga <strong>pohon, udara bersih, air jernih, dan sampah terpilah</strong> membuat Pulau Hijau tetap sehat bagi seluruh makhluk hidup."
+    },
     organ: {
       title: "Materi: Organ Tubuh (Napas, Cerna & Darah)",
       meta: "IPAS · Fase C (Kelas 5–6 SD)",
@@ -771,6 +800,17 @@
         </g>
         <g transform="translate(340,104)"><g class="wan-m-float"><rect x="-18" y="-18" width="36" height="36" rx="8" transform="rotate(45)" fill="#f59e0b" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">?</text></g></g>
         <text x="340" y="182" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="800">2 tetangga terdekat A vs 1 B → Ditebak Kelas A</text>
+      </svg>`
+    },
+    terarium: {
+      caption: "Siklus hidup menjaga kelestarian makhluk hidup; pohon, sampah terpilah & energi bersih menjaga suhu bumi tetap sejuk.",
+      svg: `<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid meet" class="wan-m-svg">
+        <rect x="6" y="6" width="668" height="198" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+        <g transform="translate(130,104)"><rect x="-82" y="-56" width="164" height="112" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/><text y="-16" text-anchor="middle" fill="#92400e" font-size="14" font-weight="900">SEMPURNA</text><text y="8" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="700">Kupu-Kupu &amp; Katak</text><text y="30" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="800">Ada Fase Pupa / Berudu</text></g>
+        <path d="M214 104 H254" stroke="#16a34a" stroke-width="4" stroke-dasharray="6 5" class="wan-m-flow"/>
+        <g transform="translate(340,104)"><rect x="-82" y="-56" width="164" height="112" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/><text y="-16" text-anchor="middle" fill="#166534" font-size="14" font-weight="900">TIDAK SEMPURNA</text><text y="8" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="700">Belalang &amp; Kacang</text><text y="30" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="800">Telur → Nimfa → Dewasa</text></g>
+        <path d="M424 104 H464" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 5" class="wan-m-flow"/>
+        <g transform="translate(550,104)"><rect x="-82" y="-56" width="164" height="112" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/><text y="-16" text-anchor="middle" fill="#0e3f82" font-size="14" font-weight="900">PULAU HIJAU</text><text y="8" text-anchor="middle" fill="#0284c7" font-size="11.5" font-weight="700">Pohon · Pilah · Surya</text><text y="30" text-anchor="middle" fill="#0e3f82" font-size="10.5" font-weight="800">Udara Segar &amp; Sejuk</text></g>
       </svg>`
     },
     organ: {

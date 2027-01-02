@@ -541,6 +541,43 @@
       cap: "Empat pilar tubuh sehat: Udara segar, Gizi seimbang, Air putih, dan Olahraga",
       svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#ecfdf5" stroke="#6ee7b7"/><g class="wq-pulse"><rect x="30" y="34" width="140" height="56" rx="12" fill="#0284c7"/><text x="100" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Udara Bersih</text><rect x="190" y="34" width="140" height="56" rx="12" fill="#059669"/><text x="260" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Gizi &amp; Serat</text><rect x="30" y="108" width="140" height="56" rx="12" fill="#0d9488"/><text x="100" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Air Putih</text><rect x="190" y="108" width="140" height="56" rx="12" fill="#d97706"/><text x="260" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Olahraga</text></g></svg>`
     }
+    ,
+    // === TERARIUM SIKLUS HIDUP & PULAU HIJAU (7) ===
+    terarium_butterfly: {
+      kw: ["kupu", "ulat", "larva", "kepompong", "pupa", "kokon", "sayap", "metamorfosis sempurna"],
+      cap: "Kupu-kupu: Telur → Ulat (Larva) → Kepompong (Pupa) → Kupu-kupu Dewasa",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#f0fdf4" stroke="#86efac"/><path d="M58 100 H302" stroke="#16a34a" stroke-width="3.5" stroke-dasharray="6 5" class="wq-flow"/><g font-size="10.5" font-weight="800" text-anchor="middle"><circle cx="58" cy="96" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="58" y="100" fill="#92400e">Telur</text><circle cx="138" cy="96" r="24" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="138" y="100" fill="#166534">Ulat</text><circle cx="220" cy="96" r="24" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/><text x="220" y="100" fill="#3730a3">Pupa</text><circle cx="302" cy="96" r="26" fill="#0284c7" stroke="#0e3f82" stroke-width="2" class="wq-pulse"/><text x="302" y="100" fill="#fff">Kupu</text></g><text x="180" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">Metamorfosis Sempurna (4 tahap berbeda bentuk)</text></svg>`
+    },
+    terarium_frog: {
+      kw: ["katak", "berudu", "kecebong", "insang", "paru-paru", "amfibi", "ekor", "air dan darat", "berkaki"],
+      cap: "Katak hidup di air & darat: Telur → Berudu → Berudu Berkaki → Katak Muda → Katak Dewasa",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#ecfeff" stroke="#67e8f9"/><path d="M10 120 Q90 112 180 120 T350 120 V172 Q350 186 336 186 H24 Q10 186 10 172 Z" fill="#bae6fd"/><g font-size="10" font-weight="800" text-anchor="middle"><rect x="26" y="76" width="60" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="56" y="100" fill="#92400e">Telur</text><rect x="98" y="76" width="68" height="40" rx="10" fill="#0284c7"/><text x="132" y="100" fill="#fff">Berudu</text><rect x="178" y="76" width="74" height="40" rx="10" fill="#0d9488"/><text x="215" y="100" fill="#fff">Berkaki</text><rect x="264" y="64" width="72" height="52" rx="12" fill="#059669" class="wq-pulse"/><text x="300" y="94" fill="#fff">Katak</text></g><text x="180" y="158" text-anchor="middle" font-size="11" font-weight="800" fill="#0c4a6e">Bernapas: insang (air) → paru-paru &amp; kulit (darat)</text></svg>`
+    },
+    terarium_grasshopper: {
+      kw: ["belalang", "nimfa", "tidak sempurna", "kecoak", "capung", "jangkrik", "ganti kulit", "moulting"],
+      cap: "Belalang (Tidak Sempurna): Telur → Nimfa → Belalang Dewasa (tanpa fase pupa)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#fefce8" stroke="#fde047"/><path d="M72 96 H288" stroke="#ca8a04" stroke-width="4" stroke-dasharray="6 5" class="wq-flow"/><g font-size="11" font-weight="800" text-anchor="middle"><rect x="34" y="66" width="76" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="72" y="100" fill="#92400e">Telur</text><rect x="142" y="66" width="76" height="60" rx="12" fill="#65a30d" stroke="#3f6212" stroke-width="2"/><text x="180" y="100" fill="#fff">Nimfa</text><rect x="250" y="66" width="76" height="60" rx="12" fill="#15803d" stroke="#14532d" stroke-width="2" class="wq-pulse"/><text x="288" y="100" fill="#fff">Dewasa</text></g><text x="180" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">Tanpa kepompong · Nimfa mirip versi kecil dewasa</text></svg>`
+    },
+    terarium_plant: {
+      kw: ["kacang", "biji", "kecambah", "tunas", "akar", "bunga", "buah", "tumbuhan", "berbunga", "fotosintesis", "air dan cahaya"],
+      cap: "Siklus tumbuhan kacang: Biji → Kecambah → Tumbuhan Muda → Berbunga & Berbuah",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#f0fdf4" stroke="#86efac"/><rect x="10" y="138" width="340" height="48" rx="10" fill="#78350f"/><g font-size="10.5" font-weight="800" text-anchor="middle"><circle cx="58" cy="126" r="14" fill="#d97706" stroke="#fef3c7" stroke-width="2"/><text x="58" y="162" fill="#fef3c7">Biji</text><path d="M138 138 V108" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/><ellipse cx="148" cy="108" rx="11" ry="6" fill="#22c55e"/><text x="138" y="162" fill="#fef3c7">Kecambah</text><path d="M220 138 V82" stroke="#15803d" stroke-width="6" stroke-linecap="round"/><ellipse cx="204" cy="102" rx="16" ry="8" fill="#16a34a"/><ellipse cx="236" cy="96" rx="16" ry="8" fill="#16a34a"/><text x="220" y="162" fill="#fef3c7">Muda</text><path d="M300 138 V66" stroke="#14532d" stroke-width="6" stroke-linecap="round"/><circle cx="300" cy="58" r="14" fill="#f59e0b" class="wq-pulse"/><text x="300" y="162" fill="#fef3c7">Berbuah</text></g></svg>`
+    },
+    terarium_trees: {
+      kw: ["pohon", "oksigen", "karbon dioksida", "o₂", "co₂", "suhu", "rimbun", "penghijauan", "reboisasi", "paru-paru dunia", "iklim"],
+      cap: "Semakin banyak pohon: CO₂ terserap, O₂ meningkat, suhu pulau lebih sejuk",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#ecfdf5" stroke="#6ee7b7"/><rect x="10" y="142" width="340" height="44" rx="10" fill="#16a34a"/><g><rect x="78" y="102" width="14" height="44" rx="4" fill="#78350f"/><circle cx="85" cy="86" r="28" fill="#15803d"/><rect x="173" y="90" width="16" height="56" rx="4" fill="#78350f"/><circle cx="181" cy="70" r="34" fill="#16a34a" class="wq-pulse"/><rect x="268" y="102" width="14" height="44" rx="4" fill="#78350f"/><circle cx="275" cy="86" r="28" fill="#22c55e"/></g><text x="180" y="168" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Serap CO₂ · Hasilkan O₂ · Turunkan Suhu</text></svg>`
+    },
+    terarium_waste: {
+      kw: ["sampah", "pilah", "daur ulang", "organik", "anorganik", "bakar", "sungai", "b3", "kompos", "3r", "limbah"],
+      cap: "Pilah sampah 3 warna: Organik (hijau), Anorganik (kuning), dan B3 (merah)",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#f8fafc" stroke="#cbd5e1"/><g font-size="11" font-weight="800" text-anchor="middle"><rect x="38" y="64" width="84" height="86" rx="12" fill="#16a34a"/><rect x="34" y="54" width="92" height="14" rx="6" fill="#15803d"/><text x="80" y="108" fill="#fff">Organik</text><text x="80" y="124" font-size="9" fill="#dcfce7">Daun/Sisa</text><rect x="138" y="64" width="84" height="86" rx="12" fill="#f59e0b"/><rect x="134" y="54" width="92" height="14" rx="6" fill="#d97706"/><text x="180" y="108" fill="#fff">Anorganik</text><text x="180" y="124" font-size="9" fill="#fef3c7">Botol/Kertas</text><rect x="238" y="64" width="84" height="86" rx="12" fill="#dc2626"/><rect x="234" y="54" width="92" height="14" rx="6" fill="#b91c1c"/><text x="280" y="108" fill="#fff">B3</text><text x="280" y="124" font-size="9" fill="#fee2e2">Baterai/Kimia</text></g><text x="180" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0e3f82">Hindari membakar sampah &amp; membuang ke sungai</text></svg>`
+    },
+    terarium_eco: {
+      kw: ["energi surya", "panel surya", "sepeda", "hemat air", "kendaraan", "asap", "polusi", "ramah lingkungan", "iklim", "energi bersih", "listrik"],
+      cap: "Aksi ramah lingkungan: Panel Surya, Sepeda, dan Hemat Air menjaga Pulau Hijau",
+      svg: `<svg class="wq-svg" viewBox="0 0 360 200"><rect x="10" y="14" width="340" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd"/><g font-size="10.5" font-weight="800" text-anchor="middle"><rect x="28" y="56" width="94" height="88" rx="14" fill="#0e3f82"/><circle cx="75" cy="88" r="14" fill="#fbbf24" class="wq-pulse"/><text x="75" y="126" fill="#fff">Panel Surya</text><rect x="133" y="56" width="94" height="88" rx="14" fill="#0284c7"/><circle cx="164" cy="94" r="10" fill="none" stroke="#fff" stroke-width="3"/><circle cx="196" cy="94" r="10" fill="none" stroke="#fff" stroke-width="3"/><path d="M164 94 L180 78 L196 94" fill="none" stroke="#fbbf24" stroke-width="3"/><text x="180" y="126" fill="#fff">Bersepeda</text><rect x="238" y="56" width="94" height="88" rx="14" fill="#059669"/><path d="M285 72 Q301 94 285 104 Q269 94 285 72 Z" fill="#bae6fd"/><text x="285" y="126" fill="#fff">Hemat Air</text></g><text x="180" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#0e3f82">Kurangi asap kendaraan · Jaga bumi tetap sejuk</text></svg>`
+    }
   };
 
   const MODULE_KEYS = {
@@ -556,6 +593,7 @@
     gaya:    ["gaya_push", "gaya_fric", "gaya_mag", "gaya_spring", "gaya_grav", "gaya_muscle", "gaya_compare"],
     pc:      ["pc_ipo", "pc_hw", "pc_data", "pc_phish", "pc_pass", "pc_health", "pc_ethics"],
     organ:   ["organ_lung", "organ_air", "organ_digest", "organ_stomach", "organ_heart", "organ_blood", "organ_healthy"],
+    terarium: ["terarium_butterfly", "terarium_frog", "terarium_grasshopper", "terarium_plant", "terarium_trees", "terarium_waste", "terarium_eco"],
   };
 
   // Kunci domain khusus Optik & Akustik: soal Bunyi DILARANG mendapat gambar Cahaya/Kaca!
