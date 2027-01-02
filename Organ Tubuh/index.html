@@ -75,12 +75,13 @@
       border: 1px solid #E2E8F0; flex-shrink: 0;
     }
     .tab-btn {
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; gap: 4px;
       border: none; background: transparent; color: #475569;
-      padding: 6px 12px; border-radius: 9999px;
+      padding: 5px 10px; border-radius: 9999px;
       font-weight: 700; white-space: nowrap;
       transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
+    @media (min-width: 1360px) { .tab-btn { padding: 6px 12px; gap: 5px; } }
     .tab-btn:hover { color: #0E3F82; background: rgba(255,255,255,0.65); }
     .tab-btn.is-active,
     .tab-btn.is-active:hover {
@@ -95,7 +96,7 @@
       transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
       flex-shrink: 0; touch-action: manipulation;
     }
-    @media (min-width: 640px) { .rl-btn-icon { width: 38px; height: 38px; } }
+    @media (min-width: 640px) { .rl-btn-icon { width: 34px; height: 34px; } }
     .rl-btn-icon:hover { background: #EFF6FF; border-color: #BFDBFE; color: #0E3F82; }
     .rl-btn-icon:active { transform: scale(0.94); }
     .rl-btn-icon.is-help { border-color: #FCD34D; background: #FEF3C7; color: #92400E; }
@@ -130,6 +131,12 @@
     .toast-box.show { opacity: 1; transform: translate(-50%, 0); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .wan-materi-btn {
+      height: 34px !important; border-radius: 9999px !important;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+      padding: 0 12px !important; font-size: 12px !important;
+    }
+    @media (max-width: 639px) { .wan-materi-btn { width: 34px !important; padding: 0 !important; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -148,7 +155,7 @@
   <header class="bg-white border-b-2 border-slate-200 sticky top-1 z-40 shadow-[0_2px_8px_rgba(0,0,0,0.04)] shrink-0">
     <div class="max-w-[1440px] mx-auto w-full px-3 sm:px-5 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-3">
       <!-- Baris Utama Mobile / Kiri+Kanan Desktop -->
-      <div class="flex items-center justify-between gap-2 min-w-0">
+      <div class="flex items-center justify-between gap-2 min-w-0 lg:flex-1">
         <div class="flex items-center gap-2 min-w-0">
           <a href="../" class="inline-flex items-center justify-center gap-1 h-9 px-2.5 sm:px-3 rounded-[10px] bg-[#0E3F82] hover:bg-[#0A2F66] active:scale-95 text-white text-xs font-extrabold shrink-0 shadow-sm transition-all" title="Kembali ke Portal Media Ajar Digital" aria-label="Kembali ke Portal Media Ajar Digital">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
@@ -156,7 +163,7 @@
           </a>
           <img src="../favicon.svg" alt="WanDrone APP" class="w-9 h-9 rounded-xl shadow-sm shrink-0" />
           <div class="min-w-0 leading-tight">
-            <h1 class="font-display font-extrabold text-sm sm:text-base text-slate-900 truncate">
+            <h1 class="font-display font-extrabold text-[12.5px] xl:text-[14.5px] text-slate-900 truncate">
               <span class="hidden sm:inline">Simulator Organ Tubuh: Napas, Cerna &amp; Darah</span>
               <span class="sm:hidden">Organ Tubuh 3D</span>
             </h1>
@@ -172,17 +179,17 @@
           <button type="button" data-proxy="btnReset" class="rl-btn-icon" title="Reset" aria-label="Reset">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           </button>
-          <button type="button" data-proxy="btnHelp" class="rl-btn-icon is-help" title="Petunjuk" aria-label="Bantuan">
+          <button type="button" data-proxy="btn-help" class="rl-btn-icon is-help" title="Petunjuk" aria-label="Bantuan">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
           </button>
-          <button type="button" data-proxy="btnFullscreen" class="rl-btn-icon" title="Layar Penuh" aria-label="Layar Penuh">
+          <button type="button" data-proxy="btn-fullscreen" class="rl-btn-icon" title="Layar Penuh" aria-label="Layar Penuh">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
           </button>
         </div>
       </div>
 
       <!-- Baris Kontrol Pill (Desktop: tengah-kanan, Mobile: scroll horizontal rapi) -->
-      <div class="flex items-center gap-2 min-w-0 max-w-full overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
+      <div class="flex items-center gap-1.5 min-w-0 shrink-0 max-w-full overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
         <!-- Grup 1: Sistem Organ -->
         <div class="rl-pill-group" role="tablist" aria-label="Pilih Sistem Organ">
           <button id="tab-napas" type="button" role="tab" aria-selected="true" data-tab="napas" class="tab-btn is-active text-xs">
@@ -222,16 +229,36 @@
           <button id="btnReset" type="button" title="Reset Simulasi" aria-label="Reset Simulasi" class="rl-btn-icon">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           </button>
-          <button id="btnHelp" type="button" title="Petunjuk" aria-label="Bantuan" class="rl-btn-icon is-help">
+          <button id="btn-help" type="button" title="Petunjuk" aria-label="Bantuan" class="rl-btn-icon is-help">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
           </button>
-          <button id="btnFullscreen" type="button" title="Layar Penuh" aria-label="Layar Penuh" class="rl-btn-icon">
+          <button id="btn-fullscreen" type="button" title="Layar Penuh" aria-label="Layar Penuh" class="rl-btn-icon">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
           </button>
         </div>
       </div>
     </div>
   </header>
+
+  <!-- Banner Misi Seragam Rangkaian Listrik -->
+  <div id="mission-bar" class="hidden bg-amber-50 border-b-2 border-amber-300 shrink-0">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex flex-col gap-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-start sm:items-center gap-2 min-w-0">
+          <span id="mission-badge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-500 text-white text-[11px] font-extrabold font-mono shrink-0">Misi 1/6</span>
+          <span id="mission-level" class="inline-flex items-center px-2 py-0.5 rounded-full bg-white border border-amber-300 text-amber-900 text-[10px] font-extrabold uppercase shrink-0">Dasar</span>
+          <span id="mission-text" class="text-xs sm:text-sm font-bold text-amber-950 leading-snug"></span>
+          <span id="mission-done-tag" class="hidden items-center px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shrink-0">Selesai</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+          <button id="btn-mission-hint" type="button" class="h-8 px-3 rounded-full border-2 border-amber-400 bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition-colors">Petunjuk</button>
+          <button id="btn-prev-mission" type="button" class="h-8 px-3 rounded-full border-2 border-amber-300 bg-white hover:bg-amber-100 text-amber-950 text-xs font-bold transition-colors">Lalu</button>
+          <button id="btn-next-mission" type="button" class="h-8 px-3 rounded-full bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold transition-colors">Lanjut</button>
+        </div>
+      </div>
+      <div id="mission-hint-box" class="hidden rounded-xl bg-white border border-amber-300 px-3 py-2 text-xs text-amber-950 leading-relaxed"></div>
+    </div>
+  </div>
 
   <!-- Main Workspace -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3">
@@ -258,7 +285,7 @@
           </div>
 
           <!-- Clean 3D Canvas Container (No Floating Buttons Inside) -->
-          <div id="canvasHost" class="relative w-full h-[360px] sm:h-[460px] lg:h-[calc(100dvh-275px)] lg:min-h-[400px] lg:max-h-[600px] stage-bg select-none cursor-grab active:cursor-grabbing">
+          <div id="canvasHost" class="relative w-full h-[360px] sm:h-[460px] lg:h-[calc(100dvh-275px)] lg:min-h-[400px] lg:max-h-[600px] stage-bg select-none cursor-grab active:cursor-grabbing touch-none">
             <div id="labelLayer" class="absolute inset-0 overflow-hidden pointer-events-none z-10"></div>
             <div id="digestLiveCallout" class="hidden absolute bottom-3 left-3 right-3 sm:right-auto z-20 pointer-events-none">
               <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/85 backdrop-blur-md border border-amber-400/50 text-white shadow-lg">
@@ -368,7 +395,7 @@
             </div>
             <div class="grid grid-cols-2 gap-2">
               <button id="btnDigestStart" class="py-2.5 px-3 rounded-xl bg-[#0E3F82] hover:bg-[#0A2F66] text-white text-xs font-bold shadow-sm transition"><span class="inline-flex items-center justify-center gap-1.5"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg> Mulai Makan</span></button>
-              <button id="btnDigestReset" class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition">↺ Ulangi</button>
+              <button id="btnDigestReset" class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition"><span class="inline-flex items-center justify-center gap-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Ulangi</span></button>
             </div>
             <div>
               <div class="flex justify-between items-center text-xs font-semibold text-slate-700 mb-1">
@@ -618,6 +645,17 @@
       { q: 'Urutan jalur Peredaran Darah Kecil (pulmonalis) yang benar adalah...', opts: ['Bilik Kiri → Seluruh Tubuh → Serambi Kanan', 'Bilik Kanan → Paru-Paru → Serambi Kiri', 'Serambi Kiri → Paru-Paru → Bilik Kanan', 'Aorta → Lambung → Vena Kava'], ans: 1, exp: 'Peredaran darah kecil mengalirkan darah kaya CO₂ dari Bilik Kanan ke Paru-Paru lalu kembali ke Serambi Kiri.' }
     ];
 
+
+    // Bridge bank soal untuk ../quiz-slide.js (format standar Rangkaian Listrik)
+    window.QUIZ_BANK_ORGAN = QUIZ_BANK.map((item, idx) => ({
+      topic: idx < 3 ? 'Pernapasan' : (idx < 6 ? 'Pencernaan' : 'Peredaran Darah'),
+      level: idx < 3 ? 'Dasar' : (idx < 6 ? 'Menengah' : 'Mahir'),
+      q: item.q,
+      options: item.opts,
+      answer: item.ans,
+      explain: item.exp
+    }));
+
     // =========================================================================
     // APP STATE
     // =========================================================================
@@ -765,6 +803,11 @@
       renderer.outputEncoding = THREE.sRGBEncoding;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
+      renderer.domElement.style.display = 'block';
+      renderer.domElement.style.width = '100%';
+      renderer.domElement.style.height = '100%';
+      renderer.domElement.style.touchAction = 'none';
+      renderer.domElement.style.cursor = 'grab';
       host.insertBefore(renderer.domElement, host.firstChild);
 
       // Studio lighting
@@ -786,41 +829,67 @@
       grid.material.transparent = true;
       scene.add(grid);
 
-      // Built-in smooth OrbitControls (pointer drag + wheel + pinch + auto-rotate)
+      // Built-in smooth OrbitControls (Pointer Events: mouse drag + touch drag + 2-finger pinch + wheel)
+      let orbitMoved = 0;
       controls = (function createOrbit(cam, dom) {
         const target = new THREE.Vector3(0, 0.05, 0);
         const sph = new THREE.Spherical().setFromVector3(cam.position.clone().sub(target));
         const desired = { theta: sph.theta, phi: sph.phi, radius: sph.radius };
-        let dragging = false, lastX = 0, lastY = 0, pinchDist = 0;
+        const activePointers = new Map();
+        let lastPinchDist = 0;
+
+        function getPinchDist() {
+          const pts = Array.from(activePointers.values());
+          if (pts.length < 2) return 0;
+          return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
 
         dom.addEventListener('pointerdown', (e) => {
-          if (e.button !== 0 && e.pointerType === 'mouse') return;
-          dragging = true; lastX = e.clientX; lastY = e.clientY;
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          try { dom.setPointerCapture(e.pointerId); } catch (_) {}
+          activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (activePointers.size === 1) {
+            orbitMoved = 0;
+            dom.style.cursor = 'grabbing';
+          } else if (activePointers.size === 2) {
+            lastPinchDist = getPinchDist();
+          }
         });
-        window.addEventListener('pointermove', (e) => {
-          if (!dragging) return;
-          const dx = e.clientX - lastX, dy = e.clientY - lastY;
-          lastX = e.clientX; lastY = e.clientY;
-          desired.theta -= dx * 0.0085;
-          desired.phi = Math.max(0.2, Math.min(Math.PI - 0.2, desired.phi - dy * 0.0085));
+
+        dom.addEventListener('pointermove', (e) => {
+          if (!activePointers.has(e.pointerId)) return;
+          const prev = activePointers.get(e.pointerId);
+          const dx = e.clientX - prev.x;
+          const dy = e.clientY - prev.y;
+          activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+          if (activePointers.size === 1) {
+            orbitMoved += Math.hypot(dx, dy);
+            desired.theta -= dx * 0.011;
+            desired.phi = Math.max(0.18, Math.min(Math.PI - 0.18, desired.phi - dy * 0.011));
+          } else if (activePointers.size === 2) {
+            orbitMoved = 99;
+            const d = getPinchDist();
+            if (lastPinchDist > 0 && d > 0) {
+              desired.radius = Math.max(1.05, Math.min(5.5, desired.radius * (lastPinchDist / d)));
+            }
+            lastPinchDist = d;
+          }
         });
-        window.addEventListener('pointerup', () => { dragging = false; });
+
+        function endPointer(e) {
+          activePointers.delete(e.pointerId);
+          if (activePointers.size < 2) lastPinchDist = 0;
+          if (activePointers.size === 0) dom.style.cursor = 'grab';
+        }
+        dom.addEventListener('pointerup', endPointer);
+        dom.addEventListener('pointercancel', endPointer);
+        dom.addEventListener('lostpointercapture', endPointer);
+
         dom.addEventListener('wheel', (e) => {
           e.preventDefault();
-          desired.radius = Math.max(1.15, Math.min(5.5, desired.radius * (1 + e.deltaY * 0.001)));
+          desired.radius = Math.max(1.05, Math.min(5.5, desired.radius * (1 + e.deltaY * 0.001)));
         }, { passive: false });
-        dom.addEventListener('touchstart', (e) => {
-          if (e.touches.length === 2) {
-            pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-          }
-        }, { passive: true });
-        dom.addEventListener('touchmove', (e) => {
-          if (e.touches.length === 2 && pinchDist > 0) {
-            const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-            desired.radius = Math.max(1.15, Math.min(5.5, desired.radius * (pinchDist / d)));
-            pinchDist = d;
-          }
-        }, { passive: true });
 
         return {
           target,
@@ -831,10 +900,10 @@
             desired.theta = s.theta; desired.phi = s.phi; desired.radius = s.radius;
           },
           update() {
-            if (this.autoRotate && !dragging) desired.theta += 0.008 * this.autoRotateSpeed;
-            sph.theta += (desired.theta - sph.theta) * 0.14;
-            sph.phi += (desired.phi - sph.phi) * 0.14;
-            sph.radius += (desired.radius - sph.radius) * 0.14;
+            if (this.autoRotate && activePointers.size === 0) desired.theta += 0.008 * this.autoRotateSpeed;
+            sph.theta += (desired.theta - sph.theta) * 0.22;
+            sph.phi += (desired.phi - sph.phi) * 0.22;
+            sph.radius += (desired.radius - sph.radius) * 0.22;
             cam.position.copy(target).add(new THREE.Vector3().setFromSpherical(sph));
             cam.lookAt(target);
           }
@@ -845,10 +914,8 @@
       pointer = new THREE.Vector2();
 
       // Pointer click (ignore drag)
-      let downPos = { x: 0, y: 0 };
-      renderer.domElement.addEventListener('pointerdown', (e) => { downPos = { x: e.clientX, y: e.clientY }; });
       renderer.domElement.addEventListener('pointerup', (e) => {
-        if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 6) return;
+        if (orbitMoved > 6) return;
         const rect = renderer.domElement.getBoundingClientRect();
         pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -866,12 +933,17 @@
         }
       });
 
-      window.addEventListener('resize', () => {
-        if (!host.clientWidth || !host.clientHeight) return;
-        camera.aspect = host.clientWidth / host.clientHeight;
+      function syncRendererSize() {
+        const w = host.clientWidth, h = host.clientHeight;
+        if (!w || !h) return;
+        camera.aspect = w / h;
         camera.updateProjectionMatrix();
-        renderer.setSize(host.clientWidth, host.clientHeight);
-      });
+        renderer.setSize(w, h);
+      }
+      window.addEventListener('resize', syncRendererSize);
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(syncRendererSize).observe(host);
+      }
 
       // Built-in pure-JS glTF 2.0 (.glb) parser for Sculta binary meshes (zero CDN dependency)
       function parseScultaGLB(ab) {
@@ -1817,8 +1889,8 @@
         const btn = document.createElement('button');
         const active = state.selectedOrgan[sys] === key;
         btn.className = active
-          ? 'px-2.5 py-1.5 rounded-xl bg-[#0E3F82] text-white text-xs font-bold shadow-sm transition'
-          : 'px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition';
+          ? 'px-3 py-1.5 rounded-full bg-[#0E3F82] text-white text-xs font-bold shadow-sm transition'
+          : 'px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-[#0E3F82] text-slate-700 text-xs font-bold border border-slate-200 transition';
         btn.textContent = info.label;
         btn.addEventListener('click', () => {
           selectOrgan(sys, key);
@@ -2043,15 +2115,67 @@
     // =========================================================================
     function bindEvents() {
       // Main tabs
+      let currentMissionIdx = 0;
+      const MISSION_META = [
+        { level: 'Dasar', tab: 'napas', hint: 'Pilih tab Pernapasan, pastikan Udara Bersih aktif, lalu klik tombol Tarik.' },
+        { level: 'Dasar', tab: 'napas', hint: 'Pada tab Pernapasan, klik tombol Hembus untuk melihat diafragma melengkung naik.' },
+        { level: 'Menengah', tab: 'napas', hint: 'Geser slider Pecah 3D di bawah kanvas hingga minimal 40%.' },
+        { level: 'Menengah', tab: 'cerna', hint: 'Buka tab Pencernaan, pilih Nasi & Sayur atau Buah Apel, lalu klik Mulai Makan hingga selesai.' },
+        { level: 'Mahir', tab: 'darah', hint: 'Buka tab Peredaran Darah, lalu pilih aktivitas Lari (130 BPM).' },
+        { level: 'Mahir', tab: 'napas', hint: 'Buka tab Pernapasan, uji Asap / Polusi terlebih dahulu, lalu kembalikan ke Udara Bersih.' },
+      ];
+      function renderMissionBar() {
+        const bar = document.getElementById('mission-bar');
+        if (!bar || typeof MISSIONS === 'undefined') return;
+        const m = MISSIONS[currentMissionIdx];
+        const meta = MISSION_META[currentMissionIdx] || { level: 'Dasar', hint: '' };
+        const done = Boolean(state.flags[m.key]);
+        document.getElementById('mission-badge').textContent = `Misi ${currentMissionIdx + 1}/${MISSIONS.length}`;
+        document.getElementById('mission-level').textContent = meta.level;
+        document.getElementById('mission-text').textContent = `${m.title} — ${m.desc}`;
+        document.getElementById('mission-done-tag').classList.toggle('hidden', !done);
+        document.getElementById('mission-done-tag').classList.toggle('inline-flex', done);
+        const hintBox = document.getElementById('mission-hint-box');
+        hintBox.textContent = meta.hint;
+        hintBox.classList.add('hidden');
+      }
+      document.getElementById('btn-mission-hint').addEventListener('click', () => {
+        document.getElementById('mission-hint-box').classList.toggle('hidden');
+        sfxClick();
+      });
+      document.getElementById('btn-prev-mission').addEventListener('click', () => {
+        currentMissionIdx = (currentMissionIdx - 1 + MISSIONS.length) % MISSIONS.length;
+        renderMissionBar();
+        if (MISSION_META[currentMissionIdx]?.tab) switchTab(MISSION_META[currentMissionIdx].tab);
+        sfxClick();
+      });
+      document.getElementById('btn-next-mission').addEventListener('click', () => {
+        currentMissionIdx = (currentMissionIdx + 1) % MISSIONS.length;
+        renderMissionBar();
+        if (MISSION_META[currentMissionIdx]?.tab) switchTab(MISSION_META[currentMissionIdx].tab);
+        sfxClick();
+      });
+
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          if (btn.dataset.focus) state.quizFocus = btn.dataset.focus;
-          switchTab(btn.dataset.tab);
-          if (btn.dataset.tab === 'quiz') {
-            const targetId = btn.dataset.focus === 'missions' ? 'missionList' : 'quizBody';
-            const el = document.getElementById(targetId);
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (btn.id === 'tab-quiz') {
+            // Ditangani penuh oleh ../quiz-slide.js (modal slide penuh ala Rangkaian Listrik)
+            return;
           }
+          if (btn.id === 'tab-missions') {
+            const bar = document.getElementById('mission-bar');
+            const willShow = bar.classList.contains('hidden');
+            bar.classList.toggle('hidden', !willShow);
+            btn.classList.toggle('is-active', willShow);
+            if (willShow) {
+              renderMissionBar();
+              const targetTab = MISSION_META[currentMissionIdx]?.tab;
+              if (targetTab && state.tab !== targetTab) switchTab(targetTab);
+            }
+            sfxClick();
+            return;
+          }
+          switchTab(btn.dataset.tab);
           sfxClick();
         });
       });
@@ -2275,17 +2399,11 @@
       });
       const helpModal = document.getElementById('helpModal');
       const closeHelp = () => helpModal.classList.add('hidden');
-      document.getElementById('btnHelp').addEventListener('click', () => { helpModal.classList.remove('hidden'); sfxClick(); });
+      document.getElementById('btn-help').addEventListener('click', () => { helpModal.classList.remove('hidden'); sfxClick(); });
       document.getElementById('btnHelpClose').addEventListener('click', closeHelp);
       document.getElementById('btnHelpOk').addEventListener('click', closeHelp);
       helpModal.addEventListener('click', (e) => { if (e.target === helpModal) closeHelp(); });
-      document.getElementById('btnFullscreen').addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen?.().catch(() => {});
-        } else {
-          document.exitFullscreen?.().catch(() => {});
-        }
-      });
+      // Fullscreen dikelola terpusat oleh ../materi-modal.js
       document.querySelectorAll('[data-proxy]').forEach(btn => {
         btn.addEventListener('click', () => {
           const target = document.getElementById(btn.dataset.proxy);
@@ -2313,5 +2431,7 @@
       updateMissionBadge();
     });
   </script>
+  <script src="../materi-modal.js?v=20261231ag" data-modul="organ"></script>
+  <script src="../quiz-slide.js?v=20261231ag" data-quiz-modul="organ" data-quiz-bank="QUIZ_BANK_ORGAN"></script>
 </body>
 </html>
