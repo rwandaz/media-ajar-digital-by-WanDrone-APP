@@ -23,6 +23,11 @@
   --wan-pill-border: #CBD5E1;
   --wan-line: #E2E8F0;
   --wan-surface: #FFFFFF;
+
+  /* Skala Tipografi Ketat — HANYA 3 Ukuran Teks (Semua Modul) */
+  --wan-fs-title: 15px;   /* 1. Judul (h1, h2, modal title) */
+  --wan-fs-body: 13px;    /* 2. Isi / teks utama (body, p, li, h3, label, input) */
+  --wan-fs-ui: 12px;      /* 3. Tombol / tab / badge / caption / teks kecil */
 }
 
 /* 1. Header Bar Seragam (Single DOM: Desktop 1 baris, HP 2 baris) */
@@ -219,3 +224,55 @@ header #tab-quiz {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 6. Penegakan Skala Tipografi 3 Ukuran — Dilarang Lebih dari 3 Ukuran Teks */
+header a[href="../"] { font-size: var(--wan-fs-ui) !important; }
+header .wan-materi-btn { font-size: var(--wan-fs-ui) !important; }
+header [role="tablist"] button,
+header [role="group"][aria-label*="Misi"] button,
+header .mode-tabs .tab-btn { font-size: var(--wan-fs-ui) !important; }
+#mission-bar button#btn-mission-hint,
+#mission-bar button#btn-prev-mission,
+#mission-bar button#btn-mission-prev,
+#mission-bar button#btn-next-mission,
+#mission-bar button#btn-mission-next,
+#mission-bar button#btn-mission-check { font-size: var(--wan-fs-ui) !important; }
+
+/* Ukuran 1 — Judul (15px) */
+h1, h2, header h1 {
+  font-size: var(--wan-fs-title) !important;
+}
+
+/* Ukuran 2 — Isi / Teks Utama (13px) */
+body, p, li, h3, h4, label, input, select, textarea,
+#mission-text, #mission-desc, #mission-hint-box, #infoBody {
+  font-size: var(--wan-fs-body) !important;
+}
+
+/* Ukuran 3 — Tombol, Tab, Badge, Subjudul & Teks Kecil (12px) */
+button,
+[role="tab"],
+header a,
+small,
+.tab-btn,
+.wan-pill-btn,
+[class*="text-[9px]"],
+[class*="text-[10px]"],
+[class*="text-[10.5px]"],
+[class*="text-[11px]"],
+[class*="text-[11.5px]"],
+[class*="text-xs"],
+[class*="text-[12.5px]"],
+[class*="text-[13.5px]"],
+[class*="text-[14px]"] {
+  font-size: var(--wan-fs-ui) !important;
+}
+
+/* Pastikan isi paragraf/heading tetap menggunakan ukuran 1 & 2 di atas class utility */
+p[class*="text-"], li[class*="text-"], h3[class*="text-"], h4[class*="text-"] {
+  font-size: var(--wan-fs-body) !important;
+}
+h1[class*="text-"], h2[class*="text-"] {
+  font-size: var(--wan-fs-title) !important;
+}
+

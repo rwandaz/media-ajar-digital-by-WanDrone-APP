@@ -208,6 +208,11 @@ Dokumen ini adalah pedoman wajib bagi setiap pengembang maupun AI agent yang men
     - **Animasi Bertahap & Prosedural (Tanpa Loncatan Mendadak):** setiap perubahan antar tahap atau bentuk **dilarang** langsung berganti tiba-tiba (misalnya telur langsung berubah jadi ulat). Wajib menampilkan prosedur perubahan yang runtut dan logis dari bentuk awal ke bentuk berikutnya (retak, menetas, tumbuh, membungkus, ganti kulit, atau mekar secara bertahap).
     - **Wajib Efek Morph Mulus Antar Bentuk:** gunakan teknik *morphing* (interpolasi kontur titik-demi-titik / *vertex morph* atau parameter anatomi menerus) dipadukan dengan *easing* dan fisika pegas (*damping*) agar transisi bentuk terasa organik, sinematik, dan tidak patah.
     - **Audit Menyeluruh & Verifikasi 100% Tombol:** sebelum menyerahkan hasil akhir, lakukan audit menyeluruh pada seluruh animasi, transisi, dan interaksi. Pastikan setiap tombol, slider, tab, dan kontrol benar-benar berfungsi dan memberi umpan balik visual/status yang jelas tanpa ada kontrol mati.
+44. **Skala Tipografi Ketat — Maksimal 3 Ukuran Teks (`wan-ui.css`):**
+    - Seluruh media ajar **wajib** memakai **tepat 3 ukuran teks saja** melalui satu aset bersama **`../wan-ui.css`** (**dilarang** mencampur lebih dari 3 ukuran teks seperti `9px`, `10px`, `11px`, `11.5px`, `14px`, `16px`, dst.):
+      1. **Judul (`--wan-fs-title: 15px`):** `h1`, `h2`, judul modal.
+      2. **Isi / Teks Utama (`--wan-fs-body: 13px`):** `body`, `p`, `li`, `h3`, `h4`, `label`, `input`, `select`, `textarea`.
+      3. **UI / Tombol / Label Kecil (`--wan-fs-ui: 12px`):** `button`, `[role="tab"]`, badge, chip, subjudul, caption, & tautan header.
 
 ## 3. Daftar Dokumen Acuan
 - [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Token warna, tipografi, komponen standar, tombol `Portal`, dan kontrak responsif.
