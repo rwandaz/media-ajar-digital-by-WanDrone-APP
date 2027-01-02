@@ -30,7 +30,7 @@
       --wan-sky: #0284C7;
       --wan-emerald: #059669;
       --wan-amber: #F59E0B;
-      --wan-bg: #F1F5F9;
+      --wan-bg: #F8FAFC;
       --wan-surface: #FFFFFF;
       --wan-border: #E2E8F0;
       --wan-text: #0F172A;
@@ -44,7 +44,9 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--wan-bg);
+      background-color: #F8FAFC;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--wan-text);
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       font-size: 13px;
@@ -525,48 +527,49 @@
   <!-- MAIN CONTENT -->
   <main class="flex-1 max-w-[1380px] w-full mx-auto px-2.5 sm:px-4 py-3 flex flex-col gap-3">
 
-    <!-- Pilihan Bioma (ringkas tanpa embel-embel CP/Fase/label berlebih) -->
-    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label="Pilih Bioma Indonesia">
-      <button id="btn-biome-sawah" type="button" data-biome="sawah" aria-pressed="true" class="wan-pill-btn bg-emerald-600 text-white border border-emerald-600">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 20V8M12 14c-3-1-5-3.5-5-6 3 0 5 2 5 6zM12 11c3-1 5-3.5 5-6-3 0-5 2-5 6z" fill="currentColor" fill-opacity="0.20"/>
-        </svg>
-        <span>Sawah</span>
-      </button>
-      <button id="btn-biome-hutan" type="button" data-biome="hutan" aria-pressed="false" class="wan-pill-btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3l6 8h-3l4 6H5l4-6H6l6-8z" fill="currentColor" fill-opacity="0.18"/>
-          <path d="M12 17v4"/>
-        </svg>
-        <span class="hidden sm:inline">Hutan Hujan</span>
-        <span class="sm:hidden">Hutan</span>
-      </button>
-      <button id="btn-biome-laut" type="button" data-biome="laut" aria-pressed="false" class="wan-pill-btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 13c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-1.5 4 0" />
-          <path d="M3 18c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-1.5 4 0" />
-          <path d="M8 8c2-2 5-2 8 0-3 2-6 2-8 0z" fill="currentColor" fill-opacity="0.20"/>
-        </svg>
-        <span class="hidden sm:inline">Laut Tropis</span>
-        <span class="sm:hidden">Laut</span>
-      </button>
-    </div>
-
     <!-- ========================================== -->
     <!-- MODE 1: TAB RAKIT JARING                   -->
     <!-- ========================================== -->
     <section id="panel-rakit" role="tabpanel" aria-labelledby="tab-rakit" class="grid grid-cols-1 xl:grid-cols-12 gap-3">
       <!-- Kanvas Utama -->
-      <div class="xl:col-span-9 bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex flex-col gap-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
+      <div class="xl:col-span-9 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+        <div class="bg-slate-50 border-b border-slate-200/80 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
             <h2 id="web-biome-title" class="fs-15 font-bold text-slate-900">Rakit Jaring Makanan — Ekosistem Sawah</h2>
             <p class="fs-13 text-slate-600">Seret atau klik dua organisme untuk menarik panah aliran energi (dari yang dimakan menuju pemakan).</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="web-biome-slot">
+              <div id="biome-switcher" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label="Pilih Bioma Indonesia">
+                <button id="btn-biome-sawah" type="button" data-biome="sawah" aria-pressed="true" class="wan-pill-btn bg-emerald-600 text-white border border-emerald-600">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20V8M12 14c-3-1-5-3.5-5-6 3 0 5 2 5 6zM12 11c3-1 5-3.5 5-6-3 0-5 2-5 6z" fill="currentColor" fill-opacity="0.20"/>
+                  </svg>
+                  <span>Sawah</span>
+                </button>
+                <button id="btn-biome-hutan" type="button" data-biome="hutan" aria-pressed="false" class="wan-pill-btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l6 8h-3l4 6H5l4-6H6l6-8z" fill="currentColor" fill-opacity="0.18"/>
+                    <path d="M12 17v4"/>
+                  </svg>
+                  <span class="hidden sm:inline">Hutan Hujan</span>
+                  <span class="sm:hidden">Hutan</span>
+                </button>
+                <button id="btn-biome-laut" type="button" data-biome="laut" aria-pressed="false" class="wan-pill-btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 13c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-1.5 4 0" />
+                    <path d="M3 18c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-1.5 4 0" />
+                    <path d="M8 8c2-2 5-2 8 0-3 2-6 2-8 0z" fill="currentColor" fill-opacity="0.20"/>
+                  </svg>
+                  <span class="hidden sm:inline">Laut Tropis</span>
+                  <span class="sm:hidden">Laut</span>
+                </button>
+              </div>
+            </div>
             <span id="web-edge-count" class="fs-12 font-mono-num font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">0 Hubungan Benar</span>
           </div>
         </div>
+        <div class="p-3 flex flex-col gap-2.5">
 
         <!-- CLEAN CANVAS AREA (ZERO FLOATING BUTTONS INSIDE!) -->
         <div class="sim-canvas-wrap h-[360px] sm:h-[430px] lg:h-[460px]">
@@ -628,6 +631,7 @@
             </button>
           </div>
         </div>
+        </div>
       </div>
 
       <!-- Panel Umpan Balik & Daftar Hubungan -->
@@ -676,14 +680,18 @@
       <!-- Kanvas Ekosistem Hidup + Grafik Populasi -->
       <div class="xl:col-span-8 flex flex-col gap-3">
         <!-- Kartu Kanvas Hidup 60 FPS -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex flex-col gap-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-slate-50 border-b border-slate-200/80 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
               <h2 id="eco-biome-title" class="fs-15 font-bold text-slate-900">Simulasi Keseimbangan — Ekosistem Sawah</h2>
               <p class="fs-13 text-slate-600">Amati perubahan populasi organisme, cahaya, hujan, dan suhu secara bertahap.</p>
             </div>
-            <span id="eco-status-pill" class="fs-12 font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Status: Seimbang</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="eco-biome-slot"></div>
+              <span id="eco-status-pill" class="fs-12 font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Status: Seimbang</span>
+            </div>
           </div>
+          <div class="p-3 flex flex-col gap-2.5">
 
           <!-- CLEAN LIVE ECOSYSTEM CANVAS -->
           <div class="sim-canvas-wrap h-[300px] sm:h-[340px]">
@@ -728,6 +736,7 @@
               <button id="btn-preset-perburuan" type="button" class="wan-pill-btn bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100">Perburuan Predator</button>
               <button id="btn-preset-seimbang" type="button" class="wan-pill-btn bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">Seimbang</button>
             </div>
+          </div>
           </div>
         </div>
 
@@ -3263,6 +3272,9 @@
       $('tab-rakit').setAttribute('aria-selected', String(isRakit));
       $('tab-keseimbangan').classList.toggle('is-active', !isRakit);
       $('tab-keseimbangan').setAttribute('aria-selected', String(!isRakit));
+      const sw = $('biome-switcher');
+      const slot = $(isRakit ? 'web-biome-slot' : 'eco-biome-slot');
+      if (sw && slot && sw.parentElement !== slot) slot.appendChild(sw);
       SoundFX.click();
     }
 
