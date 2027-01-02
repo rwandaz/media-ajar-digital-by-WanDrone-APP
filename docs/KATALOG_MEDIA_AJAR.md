@@ -95,7 +95,7 @@ Buatkan satu file index.html standalone (Tailwind CSS CDN, font Fredoka, Plus Ja
 
 ### #04 — Terarium Siklus Hidup & Pulau Hijau
 
-- **Status:** Segera Hadir (Gelombang 3)
+- **Status:** Tersedia — [Terarium Siklus Hidup/](../Terarium%20Siklus%20Hidup/)
 - **Fase:** Fase B
 - **Elemen CP:** Pemahaman IPAS
 - **Kode CP:** `CP-B-IPAS-01`

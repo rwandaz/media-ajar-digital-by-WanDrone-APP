@@ -794,7 +794,7 @@
         m.level === "Menengah" ? "bg-amber-100 text-amber-900 border-amber-300" :
         "bg-rose-100 text-rose-800 border-rose-300"
       );
-      document.getElementById("mission-title").textContent = (completed.has(missionIdx) ? "✓ " : "") + m.title;
+      document.getElementById("mission-title").textContent = (completed.has(missionIdx) ? "[Selesai] " : "") + m.title;
       document.getElementById("mission-desc").textContent = m.desc;
       document.getElementById("mission-num").textContent = `${missionIdx + 1}/${MISSIONS.length}`;
       const hb = document.getElementById("mission-hint-box");
@@ -980,7 +980,7 @@
           completed.add(missionIdx);
           localStorage.setItem("wan_robot_done", JSON.stringify([...completed]));
           updateCounters();
-          document.getElementById("mission-title").textContent = "✓ " + m.title;
+          document.getElementById("mission-title").textContent = "[Selesai] " + m.title;
           document.getElementById("success-text").textContent = `Kamu menyelesaikan "${m.title}" dalam ${stepCount} langkah dan ${program.length} blok perintah!`;
           document.getElementById("mission-success-modal").classList.remove("hidden");
         } else {

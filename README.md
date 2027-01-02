@@ -17,14 +17,21 @@ Portal pembelajaran interaktif SD lintas **9 mata pelajaran Kurikulum Merdeka (F
 ---
 
 ## Status Media Ajar (39 Katalog)
-- **Tersedia (6):**
+- **Tersedia (13):**
   - [Simulasi Rangkaian Listrik](https://belajar.wandrone.web.id/Rangkaian%20Listrik/) *(IPAS · Fase B–C)*
   - [Lab Pemanas & Pendingin Wujud Zat](https://belajar.wandrone.web.id/Perubahan%20Wujud%20Zat/) *(IPAS · Fase B)*
   - [Rantai Mesin Perubahan Energi](https://belajar.wandrone.web.id/Perubahan%20Energi/) *(IPAS · Fase B)*
+  - [Arena Laboratorium Gaya & Gerak](https://belajar.wandrone.web.id/Gaya%20dan%20Gerak/) *(IPAS · Fase B)*
   - [Lab Optik & Akustik SD](https://belajar.wandrone.web.id/Optik%20dan%20Akustik/) *(IPAS · Fase C)*
-  - [Lab Pecahan Senilai, Desimal & Persen](https://belajar.wandrone.web.id/Pecahan%20Desimal%20Persen/) *(Matematika · Fase B)*
   - [Planetarium & Simulator Rotasi–Revolusi](https://belajar.wandrone.web.id/Planetarium/) *(IPAS · Fase C)*
-- **Segera Hadir (33):** Rencana pengembangan lintas IPAS, Matematika, Bahasa Indonesia, Pendidikan Pancasila, Seni Rupa, Seni Musik, Seni Tari, Seni Teater, dan Koding & KA. Daftar lengkap beserta prompt pengembangan tersedia di [docs/KATALOG_MEDIA_AJAR.md](./docs/KATALOG_MEDIA_AJAR.md).
+  - [Simulator Organ Tubuh: Napas, Cerna & Darah](https://belajar.wandrone.web.id/Organ%20Tubuh/) *(IPAS · Fase C)*
+  - [Terarium Siklus Hidup & Pulau Hijau](https://belajar.wandrone.web.id/Terarium%20Siklus%20Hidup/) *(IPAS · Fase B)*
+  - [Lab Pecahan Senilai, Desimal & Persen](https://belajar.wandrone.web.id/Pecahan%20Desimal%20Persen/) *(Matematika · Fase B)*
+  - [Belajar Pola Tari](https://belajar.wandrone.web.id/Panggung%20Koreografi/) *(Seni Tari · Fase A–C)*
+  - [Labirin Robot & Blok Algoritma](https://belajar.wandrone.web.id/Labirin%20Robot/) *(Koding & KA · Fase C)*
+  - [Simulator Keamanan Digital & Rakit PC](https://belajar.wandrone.web.id/Keamanan%20Digital%20dan%20Rakit%20PC/) *(Koding & KA · Fase C)*
+  - [Kenali Mesin & Robot Pintar](https://belajar.wandrone.web.id/Lab%20Latih%20AI/) *(Koding & KA · Fase C)*
+- **Segera Hadir (26):** Rencana pengembangan lintas IPAS, Matematika, Bahasa Indonesia, Pendidikan Pancasila, Seni Rupa, Seni Musik, Seni Tari, Seni Teater, dan Koding & KA. Daftar lengkap beserta prompt pengembangan tersedia di [docs/KATALOG_MEDIA_AJAR.md](./docs/KATALOG_MEDIA_AJAR.md).
 
 ---
 
