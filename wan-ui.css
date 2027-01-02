@@ -303,4 +303,70 @@ header .mode-tabs .tab-btn { font-size: var(--wan-fs-ui) !important; }
 #mission-bar button#btn-mission-next,
 #mission-bar button#btn-mission-check { font-size: var(--wan-fs-ui) !important; }
 
+/* 8. Tema Ikon SVG Dual-Tone Geometris Seragam (Acuan Terarium — 13/13 Modul) */
+header svg,
+#mission-bar svg,
+button > svg {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Ukuran & ketebalan garis seragam ikon header */
+header a[href="../"] svg {
+  width: 16px !important;
+  height: 16px !important;
+  stroke-width: 2.2 !important;
+}
+header #btn-sound svg,
+header #btnAudioToggle svg,
+header #btn-help svg,
+header #btn-fullscreen svg {
+  width: 17px !important;
+  height: 17px !important;
+  stroke-width: 2 !important;
+}
+header .wan-materi-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  stroke-width: 2 !important;
+  color: var(--wan-blue) !important;
+}
+header [role="tablist"] button svg,
+header [role="group"][aria-label*="Misi"] button svg,
+header .mode-tabs .tab-btn svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke-width: 2 !important;
+}
+#mission-bar button svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke-width: 2.1 !important;
+}
+
+/* Warna & dual-tone fill halus ikon tab seragam Terarium */
+header [role="tablist"] button.is-active svg,
+header [role="tablist"] button.active svg,
+header [role="tablist"] button[aria-selected="true"] svg,
+header .mode-tabs .tab-btn.active svg {
+  color: var(--wan-sky) !important;
+}
+header #tab-missions svg {
+  color: #D97706 !important;
+}
+header #tab-quiz svg {
+  color: var(--wan-emerald) !important;
+}
+header #btn-sound svg polygon,
+header #btnAudioToggle svg polygon {
+  fill: currentColor;
+  fill-opacity: 0.22;
+}
+header #btn-help svg circle {
+  fill: currentColor;
+  fill-opacity: 0.14;
+}
+
+
 

@@ -213,7 +213,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="../wan-ui.css?v=3" />
+  <link rel="stylesheet" href="../wan-ui.css?v=4" />
 </head>
 <body class="min-h-dvh flex flex-col overflow-x-clip font-sans antialiased">
 
@@ -630,7 +630,7 @@
       badge.textContent = pw.length === 0 ? "Belum Diisi" : pct === 100 ? "Sangat Kuat!" : pct >= 75 ? "Kuat" : pct >= 50 ? "Sedang" : "Lemah";
       document.getElementById("pass-checks").innerHTML = rules.map(([lbl, ok]) => `
         <div class="rounded-xl border px-3 py-2 text-xs font-bold flex items-center gap-2 ${ok ? "border-emerald-300 bg-emerald-50 text-emerald-900" : "border-slate-200 bg-slate-50 text-slate-600"}">
-          <span class="w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] ${ok ? "bg-emerald-600 text-white" : "bg-slate-300 text-white"}">${ok ? "✓" : "·"}</span>
+          <span class="w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] ${ok ? "bg-emerald-600 text-white" : "bg-slate-300 text-white"}">${ok ? '<svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : "·"}</span>
           <span>${lbl}</span>
         </div>`).join("");
     }
